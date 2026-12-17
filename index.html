@@ -2425,6 +2425,86 @@
     .day1-table td{display:flex;justify-content:space-between;gap:14px}
     .day1-table td::before{content:attr(data-label);color:#9fc6ae;font-weight:700}
   }
+
+  /* ---------- guía «Cuida tu cuenta» ---------- */
+  .guide{padding:64px 0}
+  .guide-head{display:grid;gap:26px;margin-bottom:36px}
+  @media (min-width:920px){.guide-head{grid-template-columns:1.05fr .95fr;align-items:end;gap:48px}}
+  .guide-eyebrow{
+    display:inline-block;background:var(--amber-soft);color:var(--amber-ink);
+    border:1px solid #f0dcb2;border-radius:999px;padding:5px 13px;
+    font-size:.82rem;font-weight:820;letter-spacing:.02em;margin-bottom:16px;
+  }
+  .guide-title{
+    margin:0;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.12;
+    letter-spacing:-.03em;font-weight:880;color:var(--navy);max-width:16ch;text-wrap:balance;
+  }
+  .guide-title .hl{color:var(--green)}
+  .guide-lede{margin:16px 0 0;color:var(--ink-2);font-size:1.04rem;line-height:1.65;max-width:58ch}
+  .guide-lede strong{color:var(--ink)}
+  .guide-truth{
+    background:var(--navy);color:#eaf3fa;border-radius:20px;padding:26px 28px;
+    border-bottom:5px solid #f0c46a;
+  }
+  .guide-truth h3{margin:0 0 10px;color:#fff;font-size:1.22rem;letter-spacing:-.015em;line-height:1.3}
+  .guide-truth p{margin:0;color:#d8e6f2;line-height:1.65;font-size:.98rem}
+  .guide-truth p + p{margin-top:10px}
+  .guide-truth strong{color:#fff}
+  .guide-truth .gt-no{color:#ffd98a;font-weight:820}
+  .guide-rules{
+    list-style:none;margin:0;padding:0;display:grid;gap:0;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);overflow:hidden;
+  }
+  @media (min-width:920px){.guide-rules{grid-template-columns:1fr 1fr}}
+  .guide-rule{display:flex;gap:16px;padding:24px 26px;border-top:1px solid var(--line)}
+  .guide-rule:first-child{border-top:0}
+  @media (min-width:920px){
+    .guide-rule:nth-child(2){border-top:0}
+    .guide-rule:nth-child(odd){border-right:1px solid var(--line)}
+  }
+  .guide-rule .n{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green-soft);color:var(--green);font-weight:840;font-size:.98rem;margin-top:2px;
+  }
+  .guide-rule h3{margin:4px 0 7px;font-size:1.06rem;color:var(--navy);letter-spacing:-.01em;line-height:1.35}
+  .guide-rule p{margin:0;color:var(--ink-2);font-size:.96rem;line-height:1.62}
+  .guide-rule p strong{color:var(--ink)}
+  .guide-bottom{display:grid;gap:18px;margin-top:18px}
+  @media (min-width:920px){.guide-bottom{grid-template-columns:1.08fr .92fr;align-items:stretch}}
+  .guide-banned{
+    background:var(--red-soft);border:1px solid #f0c9c9;border-radius:20px;padding:26px 28px;
+  }
+  .guide-banned h3{margin:0 0 8px;color:#8c1d22;font-size:1.18rem;letter-spacing:-.015em}
+  .guide-banned>p{margin:0 0 16px;color:#5c2b2e;line-height:1.62;font-size:.97rem}
+  .guide-banned ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  @media (min-width:560px){.guide-banned ul{grid-template-columns:1fr 1fr}}
+  .guide-banned li{
+    display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.72);
+    border-radius:11px;padding:11px 13px;color:#5c2b2e;font-size:.94rem;line-height:1.5;
+  }
+  .guide-banned li svg{flex:none;margin-top:3px;color:var(--red)}
+  .guide-banned li b{color:#8c1d22}
+  .guide-check{
+    background:var(--green-soft);border:1px solid #a9d8bc;border-radius:20px;padding:26px 28px;
+  }
+  .guide-check h3{margin:0 0 8px;color:#14532d;font-size:1.18rem;letter-spacing:-.015em}
+  .guide-check>p{margin:0 0 14px;color:#1d4a32;line-height:1.62;font-size:.97rem}
+  .guide-check ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .guide-check li{display:flex;gap:11px;color:#1d4a32;font-size:.96rem;line-height:1.55}
+  .guide-check li svg{flex:none;margin-top:3px;color:var(--green)}
+  .guide-check li b{color:#14532d}
+  .guide-close{
+    margin:18px 0 0;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:20px 24px;color:var(--ink-2);line-height:1.65;font-size:.98rem;
+  }
+  .guide-close strong{color:var(--navy)}
+  @media (max-width:700px){
+    .guide{padding:48px 0}
+    .guide-truth,.guide-banned,.guide-check{padding:22px 20px}
+    .guide-rule{padding:20px}
+    .guide-close{padding:18px 20px}
+  }
 </style>
 </head>
 <body>
@@ -2439,6 +2519,7 @@
       <a class="hide-s" href="#eventos-hoy">Eventos</a>
       <a class="hide-s" href="#hacerla-realidad">Surebets</a>
       <a class="hide-s" href="#modo-papel">Modo papel</a>
+      <a class="hide-s" href="#cuida-tu-cuenta">Guía</a>
       <a class="hide-s" href="#planes">Planes</a>
       <span class="nav-auth session-swap" id="nav-auth-guest">
         <button type="button" class="nav-login" id="nav-login">Iniciar sesión</button>
@@ -2715,7 +2796,7 @@
             <span class="dl-chip">Antes de copiarlo en real</span>
             <h3 id="day1-limits-title">5.500&nbsp;€ es un ejemplo simulado, no una recomendación</h3>
             <p><strong>No hay una cantidad segura contra los límites</strong> —ni 5.000&nbsp;€ ni ninguna otra—. Cada casa decide qué importe acepta y puede limitar una apuesta o una cuenta aunque apuestes poco. Por eso en real conviene <strong>empezar pequeño</strong> y asumir que una limitación puede llegar igualmente.</p>
-            <p class="dl-range"><strong>Orientación prudente:</strong> entre <strong>100 y 600&nbsp;€ en total por surebet</strong>, según tu saldo, empezando por la parte baja. Es una referencia de prudencia, no una garantía de que no te limiten.</p>
+            <p class="dl-range"><strong>Orientación prudente:</strong> entre <strong>100 y 600&nbsp;€ en total por surebet</strong>, según tu saldo, empezando por la parte baja. Es una referencia de prudencia, no una garantía de que no te limiten. <a href="#cuida-tu-cuenta"><strong>Lee la guía «Cuida tu cuenta» ↓</strong></a></p>
           </div>
           <ul aria-label="Medidas prudentes para reducir el riesgo de limitación">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>No concentres todo</b> en una sola surebet ni en una sola casa: deja reserva y no hace falta reinvertirlo todo.</span></li>
@@ -2857,6 +2938,111 @@
         <p class="day1-future"><strong>Cómo lo contaremos:</strong> al mes, «en nuestro primer mes registramos X surebets; quien hubiera empezado con 300&nbsp;€ y reinvertido todo tendría hoy Y&nbsp;€ en papel». Al año, lo mismo con el año entero. Y si no quieres reinvertirlo todo, ahí están el modo proporcional y el paralelo, con sus cifras.</p>
         <p class="day1-warn"><strong>Ojo, que esto es una simulación teórica, no dinero real:</strong> estos cinco usuarios no existen y nadie ha apostado estos importes. Supone que cada surebet se coloca entera, a las cuotas registradas y sin que ninguna casa limite el importe, cambie la cuota o anule una pata — en la práctica eso pasa, y escalar a capitales como 5.500&nbsp;€ puede ser imposible en una sola operación. El saldo además tendría que estar repartido entre las casas de cada pata. <strong>Impuestos no incluidos</strong> y ningún beneficio futuro está garantizado: lo de arriba es lo que habría pasado en papel, no una promesa. +18.</p>
       </article>
+    </section>
+
+    <!-- ============ GUÍA DEL CLIENTE · CUIDA TU CUENTA ============
+         Guía honesta contra la idea de «que no te cojan el patrón»:
+         no hay truco seguro ni forma garantizada de evitar límites.
+         Prudencia, registro y nada de saltarse las condiciones. -->
+    <section class="guide" id="cuida-tu-cuenta" aria-labelledby="guide-title">
+      <div class="guide-head">
+        <div>
+          <span class="guide-eyebrow">Guía del cliente</span>
+          <h2 class="guide-title" id="guide-title">Cuida tu cuenta: <span class="hl">sin trucos</span>, con cabeza</h2>
+          <p class="guide-lede">Las casas pueden limitar cuánto te dejan apostar, y pueden hacerlo <strong>aunque hagas todo bien</strong>. Esta guía no sirve para esconderte de nadie: sirve para <strong>no cometer imprudencias</strong>, tener tus papeles en orden y saber qué hacer si un día te limitan.</p>
+        </div>
+        <div class="guide-truth" role="note">
+          <h3>Lo primero, la verdad</h3>
+          <p><span class="gt-no">No hay truco seguro</span> ni forma garantizada de evitar una limitación. Quien te venda «el método para que no te baneen nunca» te está vendiendo humo.</p>
+          <p>En Descuadre <strong>no prometemos evitar límites ni baneos</strong>. Te damos el descuadre calculado y esta guía para moverte con prudencia dentro de las normas de cada casa.</p>
+        </div>
+      </div>
+
+      <ol class="guide-rules" aria-label="Reglas prudentes para cuidar tu cuenta">
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <h3>Empieza pequeño: 100–600&nbsp;€ orientativos</h3>
+            <p>Como referencia prudente, entre <strong>100 y 600&nbsp;€ en total por surebet</strong>, según tu saldo, y empezando por la parte baja mientras aprendes. No es una cantidad «segura»: te pueden limitar también con poco. Y solo con dinero que puedas asumir, nunca el de vivir o pagar facturas.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <h3>Reparte el saldo entre casas</h3>
+            <p>Ten saldo preparado en varias casas .es, a tu nombre, para que cada pata quepa sin mover importes grandes de golpe ni quedarte a medias con una pata colocada y la otra sin cubrir.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <h3>No pongas todo, siempre</h3>
+            <p>No hace falta reinvertirlo todo ni coger todas las surebets. Deja reserva, reparte entre operaciones si coinciden varias y <strong>deja pasar</strong> la que ya se haya movido, no te quepa en saldo o no te encaje. Perseguir una cuota que ya cambió es como se pierde dinero.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">4</span>
+          <div>
+            <h3>Lee las condiciones de cada casa</h3>
+            <p>Antes de apostar en una casa, mira sus reglas: límites de importe, verificación de identidad, qué pasa si anulan una apuesta por error manifiesto y las condiciones de cualquier promoción. Si no entiendes una cláusula, pregunta a la casa antes, no después.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">5</span>
+          <div>
+            <h3>Guarda registro de cada operación</h3>
+            <p>Apunta fecha, partido, mercado, casa, cuota, importe de cada pata y resultado. Te sirve para saber si de verdad ganas, para reclamar si algo falla y para <strong>tener tus cuentas claras ante Hacienda</strong>: las ganancias del juego tributan, así que conserva el registro y, si tienes dudas, consulta a un asesor o a la Agencia Tributaria.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">6</span>
+          <div>
+            <h3>Retira por las vías normales</h3>
+            <p>Ingresa y retira con métodos a tu nombre, por los canales habituales de cada casa, y completa la verificación de identidad cuando te la pidan. Nada de cuentas ni métodos de pago de terceros.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">7</span>
+          <div>
+            <h3>Si te limitan, acéptalo</h3>
+            <p>Puede pasar aunque sigas esta guía al pie de la letra. En ese caso: revisa tu saldo, retira tu dinero por la vía normal, guarda tu registro y, si crees que hay un error, habla con el soporte de la casa. Lo que no toca es intentar saltarse la limitación.</p>
+          </div>
+        </li>
+        <li class="guide-rule">
+          <span class="n" aria-hidden="true">8</span>
+          <div>
+            <h3>Una cuenta, la tuya, y con tus datos</h3>
+            <p>Todo a tu nombre y con datos reales, igual que en Descuadre: nunca te pediremos las claves de tus casas y tu dinero vive en tus cuentas, no en las nuestras.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="guide-bottom">
+        <div class="guide-banned">
+          <h3>Prohibido en Descuadre</h3>
+          <p>Esto incumple las condiciones de las casas y puede acabar en cierre de cuenta y pérdida de saldo. Si lo haces, no es con nosotros:</p>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Multicuentas</b> para esquivar un límite.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Cuentas de terceros</b>: familiares, amigos o compradas.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Bots</b> o automatizar apuestas en las casas.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Proxies</b> o trucos para ocultar desde dónde entras.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Datos falsos</b> al registrarte o verificarte.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Compartir tu cuenta</b> de Descuadre o de una casa.</span></li>
+          </ul>
+        </div>
+        <div class="guide-check">
+          <h3>Antes de confirmar cada pata</h3>
+          <p>Treinta segundos que evitan casi todos los disgustos:</p>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>La <b>cuota sigue siendo</b> la que calculaste.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>El importe <b>cabe en tu saldo</b> de esa casa y el total entra en tu rango prudente.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Puedes colocar <b>todas las patas</b>, no solo la primera.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Queda <b>apuntada en tu registro</b> al terminar.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="guide-close"><strong>En resumen:</strong> importe prudente, saldo repartido, condiciones leídas, registro guardado y retiros normales. Y si aun así una casa te limita, no es el fin del mundo ni un fallo tuyo: es parte de este juego, y se acepta sin buscar atajos. +18, juega con responsabilidad.</p>
     </section>
 
     <!-- ============ QUÉ ES UNA SUREBET, AL PRINCIPIO ============

@@ -13,6 +13,9 @@
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a47'/%3E%3Crect x='9' y='13' width='30' height='21' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='25' y='30' width='30' height='21' rx='6' fill='%232fbf71'/%3E%3Cpath d='M18 42h13M27 37l5 5-5 5' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Descuadre — Surebets entre casas .es, calculadas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
 <script>
   document.documentElement.className += " auth-pending guest-locked";
   window.setTimeout(function () {
@@ -947,6 +950,16 @@
     content:"";width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:none;
     box-shadow:0 0 0 4px rgba(47,191,113,.18);
   }
+  .events-warning{
+    margin:0 0 18px;border:1px solid #f0dcb2;background:var(--amber-soft);
+    border-radius:14px;padding:14px 17px;color:var(--amber-ink);
+    font-size:.95rem;line-height:1.6;
+  }
+  .events-warning[hidden]{display:none!important}
+  .events-warning strong{color:#5c4208}
+  .today-list a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:14px;width:100%}
+  .today-list a:hover .match{color:var(--green)}
+  .dynamic-empty{margin-bottom:24px}
   .ts-updated{font-weight:650}
   .mr-teams{min-width:0}
   .mr-teams strong{display:block;font-size:1.06rem;color:var(--navy);letter-spacing:-.01em;line-height:1.3}
@@ -1727,6 +1740,172 @@
     .si-needs,.si-gb,.si-cta{padding:17px 16px}
     .si-cta-btn{flex:1 1 100%}
   }
+
+  /* ---------- acabado fintech: limpio, confiable, sin pinta de casino ---------- */
+  :root{
+    --bg:#edf1f4;
+    --ink:#0f2233;
+    --ink-2:#3c5266;
+    --muted:#687d8f;
+    --line:#d9e3eb;
+    --navy:#0b2745;
+    --navy-2:#14406e;
+    --green:#0a7a43;
+    --green-soft:#e8f5ee;
+    --shadow:0 1px 2px rgba(11,39,69,.05),0 18px 42px -24px rgba(11,39,69,.28);
+  }
+  body{
+    background:linear-gradient(180deg,#f4f7f9 0,#edf1f4 340px,#edf1f4 100%);
+    font-family:"Manrope",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    letter-spacing:-.004em;
+  }
+  .mono,.mr-time,.odds-val,.price .amount,.stat .s-val,.stake-row .s-amount{
+    font-variant-numeric:tabular-nums;
+  }
+  header.top{
+    background:rgba(255,255,255,.92);
+    box-shadow:0 1px 0 rgba(11,39,69,.04),0 10px 30px -24px rgba(11,39,69,.35);
+  }
+  .brand{letter-spacing:-.03em}
+  .brand .mark{border-radius:11px;box-shadow:0 8px 18px -10px rgba(11,39,69,.55)}
+  .top nav a.cta{border-radius:11px;box-shadow:0 8px 18px -12px rgba(11,39,69,.7)}
+  .first-free-banner{
+    border:1px solid #bfe0cd;border-radius:22px;
+    box-shadow:0 1px 2px rgba(11,39,69,.05),0 22px 48px -30px rgba(10,122,67,.45);
+  }
+  .ffb-cta,.btn-primary,.calc-toggle,.ts-cta{
+    box-shadow:0 12px 24px -16px rgba(10,122,67,.75);
+  }
+  .brand-hero{
+    position:relative;overflow:hidden;border-radius:24px;
+    background:linear-gradient(132deg,#0a2440 0%,#0e3358 56%,#0b3d2e 132%);
+    border:1px solid rgba(255,255,255,.08);
+    box-shadow:0 28px 60px -34px rgba(11,39,69,.75);
+  }
+  .brand-hero::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 1px,transparent 1px 72px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.09) 0 1px,transparent 1px 72px);
+    mask-image:linear-gradient(105deg,transparent 42%,#000 100%);
+    -webkit-mask-image:linear-gradient(105deg,transparent 42%,#000 100%);
+  }
+  .brand-hero>*{position:relative;z-index:1}
+  .today-status,.recent-surebets{
+    border:1px solid rgba(217,227,235,.9);border-radius:18px;
+    box-shadow:0 18px 38px -28px rgba(11,39,69,.5);
+  }
+  .traffic{background:#0a2440;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .surebet-intro,.cat,.ticket,.calc-card,.today-card,.plan,.compare-card.free,.houses-row,.scorers{
+    border-color:var(--line);border-radius:18px;
+    box-shadow:0 1px 2px rgba(11,39,69,.04),0 16px 38px -30px rgba(11,39,69,.35);
+  }
+  .cat[open]{border-color:#b7cbdc;box-shadow:0 20px 44px -34px rgba(11,39,69,.45)}
+  .cat>summary{transition:background .15s ease}
+  .cat-ic{border-radius:14px;box-shadow:0 10px 20px -14px rgba(11,39,69,.7)}
+  .cat-meta{background:#eef3f7;color:var(--navy-2);border:1px solid #dbe6ee}
+  .cat-meta.live{background:var(--green-soft);color:#0b5c34;border-color:#c4e4d2}
+  h2,.cat-body h2{letter-spacing:-.032em}
+  .sec-lede{line-height:1.68}
+  .sport-filters button,.league-filters button{
+    border-color:#cbd9e4;box-shadow:0 1px 2px rgba(11,39,69,.04);
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .sport-filters button:hover,.league-filters button:hover{border-color:#9db8ca;background:#f7fafc}
+  .sport-filters button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .league-filters button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+  .sport-head{border-bottom:1px solid #cbd9e4;letter-spacing:-.03em}
+  .sport-head span{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:5px 12px;font-size:.82rem;color:var(--ink-2);
+  }
+  .league-head{letter-spacing:-.02em;margin-bottom:12px}
+  .league-head span{
+    background:#eef3f7;border:1px solid #dbe6ee;color:var(--ink-2);
+    border-radius:999px;padding:4px 11px;font-size:.8rem;white-space:nowrap;
+  }
+  .event-card.match-item{
+    border:1px solid var(--line);border-radius:16px;background:#fff;
+    box-shadow:0 1px 2px rgba(11,39,69,.04),0 12px 30px -26px rgba(11,39,69,.4);
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .event-card.match-item:hover{border-color:#b7cbdc}
+  .match-item[open]{border-color:#9fc6ae;box-shadow:0 20px 44px -34px rgba(11,39,69,.5)}
+  .event-card summary.match-row{padding:16px 18px;min-height:76px}
+  .match-row:hover{background:#f7fafc}
+  .match-item[data-phase="live"] summary.match-row,
+  .match-item[data-phase="first-half"] summary.match-row,
+  .match-item[data-phase="second-half"] summary.match-row,
+  .match-item[data-phase="halftime"] summary.match-row,
+  .match-item[data-phase="extra-time"] summary.match-row,
+  .match-item[data-phase="shootout"] summary.match-row{background:#fffaf0}
+  .mr-time{font-size:1.16rem;letter-spacing:-.03em}
+  .mr-status{
+    display:inline-block;max-width:100%;margin-top:5px;padding:3px 8px;
+    border-radius:999px;background:#eef3f7;color:var(--ink-2);
+    font-size:.68rem;font-weight:800;letter-spacing:.045em;line-height:1.35;
+  }
+  .mr-status.live{background:#fff0c2;color:#7a5200}
+  .mr-status.live::before{
+    background:#d97706;box-shadow:0 0 0 0 rgba(217,119,6,.45);
+    animation:pulse-dot 1.8s ease-out infinite;
+  }
+  .mr-status.finished{background:var(--green-soft);color:#0b5c34}
+  .mr-teams strong{font-size:1.05rem;letter-spacing:-.018em}
+  .mr-teams small{color:var(--muted)}
+  .mr-teams small .mr-score{
+    display:inline-block;background:var(--green-soft);color:#0b5c34;
+    border-radius:999px;padding:1px 8px;font-weight:800;
+  }
+  .mr-teams small .mr-score.stale{background:#eef3f7;color:var(--ink-2)}
+  .mr-odds>span{background:#f7fafc;border-color:#d3e0ea;border-radius:11px}
+  .mr-noodds{background:#eef3f7;border-color:#dbe6ee;color:var(--ink-2);font-weight:750}
+  .mr-chev{
+    width:28px;height:28px;border-radius:50%;background:#eef3f7;color:var(--navy);
+    display:grid;place-items:center;justify-self:center;
+  }
+  .match-item[open] .mr-chev{background:var(--green-soft);color:var(--green)}
+  .match-detail{background:linear-gradient(180deg,#fbfcfd,#fff 180px)}
+  .event-state{background:#eef3f7;color:var(--navy-2)}
+  .event-state.live{background:#fff0c2;color:#7a5200;border:1px solid #f0dcb2}
+  .odds-cell{background:#fff;border-color:#cfdde8;border-radius:15px}
+  .odds-sign{border-radius:9px}
+  .odds-val{letter-spacing:-.035em}
+  .putget{border-radius:15px}
+  .event-calc{background:#f7fbf8;border-color:#cfe6d8;border-radius:17px}
+  .field input,.field select{border-radius:12px;border-color:#cbd9e4}
+  .field input:focus,.field select:focus{
+    border-color:var(--green);box-shadow:0 0 0 4px rgba(47,191,113,.16);
+  }
+  .leg-row,.stake-row{border-color:var(--line);border-radius:15px}
+  .stake-row .s-amount{font-size:clamp(1.02rem,4.6vw,1.22rem);overflow-wrap:anywhere;white-space:normal}
+  .live-refresh{border-color:#c4e4d2;background:#f4fbf7;color:#0b5c34}
+  .live-refresh::before{animation:pulse-dot 1.8s ease-out infinite}
+  .updated{border-radius:999px}
+  .today-card{padding:22px}
+  .today-list li{border-top-color:#e3ebf1}
+  .today-list .time{
+    background:#eef3f7;border-radius:999px;padding:3px 10px;color:var(--navy);
+    align-self:flex-start;white-space:nowrap;
+  }
+  .today-list a{border-radius:10px}
+  .plan.featured{border-color:var(--green)}
+  .compare-card{border-radius:20px}
+  footer{background:linear-gradient(180deg,#0b2745,#081e36)}
+  @keyframes pulse-dot{
+    0%{box-shadow:0 0 0 0 rgba(47,191,113,.35)}
+    70%{box-shadow:0 0 0 7px rgba(47,191,113,0)}
+    100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}
+  }
+  @media (max-width:640px){
+    .odds-cell{padding:11px 6px}
+    .odds-team{font-size:.8rem;overflow-wrap:break-word}
+    .event-card summary.match-row{padding:14px 15px;min-height:72px}
+    .mr-status{font-size:.64rem;padding:3px 7px}
+    .league-head{align-items:flex-start}
+    .sport-head span{white-space:normal}
+    .today-card{padding:18px 16px}
+  }
 </style>
 </head>
 <body>
@@ -2045,28 +2224,26 @@
       </summary>
       <div class="cat-body">
         <div class="today-card-wrap">
-      <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
+      <div class="today-card" aria-label="Partidos de hoy y mañana en las ligas principales">
         <div class="ticket-head">
-          <span class="t">Hoy · Copa del Rey</span>
-          <span class="tag">17 dic 2026</span>
+          <span class="t" id="today-card-title">Hoy y mañana · ligas principales</span>
+          <span class="tag" id="today-card-tag">ESPN</span>
         </div>
-        <p class="sub" style="color:var(--muted);font-size:.92rem;margin:0">Dieciseisavos de final, a partido único. Hora peninsular.</p>
-        <ul class="today-list">
-          <li data-home="Cádiz" data-away="Sporting de Gijón" data-detail="gol de Pascual (10')"><span class="match">Cádiz – Sporting de Gijón<small>Finalizado · último marcador conocido: 1-0 al descanso · gol de Pascual (10')</small></span><span class="time mono">19:00</span></li>
-          <li data-home="Andorra" data-away="Tenerife" data-detail=""><span class="match">Andorra – Tenerife<small>Finalizado · último marcador conocido: 1-0 al descanso</small></span><span class="time mono">19:00</span></li>
-          <li data-home="Granada" data-away="Athletic Club" data-detail="Nuevo Los Cármenes · M+ LaLiga 2"><span class="match">Granada – Athletic Club<small>En juego desde las 21:00 · Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="time mono">21:00</span></li>
-          <li data-home="Real Ávila" data-away="Real Madrid" data-detail="Municipal Adolfo Suárez · Movistar Plus+"><span class="match">Real Ávila – Real Madrid<small>En juego desde las 21:00 · Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="time mono">21:00</span></li>
+        <p class="sub" id="today-card-sub" style="color:var(--muted);font-size:.92rem;margin:0">Cargando partidos de hoy y mañana… Hora peninsular.</p>
+        <ul class="today-list" id="today-list">
+          <li><span class="match">Consultando ESPN…<small>LaLiga, Premier, Serie A, Bundesliga, Ligue 1, Champions, Europa League, Conference League y Copa del Rey</small></span><span class="time mono">···</span></li>
         </ul>
-        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0"><span data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span>. <a href="#eventos-hoy">Cuotas .es, cuánto pones y cuánto cobras en cada evento</a>.</p>
+        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0"><span data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span>. <a href="#eventos-hoy">Ver todos los partidos y su calculadora</a>.</p>
       </div>
         </div>
   <!-- ============ EVENTOS DE HOY ============ -->
   <section id="eventos-hoy">
     <div class="wrap">
-      <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Eventos de hoy y mañana <strong>primero por deporte y dentro de cada deporte por competición</strong>, con el estado y el marcador refrescados <strong>cada minuto</strong>. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta surebets activas —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, con tu cuenta gratis reclamas <strong>tu primera surebet activa con las patas visibles</strong>; las siguientes se ven con evento y ROI hasta hacerte Pro, y al caducar entra en el historial completo.</p>
-      <p class="leagues-covered"><strong>Escáner mundial en casas .es:</strong> todos los deportes y competiciones del mundo donde el mercado sea de 2 o 3 resultados y se pueda cubrir entero. Ahora mismo hay partidos cargados en Fútbol (España, Conference League, Bundesliga, Serie A, Francia y Países Bajos); el resto de deportes entrará en los próximos escaneos, rotando por el cupo gratuito de cuotas. Fuera lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados.</p>
-      <span class="live-refresh" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span><span class="updated">Cuotas de la última consulta, 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
+      <h2>Partidos de hoy y mañana</h2>
+      <p class="sec-lede">Partidos de <strong>hoy y mañana</strong> en las ligas principales, agrupados <strong>por competición</strong> y refrescados <strong>cada minuto</strong> desde ESPN: equipos, hora, estado, minuto y marcador. <strong>Toca un partido</strong> para abrir su calculadora con tu importe (con la cuenta gratis). Las <strong>cuotas .es guardadas</strong> solo aparecen cuando el partido coincide con la última consulta y llevan su fecha y hora; en el resto, la calculadora es <strong>manual</strong>: eliges casa y metes la cuota que veas.</p>
+      <p class="leagues-covered"><strong>Competiciones automáticas:</strong> LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, Champions League, Europa League, Conference League y Copa del Rey. Solo se muestran las competiciones con partidos hoy o mañana. El escáner de surebets en casas .es puede mirar además otros deportes y mercados de 2 o 3 resultados.</p>
+      <span class="live-refresh" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span><span class="updated" id="odds-snapshot-note">Cuotas .es guardadas solo si el partido coincide · fecha y hora en cada tarjeta · pueden cambiar: verifica en la casa antes de confirmar</span>
+      <p class="events-warning" id="events-espn-warning" role="status" aria-live="polite" hidden></p>
 
       <p class="filter-label" id="sport-filter-label">1 · Deporte</p>
       <div class="sport-filters" role="group" aria-labelledby="sport-filter-label">
@@ -2084,17 +2261,20 @@
       <p class="filter-label" id="league-filter-label">2 · Competición <span id="league-filter-sport">en Fútbol</span></p>
       <div class="league-filters" id="league-filters" role="group" aria-labelledby="league-filter-label">
         <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
-        <button type="button" data-filter="espana" aria-pressed="false">España · Copa del Rey</button>
-        <button type="button" data-filter="conference" aria-pressed="false">Conference League</button>
-        <button type="button" data-filter="bundesliga" aria-pressed="false">Bundesliga</button>
+        <button type="button" data-filter="laliga" aria-pressed="false">LaLiga</button>
+        <button type="button" data-filter="premier" aria-pressed="false">Premier League</button>
         <button type="button" data-filter="serie-a" aria-pressed="false">Serie A</button>
-        <button type="button" data-filter="francia" aria-pressed="false">Francia</button>
-        <button type="button" data-filter="paises-bajos" aria-pressed="false">Países Bajos</button>
+        <button type="button" data-filter="bundesliga" aria-pressed="false">Bundesliga</button>
+        <button type="button" data-filter="ligue-1" aria-pressed="false">Ligue 1</button>
+        <button type="button" data-filter="champions" aria-pressed="false">Champions League</button>
+        <button type="button" data-filter="europa" aria-pressed="false">Europa League</button>
+        <button type="button" data-filter="conference" aria-pressed="false">Conference League</button>
+        <button type="button" data-filter="copa-rey" aria-pressed="false">Copa del Rey</button>
       </div>
 
       <details class="houses-row">
         <summary>Casas .es disponibles <span>15 casas en la calculadora y tu cuenta</span></summary>
-        <p>Estas son las casas entre las que comparamos. En Granada–Athletic y Real Ávila–Real Madrid la mejor cuota de cada resultado ya sale en su fila y, con su casa, dentro del detalle; en la calculadora puedes cambiar la casa de cada pata en el desplegable.</p>
+        <p>Estas son las casas entre las que comparamos. Cuando un partido trae cuotas .es guardadas, la mejor cuota de cada resultado sale en su fila y, con su casa y su hora, dentro del detalle; en la calculadora puedes cambiar la casa de cada pata en el desplegable. Sin cuota guardada, eliges casa y metes la cuota a mano.</p>
         <ul class="house-chips">
           <li>bet365.es</li>
           <li>Winamax.es</li>
@@ -2115,9 +2295,10 @@
       </details>
 
       <div class="sport-group" data-sport="futbol">
-        <h3 class="sport-head">Fútbol <span>12 partidos · 6 competiciones · hoy y mañana</span></h3>
+        <h3 class="sport-head">Fútbol <span id="football-head-meta">cargando partidos de hoy y mañana…</span></h3>
+      <div id="dynamic-events">
 
-      <div class="league-group" data-league="espana">
+      <div class="league-group" data-league="copa-rey">
         <h4 class="league-head">Hoy · Copa del Rey <span>España</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Cádiz" data-last-known-score="1-0" data-last-known-label="al descanso" data-kickoff="2026-12-17T19:00:00+01:00" data-estimated-end="2026-12-17T21:00:00+01:00" data-duration-minutes="120" data-away="Sporting de Gijón" data-time="19:00" data-live="1" data-open="1">
@@ -2648,6 +2829,7 @@
         </div>
       </div>
 
+      </div><!-- /dynamic-events -->
       </div><!-- /Fútbol -->
 
       <div class="sport-group" data-sport="baloncesto" hidden>
@@ -2738,7 +2920,7 @@
           <h3 class="session-swap" id="fl-guest-title">Gratis incluye, de verdad</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>: partidos de hoy y mañana por deporte y competición</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Información completa de cada partido</b>: cuotas .es, ficha por equipo, histórico y cuánto pones / cuánto cobras</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cada partido con su calculadora</b>: cuotas .es guardadas con fecha y hora cuando coinciden, y manual en el resto, con cuánto pones / cuánto cobras</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta gratis; las siguientes, en Pro</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> con la cuenta gratis: escribes tu cifra y ves pones, cobras y beneficio</span></li>
           </ul>
@@ -3460,9 +3642,10 @@
      el cupo gratuito. */
   var SPORT_COMPETITIONS = {
     "futbol": [
-      ["todas", "Todas"], ["espana", "España · Copa del Rey"],
-      ["conference", "Conference League"], ["bundesliga", "Bundesliga"],
-      ["serie-a", "Serie A"], ["francia", "Francia"], ["paises-bajos", "Países Bajos"]
+      ["todas", "Todas"], ["laliga", "LaLiga"], ["premier", "Premier League"],
+      ["serie-a", "Serie A"], ["bundesliga", "Bundesliga"], ["ligue-1", "Ligue 1"],
+      ["champions", "Champions League"], ["europa", "Europa League"],
+      ["conference", "Conference League"], ["copa-rey", "Copa del Rey"]
     ],
     "baloncesto": [["todas", "Todas"], ["nba", "NBA"], ["euroliga", "Euroliga"], ["acb", "Liga ACB"], ["otras-ligas", "Otras ligas del mundo"]],
     "tenis": [["todas", "Todas"], ["atp", "ATP"], ["wta", "WTA"], ["challenger", "Challenger"]],
@@ -3483,7 +3666,14 @@
   var sportGroups = document.querySelectorAll(".sport-group[data-sport]");
   var leagueFiltersBox = document.getElementById("league-filters");
   var leagueFilterSport = document.getElementById("league-filter-sport");
-  var leagueGroups = document.querySelectorAll(".league-group[data-league]");
+  var LEAGUE_FILTER_LABELS = {
+    "laliga": "LaLiga", "premier": "Premier League", "serie-a": "Serie A",
+    "bundesliga": "Bundesliga", "ligue-1": "Ligue 1", "champions": "Champions League",
+    "europa": "Europa League", "conference": "Conference League", "copa-rey": "Copa del Rey",
+    "francia": "Francia", "paises-bajos": "Países Bajos"
+  };
+  var LEAGUE_FILTER_ORDER = ["laliga", "premier", "serie-a", "bundesliga", "ligue-1",
+    "champions", "europa", "conference", "copa-rey", "francia", "paises-bajos"];
   var currentSport = "futbol";
   var currentCompetition = "todas";
 
@@ -3493,7 +3683,7 @@
       g.hidden = !show;
       if (!show) g.querySelectorAll(".match-item[open]").forEach(function (m) { m.open = false; });
     });
-    leagueGroups.forEach(function (g) {
+    document.querySelectorAll(".league-group[data-league]").forEach(function (g) {
       var show = currentCompetition === "todas" || g.getAttribute("data-league") === currentCompetition;
       g.hidden = !show;
       if (!show) g.querySelectorAll(".match-item[open]").forEach(function (m) { m.open = false; });
@@ -3502,6 +3692,20 @@
   function renderCompetitionFilters() {
     if (!leagueFiltersBox) return;
     var competitions = SPORT_COMPETITIONS[currentSport] || [["todas", "Todas"]];
+    if (currentSport === "futbol") {
+      /* En Fútbol los filtros salen de las competiciones con partidos
+         hoy/mañana en la lista (ESPN); si la elegida desaparece, Todas. */
+      var present = {};
+      document.querySelectorAll("#dynamic-events .league-group[data-league]").forEach(function (g) {
+        present[g.getAttribute("data-league")] = true;
+      });
+      competitions = [["todas", "Todas"]].concat(
+        LEAGUE_FILTER_ORDER.filter(function (key) { return present[key]; })
+          .map(function (key) { return [key, LEAGUE_FILTER_LABELS[key] || key]; }));
+      if (currentCompetition !== "todas" && !present[currentCompetition]) {
+        currentCompetition = "todas";
+      }
+    }
     leagueFiltersBox.innerHTML = "";
     competitions.forEach(function (competition) {
       var btn = document.createElement("button");
@@ -3537,38 +3741,41 @@
   renderCompetitionFilters();
   applyEventFilters();
 
-  /* ----- Semáforo de hoy: ir al partido y abrir su detalle ----- */
-  document.querySelectorAll("a[data-open-match]").forEach(function (link) {
-    link.addEventListener("click", function (event) {
-      var target = document.getElementById(link.getAttribute("data-open-match"));
-      if (!target) return;
-      event.preventDefault();
-      /* Si el filtro deporte/competición lo oculta, volver a Fútbol · Todas */
-      var group = target.closest(".league-group[data-league]");
-      var sportGroup = target.closest(".sport-group[data-sport]");
-      if ((group && group.hidden) || (sportGroup && sportGroup.hidden)) {
-        setSportFilter("futbol", "Fútbol");
-      }
-      target.open = true;
-      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (window.openCategoryFor) window.openCategoryFor(target);
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", "#" + target.id);
-      }
-    });
+  /* ----- Ir al partido y abrir su detalle (semáforo y resumen) -----
+     Delegado: también vale para enlaces creados al refrescar ESPN. */
+  document.addEventListener("click", function (event) {
+    var link = event.target && event.target.closest
+      ? event.target.closest("a[data-open-match]") : null;
+    if (!link) return;
+    var target = document.getElementById(link.getAttribute("data-open-match"));
+    if (!target) return;
+    event.preventDefault();
+    var group = target.closest(".league-group[data-league]");
+    var sportGroup = target.closest(".sport-group[data-sport]");
+    if ((group && group.hidden) || (sportGroup && sportGroup.hidden)) {
+      setSportFilter("futbol", "Fútbol");
+    }
+    target.open = true;
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.openCategoryFor) window.openCategoryFor(target);
+    target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "#" + target.id);
+    }
   });
 
   /* ----- Lista de partidos: solo uno abierto a la vez ----- */
-  var matchItems = document.querySelectorAll(".match-item");
-  matchItems.forEach(function (item) {
+  function initMatchItem(item) {
+    if (!item || item.__matchReady) return;
+    item.__matchReady = true;
     item.addEventListener("toggle", function () {
       if (!item.open) return;
-      matchItems.forEach(function (other) {
-        if (other !== item && other.open) other.open = false;
+      document.querySelectorAll(".match-item[open]").forEach(function (other) {
+        if (other !== item) other.open = false;
       });
     });
-  });
+  }
+  document.querySelectorAll(".match-item").forEach(initMatchItem);
 
   /* ----- Calculadora integrada en cada partido (plan Gratis) ----- */
   function parseNum(value) {
@@ -3677,6 +3884,7 @@
      «Actualizado hace X s» se revisan cada segundo. */
   var lastRefreshAt = 0;
   var lastSourceNote = "";
+  var lastEspnWarning = "";
   var refreshInFlight = false;
 
   function setText(el, text) {
@@ -3898,7 +4106,9 @@
 
     var noOdds = card.querySelector(".mr-noodds");
     if (noOdds) {
-      setText(noOdds, phase === "finished" ? "Partido finalizado" : "Sin cuotas en directo");
+      setText(noOdds, phase === "finished" ? "Partido finalizado"
+        : card.getAttribute("data-manual-odds") === "1" ? "Calculadora manual"
+        : "Sin cuotas en directo");
     }
 
     var detail = card.querySelector(".match-detail");
@@ -3907,17 +4117,25 @@
       if (liveBox) {
         var strong = liveBox.querySelector("strong");
         var span = liveBox.querySelector("span");
+        var manual = liveBox.getAttribute("data-manual-odds") === "1" ||
+          card.getAttribute("data-manual-odds") === "1";
         if (phase === "finished") {
           liveBox.style.display = "";
-          setText(strong, "Partido finalizado · cuotas en directo ya no aplican");
+          setText(strong, "Partido finalizado · ya no se puede apostar a este partido");
           setText(span, "Este partido ya terminó: no coloques apuestas con el marcador antiguo. " +
             "La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.");
         } else if (inPlay) {
           liveBox.style.display = "";
-          setText(strong, labelMinute + " · cuotas en directo no disponibles en el plan de datos gratuito");
-          setText(span, "Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual " +
+          setText(strong, labelMinute + " · sin cuota .es precargada: calculadora manual");
+          setText(span, "En directo no tenemos cuotas precargadas. Abre la calculadora manual " +
             "de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota " +
             "en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
+        } else if (manual) {
+          liveBox.style.display = "";
+          setText(strong, "Sin cuota .es precargada · calculadora manual");
+          setText(span, "Para este partido no tenemos cuota guardada de la última consulta. " +
+            "Escribe tu cifra, elige la casa en cada resultado 1, X y 2 y mete la cuota que veas " +
+            "en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
         } else {
           liveBox.style.display = "none";
         }
@@ -3984,8 +4202,10 @@
   function syncTodayList() {
     document.querySelectorAll(".today-list li[data-home]").forEach(function (li) {
       var card = null;
+      var key = li.getAttribute("data-event-key");
       document.querySelectorAll(".match-item[data-home]").forEach(function (c) {
-        if (c.getAttribute("data-home") === li.getAttribute("data-home") &&
+        if (key && c.getAttribute("data-event-key") === key) card = c;
+        else if (!key && c.getAttribute("data-home") === li.getAttribute("data-home") &&
             c.getAttribute("data-away") === li.getAttribute("data-away")) card = c;
       });
       if (!card || !card.__info) return;
@@ -4007,7 +4227,9 @@
   function updateLiveRefreshLabels() {
     var text;
     if (!lastRefreshAt) {
-      text = "Actualizando estado… · se refresca cada minuto";
+      text = lastEspnWarning
+        ? "ESPN no responde · reintentamos cada minuto"
+        : "Actualizando estado… · se refresca cada minuto";
     } else {
       var secs = Math.max(0, Math.floor((Date.now() - lastRefreshAt) / 1000));
       text = "Actualizado hace " + secs + " s · se refresca cada minuto" + lastSourceNote;
@@ -4018,16 +4240,588 @@
   }
 
   /* ESPN: emparejamiento por nombres aproximados */
-  var ESPN_LEAGUES = {
-    "espana": ["esp.copa_del_rey", "esp.1"],
-    "conference": ["uefa.europa.conf", "uefa.europa"],
-    "bundesliga": ["ger.1"],
-    "serie-a": ["ita.1"],
-    "francia": ["fra.1"],
-    "paises-bajos": ["ned.1"],
-    "premier": ["eng.1"],
-    "champions": ["uefa.champions"]
-  };
+  /* ----- Partidos automáticos desde ESPN (hoy y mañana) -----
+     Al cargar y cada minuto se consulta el scoreboard público de ESPN
+     de las ligas principales para hoy y mañana (hora de Madrid) y se
+     reconstruye la lista por competición: equipos, hora, estado,
+     minuto y marcador. Las tarjetas se reutilizan por partido, así no
+     se pierde lo que el usuario tenga abierto o escrito en la
+     calculadora. Las cuotas .es guardadas solo se mantienen si el
+     partido coincide (equipos y hora) y llevan fecha y hora; sin
+     cuota guardada, cada partido trae calculadora manual. Si ESPN
+     falla, se conserva la última lista cargada y se avisa. */
+  var ESPN_COMPETITIONS = [
+    { key: "laliga", code: "esp.1", label: "LaLiga", country: "España" },
+    { key: "premier", code: "eng.1", label: "Premier League", country: "Inglaterra" },
+    { key: "serie-a", code: "ita.1", label: "Serie A", country: "Italia" },
+    { key: "bundesliga", code: "ger.1", label: "Bundesliga", country: "Alemania" },
+    { key: "ligue-1", code: "fra.1", label: "Ligue 1", country: "Francia" },
+    { key: "champions", code: "uefa.champions", label: "Champions League", country: "Europa" },
+    { key: "europa", code: "uefa.europa", label: "Europa League", country: "Europa" },
+    { key: "conference", code: "uefa.europa.conf", label: "Conference League", country: "Europa" },
+    { key: "copa-rey", code: "esp.copa_del_rey", label: "Copa del Rey", country: "España" }
+  ];
+  var espnBucketCache = {};
+  var dynamicCardsByKey = {};
+  var staticMatchCards = [];
+  var oddsSnapshots = [];
+  var dynamicSignature = "";
+  var hasDynamicList = false;
+
+  function escDyn(text) {
+    return String(text == null ? "" : text)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function addDaysToKey(key, days) {
+    var parts = String(key || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(function (n) { return !isFinite(n); })) return key;
+    return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + days))
+      .toISOString().slice(0, 10);
+  }
+  function shortDateLabel(key) {
+    var parts = String(key || "").split("-").map(Number);
+    if (parts.length !== 3) return key;
+    try {
+      return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]))
+        .toLocaleDateString("es-ES", { day: "numeric", month: "short", timeZone: "UTC" })
+        .replace(".", "");
+    } catch (e) { return key; }
+  }
+  function dayLabel(key, todayKey, tomorrowKey) {
+    if (key === todayKey) return "Hoy";
+    if (key === tomorrowKey) return "Mañana " + shortDateLabel(key);
+    return shortDateLabel(key);
+  }
+  function displayTeamName(name) {
+    var map = {
+      "Bayern Munich": "Bayern", "Internazionale": "Inter", "AS Monaco": "Mónaco",
+      "Ajax Amsterdam": "Ajax", "FC Andorra": "Andorra",
+      "Sporting Gijón": "Sporting de Gijón", "Atlético Madrid": "Atlético de Madrid"
+    };
+    return map[name] || name || "";
+  }
+  function leagueOrder(key) {
+    for (var i = 0; i < ESPN_COMPETITIONS.length; i++) {
+      if (ESPN_COMPETITIONS[i].key === key) return i;
+    }
+    return ESPN_COMPETITIONS.length;
+  }
+  function harvestStaticMatches() {
+    if (staticMatchCards.length || oddsSnapshots.length) return;
+    var wanted = {};
+    ESPN_COMPETITIONS.forEach(function (c) { wanted[c.key] = true; });
+    document.querySelectorAll("#dynamic-events .match-item[data-home]").forEach(function (card) {
+      var group = card.closest(".league-group[data-league]");
+      var leagueKey = group ? group.getAttribute("data-league") : "";
+      if (!wanted[leagueKey]) return;
+      var kickoff = Date.parse(card.getAttribute("data-kickoff") || "");
+      var entry = {
+        card: card, leagueKey: leagueKey,
+        home: card.getAttribute("data-home") || "",
+        away: card.getAttribute("data-away") || "",
+        kickoff: kickoff
+      };
+      staticMatchCards.push(entry);
+      var odds = (card.getAttribute("data-odds") || "").split(",").filter(Boolean);
+      var houses = (card.getAttribute("data-houses") || "").split(",").filter(Boolean);
+      if (odds.length === 3 && houses.length === 3 && isFinite(kickoff)) {
+        var head = card.querySelector(".odds-head span");
+        var label = head ? head.textContent.replace(/^Mejores cuotas\s*·\s*/, "").trim() : "";
+        if (!label) {
+          label = "17 dic 2026, ~" + (card.getAttribute("data-odds-time") || "20:12") + " CET";
+        }
+        card.setAttribute("data-odds-label", label);
+        oddsSnapshots.push({
+          home: entry.home, away: entry.away, kickoff: kickoff,
+          odds: odds, houses: houses, label: label,
+          amount: card.getAttribute("data-amount") || "100"
+        });
+      }
+    });
+  }
+  function snapshotForEvent(ev) {
+    var best = null, bestScore = 0;
+    oddsSnapshots.forEach(function (snap) {
+      if (Math.abs(snap.kickoff - ev.kickoff) > 3 * 3600000) return;
+      var hs = nameScore(snap.home, ev.homeNames || [ev.home]);
+      var as = nameScore(snap.away, ev.awayNames || [ev.away]);
+      if (hs < 70 || as < 70) return;
+      if (hs + as > bestScore) { bestScore = hs + as; best = snap; }
+    });
+    return best;
+  }
+  function staticCardForEvent(ev, used) {
+    var best = null, bestScore = 0;
+    staticMatchCards.forEach(function (entry) {
+      if (used.indexOf(entry.card) !== -1) return;
+      if (entry.leagueKey !== ev.leagueKey) return;
+      if (!isFinite(entry.kickoff) || Math.abs(entry.kickoff - ev.kickoff) > 3 * 3600000) return;
+      var hs = nameScore(entry.home, ev.homeNames || [ev.home]);
+      var as = nameScore(entry.away, ev.awayNames || [ev.away]);
+      if (hs < 70 || as < 70) return;
+      if (hs + as > bestScore) { bestScore = hs + as; best = entry.card; }
+    });
+    return best;
+  }
+  function createDynamicCard(ev, snapshot) {
+    var card = document.createElement("details");
+    card.className = "event-card match-item";
+    card.setAttribute("data-dynamic-card", "1");
+    var time = timeLabelMs(ev.kickoff);
+    var label = phaseLabel(ev.phase, ev.kickoff, Date.now()) +
+      (ev.minute && isInPlayPhase(ev.phase) ? " " + ev.minute : "");
+    var scoreHtml = ev.score && ev.phase !== "scheduled"
+      ? '<span class="mr-score">' + escDyn(ev.score) +
+        (ev.phase === "finished" ? " final" : ev.phase === "halftime" ? " al descanso" : "") +
+        "</span> · "
+      : "";
+    var rowOdds = snapshot
+      ? '<span class="mr-odds" aria-label="Cuotas 1 X 2 guardadas">' +
+        snapshot.odds.map(function (o, i) {
+          return "<span><b>" + ["1", "X", "2"][i] + '</b><span class="mono" data-row-odds="' +
+            i + '">' + escDyn(oddsFmt(parseFloat(o))) + "</span></span>";
+        }).join("") + "</span>"
+      : '<span class="mr-noodds">Calculadora manual</span>';
+    var detailOdds;
+    if (snapshot) {
+      var names = [ev.home, "Empate", ev.away];
+      var signs = ["1", "X", "2"];
+      detailOdds =
+        '<div class="odds-wrap"><div class="odds-head"><strong>Cuotas guardadas .es · 1X2</strong>' +
+        "<span>Mejores cuotas · " + escDyn(snapshot.label) + "</span></div>" +
+        '<div class="odds-board" aria-label="Cuotas 1X2 guardadas de casas españolas para ' +
+        escDyn(ev.home) + " contra " + escDyn(ev.away) + '">' +
+        snapshot.odds.map(function (o, i) {
+          return '<div class="odds-cell"><span class="odds-sign' +
+            (signs[i] === "X" ? " draw" : "") + '" aria-hidden="true">' + signs[i] + "</span>" +
+            '<span class="odds-team">' + escDyn(names[i]) + "</span>" +
+            '<span class="odds-val mono" data-odds-val="' + i + '">' +
+            escDyn(oddsFmt(parseFloat(o))) + "</span>" +
+            '<span class="odds-house" data-odds-house="' + i + '">' +
+            escDyn(snapshot.houses[i]) + "</span></div>";
+        }).join("") + "</div>" +
+        '<div class="putget" data-putget>' +
+        '<p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>—</b> repartidos entre las tres patas</span></p>' +
+        "<ul>" + names.map(function (name, i) {
+          return "<li><span>Pones <b data-put=\"" + i + "\">—</b> al <b>" + signs[i] + " · " +
+            escDyn(name) + '</b></span><span class="get">Cobras <span data-get="' + i +
+            '">—</span> si sale el ' + signs[i] + "</span></li>";
+        }).join("") + "</ul>" +
+        '<p class="putget-verdict"><strong data-summary-verdict>Completa el importe para ver el reparto.</strong> ' +
+        'Cobro mínimo <b data-summary-payout>—</b>: beneficio mínimo <b data-summary-profit>—</b> ' +
+        '(ROI <b data-summary-roi>—</b>).</p>' +
+        '<p class="odds-note">Cuotas guardadas el ' + escDyn(snapshot.label) +
+        "; pueden haber cambiado: verifica cada cuota en su casa antes de confirmar. " +
+        "Escribe tu cifra y el «pones / cobras» se recalcula aquí mismo; en la calculadora " +
+        "de abajo puedes cambiar la casa y la cuota de cada pata.</p></div></div>";
+    } else {
+      detailOdds =
+        '<div class="live-no-odds" data-manual-odds="1">' +
+        "<strong>Sin cuota .es precargada · calculadora manual</strong>" +
+        "<span>Escribe tu cifra, elige la casa en cada resultado 1, X y 2 y mete la cuota " +
+        "que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span></div>";
+    }
+    card.innerHTML =
+      '<summary class="match-row" aria-label="Ver detalle de ' + escDyn(ev.home) +
+      " contra " + escDyn(ev.away) + '">' +
+      '<span class="mr-time mono">' + escDyn(time) +
+      '<span class="mr-status">' + escDyn(label) + "</span></span>" +
+      '<span class="mr-teams"><strong>' + escDyn(ev.home) + " – " + escDyn(ev.away) +
+      "</strong><small>" + scoreHtml + escDyn(ev.leagueLabel) +
+      (ev.venue ? " · " + escDyn(ev.venue) : "") + "</small></span>" +
+      rowOdds + '<span class="mr-chev" aria-hidden="true">▾</span></summary>' +
+      '<div class="match-detail">' +
+      '<div class="event-top"><div class="event-time mono">' + escDyn(time) +
+      "<small>hora peninsular</small></div>" +
+      '<span class="event-state">' + escDyn(label) + "</span></div>" +
+      "<h3>" + escDyn(ev.home) + " – " + escDyn(ev.away) + "</h3>" +
+      '<p class="event-score"></p>' +
+      '<p class="event-meta"></p>' +
+      detailOdds +
+      '<div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true">' +
+      '<span class="calc-toggle-label">Cerrar calculadora</span>' +
+      '<span class="chev" aria-hidden="true">▾</span></button></div>' +
+      '<div class="event-calc"></div></div>';
+    return card;
+  }
+  function updateDynamicCard(card, ev, snapshot, todayKey, tomorrowKey) {
+    var time = timeLabelMs(ev.kickoff);
+    if (!card.id) {
+      card.id = ("partido-" + ev.leagueKey + "-" + (ev.id || ev.kickoff))
+        .toLowerCase().replace(/[^a-z0-9-]/g, "-");
+    }
+    if (card.getAttribute("data-dynamic-card") === "1" || !card.getAttribute("data-home")) {
+      card.setAttribute("data-home", ev.home);
+      card.setAttribute("data-away", ev.away);
+    }
+    card.setAttribute("data-kickoff", new Date(ev.kickoff).toISOString());
+    card.setAttribute("data-estimated-end", new Date(ev.kickoff + 120 * 60000).toISOString());
+    card.setAttribute("data-duration-minutes", "120");
+    card.setAttribute("data-time", time);
+    card.setAttribute("data-event-key", ev.key);
+    card.setAttribute("data-league", ev.leagueKey);
+    card.setAttribute("data-open", "1");
+    if (snapshot) {
+      card.removeAttribute("data-manual-odds");
+      if (card.getAttribute("data-dynamic-card") === "1") {
+        card.setAttribute("data-odds", snapshot.odds.join(","));
+        card.setAttribute("data-houses", snapshot.houses.join(","));
+        card.setAttribute("data-odds-label", snapshot.label);
+        card.setAttribute("data-amount", snapshot.amount || "100");
+      }
+    } else if (!card.querySelector("[data-odds-val]")) {
+      card.setAttribute("data-manual-odds", "1");
+    }
+    card.__espn = ev.isStaticFallback ? null : {
+      phase: ev.phase, minute: ev.minute, score: ev.score, fetchedAt: ev.fetchedAt
+    };
+    var rowTime = card.querySelector(".mr-time");
+    if (rowTime && rowTime.firstChild && rowTime.firstChild.nodeType === 3) {
+      rowTime.firstChild.nodeValue = time;
+    }
+    var summary = card.querySelector("summary.match-row");
+    if (summary) {
+      summary.setAttribute("aria-label", "Ver detalle de " +
+        (card.getAttribute("data-home") || ev.home) + " contra " +
+        (card.getAttribute("data-away") || ev.away));
+    }
+    if (card.getAttribute("data-dynamic-card") === "1") {
+      var strong = card.querySelector(".mr-teams strong");
+      if (strong) setText(strong, ev.home + " – " + ev.away);
+      var h3 = card.querySelector(".match-detail > h3");
+      if (h3) setText(h3, ev.home + " – " + ev.away);
+      var meta = card.querySelector(".event-meta");
+      if (meta) {
+        setText(meta, ev.leagueLabel + " · " + dayLabel(ev.dateKey, todayKey, tomorrowKey) +
+          " · " + time + ", hora peninsular" + (ev.venue ? " · " + ev.venue : ""));
+      }
+      var eventTime = card.querySelector(".event-time");
+      if (eventTime && eventTime.firstChild && eventTime.firstChild.nodeType === 3) {
+        eventTime.firstChild.nodeValue = time;
+      }
+    }
+    initMatchItem(card);
+  }
+  function renderTodaySummary(events, todayKey, tomorrowKey) {
+    var title = document.getElementById("today-card-title");
+    var tag = document.getElementById("today-card-tag");
+    var sub = document.getElementById("today-card-sub");
+    var list = document.getElementById("today-list");
+    if (!list) return;
+    if (title) setText(title, "Hoy y mañana · ligas principales");
+    if (tag) setText(tag, shortDateLabel(todayKey) + " – " + shortDateLabel(tomorrowKey));
+    var live = 0, todayNext = 0, tomorrowCount = 0;
+    events.forEach(function (ev) {
+      if (isInPlayPhase(ev.phase)) live += 1;
+      else if (ev.phase === "scheduled" && ev.dateKey === todayKey) todayNext += 1;
+      if (ev.dateKey === tomorrowKey) tomorrowCount += 1;
+    });
+    if (sub) {
+      setText(sub, events.length
+        ? live + (live === 1 ? " en juego" : " en juego") + " · " + todayNext +
+          " por jugar hoy · " + tomorrowCount + " mañana. Hora peninsular."
+        : "Sin partidos hoy ni mañana en las ligas principales. Hora peninsular.");
+    }
+    function rank(ev) {
+      if (isInPlayPhase(ev.phase)) return 0;
+      if (ev.phase === "scheduled" && ev.dateKey === todayKey) return 1;
+      if (ev.phase === "scheduled") return 2;
+      return 3;
+    }
+    var picks = events.slice().sort(function (a, b) {
+      return rank(a) - rank(b) || a.kickoff - b.kickoff;
+    }).slice(0, 6);
+    if (!picks.length) {
+      list.innerHTML = '<li><span class="match">Sin partidos hoy ni mañana' +
+        "<small>LaLiga, Premier, Serie A, Bundesliga, Ligue 1, Champions, Europa League, " +
+        'Conference League y Copa del Rey</small></span><span class="time mono">—</span></li>';
+      return;
+    }
+    list.innerHTML = picks.map(function (ev) {
+      var card = dynamicCardsByKey[ev.key];
+      var home = card ? (card.getAttribute("data-home") || ev.home) : ev.home;
+      var away = card ? (card.getAttribute("data-away") || ev.away) : ev.away;
+      var label = phaseLabel(ev.phase, ev.kickoff, Date.now()) +
+        (ev.minute && isInPlayPhase(ev.phase) ? " " + ev.minute : "");
+      var detail = label + (ev.score && ev.phase !== "scheduled" ? " · " + ev.score : "") +
+        " · " + ev.leagueLabel + (ev.dateKey === tomorrowKey ? " · mañana" : "");
+      var inner = '<span class="match">' + escDyn(home) + " – " + escDyn(away) +
+        "<small>" + escDyn(detail) + '</small></span><span class="time mono">' +
+        escDyn(timeLabelMs(ev.kickoff)) + "</span>";
+      if (card && card.id) {
+        inner = '<a href="#' + escDyn(card.id) + '" data-open-match="' + escDyn(card.id) +
+          '">' + inner + "</a>";
+      }
+      return '<li data-home="' + escDyn(home) + '" data-away="' + escDyn(away) +
+        '" data-event-key="' + escDyn(ev.key) + '" data-detail="' +
+        escDyn(ev.leagueLabel) + '">' + inner + "</li>";
+    }).join("");
+  }
+  function setEspnWarning(text) {
+    lastEspnWarning = text || "";
+    var box = document.getElementById("events-espn-warning");
+    if (!box) return;
+    if (!text) { box.hidden = true; box.textContent = ""; return; }
+    box.hidden = false;
+    box.innerHTML = "<strong>Aviso:</strong> " + escDyn(text);
+  }
+  function renderDynamicEvents(events, todayKey, tomorrowKey) {
+    var container = document.getElementById("dynamic-events");
+    if (!container) return;
+    events = events.slice().sort(function (a, b) {
+      return a.kickoff - b.kickoff || leagueOrder(a.leagueKey) - leagueOrder(b.leagueKey);
+    });
+    var groups = [], byGroup = {};
+    events.forEach(function (ev) {
+      ev.snapshot = snapshotForEvent(ev);
+      var gk = ev.dateKey + "|" + ev.leagueKey;
+      if (!byGroup[gk]) {
+        byGroup[gk] = {
+          key: gk, dateKey: ev.dateKey, leagueKey: ev.leagueKey,
+          leagueLabel: ev.leagueLabel, country: ev.country || "", events: []
+        };
+        groups.push(byGroup[gk]);
+      }
+      byGroup[gk].events.push(ev);
+    });
+    groups.sort(function (a, b) {
+      if (a.dateKey !== b.dateKey) return a.dateKey < b.dateKey ? -1 : 1;
+      return leagueOrder(a.leagueKey) - leagueOrder(b.leagueKey);
+    });
+    var signature = groups.map(function (g) {
+      return g.key + ":" + g.events.map(function (ev) { return ev.key; }).join(",");
+    }).join(";");
+    if (signature !== dynamicSignature) {
+      var desired = {}, usedStatic = [], fragment = document.createDocumentFragment();
+      groups.forEach(function (g) {
+        var groupEl = document.createElement("div");
+        groupEl.className = "league-group";
+        groupEl.setAttribute("data-league", g.leagueKey);
+        groupEl.innerHTML = '<h4 class="league-head">' +
+          escDyn(dayLabel(g.dateKey, todayKey, tomorrowKey)) + " · " + escDyn(g.leagueLabel) +
+          " <span>" + g.events.length + (g.events.length === 1 ? " partido" : " partidos") +
+          (g.country ? " · " + escDyn(g.country) : "") + '</span></h4><div class="events-grid"></div>';
+        var grid = groupEl.querySelector(".events-grid");
+        g.events.forEach(function (ev) {
+          var card = dynamicCardsByKey[ev.key] || staticCardForEvent(ev, usedStatic) ||
+            createDynamicCard(ev, ev.snapshot);
+          usedStatic.push(card);
+          desired[ev.key] = card;
+          updateDynamicCard(card, ev, ev.snapshot, todayKey, tomorrowKey);
+          grid.appendChild(card);
+        });
+        fragment.appendChild(groupEl);
+      });
+      if (!groups.length) {
+        var empty = document.createElement("div");
+        empty.className = "sport-empty dynamic-empty";
+        empty.innerHTML = "<p><strong>Sin partidos hoy ni mañana en las ligas principales.</strong> " +
+          "Hemos consultado LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, Champions League, " +
+          "Europa League, Conference League y Copa del Rey; en cuanto haya partidos aparecerán aquí " +
+          "por competición, refrescados cada minuto.</p>";
+        fragment.appendChild(empty);
+      }
+      container.innerHTML = "";
+      container.appendChild(fragment);
+      dynamicCardsByKey = desired;
+      dynamicSignature = signature;
+    } else {
+      events.forEach(function (ev) {
+        var card = dynamicCardsByKey[ev.key];
+        if (card) updateDynamicCard(card, ev, ev.snapshot, todayKey, tomorrowKey);
+      });
+    }
+    hasDynamicList = true;
+    var headMeta = document.getElementById("football-head-meta");
+    if (headMeta) {
+      var leagueCount = {};
+      events.forEach(function (ev) { leagueCount[ev.leagueKey] = true; });
+      setText(headMeta, events.length + (events.length === 1 ? " partido" : " partidos") +
+        " · " + Object.keys(leagueCount).length +
+        (Object.keys(leagueCount).length === 1 ? " competición" : " competiciones") +
+        " · hoy y mañana · ESPN cada minuto");
+    }
+    var oddsNote = document.getElementById("odds-snapshot-note");
+    if (oddsNote) {
+      var anySnapshot = events.some(function (ev) {
+        var card = dynamicCardsByKey[ev.key];
+        return !!ev.snapshot || !!(card && card.querySelector("[data-odds-val]"));
+      });
+      setText(oddsNote, anySnapshot
+        ? "Cuotas .es guardadas solo en los partidos que coinciden · fecha y hora en cada tarjeta · pueden cambiar: verifica en la casa antes de confirmar"
+        : "Sin cuotas .es precargadas en estos partidos · calculadora manual en cada tarjeta");
+    }
+    renderCompetitionFilters();
+    applyEventFilters();
+    if (typeof initEventCalculator === "function") {
+      events.forEach(function (ev) {
+        var card = dynamicCardsByKey[ev.key];
+        if (card) initEventCalculator(card);
+      });
+    }
+    if (typeof updateCalcLocks === "function") {
+      updateCalcLocks(typeof currentUser !== "undefined" && !!currentUser);
+    }
+    if (typeof currentUser !== "undefined" && currentUser &&
+        typeof updateSessionUI === "function") {
+      updateSessionUI();
+    }
+    renderTodaySummary(events, todayKey, tomorrowKey);
+    updateMatchStates();
+  }
+  function staticFallbackEvents(failedBuckets, existingKeys) {
+    var out = [], now = Date.now();
+    failedBuckets.forEach(function (bucket) {
+      if (bucket.cached) return;
+      staticMatchCards.forEach(function (entry) {
+        if (entry.leagueKey !== bucket.leagueKey) return;
+        if (!isFinite(entry.kickoff) || madridDateKey(entry.kickoff) !== bucket.dateKey) return;
+        var key = "static|" + entry.leagueKey + "|" + entry.kickoff + "|" +
+          entry.home + "|" + entry.away;
+        if (existingKeys[key]) return;
+        existingKeys[key] = true;
+        var comp = ESPN_COMPETITIONS[leagueOrder(entry.leagueKey)] || {};
+        var phase = now < entry.kickoff ? "scheduled"
+          : now < entry.kickoff + 120 * 60000 ? "live" : "finished";
+        out.push({
+          key: key, id: "", leagueKey: entry.leagueKey,
+          leagueLabel: comp.label || entry.leagueKey, country: comp.country || "",
+          dateKey: bucket.dateKey, kickoff: entry.kickoff,
+          home: entry.home, away: entry.away,
+          homeNames: [entry.home], awayNames: [entry.away],
+          phase: phase, minute: "",
+          score: phase === "scheduled" ? null
+            : (entry.card.getAttribute("data-last-known-score") || null),
+          venue: "", fetchedAt: 0, isStaticFallback: true
+        });
+      });
+    });
+    return out;
+  }
+  function fetchEspnBucket(comp, dateKey) {
+    var url = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + comp.code +
+      "/scoreboard?dates=" + dateKey.replace(/-/g, "") + "&limit=100";
+    var options = { cache: "no-store" };
+    var timer = null;
+    if (typeof AbortController !== "undefined") {
+      var controller = new AbortController();
+      options.signal = controller.signal;
+      timer = window.setTimeout(function () { controller.abort(); }, 8000);
+    }
+    return fetch(url, options).then(function (res) {
+      if (timer) window.clearTimeout(timer);
+      if (!res.ok) throw new Error("ESPN " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.events)) throw new Error("ESPN sin eventos");
+      var fetchedAt = Date.now();
+      var events = [];
+      data.events.forEach(function (raw) {
+        var parsed = parseEspnEvent(raw);
+        if (!parsed || !isFinite(parsed.date)) return;
+        parsed.key = comp.key + "|" + (parsed.id || (parsed.date + "|" + parsed.homeName));
+        parsed.leagueKey = comp.key;
+        parsed.leagueLabel = comp.label;
+        parsed.country = comp.country;
+        parsed.dateKey = madridDateKey(parsed.date);
+        parsed.kickoff = parsed.date;
+        parsed.home = displayTeamName(parsed.homeName);
+        parsed.away = displayTeamName(parsed.awayName);
+        parsed.fetchedAt = fetchedAt;
+        events.push(parsed);
+      });
+      return { ok: true, comp: comp, dateKey: dateKey, events: events, fetchedAt: fetchedAt };
+    }).catch(function () {
+      if (timer) window.clearTimeout(timer);
+      return { ok: false, comp: comp, dateKey: dateKey, events: [], fetchedAt: 0 };
+    });
+  }
+  function espnTotalFailure() {
+    setEspnWarning(hasDynamicList
+      ? "No hemos podido actualizar ESPN ahora mismo; te mostramos la última lista cargada y lo reintentamos en un minuto."
+      : "No hemos podido cargar ESPN ahora mismo; te mostramos la última lista guardada y lo reintentamos en un minuto.");
+    lastSourceNote = " · ESPN sin responder";
+    if (!hasDynamicList) {
+      var headMeta = document.getElementById("football-head-meta");
+      if (headMeta) setText(headMeta, "última lista guardada · reintentamos cada minuto");
+      var sub = document.getElementById("today-card-sub");
+      var list = document.getElementById("today-list");
+      var tag = document.getElementById("today-card-tag");
+      if (tag) setText(tag, "ESPN sin responder");
+      if (sub) setText(sub, "No hemos podido cargar ESPN; abajo queda la última lista guardada. Hora peninsular.");
+      if (list) {
+        list.innerHTML = '<li><span class="match">Sin actualización de ESPN' +
+          "<small>Conservamos la última lista guardada y reintentamos cada minuto</small></span>" +
+          '<span class="time mono">—</span></li>';
+      }
+    }
+    updateLiveRefreshLabels();
+    applySurebetExpiry();
+  }
+  function refreshLiveData() {
+    if (refreshInFlight) return;
+    harvestStaticMatches();
+    if (typeof fetch !== "function") { espnTotalFailure(); return; }
+    var todayKey = madridDateKey(Date.now());
+    var tomorrowKey = addDaysToKey(todayKey, 1);
+    var jobs = [];
+    ESPN_COMPETITIONS.forEach(function (comp) {
+      jobs.push(fetchEspnBucket(comp, todayKey));
+      jobs.push(fetchEspnBucket(comp, tomorrowKey));
+    });
+    refreshInFlight = true;
+    Promise.all(jobs).then(function (results) {
+      refreshInFlight = false;
+      var successes = results.filter(function (r) { return r.ok; });
+      var failures = results.filter(function (r) { return !r.ok; });
+      if (!successes.length) { espnTotalFailure(); return; }
+      successes.forEach(function (r) {
+        espnBucketCache[r.comp.key + "|" + r.dateKey] = r.events;
+      });
+      Object.keys(espnBucketCache).forEach(function (bucketKey) {
+        if (bucketKey.split("|")[1] < todayKey) delete espnBucketCache[bucketKey];
+      });
+      var failedBuckets = failures.map(function (r) {
+        return {
+          leagueKey: r.comp.key, dateKey: r.dateKey,
+          cached: !!espnBucketCache[r.comp.key + "|" + r.dateKey]
+        };
+      });
+      var byKey = {}, events = [];
+      [todayKey, tomorrowKey].forEach(function (dateKey) {
+        ESPN_COMPETITIONS.forEach(function (comp) {
+          (espnBucketCache[comp.key + "|" + dateKey] || []).forEach(function (ev) {
+            if (ev.dateKey !== todayKey && ev.dateKey !== tomorrowKey) return;
+            var prev = byKey[ev.key];
+            if (!prev || ev.fetchedAt >= prev.fetchedAt) byKey[ev.key] = ev;
+          });
+        });
+      });
+      Object.keys(byKey).forEach(function (key) { events.push(byKey[key]); });
+      var existingKeys = {};
+      events.forEach(function (ev) { existingKeys[ev.key] = true; });
+      events = events.concat(staticFallbackEvents(failedBuckets, existingKeys));
+      if (failures.length) {
+        var anyCached = failedBuckets.some(function (b) { return b.cached; });
+        var anyUncached = failedBuckets.some(function (b) { return !b.cached; });
+        setEspnWarning("Algunas competiciones no han respondido en ESPN" +
+          (anyCached ? "; esas se quedan con la última lista cargada" : "") +
+          (anyUncached ? "; de las demás no hemos podido cargar partidos todavía" : "") +
+          ". El resto está actualizado y lo reintentamos en un minuto.");
+      } else {
+        setEspnWarning("");
+      }
+      lastRefreshAt = Date.now();
+      lastSourceNote = failures.length ? " · ESPN (parcial)" : " · ESPN";
+      renderDynamicEvents(events, todayKey, tomorrowKey);
+      applySurebetExpiry();
+      updateLiveRefreshLabels();
+    }).catch(function () {
+      refreshInFlight = false;
+      espnTotalFailure();
+    });
+  }
   var TEAM_ALIASES = {
     "niza": ["nice", "ogc nice"],
     "bayern": ["bayern munich", "fc bayern munich"],
@@ -4127,92 +4921,18 @@
         .filter(function (v) { return !!v; });
     }
     return {
+      id: String(ev.id || comp.id || ""),
       phase: phase,
       minute: minute,
       score: phase !== "scheduled" && home.score != null && away.score != null
         ? String(home.score) + "-" + String(away.score) : null,
       date: Date.parse(ev.date || comp.date || ""),
+      homeName: home.team.displayName || home.team.shortDisplayName || "",
+      awayName: away.team.displayName || away.team.shortDisplayName || "",
       homeNames: names(home.team),
-      awayNames: names(away.team)
+      awayNames: names(away.team),
+      venue: (comp.venue && comp.venue.fullName) || ""
     };
-  }
-  function applyEspnPayloads(payloads) {
-    var events = [];
-    payloads.forEach(function (data) {
-      ((data && data.events) || []).forEach(function (ev) {
-        var parsed = parseEspnEvent(ev);
-        if (parsed) events.push(parsed);
-      });
-    });
-    var matched = 0;
-    document.querySelectorAll(".match-item[data-kickoff]").forEach(function (card) {
-      var times = matchTimes(card);
-      if (!times) return;
-      var best = null, bestScore = 0;
-      events.forEach(function (ev) {
-        if (isFinite(ev.date) && Math.abs(ev.date - times.kickoff) > 8 * 3600000) return;
-        var hs = nameScore(card.getAttribute("data-home"), ev.homeNames);
-        var as = nameScore(card.getAttribute("data-away"), ev.awayNames);
-        if (hs < 55 || as < 55) return;
-        if (hs + as > bestScore) { bestScore = hs + as; best = ev; }
-      });
-      if (best) {
-        card.__espn = {
-          phase: best.phase, minute: best.minute, score: best.score,
-          fetchedAt: Date.now()
-        };
-        matched += 1;
-      }
-    });
-    return matched;
-  }
-  function neededEspnCodes(now) {
-    var codes = {};
-    document.querySelectorAll(".match-item[data-kickoff]").forEach(function (card) {
-      var times = matchTimes(card);
-      if (!times) return;
-      if (times.kickoff < now - 18 * 3600000 || times.kickoff > now + 3 * 3600000) return;
-      if (card.__espn && card.__espn.phase === "finished") return;
-      var group = card.closest(".league-group[data-league]");
-      var league = group ? group.getAttribute("data-league") : "";
-      (ESPN_LEAGUES[league] || []).forEach(function (code) { codes[code] = 1; });
-    });
-    return Object.keys(codes);
-  }
-  function fetchScoreboard(code) {
-    var url = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + code + "/scoreboard";
-    var options = { cache: "no-store" };
-    var timer = null;
-    if (typeof AbortController !== "undefined") {
-      var controller = new AbortController();
-      options.signal = controller.signal;
-      timer = window.setTimeout(function () { controller.abort(); }, 8000);
-    }
-    return fetch(url, options).then(function (res) {
-      if (timer) window.clearTimeout(timer);
-      if (!res.ok) throw new Error("ESPN " + res.status);
-      return res.json();
-    }).catch(function () {
-      if (timer) window.clearTimeout(timer);
-      return null;
-    });
-  }
-  function finishRefresh(matched) {
-    lastRefreshAt = Date.now();
-    lastSourceNote = matched ? " · marcador ESPN" : " · estado por reloj";
-    refreshInFlight = false;
-    applySurebetExpiry();
-    updateLiveRefreshLabels();
-  }
-  function refreshLiveData() {
-    if (refreshInFlight) return;
-    var codes = typeof fetch === "function" ? neededEspnCodes(Date.now()) : [];
-    if (!codes.length) { finishRefresh(0); return; }
-    refreshInFlight = true;
-    Promise.all(codes.map(fetchScoreboard)).then(function (payloads) {
-      var ok = payloads.filter(function (p) { return !!p; });
-      finishRefresh(ok.length ? applyEspnPayloads(ok) : 0);
-    }).catch(function () { finishRefresh(0); });
   }
   function applySurebetExpiry() {
     var boxes = document.querySelectorAll("[data-surebet-calc]");
@@ -4359,15 +5079,17 @@
     computeSa();
   });
 
-  document.querySelectorAll(".event-card[data-home]").forEach(function (card, cardIndex) {
+  var eventCalcCounter = 0;
+  function initEventCalculator(card) {
+    if (!card || card.__calcReady) return;
     var home = card.getAttribute("data-home");
     var away = card.getAttribute("data-away");
     var time = card.getAttribute("data-time") || "";
-    var isLive = card.getAttribute("data-live") === "1";
     var toggle = card.querySelector(".calc-toggle");
     var toggleLabel = card.querySelector(".calc-toggle-label");
     var panel = card.querySelector(".event-calc");
-    if (!toggle || !panel) return;
+    if (!toggle || !panel || !home || !away) return;
+    card.__calcReady = true;
 
     var outcomes = [
       { sign: "1", name: home, role: "Local" },
@@ -4386,29 +5108,31 @@
     if (hasPreOdds) defaultHouses = preHouses;
     var defaultAmount = card.getAttribute("data-amount") || "";
     var oddsTime = card.getAttribute("data-odds-time") || "20:12";
+    var oddsLabel = card.getAttribute("data-odds-label") ||
+      ("17 dic 2026, ~" + oddsTime + " CET");
     var startOpen = card.getAttribute("data-open") === "1";
-    var closedLabel = isLive ? "Calcular surebet (manual)" : "Calcular surebet";
-    var uid = "ev" + cardIndex;
+    var closedLabel = hasPreOdds ? "Calcular surebet" : "Calcular surebet (manual)";
+    var uid = "ev" + (eventCalcCounter++);
 
     var html = "";
-    html += "<h4>Surebet 1-X-2 · " + home + " – " + away + "</h4>";
+    html += "<h4>Surebet 1-X-2 · " + escDyn(home) + " – " + escDyn(away) + "</h4>";
     html += '<p class="calc-intro">' + (hasPreOdds
-      ? "Cuotas .es ya puestas: son las mejores cuotas 1X2 entre casas españolas consultadas el 17 dic 2026 hacia las " + oddsTime + " CET (con retraso, no en tiempo real). Escribe la cifra que quieras poner —arriba, en «¿Cuánto quieres poner?», o aquí— y el «pones esto / cobras esto» y el beneficio se recalculan al momento. También puedes cambiar cualquier casa y cuota."
-      : "Calculadora manual: en directo no tenemos cuotas en el plan de datos gratuito. Escribe la cifra que quieras poner, elige la casa en cada resultado y mete la cuota que veas en ella: el reparto, lo que cobras y el beneficio se calculan aquí mismo.") + "</p>";
+      ? "Cuotas .es guardadas ya puestas: mejores cuotas 1X2 entre casas españolas consultadas el " + escDyn(oddsLabel) + " (foto de ese momento, no en tiempo real). Escribe la cifra que quieras poner —arriba, en «¿Cuánto quieres poner?», o aquí— y el «pones esto / cobras esto» y el beneficio se recalculan al momento. También puedes cambiar cualquier casa y cuota."
+      : "Calculadora manual: para este partido no tenemos cuota .es precargada. Escribe la cifra que quieras poner, elige la casa en cada resultado y mete la cuota que veas en ella: el reparto, lo que cobras y el beneficio se calculan aquí mismo.") + "</p>";
     html += '<div class="field"><label for="' + uid + '-total">¿Cuánto quieres poner? · Importe total a repartir (€)</label>' +
       '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Tu cifra en euros" autocomplete="off" value="' + defaultAmount + '" /></div>';
 
     outcomes.forEach(function (o, i) {
       var options = houses.map(function (house) {
-        return '<option value="' + house + '"' +
-          (house === defaultHouses[i] ? " selected" : "") + ">" + house + "</option>";
+        return '<option value="' + escDyn(house) + '"' +
+          (house === defaultHouses[i] ? " selected" : "") + ">" + escDyn(house) + "</option>";
       }).join("");
       html += '<div class="leg-row">' +
         '<div class="leg-head"><span class="leg-badge' + (o.sign === "X" ? " draw" : "") + '" aria-hidden="true">' + o.sign + "</span>" +
-        '<span class="leg-name">' + o.name + "<small>" + o.sign + " · " + o.role + "</small></span></div>" +
+        '<span class="leg-name">' + escDyn(o.name) + "<small>" + o.sign + " · " + o.role + "</small></span></div>" +
         '<div class="leg-inputs">' +
           '<div class="field"><label for="' + uid + "-house-" + i + '">Casa de apuestas</label>' +
-          '<select id="' + uid + "-house-" + i + '" aria-label="Casa de apuestas para el ' + o.sign + ", " + o.name + '">' +
+          '<select id="' + uid + "-house-" + i + '" aria-label="Casa de apuestas para el ' + o.sign + ", " + escDyn(o.name) + '">' +
           options + "</select></div>" +
           '<div class="field"><label for="' + uid + "-odds-" + i + '">Cuota</label>' +
           '<input type="text" id="' + uid + "-odds-" + i + '" inputmode="decimal" placeholder="Cuota" autocomplete="off" value="' +
@@ -4435,12 +5159,10 @@
       '<strong class="mrm-title session-swap">El siguiente paso: hacerla realidad</strong>' +
       '<p class="mrm-copy session-swap">Con la cuenta gratis tienes calculadora, saldos y operaciones, y tu primera surebet activa gratis con patas visibles al reclamarla. Pro avisará al momento de todas las activas. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
       '<a class="btn mrm-cta session-swap" href="#cuenta">Crear cuenta gratis</a></div>';
-    html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + home + " – " + away + '"></textarea>';
-    html += '<p class="calc-note">' + (isLive
-      ? "Partido en juego: las cuotas en directo se mueven muy rápido y el mercado puede cerrarse. "
-      : hasPreOdds
-        ? "Cuotas consultadas el 17 dic 2026 hacia las " + oddsTime + " CET. "
-        : "") +
+    html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + escDyn(home) + " – " + escDyn(away) + '"></textarea>';
+    html += '<p class="calc-note">' + (hasPreOdds
+        ? "Cuotas guardadas el " + escDyn(oddsLabel) + ". "
+        : "Cuotas metidas a mano en esta calculadora. ") +
       "Las cuotas pueden cambiar: verifica cada cuota en su casa antes de confirmar la apuesta. Una casa puede limitarte o anular una apuesta, y <strong>ningún beneficio está garantizado</strong>. Importes redondeados a céntimos. Solo mayores de 18 años.</p>";
 
     panel.innerHTML = html;
@@ -4489,7 +5211,7 @@
       : "¿Cuánto quieres poner?";
     var heroHint = hasPreOdds
       ? "Escribe tu cifra: cuánto pones en cada pata, cuánto cobras y cuánto ganas se recalcula al momento."
-      : "Escribe tu cifra y mete abajo las cuotas en directo de cada casa: el reparto, lo que cobras y el beneficio se calculan al momento.";
+      : "Escribe tu cifra y mete abajo las cuotas de cada casa: el reparto, lo que cobras y el beneficio se calculan al momento.";
     amountHero.innerHTML =
       '<div class="ah-text"><label for="' + uid + '-amount">' + heroLabel + "</label>" +
       '<span class="ah-hint">' + heroHint + "</span></div>" +
@@ -4655,7 +5377,7 @@
 
       summaryLines.push("Cobro mínimo: " + eur(minPayout) + " · Beneficio mínimo: " + signedEur(profit) + " · ROI: " + signedPct(roi));
       summaryLines.push(hasPreOdds
-        ? "Cuotas .es consultadas el 17 dic 2026 ~" + oddsTime + " CET; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18."
+        ? "Cuotas .es guardadas el " + oddsLabel + "; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18."
         : "Cuotas metidas a mano; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18.");
       lastSummary = summaryLines.join("\n");
       summaryText.value = lastSummary;
@@ -4731,7 +5453,8 @@
     oddsInputs.forEach(function (input) { input.addEventListener("input", compute); });
 
     compute();
-  });
+  }
+  document.querySelectorAll(".event-card[data-home]").forEach(initEventCalculator);
   /* ----- Cuenta real con Supabase: perfil, saldos y operaciones ----- */
   var SUPABASE_URL = "https://zlgrhvndnjxqrqilrjdn.supabase.co";
   var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xme61Jierslee0C54Q-gAQ_NTY8SBLN";

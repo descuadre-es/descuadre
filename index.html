@@ -178,6 +178,7 @@
 
   /* ---------- secciones ---------- */
   section{padding:64px 0}
+  section[id]{scroll-margin-top:76px}
   section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   h2{
     font-size:clamp(1.6rem,3.8vw,2.2rem);letter-spacing:-.025em;line-height:1.18;
@@ -225,6 +226,44 @@
     border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;
   }
   .sports li span{color:var(--muted);font-weight:450}
+
+
+  /* ---------- eventos de hoy ---------- */
+  .today-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:26px}
+  .today-card .t{font-weight:720;color:var(--navy);font-size:1.05rem}
+  .today-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:0}
+  .today-list li{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line);font-size:.96rem}
+  .today-list .time{font-weight:740;color:var(--green);flex:none}
+  .today-list .match{font-weight:640;color:var(--ink)}
+  .today-list .match small{display:block;color:var(--muted);font-weight:450;font-size:.85rem}
+  .events-grid{display:grid;gap:18px}
+  @media (min-width:920px){.events-grid{grid-template-columns:1fr 1fr}}
+  .event-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .event-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+  .event-time{font-size:1.35rem;font-weight:780;color:var(--navy);letter-spacing:-.02em;line-height:1.15}
+  .event-time small{display:block;font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.02em}
+  .event-state{flex:none;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:5px 11px;background:#e8eff5;color:var(--navy-2)}
+  .event-state.live{background:var(--amber-soft);color:var(--amber-ink);border:1px solid #f0dcb2}
+  .event-card h3{margin:14px 0 4px;font-size:1.22rem;color:var(--navy);letter-spacing:-.015em;line-height:1.3}
+  .event-score{margin:0 0 6px;color:var(--green);font-weight:720}
+  .event-meta{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55}
+  .event-card details{margin-top:16px;border-top:1px dashed var(--line);padding-top:14px}
+  .event-card summary{cursor:pointer;font-weight:680;color:var(--navy-2);min-height:44px;display:flex;align-items:center}
+  .event-card summary:hover{color:var(--green)}
+  .event-info{margin:6px 0 0;display:grid;gap:10px}
+  .event-info div{display:grid;gap:1px}
+  @media (min-width:560px){.event-info div{grid-template-columns:150px 1fr;gap:14px}}
+  .event-info dt{font-weight:680;color:var(--navy);font-size:.9rem}
+  .event-info dd{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55}
+  .scorers{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+  .scorers h3{margin:0 0 8px;color:var(--navy);font-size:1.12rem}
+  .scorers p{color:var(--ink-2);margin:0 0 12px;font-size:.96rem}
+  .scorers ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--ink-2);font-size:.96rem}
+  .scorers li{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);padding-top:9px;flex-wrap:wrap}
+  .scorers li b{color:var(--ink)}
+  .scorers .goals{font-weight:740;color:var(--green);flex:none}
+  .sources{margin:20px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
+  .updated{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:#14532d;border:1px solid #c9e6d5;border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:650;margin-bottom:18px}
 
   /* ---------- calculadora gratuita ---------- */
   .calc-card{
@@ -426,7 +465,8 @@
       <span>Descuadre<small>Surebets entre casas .es</small></span>
     </a>
     <nav aria-label="Secciones">
-      <a href="#calculadora">Calculadora<span class="hide-s">&nbsp;gratuita</span></a>
+      <a href="#eventos-hoy">Eventos<span class="hide-s">&nbsp;de hoy</span></a>
+      <a class="hide-s" href="#calculadora">Calculadora gratuita</a>
       <a class="hide-s" href="#como-funciona">Cómo funciona</a>
       <a class="cta" href="#planes">Planes</a>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
@@ -450,43 +490,24 @@
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#calculadora">Usar la calculadora gratis</a>
-          <a class="btn btn-ghost" href="#planes">Ver los planes</a>
+          <a class="btn btn-ghost" href="#eventos-hoy">Eventos de hoy</a>
         </div>
         <p class="hero-note">El plan Gratis ya funciona en esta misma página: calculadora completa sin registro, sin tarjeta y sin enviar tus datos a ningún sitio. Los escaneos automáticos llegarán con los planes Básico y Pro.</p>
       </div>
 
-      <div class="ticket" aria-label="Ejemplo ilustrativo de cálculo de una surebet">
+      <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
         <div class="ticket-head">
-          <span class="t">Así se ve un descuadre</span>
-          <span class="tag">Ejemplo</span>
+          <span class="t">Hoy · Copa del Rey</span>
+          <span class="tag">17 dic 2026</span>
         </div>
-        <p class="sub">Partido a dos resultados. Dos casas .es, dos precios distintos para el mismo evento.</p>
-
-        <div class="leg">
-          <div class="who">Casa A · Gana el local<small>cuota en una casa .es</small></div>
-          <div class="odds mono">2,10</div>
-          <div class="stake">Pata 1: <b class="mono" id="stake-a">49,40&nbsp;€</b></div>
-        </div>
-        <div class="leg">
-          <div class="who">Casa B · Gana el visitante<small>cuota en otra casa .es</small></div>
-          <div class="odds mono">2,05</div>
-          <div class="stake">Pata 2: <b class="mono" id="stake-b">50,60&nbsp;€</b></div>
-        </div>
-
-        <div class="ticket-total">
-          <span class="lbl">En este ejemplo, gane quien gane, la casa que acierta devuelve</span>
-          <span class="val mono" id="payout">103,74&nbsp;€</span>
-        </div>
-
-        <div class="slider-row">
-          <label for="total">Importe total del ejemplo <b class="mono" id="total-label">100&nbsp;€</b></label>
-          <input type="range" id="total" min="20" max="1000" step="10" value="100" />
-        </div>
-        <p class="fine">
-          Ejemplo ilustrativo con cuotas inventadas, no una oportunidad real. En la práctica las cuotas
-          se mueven en segundos, una casa puede limitarte o anular una apuesta, y
-          <strong>ningún beneficio está garantizado</strong>.
-        </p>
+        <p class="sub" style="color:var(--muted);font-size:.92rem;margin:0">Dieciseisavos de final, a partido único. Hora peninsular.</p>
+        <ul class="today-list">
+          <li><span class="match">Cádiz – Sporting de Gijón<small>Al descanso: 1-0 · gol de Pascual (10')</small></span><span class="time mono">19:00</span></li>
+          <li><span class="match">Andorra – Tenerife<small>Al descanso: 1-0</small></span><span class="time mono">19:00</span></li>
+          <li><span class="match">Granada – Athletic Club<small>Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="time mono">21:00</span></li>
+          <li><span class="match">Real Ávila – Real Madrid<small>Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="time mono">21:00</span></li>
+        </ul>
+        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0">Actualizado 17 dic 2026, ~20:05 CET; los resultados en juego pueden cambiar. <a href="#eventos-hoy">Ver información de cada evento</a>.</p>
       </div>
     </div>
   </div>
@@ -513,8 +534,119 @@
     </div>
   </div>
 
+  <!-- ============ EVENTOS DE HOY ============ -->
+  <section id="eventos-hoy">
+    <div class="wrap">
+      <h2>Eventos de hoy</h2>
+      <p class="sec-lede">Programación real de hoy, <strong>jueves 17 de diciembre de 2026</strong>: dieciseisavos de final de la Copa del Rey, a partido único. Sin cuotas ni casas todavía: eso llegará cuando activemos el feed de pago. De momento, la información del evento, con sus fuentes.</p>
+      <span class="updated">Actualizado 17 dic 2026, ~20:05 CET · los resultados en juego pueden cambiar</span>
+
+      <div class="events-grid">
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-time mono">19:00<small>hora peninsular</small></div>
+            <span class="event-state live">En juego · descanso</span>
+          </div>
+          <h3>Cádiz – Sporting de Gijón</h3>
+          <p class="event-score">Al descanso: Cádiz 1-0 Sporting · gol de Pascual en el 10'</p>
+          <p class="event-meta">Nuevo Mirandilla (JP Financial Estadio Cádiz) · M+ LaLiga 3</p>
+          <details>
+            <summary>Información del evento</summary>
+            <dl class="event-info">
+              <div><dt>Competición</dt><dd>Copa del Rey · dieciseisavos de final, a partido único</dd></div>
+              <div><dt>Hora</dt><dd>19:00, hora peninsular</dd></div>
+              <div><dt>Estadio</dt><dd>Nuevo Mirandilla / JP Financial Estadio Cádiz, en Cádiz · aforo aprox. 20.776 espectadores</dd></div>
+              <div><dt>Televisión</dt><dd>M+ LaLiga 3</dd></div>
+              <div><dt>Contexto</dt><dd>Según la fuente consultada hacia las 20:02, el Cádiz se fue al descanso ganando 1-0 con gol de Pascual en el minuto 10. El marcador puede haber cambiado desde esa actualización.</dd></div>
+              <div><dt>Fuente</dt><dd><a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación y resultados de Copa del Rey de hoy (El Folio)</a></dd></div>
+            </dl>
+          </details>
+        </article>
+
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-time mono">19:00<small>hora peninsular</small></div>
+            <span class="event-state live">En juego · descanso</span>
+          </div>
+          <h3>Andorra – Tenerife</h3>
+          <p class="event-score">Al descanso: Andorra 1-0 Tenerife</p>
+          <p class="event-meta">Estadi Nacional, Andorra la Vella · M+ LaLiga 4</p>
+          <details>
+            <summary>Información del evento</summary>
+            <dl class="event-info">
+              <div><dt>Competición</dt><dd>Copa del Rey · dieciseisavos de final, a partido único</dd></div>
+              <div><dt>Hora</dt><dd>19:00, hora peninsular</dd></div>
+              <div><dt>Estadio</dt><dd>Estadi Nacional, en Andorra la Vella</dd></div>
+              <div><dt>Televisión</dt><dd>M+ LaLiga 4</dd></div>
+              <div><dt>Contexto</dt><dd>Según la fuente consultada hacia las 20:02, el Andorra ganaba 1-0 al descanso. El marcador puede haber cambiado desde esa actualización.</dd></div>
+              <div><dt>Fuente</dt><dd><a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación y resultados de Copa del Rey de hoy (El Folio)</a></dd></div>
+            </dl>
+          </details>
+        </article>
+
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-time mono">21:00<small>hora peninsular</small></div>
+            <span class="event-state">Esta noche</span>
+          </div>
+          <h3>Granada – Athletic Club</h3>
+          <p class="event-meta">Nuevo Los Cármenes, Granada · M+ LaLiga 2</p>
+          <details>
+            <summary>Información del evento</summary>
+            <dl class="event-info">
+              <div><dt>Competición</dt><dd>Copa del Rey · dieciseisavos de final, a partido único</dd></div>
+              <div><dt>Hora</dt><dd>21:00, hora peninsular</dd></div>
+              <div><dt>Estadio</dt><dd>Nuevo Los Cármenes, en Granada · aforo 22.524 espectadores</dd></div>
+              <div><dt>Televisión</dt><dd>M+ LaLiga 2</dd></div>
+              <div><dt>Histórico</dt><dd>El Athletic Club es uno de los grandes históricos de la Copa, con 24 títulos en su palmarés. El Granada recibe en casa, a partido único: quien gane pasa a octavos.</dd></div>
+              <div><dt>Fuente</dt><dd><a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación de Copa del Rey de hoy (El Folio)</a></dd></div>
+            </dl>
+          </details>
+        </article>
+
+        <article class="event-card">
+          <div class="event-top">
+            <div class="event-time mono">21:00<small>hora peninsular</small></div>
+            <span class="event-state">Esta noche</span>
+          </div>
+          <h3>Real Ávila – Real Madrid</h3>
+          <p class="event-meta">Municipal Adolfo Suárez, Ávila · Movistar Plus+ / M+ LaLiga</p>
+          <details>
+            <summary>Información del evento</summary>
+            <dl class="event-info">
+              <div><dt>Competición</dt><dd>Copa del Rey · dieciseisavos de final, a partido único</dd></div>
+              <div><dt>Hora</dt><dd>21:00, hora peninsular</dd></div>
+              <div><dt>Estadio</dt><dd>Municipal Adolfo Suárez, en Ávila</dd></div>
+              <div><dt>Televisión</dt><dd>Movistar Plus+ / M+ LaLiga</dd></div>
+              <div><dt>Contexto</dt><dd>El Real Ávila, de Segunda Federación (grupo V), llega tras dar la sorpresa en la ronda anterior: eliminó al Getafe por 1-0 el 3 de diciembre. Ahora recibe al Real Madrid en su estadio.</dd></div>
+              <div><dt>Fuentes</dt><dd><a href="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026" target="_blank" rel="noopener noreferrer">Horarios de los dieciseisavos (Real Madrid)</a> · <a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación de hoy (El Folio)</a></dd></div>
+            </dl>
+          </details>
+        </article>
+      </div>
+
+      <div class="scorers">
+        <h3>Goleadores de la Copa del Rey</h3>
+        <p>Datos con <strong>fecha de corte 4 de diciembre de 2026</strong> y con cautela: las fuentes publicadas no coinciden del todo entre sí, así que no afirmamos un pichichi oficial. Estos eran los líderes según la fuente consultada en esa fecha; los partidos jugados desde entonces pueden haber movido la tabla.</p>
+        <ul>
+          <li><span><b>Khalid Noureddine</b> · CE Europa</span><span class="goals mono">5 goles</span></li>
+          <li><span><b>Josemi Santos</b> · UB Lebrijana</span><span class="goals mono">5 goles</span></li>
+          <li><span><b>Robbie Ure</b> · Sevilla</span><span class="goals mono">4 goles</span></li>
+          <li><span><b>Raúl García de Haro</b> · Osasuna</span><span class="goals mono">4 goles</span></li>
+          <li><span><b>Pau Sans</b> · Zaragoza</span><span class="goals mono">4 goles</span></li>
+        </ul>
+        <p class="sources">Fuentes de esta sección:
+          <a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">El Folio — partidos de Copa del Rey hoy, 17 de diciembre</a> ·
+          <a href="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026" target="_blank" rel="noopener noreferrer">Real Madrid — horarios de los dieciseisavos</a> ·
+          <a href="https://www.estadiodeportivo.com/futbol/sevilla-fc/de-la-sequia-al-empacho-nuevo-pichichi-del-sevilla-tercer-maximo-goleador-de-la-copa-del-rey-y-en-el-podio-en-la-liga-de-suecia-20261204-551894.html" target="_blank" rel="noopener noreferrer">Estadio Deportivo — goleadores de Copa (4 dic)</a>.
+          Actualizado 17 dic 2026, ~20:05 CET; los resultados en juego pueden cambiar.
+        </p>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CALCULADORA GRATUITA (PLAN GRATIS) ============ -->
-  <section id="calculadora">
+  <section id="calculadora" class="alt">
     <div class="wrap">
       <h2>Calculadora gratuita</h2>
       <p class="sec-lede">
@@ -534,17 +666,17 @@
             <div class="field-row">
               <div class="field">
                 <label for="calc-event">Evento <span class="opt">(opcional)</span></label>
-                <input type="text" id="calc-event" placeholder="Ej.: Real Madrid – Barça" autocomplete="off" />
+                <input type="text" id="calc-event" placeholder="Nombre del evento" autocomplete="off" />
               </div>
               <div class="field">
                 <label for="calc-market">Mercado <span class="opt">(opcional)</span></label>
-                <input type="text" id="calc-market" placeholder="Ej.: Ganador del partido" autocomplete="off" />
+                <input type="text" id="calc-market" placeholder="Nombre del mercado" autocomplete="off" />
               </div>
             </div>
 
             <div class="field">
               <label for="calc-total">Importe total a repartir (€)</label>
-              <input type="text" id="calc-total" inputmode="decimal" value="100" autocomplete="off" />
+              <input type="text" id="calc-total" inputmode="decimal" placeholder="Importe en euros" autocomplete="off" />
             </div>
 
             <fieldset class="calc-leg" id="leg-box-0">
@@ -552,11 +684,11 @@
               <div class="field-row">
                 <div class="field">
                   <label for="leg-label-0">Casa o etiqueta</label>
-                  <input type="text" id="leg-label-0" value="Casa A · Local" autocomplete="off" />
+                  <input type="text" id="leg-label-0" placeholder="Casa y resultado" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label for="leg-odds-0">Cuota</label>
-                  <input type="text" id="leg-odds-0" inputmode="decimal" value="2,10" autocomplete="off" />
+                  <input type="text" id="leg-odds-0" inputmode="decimal" placeholder="Cuota" autocomplete="off" />
                 </div>
               </div>
             </fieldset>
@@ -566,11 +698,11 @@
               <div class="field-row">
                 <div class="field">
                   <label for="leg-label-1">Casa o etiqueta</label>
-                  <input type="text" id="leg-label-1" value="Casa B · Visitante" autocomplete="off" />
+                  <input type="text" id="leg-label-1" placeholder="Casa y resultado" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label for="leg-odds-1">Cuota</label>
-                  <input type="text" id="leg-odds-1" inputmode="decimal" value="2,05" autocomplete="off" />
+                  <input type="text" id="leg-odds-1" inputmode="decimal" placeholder="Cuota" autocomplete="off" />
                 </div>
               </div>
             </fieldset>
@@ -580,11 +712,11 @@
               <div class="field-row">
                 <div class="field">
                   <label for="leg-label-2">Casa o etiqueta</label>
-                  <input type="text" id="leg-label-2" value="Casa C · Visitante" autocomplete="off" />
+                  <input type="text" id="leg-label-2" placeholder="Casa y resultado" autocomplete="off" />
                 </div>
                 <div class="field">
                   <label for="leg-odds-2">Cuota</label>
-                  <input type="text" id="leg-odds-2" inputmode="decimal" value="3,10" autocomplete="off" />
+                  <input type="text" id="leg-odds-2" inputmode="decimal" placeholder="Cuota" autocomplete="off" />
                 </div>
               </div>
             </fieldset>
@@ -592,18 +724,15 @@
             <p class="calc-error" id="calc-error" role="alert"></p>
 
             <div class="calc-examples">
-              <span>Ejemplos precargados, para practicar sin dinero:</span>
-              <button type="button" class="chip-btn" id="ex-2">Ejemplo 2 resultados</button>
-              <button type="button" class="chip-btn" id="ex-3">Ejemplo 1-X-2</button>
-              <button type="button" class="chip-btn" id="ex-no">Ejemplo sin surebet</button>
+              <span>La calculadora empieza vacía: escribe tus cuotas reales y calcula al momento.</span>
               <button type="button" class="chip-btn" id="ex-clear">Limpiar</button>
             </div>
           </form>
 
           <div aria-live="polite">
-            <div class="verdict yes" id="verdict">
-              <p class="v-title" id="verdict-title">Hay surebet</p>
-              <p id="verdict-text">La suma de probabilidades implícitas es del 96,40&nbsp;%, por debajo del 100&nbsp;%. Con este reparto, el cobro no depende de qué resultado salga.</p>
+            <div class="verdict no" id="verdict">
+              <p class="v-title" id="verdict-title">Faltan datos</p>
+              <p id="verdict-text">Escribe el importe total y las cuotas de cada pata para ver si hay surebet.</p>
             </div>
 
             <ul class="result-legs" id="result-legs"></ul>
@@ -611,19 +740,19 @@
             <div class="calc-stats">
               <div class="stat">
                 <div class="s-lbl">Cobro mínimo</div>
-                <div class="s-val mono" id="stat-payout">103,73&nbsp;€</div>
+                <div class="s-val mono" id="stat-payout">—</div>
               </div>
-              <div class="stat good" id="stat-profit-box">
+              <div class="stat" id="stat-profit-box">
                 <div class="s-lbl">Beneficio mínimo</div>
-                <div class="s-val mono" id="stat-profit">+3,73&nbsp;€</div>
+                <div class="s-val mono" id="stat-profit">—</div>
               </div>
-              <div class="stat good" id="stat-roi-box">
+              <div class="stat" id="stat-roi-box">
                 <div class="s-lbl">ROI sobre el total</div>
-                <div class="s-val mono" id="stat-roi">+3,73&nbsp;%</div>
+                <div class="s-val mono" id="stat-roi">—</div>
               </div>
               <div class="stat">
                 <div class="s-lbl">Suma de probabilidades</div>
-                <div class="s-val mono" id="stat-sum">96,40&nbsp;%</div>
+                <div class="s-val mono" id="stat-sum">—</div>
               </div>
             </div>
 
@@ -649,7 +778,7 @@
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora completa</b> de 2 resultados y 1-X-2, con patas, cobro, beneficio mínimo y ROI</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b>: tus cuotas, con evento y mercado si quieres anotarlos</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Ejemplos y modo demo</b> para practicar, y resumen copiable</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable del cálculo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
           </ul>
         </div>
@@ -821,7 +950,7 @@
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora completa</b> de 2 resultados y 1-X-2, ya funcionando en esta web</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b> con tus cuotas, evento y mercado</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Ejemplos y modo demo</b> para practicar, con resumen copiable</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos ni alertas</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas ni informe Hacienda · solo en Pro</span></li>
@@ -945,30 +1074,8 @@
 (function () {
   "use strict";
 
-  /* ----- Ejemplo ilustrativo: reparto de patas ----- */
-  var ODDS_A = 2.10, ODDS_B = 2.05;
-  var slider = document.getElementById("total");
-  var totalLabel = document.getElementById("total-label");
-  var stakeA = document.getElementById("stake-a");
-  var stakeB = document.getElementById("stake-b");
-  var payout = document.getElementById("payout");
-
   function eur(n) {
     return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0€";
-  }
-  function updateExample() {
-    var total = Number(slider.value);
-    var invA = 1 / ODDS_A, invB = 1 / ODDS_B, sum = invA + invB;
-    var a = total * invA / sum;
-    var b = total - a;
-    totalLabel.textContent = total.toLocaleString("es-ES") + "\u00A0€";
-    stakeA.textContent = eur(a);
-    stakeB.textContent = eur(b);
-    payout.textContent = eur(a * ODDS_A);
-  }
-  if (slider) {
-    slider.addEventListener("input", updateExample);
-    updateExample();
   }
 
   /* ----- Planes: mensual / anual ----- */
@@ -1046,8 +1153,9 @@
     function signedPct(n) { return (n > 0 ? "+" : "") + pct(n); }
 
     function renderInvalid(message) {
-      errorBox.textContent = message;
-      errorBox.classList.add("show");
+      var allEmpty = !totalInput.value.trim() && legs.slice(0, mode).every(function (leg) { return !leg.odds.value.trim(); });
+      errorBox.textContent = allEmpty ? "" : message;
+      errorBox.classList.toggle("show", !allEmpty);
       verdictBox.className = "verdict no";
       verdictTitle.textContent = "Faltan datos";
       verdictText.textContent = message;
@@ -1176,63 +1284,13 @@
       compute();
     }
 
-    function loadExample(example) {
-      eventInput.value = example.event || "";
-      marketInput.value = example.market || "";
-      totalInput.value = example.total;
-      example.legs.forEach(function (data, i) {
-        legs[i].label.value = data[0];
-        legs[i].odds.value = data[1];
-      });
-      setMode(example.legs.length);
-    }
-
-    modeBtn2.addEventListener("click", function () { setMode(2); });
-    modeBtn3.addEventListener("click", function () { setMode(3); });
-    [eventInput, marketInput, totalInput].concat(
-      legs.reduce(function (acc, leg) { return acc.concat([leg.label, leg.odds]); }, [])
-    ).forEach(function (input) {
-      input.addEventListener("input", compute);
-    });
-    calcForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      compute();
-    });
-
-    document.getElementById("ex-2").addEventListener("click", function () {
-      loadExample({
-        event: "Ejemplo · Partido a dos resultados",
-        market: "Ganador del partido",
-        total: "100",
-        legs: [["Casa A · Local", "2,10"], ["Casa B · Visitante", "2,05"]]
-      });
-    });
-    document.getElementById("ex-3").addEventListener("click", function () {
-      loadExample({
-        event: "Ejemplo · Partido de fútbol",
-        market: "1-X-2",
-        total: "100",
-        legs: [["Casa A · 1 Local", "2,60"], ["Casa B · X Empate", "3,60"], ["Casa C · 2 Visitante", "3,10"]]
-      });
-    });
-    document.getElementById("ex-no").addEventListener("click", function () {
-      loadExample({
-        event: "Ejemplo · Cuotas sin descuadre",
-        market: "Ganador del partido",
-        total: "100",
-        legs: [["Casa A · Local", "1,95"], ["Casa B · Visitante", "1,90"]]
-      });
-    });
     document.getElementById("ex-clear").addEventListener("click", function () {
       eventInput.value = "";
       marketInput.value = "";
-      totalInput.value = "100";
-      legs[0].label.value = "Casa A";
-      legs[1].label.value = "Casa B";
-      legs[2].label.value = "Casa C";
-      legs.forEach(function (leg) { leg.odds.value = ""; });
+      totalInput.value = "";
+      legs.forEach(function (leg) { leg.label.value = ""; leg.odds.value = ""; });
       compute();
-      legs[0].odds.focus();
+      totalInput.focus();
     });
 
     copyBtn.addEventListener("click", function () {
@@ -1255,6 +1313,22 @@
       } else {
         fallback();
       }
+    });
+
+    modeBtn2.addEventListener("click", function () { setMode(2); });
+    modeBtn3.addEventListener("click", function () { setMode(3); });
+
+    [eventInput, marketInput, totalInput].forEach(function (input) {
+      input.addEventListener("input", compute);
+    });
+    legs.forEach(function (leg) {
+      leg.label.addEventListener("input", compute);
+      leg.odds.addEventListener("input", compute);
+    });
+
+    calcForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      compute();
     });
 
     compute();

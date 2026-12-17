@@ -4,17 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: cuotas de casas .es y calculadora gratuita de surebets en cada partido de hoy. Escribe la cifra que quieras poner y mira cuánto pones en cada pata, cuánto cobras y cuánto ganas. Cuenta gratis ya disponible para guardar tus casas, saldos y operaciones; Básico y Pro próximamente. +18. Juega con responsabilidad." />
+<meta name="description" content="Descuadre: en Gratis, semáforo y eventos con retraso y, si hay una surebet activa, solo el evento y su ROI, sin patas ni casas. Con cuenta gratis, calculadora con tu importe y tus saldos guardados. Básico verá las patas en los escaneos de fin de semana y Pro recibirá aviso y patas al momento. Aún no cobramos. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
-<meta property="og:description" content="Calculadora gratuita de surebets junto a cada partido, entre casas legales españolas. Cuenta gratis para guardar saldos y operaciones. +18." />
+<meta property="og:description" content="Gratis ves que hubo dinero. Pro llegas a tiempo de cogerlo. Surebets entre casas .es: en Gratis, activa solo con evento y ROI; patas, casas e importes en Básico y Pro. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a47'/%3E%3Crect x='9' y='13' width='30' height='21' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='25' y='30' width='30' height='21' rx='6' fill='%232fbf71'/%3E%3Cpath d='M18 42h13M27 37l5 5-5 5' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Descuadre — Surebets entre casas .es, calculadas</title>
 <script>
-  document.documentElement.className += " auth-pending";
+  document.documentElement.className += " auth-pending guest-locked";
   window.setTimeout(function () {
     document.documentElement.classList.remove("auth-pending");
   }, 4000);
@@ -647,6 +647,107 @@
     .stat .s-val{font-size:1.18rem}
   }
 
+  /* ---------- comparativa Gratis vs Pro + candados ---------- */
+  .compare{margin:0 0 42px;scroll-margin-top:84px}
+  .compare-title{
+    margin:0 0 10px;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.22;
+    letter-spacing:-.025em;font-weight:800;color:var(--navy);max-width:30ch;text-wrap:balance;
+  }
+  .compare-title .hl{color:var(--green)}
+  .compare-lede{margin:0 0 22px;color:var(--ink-2);max-width:76ch;font-size:1.02rem}
+  .compare-lede strong{color:var(--ink)}
+  .compare-grid{display:grid;gap:18px;align-items:stretch}
+  @media (min-width:860px){.compare-grid{grid-template-columns:1fr 1fr}}
+  .compare-card{border-radius:20px;padding:26px;display:flex;flex-direction:column}
+  .compare-card.free{background:var(--surface);border:1px solid #c9d6df}
+  .compare-card.pro{background:var(--navy);color:#eaf3fa;border:2px solid var(--green-bright)}
+  .compare-card .cc-tag{
+    align-self:flex-start;border-radius:999px;padding:5px 12px;margin-bottom:14px;
+    font-size:.78rem;font-weight:780;letter-spacing:.04em;text-transform:uppercase;
+    background:#e8eff5;color:var(--navy-2);
+  }
+  .compare-card.pro .cc-tag{background:var(--green-bright);color:var(--navy)}
+  .compare-card h3{margin:0 0 8px;font-size:1.35rem;letter-spacing:-.02em;color:var(--navy)}
+  .compare-card.pro h3{color:#fff}
+  .compare-card .cc-sub{margin:0 0 18px;color:var(--ink-2);line-height:1.6}
+  .compare-card.pro .cc-sub{color:#dbe9f4}
+  .compare-card ul{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+  .compare-card li{display:flex;gap:10px;line-height:1.55;color:var(--ink-2);font-size:.97rem}
+  .compare-card.pro li{color:#eaf3fa}
+  .compare-card li svg{flex:none;margin-top:4px;color:var(--green)}
+  .compare-card.pro li svg{color:var(--green-bright)}
+  .compare-card li b{color:var(--ink)}
+  .compare-card.pro li b{color:#fff}
+  .compare-card li.off{color:var(--muted)}
+  .compare-card li.off svg{color:#9db4c8}
+  .locked-legs{margin:20px 0 0;border:1px dashed #9db4c8;border-radius:14px;padding:15px;background:#f7fafc}
+  .locked-legs .ll-title{margin:0 0 11px;font-weight:780;color:var(--navy);font-size:.95rem}
+  .locked-leg{
+    display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
+    border-radius:11px;padding:11px 13px;margin-top:8px;color:var(--ink-2);font-size:.94rem;line-height:1.45;
+  }
+  .locked-leg .lock-ic{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    background:var(--amber-soft);color:var(--amber-ink);border:1px solid #f0dcb2;
+  }
+  .locked-leg b{color:var(--navy)}
+  .locked-leg .ll-blur{filter:blur(4px);user-select:none;color:var(--muted);white-space:nowrap}
+  .locked-legs .ll-note{margin:11px 0 0;color:var(--ink-2);font-size:.9rem;line-height:1.55}
+  .compare-middle{
+    margin-top:18px;display:grid;gap:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:16px;padding:6px 22px;
+  }
+  @media (min-width:860px){.compare-middle{grid-template-columns:1fr 1fr;column-gap:44px}}
+  .compare-middle p{margin:0;padding:16px 0;color:var(--ink-2);line-height:1.6;font-size:.97rem}
+  @media (max-width:859px){.compare-middle p + p{border-top:1px solid var(--line)}}
+  .compare-middle b{color:var(--navy)}
+  .compare-note{margin:16px 0 0;color:var(--muted);font-size:.92rem;line-height:1.6;max-width:78ch}
+  @media (max-width:560px){
+    .compare-card{padding:22px 19px}
+    .locked-leg{align-items:flex-start}
+    .locked-leg .ll-blur{white-space:normal}
+  }
+
+  /* calculadora solo con cuenta gratis: sin sesión se ve el candado */
+  .calc-lock{display:none}
+  html.guest-locked .putget,
+  html.guest-locked .event-calc,
+  html.guest-locked .match-detail>.amount-hero{position:relative;overflow:hidden}
+  html.guest-locked .putget>*:not(.calc-lock),
+  html.guest-locked .event-calc>*:not(.calc-lock),
+  html.guest-locked .match-detail>.amount-hero>*:not(.calc-lock){
+    filter:blur(6px);pointer-events:none;user-select:none;
+  }
+  html.guest-locked .calc-lock{
+    position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;text-align:center;gap:8px;
+    padding:22px;background:rgba(255,255,255,.78);
+  }
+  .calc-lock .lock-ic{
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    background:var(--navy);color:#fff;
+  }
+  .calc-lock strong{color:var(--navy);font-size:1.08rem;letter-spacing:-.01em;line-height:1.35}
+  .calc-lock p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55;max-width:42ch}
+  .calc-lock a{
+    margin-top:6px;display:inline-flex;align-items:center;min-height:48px;padding:11px 20px;
+    border-radius:12px;background:var(--green);color:#fff;font-weight:760;text-decoration:none;font-size:.96rem;
+  }
+  .calc-lock a:hover{background:#096a3a}
+
+  /* tarjeta de surebet activa en Gratis: solo evento y ROI, patas con candado */
+  .active-locked .locked-legs{margin-top:14px;background:rgba(255,255,255,.82)}
+  .active-locked .sa-cta{
+    margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+    background:var(--navy);color:#eaf3fa;border-radius:12px;padding:15px 17px;line-height:1.6;font-size:.95rem;
+  }
+  .active-locked .sa-cta p{margin:0;flex:1 1 280px;min-width:0}
+  .active-locked .sa-cta strong{color:#fff}
+  .active-locked .sa-cta a{
+    flex:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 17px;border-radius:11px;
+    background:var(--green-bright);color:var(--navy);font-weight:760;text-decoration:none;
+  }
+
   /* ---------- planes ---------- */
   .toggle{
     display:inline-flex;flex-wrap:wrap;background:#e9eff3;border-radius:999px;padding:4px;gap:2px;margin-bottom:12px;
@@ -1210,7 +1311,7 @@
           <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó al empezar el partido (21:00).</p>
           <p class="ts-updated">Actualizado hoy, 17 dic 2026 · 21:08 CET</p>
           <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-          <p class="ts-note">Seguimos escaneando: en cuanto una casa se descuadre, el semáforo se pone en verde. Ningún beneficio está garantizado.</p>
+          <p class="ts-note"><strong>En Gratis, el semáforo y los eventos van con retraso.</strong> Si hay una surebet activa, aquí solo verás el evento y su ROI: las patas, las casas y los importes van con candado. Ningún beneficio está garantizado.</p>
         </div>
       </div>
 
@@ -1224,7 +1325,7 @@
           <h2 class="rs-title" id="rs-title">Últimas surebets detectadas</h2>
           <span class="rs-badge">Caducada</span>
         </div>
-        <p class="rs-sub">Un <strong>evento distinto por fila</strong>, hasta 10 eventos. Esto es lo que se habría podido ganar poniendo <strong>300&nbsp;€ en total</strong>, si confirmabas ambas cuotas tal cual:</p>
+        <p class="rs-sub">Un <strong>evento distinto por fila</strong>, hasta 10 eventos. <strong>El historial de caducadas se ve completo en Gratis</strong>, con patas y casas: esto es lo que se habría podido ganar poniendo <strong>300&nbsp;€ en total</strong>, si confirmabas ambas cuotas tal cual:</p>
         <ol class="rs-list">
           <li class="rs-item">
             <span class="rs-market">Granada – Athletic Club<small>Hándicap asiático 1.0 · Codere · bet365 · 17 dic 2026, 20:28 CET · caducó a las 21:00</small></span>
@@ -1233,10 +1334,58 @@
         </ol>
         <p class="rs-warn"><strong>Aún no hay 10 eventos distintos:</strong> esta lista se irá llenando con cada escaneo, un evento por fila. Los demás mercados detectados en este mismo partido están en su información completa, no cuentan como eventos distintos. Y ojo: si el Athletic ganaba por exactamente 1, te devolvían todo lo puesto (beneficio 0 en ese escenario). Beneficio teórico, nunca garantizado.</p>
         <div class="rs-pro">
-          <p><strong>Con la cuenta Pro, el aviso te llega al momento</strong> en cuanto aparece una surebet así, para que llegues antes de que caduque y no la veas ya en rojo.</p>
-          <a href="#planes">Ver el plan Pro</a>
+          <p><strong>Gratis ves que hubo dinero. Pro llegas a tiempo de cogerlo.</strong> Actualizar esta página en Gratis no desbloquea nada: el semáforo va con retraso y, si hay una activa, solo verás el evento y su ROI. Las patas, las casas y los importes se ven en Básico en los escaneos de fin de semana y en Pro al momento, con aviso inmediato.</p>
+          <a href="#comparativa">Ver la diferencia Gratis vs Pro</a>
         </div>
       </div>
+
+
+      <!-- Plantilla reutilizable · estado VERDE en Gratis: solo evento y ROI.
+           NUNCA escribas aquí las patas, casas, cuotas de pata ni importes de
+           una surebet activa: en Gratis van con candado y no deben estar en el
+           HTML. Básico las ve en los escaneos de fin de semana; Pro, al momento
+           con aviso inmediato. Al caducar, la surebet pasa al historial de
+           caducadas, que en Gratis sí se ve completo. -->
+      <template id="semaforo-verde-gratis">
+        <div class="today-status today-status--green" role="status" aria-label="Estado de hoy: hay una surebet activa">
+          <div class="traffic" aria-hidden="true">
+            <span class="lamp red"></span>
+            <span class="lamp amber"></span>
+            <span class="lamp green"></span>
+          </div>
+          <div class="ts-body">
+            <p class="ts-label">Semáforo de hoy · con retraso en Gratis</p>
+            <p class="ts-title">Hay una surebet activa</p>
+            <p class="ts-detail">Evento · <span class="ts-roi">ROI +0,00&nbsp;%</span> · patas, casas e importes con candado en Gratis.</p>
+            <p class="ts-updated">Actualizar fecha y hora al activarla</p>
+            <a class="ts-cta" href="#comparativa">Ver qué desbloquea Pro <span aria-hidden="true">→</span></a>
+            <p class="ts-note">Actualizar la página no desbloquea las patas. Ningún beneficio está garantizado.</p>
+          </div>
+        </div>
+      </template>
+
+      <!-- Plantilla reutilizable · surebet ACTIVA vista en Gratis / cuenta gratis:
+           solo evento y ROI; patas con candado y sin ningún dato real de pata.
+           Sustituye evento, ROI y hora de inicio; no añadas casas ni importes. -->
+      <template id="surebet-activa-gratis">
+        <div class="surebet-alert active-locked" data-kickoff="" role="note" aria-label="Surebet activa, patas bloqueadas en Gratis">
+          <div class="sa-head">
+            <h4>Surebet activa</h4>
+            <span class="sa-roi">ROI +0,00&nbsp;%</span>
+          </div>
+          <p class="simple-match">Evento · en Gratis solo se ve el evento y su ROI</p>
+          <div class="locked-legs">
+            <p class="ll-title">Patas bloqueadas en Gratis</p>
+            <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
+            <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
+            <p class="ll-note">Actualizar la página no las desbloquea. Cuando caduque, esta surebet entrará en el historial completo, visible en Gratis.</p>
+          </div>
+          <div class="sa-cta">
+            <p><strong>Gratis ves que hubo dinero. Pro llegas a tiempo de cogerlo:</strong> aviso inmediato y patas, casas e importes al momento. En Básico, las patas de los escaneos de fin de semana.</p>
+            <a href="#comparativa">Ver Gratis vs Pro</a>
+          </div>
+        </div>
+      </template>
 
       <!-- Plantilla reutilizable · estado ROJO: hoy no hay ninguna surebet.
            Al activarla, actualizar la fecha/hora de .ts-updated. -->
@@ -1253,7 +1402,7 @@
             <p class="ts-detail">0 surebets activas · con las cuotas consultadas hasta el momento, hoy no hay descuadre que aprovechar.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-            <p class="ts-note">Seguimos escaneando: en cuanto una casa se descuadre, el semáforo se pone en verde. Ningún beneficio está garantizado.</p>
+            <p class="ts-note"><strong>En Gratis, el semáforo y los eventos van con retraso.</strong> Si hay una surebet activa, aquí solo verás el evento y su ROI: las patas, las casas y los importes van con candado. Ningún beneficio está garantizado.</p>
           </div>
         </div>
       </template>
@@ -1264,16 +1413,16 @@
         <span class="status session-swap" id="hero-status"><span class="dot" aria-hidden="true"></span> Cuenta gratis ya abierta · aún no cobramos</span>
         <h2 class="hero-headline">El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h2>
         <p class="lede">
-          Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>:
-          cuando dos casas valoran el mismo partido de forma distinta, te dice cuánto poner en cada
-          pata <strong>según el saldo que tengas en cada casa</strong>. Tú apuestas en tus cuentas,
-          con tu dinero. Nosotros solo hacemos las cuentas.
+          Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>.
+          En Gratis ves el semáforo y los eventos <strong>con retraso</strong> y, si hay una activa,
+          solo el evento y su ROI. Las patas, las casas y los importes llegan con Básico el fin de
+          semana y con Pro <strong>al momento</strong>. Tú apuestas en tus cuentas, con tu dinero.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary session-swap" id="hero-account-cta" href="#cuenta">Crear cuenta gratis</a>
-          <a class="btn btn-ghost" href="#eventos-hoy">Ver partidos y calcular</a>
+          <a class="btn btn-ghost" href="#eventos-hoy">Ver partidos de hoy</a>
         </div>
-        <p class="hero-note session-swap" id="hero-note">Sin cuenta ya puedes mirar y calcular con <strong>la cifra que quieras poner</strong>. Con la <strong>cuenta gratis</strong> guardas tus casas y saldos y registras cada operación antes de confirmar tú en cada casa. Sin tarjeta y sin custodiar tu dinero. <a href="#hacerla-realidad">Así se hace realidad</a>.</p>
+        <p class="hero-note session-swap" id="hero-note">Sin cuenta: semáforo y eventos <strong>con retraso</strong>, surebet activa solo con evento y ROI, e historial de caducadas completo. Con la <strong>cuenta gratis</strong> desbloqueas la calculadora con tu importe y guardas casas y saldos, pero las patas activas siguen con candado. Sin tarjeta y sin custodiar tu dinero. <a href="#comparativa">Gratis vs Pro, claro</a>.</p>
       </div>
 
       <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
@@ -1319,9 +1468,9 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición. <strong>Toca un partido</strong> para verlo todo: cuotas .es con su casa, el campo <strong>«¿Cuánto quieres poner?»</strong> para escribir tu cifra y ver al momento cuánto pones en cada pata, cuánto cobras y cuánto ganas, y la calculadora ya rellenada; en la Copa, también plantilla, posición e histórico. El escáner ya mira también mercados amplios —hándicaps, ambos marcan, más/menos goles—, que es donde suelen aparecer los descuadres: si detecta uno, lo verás marcado en la fila del partido.</p>
+      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición, <strong>con retraso en Gratis</strong>. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta una surebet activa —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, en Gratis solo verás el <strong>evento y su ROI</strong>: patas, casas e importes van con candado hasta Básico o Pro. Una vez caducada, entra en el historial completo.</p>
       <p class="leagues-covered"><strong>Ligas cubiertas:</strong> España (Copa del Rey), UEFA Conference League, Bundesliga, Serie A, Francia (Coupe de France), Países Bajos (Eredivisie) y el resto según el calendario.</p>
-      <span class="updated">Cuotas actualizadas 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
+      <span class="updated">Con retraso en Gratis · cuotas de la última consulta, 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
       <div class="league-filters" role="group" aria-label="Filtrar partidos por liga">
         <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
@@ -1370,7 +1519,7 @@
           <p class="event-meta">Nuevo Mirandilla (JP Financial Estadio Cádiz) · M+ LaLiga 3</p>
           <div class="live-no-odds">
             <strong>En juego · cuotas en directo no disponibles en el plan de datos gratuito</strong>
-            <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
+            <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
           </div>
           <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
@@ -1417,7 +1566,7 @@
           <p class="event-meta">Estadi Nacional, Andorra la Vella · M+ LaLiga 4</p>
           <div class="live-no-odds">
             <strong>En juego · cuotas en directo no disponibles en el plan de datos gratuito</strong>
-            <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
+            <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
           </div>
           <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
@@ -1906,21 +2055,21 @@
 
       <div class="free-limits">
         <div>
-          <h3 class="session-swap" id="fl-guest-title">Sin cuenta, gratis ya incluye</h3>
+          <h3 class="session-swap" id="fl-guest-title">Sin cuenta, Gratis incluye</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Los partidos de hoy y mañana</b> por ligas, con ficha por equipo e histórico en la Copa</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas .es con retraso y limitadas</b>: las de la última consulta, con su casa, no en tiempo real</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b>: escribes la cifra que quieras poner y ves cuánto pones en cada pata, cuánto cobras y cuánto ganas</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Semáforo y eventos con retraso</b>: partidos de hoy y mañana por ligas, con ficha por equipo e histórico en la Copa</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Surebet activa solo con evento y ROI</b>: sin patas, sin casas y sin importes. Actualizar la página no los desbloquea</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>: una vez caducada, la surebet se ve entera, con patas, casas y beneficio teórico</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Calculadora con tu importe</b>: con la cuenta gratis, junto a tus casas y saldos guardados</span></li>
           </ul>
         </div>
         <div>
-          <h3 class="session-swap" id="fl-account-title">Lo que necesita cuenta o plan</h3>
+          <h3 class="session-swap" id="fl-account-title">Lo que desbloquea cada nivel</h3>
           <ul>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span class="session-swap" id="fl-account-line"><b>Guardar tus casas, saldos y operaciones</b> · cuenta gratis ya disponible; aviso básico en preparación</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Escaneos de fin de semana e historial</b> de escaneos · plan Básico, próximamente</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Alertas inmediatas</b>, mercados amplios y hándicaps en tiempo real cuando haya feed, y <b>combinadas</b> · plan Pro, próximamente</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · plan Pro, próximamente</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="fl-account-line"><b>Cuenta gratis: calculadora y saldos</b> · escribes tu cifra, guardas casas, saldos y operaciones. No desbloquea las patas de una activa</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Básico: escaneos de fin de semana con patas</b>, casas e importes de lo detectado en esos escaneos · próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: aviso inmediato y patas, casas e importes al momento</b>, con mercados amplios y combinadas · próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · próximamente</span></li>
           </ul>
         </div>
       </div>
@@ -1931,7 +2080,7 @@
   <section id="cuenta">
     <div class="wrap">
       <h2>Tu cuenta Descuadre</h2>
-      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con email y contraseña. Guardaremos tu perfil, tus saldos por casa y las operaciones que prepares. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
+      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con email y contraseña: desbloqueas la <strong>calculadora con tu importe</strong> y guardamos tu perfil, tus saldos por casa y las operaciones que prepares. Ojo, la cuenta gratis <strong>no desbloquea las patas de una surebet activa</strong>: eso es de Básico y Pro. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
 
       <div class="account-grid">
         <div class="account-card" aria-label="Crear cuenta o iniciar sesión">
@@ -1977,7 +2126,7 @@
               <p>Sesión iniciada como<br /><strong id="user-email"></strong></p>
               <span class="plan-pill">Plan gratis</span>
             </div>
-            <p>Guarda tus saldos a la derecha y, cuando veas una surebet, pulsa <strong>«Hacerla realidad»</strong>: la operación quedará registrada en tu cuenta y confirmarás tú en cada casa.</p>
+            <p>Tu <strong>calculadora ya está desbloqueada</strong> en cada partido. Guarda tus saldos a la derecha y registra tus operaciones; las patas de una surebet activa seguirán con candado hasta Básico o Pro, y confirmarás tú en cada casa.</p>
             <div class="account-actions">
               <a class="btn btn-primary" href="#eventos-hoy">Ver surebets de hoy</a>
               <button type="button" class="btn btn-ghost" id="auth-signout">Cerrar sesión</button>
@@ -2058,11 +2207,11 @@
       <div class="make-real-panel">
         <h2>Hacerla realidad: de ver el descuadre a colocarlo</h2>
         <p class="mr-lede session-swap" id="mr-lede">
-          <strong>Ver el descuadre es gratis. Llegar a tiempo es lo que se paga.</strong>
-          Sin cuenta ves los partidos, las cuotas de la última consulta —con retraso y limitadas— y calculas
-          con la cifra que quieras poner. Para que te avisemos cuando aparezca una surebet, guardemos tus casas
-          y saldos y te repartamos el importe, necesitas cuenta; y para enterarte al momento, antes de que la
-          cuota se mueva, está Pro. Por eso tiene sentido pagar 19,99&nbsp;€: no por la calculadora, sino por el aviso a tiempo.
+          <strong>Gratis ves que hubo dinero. Pro llegas a tiempo de cogerlo.</strong>
+          En Gratis el semáforo y los eventos van con retraso y una surebet activa solo se ve con su evento y su ROI:
+          actualizar la página no te da las patas. La cuenta gratis desbloquea la calculadora y tus saldos; Básico te
+          enseña las patas en los escaneos de fin de semana; y Pro te avisa al momento con patas, casas e importes,
+          antes de que la cuota se mueva. Por eso tiene sentido pagar 19,99&nbsp;€: no por mirar, sino por llegar a tiempo.
         </p>
 
         <div class="session-summary" id="mr-session-summary" hidden>
@@ -2086,8 +2235,8 @@
           <li>
             <span class="n" aria-hidden="true">2</span>
             <div>
-              <h3>Te avisamos y te lo repartimos</h3>
-              <p>Según tu plan te llega el aviso y el reparto de <strong>tu importe entre las patas, según tu saldo</strong> en cada casa, para que ninguna pata te deje tirado.</p>
+              <h3>Según tu plan, ves las patas</h3>
+              <p>En Gratis y con cuenta gratis, una activa solo muestra evento y ROI. <strong>Básico</strong> enseña las patas de los escaneos de fin de semana y <strong>Pro</strong> te avisa al momento con patas, casas e importes, repartidos <strong>según tu saldo</strong> en cada casa.</p>
             </div>
           </li>
           <li>
@@ -2104,12 +2253,12 @@
             <span class="tier-tag">Ya funciona</span>
             <h3>Sin cuenta · Gratis</h3>
             <p class="tier-price mono">0&nbsp;€</p>
-            <p class="tier-for">Para mirar y calcular, sin registrarte.</p>
+            <p class="tier-for">Para ver que hubo dinero, sin registrarte.</p>
             <ul>
-              <li><b>Partidos de hoy y mañana</b> por ligas, con su ficha e histórico</li>
-              <li><b>Cuotas .es con retraso y limitadas</b>, de la última consulta</li>
-              <li><b>Calculadora con tu importe</b>: pones, cobras y beneficio al momento</li>
-              <li>Sin avisos y sin guardar tus casas ni saldos</li>
+              <li><b>Semáforo y eventos con retraso</b>, por ligas y con su ficha</li>
+              <li><b>Surebet activa solo con evento y ROI</b>: patas, casas e importes con candado</li>
+              <li><b>Historial de caducadas completo</b>, con patas y beneficio teórico</li>
+              <li>Sin calculadora, sin avisos y sin guardar saldos</li>
             </ul>
           </article>
 
@@ -2120,9 +2269,9 @@
             <p class="tier-for session-swap" id="tier-free-for">Tu perfil, para no empezar de cero cada vez.</p>
             <ul>
               <li>Todo lo de sin cuenta</li>
+              <li><b>Calculadora con tu importe</b>: pones, cobras y beneficio</li>
               <li><b>Guarda tus casas, saldos y operaciones</b></li>
-              <li><b>Aviso básico</b> cuando el semáforo se ponga en verde · en preparación</li>
-              <li>Sin escaneos de fin de semana ni alertas inmediatas</li>
+              <li>Las patas de una activa siguen con candado: eso es Básico y Pro</li>
             </ul>
           </article>
 
@@ -2133,9 +2282,10 @@
             <p class="tier-for">Para quien apuesta cada fin de semana.</p>
             <ul>
               <li>Todo lo de la cuenta gratis</li>
-              <li><b>Escaneos cada fin de semana</b> en casas .es</li>
+              <li><b>Escaneos cada fin de semana con patas</b>: casas e importes de lo detectado</li>
               <li>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes rotando por cupo gratuito</li>
               <li><b>Historial de escaneos</b>: qué se miró, cuándo y qué apareció</li>
+              <li>Sin aviso inmediato: para llegar al momento está Pro</li>
             </ul>
           </article>
 
@@ -2146,7 +2296,8 @@
             <p class="tier-for">Para enterarte al momento, no cuando ya se movió.</p>
             <ul>
               <li>Todo lo de Básico</li>
-              <li><b>Alertas inmediatas</b> cuando aparece una surebet</li>
+              <li><b>Aviso inmediato</b> cuando aparece una surebet</li>
+              <li><b>Patas, casas e importes al momento</b>, sin esperar ni actualizar</li>
               <li><b>Mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</li>
               <li><b>Combinadas</b> como pata para mejorar el descuadre</li>
               <li><b>Reparto según tu saldo</b> en cada casa</li>
@@ -2218,7 +2369,7 @@
           </div>
           <div>
             <h3>Escaneos de surebets</h3>
-            <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables, con el historial de cada escaneo guardado para que puedas revisarlo.</p>
+            <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables. En Gratis, una activa solo se ve con evento y ROI; las patas llegan con Básico el fin de semana y con Pro al momento.</p>
             <span class="plan-chip">Básico y Pro · próximamente</span>
           </div>
         </div>
@@ -2322,9 +2473,51 @@
     <div class="wrap">
       <h2>Planes</h2>
       <p class="sec-lede session-swap" id="plans-lede">
-        Tres planes, sin letra pequeña. <strong>El Gratis ya funciona</strong> en esta página, sin registro: partidos, cuotas con retraso y calculadora con tu importe.
-        La <strong>cuenta gratis ya está disponible</strong> para guardar casas, saldos y operaciones. Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada. <a href="#hacerla-realidad">Qué incluye cada nivel y por qué pagar</a>.
+        Tres planes, sin letra pequeña. <strong>En Gratis</strong> el semáforo y los eventos van con retraso y una surebet activa solo se ve con su evento y su ROI.
+        La <strong>cuenta gratis ya está disponible</strong> y desbloquea la calculadora y tus saldos. Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada.
       </p>
+
+      <div class="compare" id="comparativa" aria-labelledby="compare-title">
+        <h3 class="compare-title" id="compare-title">Gratis ves que hubo dinero. <span class="hl">Pro llegas a tiempo de cogerlo.</span></h3>
+        <p class="compare-lede">La diferencia no es un mensaje bonito: es <strong>qué ves y cuándo lo ves</strong>. En Gratis, actualizar la página solo refresca el semáforo con retraso; las patas de una activa no están. En Pro te avisamos al momento y las patas, casas e importes están ahí para colocarlas antes de que la cuota se mueva.</p>
+        <div class="compare-grid">
+          <article class="compare-card free">
+            <span class="cc-tag">Gratis · 0&nbsp;€</span>
+            <h3>Ves que hubo dinero</h3>
+            <p class="cc-sub">Para mirar el escaparate y comprobar que el método existe, sin registrarte.</p>
+            <ul>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Semáforo y eventos con retraso</b>, de la última consulta</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Surebet activa: solo evento y ROI</b>. Sin patas, sin casas, sin importes</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>: al caducar, se ve entera con su beneficio teórico</span></li>
+              <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin aviso: te enteras cuando entras, si aún sigue viva</span></li>
+              <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin calculadora ni saldos guardados</span></li>
+            </ul>
+            <div class="locked-legs" aria-label="Ejemplo de cómo se ve una surebet activa en Gratis, con las patas bloqueadas">
+              <p class="ll-title">Así se ve una activa en Gratis</p>
+              <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
+              <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
+              <p class="ll-note">Ejemplo de la vista bloqueada, no una surebet activa ahora mismo. Actualizar la página no quita el candado.</p>
+            </div>
+          </article>
+          <article class="compare-card pro">
+            <span class="cc-tag">Pro · próximamente</span>
+            <h3>Llegas a tiempo de cogerlo</h3>
+            <p class="cc-sub">Para colocar la surebet mientras las cuotas siguen ahí, no para leerla ya caducada.</p>
+            <ul>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso inmediato</b> en cuanto aparece una surebet</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Patas, casas e importes al momento</b>, listos para confirmar en cada casa</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Mercados amplios y hándicaps</b>, donde suelen esconderse los descuadres</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Combinadas</b> como pata para mejorar el descuadre</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b></span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="compare-middle">
+          <p><b>Cuenta gratis · 0&nbsp;€:</b> calculadora con tu importe y tus casas, saldos y operaciones guardados. No desbloquea las patas de una activa.</p>
+          <p><b>Básico · 9,99&nbsp;€/mes previsto:</b> escaneos de fin de semana <b>con patas</b>, casas e importes de lo detectado en esos escaneos. Sin aviso inmediato.</p>
+        </div>
+        <p class="compare-note">Básico y Pro están en preparación y <strong>todavía no cobramos nada</strong>. Cuando abra Pro tendrá 7 días de prueba sin tarjeta. Ningún beneficio está garantizado: la cuota puede moverse o una casa puede limitarte.</p>
+      </div>
 
       <div class="toggle" role="group" aria-label="Periodo de facturación">
         <button type="button" id="btn-monthly" aria-pressed="true">Mensual</button>
@@ -2336,19 +2529,19 @@
         <!-- Gratis -->
         <article class="plan">
           <h3>Gratis</h3>
-          <p class="for">Para probar el método sin pagar.</p>
+          <p class="for">Para ver que hubo dinero, sin pagar.</p>
           <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
           <p class="price-alt">&nbsp;</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> en cada partido: escribes la cifra que quieras poner y ves pones, cobras y beneficio</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas .es con retraso y limitadas</b>, de la última consulta, con su casa en cada resultado</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="plan-free-account-line">Sin registro: se calcula en tu navegador. <b>Cuenta gratis ya disponible</b>: guarda tus casas, saldos y operaciones</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos de fin de semana, historial ni alertas inmediatas</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin hándicaps en tiempo real, combinadas, reparto por saldo ni informe Hacienda · solo en Pro</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Semáforo y eventos con retraso</b>: partidos de hoy y mañana, de la última consulta</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Surebet activa solo con evento y ROI</b>: patas, casas e importes con candado. Actualizar no los desbloquea</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>, con patas, casas y beneficio teórico</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="plan-free-account-line"><b>Con cuenta gratis: calculadora con tu importe</b> y tus casas, saldos y operaciones guardados</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin patas de una activa ni aviso inmediato: Básico las enseña el fin de semana y Pro al momento</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin mercados amplios en tiempo real, combinadas, reparto por saldo ni informe Hacienda · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-primary" href="#eventos-hoy">Usar gratis ahora</a>
+          <a class="btn btn-primary session-swap" id="plan-free-cta" href="#cuenta">Crear cuenta gratis</a>
         </article>
 
         <!-- Básico -->
@@ -2361,12 +2554,12 @@
           </div>
           <p class="price-alt" data-monthly="o 99&nbsp;€/año · 2 meses gratis" data-yearly="equivale a 8,25&nbsp;€/mes">o 99&nbsp;€/año · 2 meses gratis</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Gratis</b></span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos de fin de semana</b> en casas españolas .es</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo de <b>Gratis y la cuenta gratis</b>: calculadora y saldos incluidos</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos de fin de semana con patas</b>: casas e importes de lo detectado en esos escaneos</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes rotando por cupo gratuito</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de escaneos</b> dentro de la app</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Panel con las surebets detectadas cada fin de semana</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin alertas inmediatas, hándicaps en tiempo real, combinadas ni reparto por saldo · solo en Pro</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Panel con las surebets detectadas cada fin de semana, <b>con sus patas visibles</b></span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin aviso inmediato ni patas al momento fuera de los escaneos de fin de semana · eso es Pro</span></li>
           </ul>
           <div class="spacer"></div>
           <div class="soon">Próximamente · aún no cobramos</div>
@@ -2376,7 +2569,7 @@
         <article class="plan featured">
           <span class="badge">El completo</span>
           <h3>Pro</h3>
-          <p class="for">Para quien va en serio con las surebets.</p>
+          <p class="for">Para llegar a tiempo de cogerlo.</p>
           <div class="price">
             <span class="amount mono" data-monthly="19,99&nbsp;€" data-yearly="199&nbsp;€">19,99&nbsp;€</span>
             <span class="per" data-monthly="/mes" data-yearly="/año">/mes</span>
@@ -2387,7 +2580,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Básico</b></span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b> y <b>mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Combinadas</b> como pata para mejorar el descuadre · solo en Pro</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Alertas inmediatas</b> cuando aparece una surebet</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso inmediato y patas, casas e importes al momento</b> cuando aparece una surebet</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Filtros avanzados</b> por casa, mercado y beneficio mínimo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso de cuenta en riesgo</b> de limitación</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto según tu saldo</b> en cada casa, y reparto óptimo entre casas</span></li>
@@ -2399,8 +2592,8 @@
       </div>
 
       <p class="plans-note session-swap" id="plans-note">
-        Estado actual: <strong>el plan Gratis ya funciona</strong> en cada partido de hoy, sin registro y con tu importe libre.
-        La <strong>cuenta gratis ya está abierta</strong> con email y contraseña. Básico y Pro están <strong>próximamente</strong> y todavía no cobramos nada.
+        Estado actual: <strong>Gratis ya funciona</strong> con semáforo y eventos con retraso, activa solo con evento y ROI e historial de caducadas completo.
+        La <strong>cuenta gratis ya está abierta</strong> y desbloquea la calculadora y tus saldos. Básico y Pro están <strong>próximamente</strong> y todavía no cobramos nada.
         Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada.
         Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
       </p>
@@ -2889,7 +3082,7 @@
       '<span class="copy-feedback" role="status"></span></div>';
     html += '<div class="make-real-mini" data-make-real-mini><div class="mrm-text">' +
       '<strong class="mrm-title session-swap">El siguiente paso: hacerla realidad</strong>' +
-      '<p class="mrm-copy session-swap">Con tu cuenta gratis guardas tus casas, saldos y operaciones. Básico escaneará cada finde; Pro avisará al momento, con hándicaps, combinadas y reparto según tu saldo. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
+      '<p class="mrm-copy session-swap">La calculadora y tus saldos van con la cuenta gratis. Las patas de una surebet activa no: Básico las enseñará en los escaneos de fin de semana y Pro avisará al momento con patas, casas e importes. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
       '<a class="btn mrm-cta session-swap" href="#cuenta">Crear cuenta gratis</a></div>';
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + home + " – " + away + '"></textarea>';
     html += '<p class="calc-note">' + (isLive
@@ -3475,29 +3668,28 @@
       '<span class="dot" aria-hidden="true"></span> Ya tienes cuenta · sesión iniciada');
     swapById("hero-account-cta", "Ir a mi cuenta");
     swapById("hero-note",
-      "Ya tienes cuenta (<strong>" + email + "</strong>). Calcula con <strong>la cifra que quieras poner</strong>, " +
-      "pulsa <strong>«Guardar operación»</strong> en la surebet y confirma tú cada pata en su casa. " +
-      "Tus saldos y operaciones están en <a href=\"#cuenta\">tu cuenta</a>. Sin custodiar tu dinero.");
-    swapById("fl-guest-title", "Tu cuenta ya incluye");
+      "Ya tienes cuenta (<strong>" + email + "</strong>): tu <strong>calculadora está desbloqueada</strong> y tus saldos se guardan en <a href=\"#cuenta\">tu cuenta</a>. " +
+      "Las patas de una surebet activa seguirán con candado hasta Básico o Pro. Sin custodiar tu dinero.");
+    swapById("fl-guest-title", "Con tu cuenta ya tienes");
     swapById("fl-account-title", "Lo que añade un plan de pago");
     swapById("fl-account-line",
-      "<b>Guardar tus casas, saldos y operaciones</b> · ya activo en tu cuenta; aviso básico en preparación");
+      "<b>Calculadora y saldos</b> · ya activos en tu cuenta gratis. Las patas de una activa siguen con candado");
     swapById("account-lede",
-      "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Aquí están tu perfil, " +
-      "tus saldos por casa y las operaciones que guardes. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: " +
-      "no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.");
+      "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Tu calculadora está desbloqueada y aquí están tu perfil, " +
+      "tus saldos por casa y las operaciones que guardes. Las patas de una activa siguen con candado hasta Básico o Pro. " +
+      "<strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos ni te pediremos las claves de las casas.");
     swapById("mr-lede",
-      "<strong>Ya tienes cuenta.</strong> <strong>Ver el descuadre es gratis. Llegar a tiempo es lo que se paga.</strong> " +
-      "Con tu sesión iniciada guardas tus casas, saldos y operaciones, y puedes guardar cada operación antes de " +
-      "confirmarla tú en cada casa. Para enterarte al momento, antes de que la cuota se mueva, está Pro. " +
-      "Por eso tiene sentido pagar 19,99&nbsp;€: no por la calculadora, sino por el aviso a tiempo.");
+      "<strong>Ya tienes cuenta.</strong> <strong>Gratis ves que hubo dinero. Pro llegas a tiempo de cogerlo.</strong> " +
+      "Con tu sesión iniciada tienes la calculadora desbloqueada y guardas casas, saldos y operaciones, pero una surebet activa " +
+      "solo se ve con evento y ROI: las patas llegan con Básico el fin de semana y con Pro al momento, con aviso inmediato. " +
+      "Por eso tiene sentido pagar 19,99&nbsp;€: no por mirar, sino por llegar a tiempo.");
     swapById("mr-step1-title", "Ya tienes cuenta");
     swapById("mr-step1-text",
       "Sesión iniciada como <strong>" + email + "</strong>. Guarda <strong>en qué casas .es tienes saldo y cuánto</strong> " +
       "tienes en cada una. Nunca tus claves de las casas ni tu dinero.");
     swapById("tier-free-tag", "Tu plan actual");
     swapById("tier-free-title", "Tu cuenta");
-    swapById("tier-free-for", "Ya estás dentro: tus saldos y operaciones se guardan aquí.");
+    swapById("tier-free-for", "Ya estás dentro: calculadora desbloqueada y saldos guardados.");
     swapById("mr-account-cta", "Ir a mi cuenta");
     swapById("mr-cta-pill", "Sesión iniciada");
     swapById("mr-cta-note",
@@ -3506,15 +3698,15 @@
       "Y siempre igual: <strong>apostar se confirma manualmente en cada casa, con tu dinero en tus cuentas; " +
       "nosotros no lo custodiamos</strong> y ningún beneficio está garantizado. +18.");
     swapById("feature-account-chip", "Ya activo en tu cuenta · reparto por saldo en Pro");
+    swapById("plan-free-cta", "Ir a mi cuenta");
     swapById("plans-lede",
-      "Tres planes, sin letra pequeña. <strong>Ya tienes cuenta</strong> y el plan Gratis ya funciona en esta página: " +
-      "partidos, cuotas con retraso, calculadora con tu importe, y tus casas, saldos y operaciones guardados. " +
-      "Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada. " +
-      "<a href=\"#hacerla-realidad\">Qué incluye cada nivel y por qué pagar</a>.");
+      "Tres planes, sin letra pequeña. <strong>Ya tienes cuenta</strong>: calculadora desbloqueada y casas, saldos y operaciones guardados. " +
+      "En Gratis y con cuenta gratis, una surebet activa solo se ve con evento y ROI. " +
+      "Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada.");
     swapById("plan-free-account-line",
-      "Ya tienes cuenta: <b>tus casas, saldos y operaciones se guardan en tu perfil</b>");
+      "Ya tienes cuenta: <b>calculadora desbloqueada</b> y tus casas, saldos y operaciones guardados");
     swapById("plans-note",
-      "Estado actual: <strong>ya tienes cuenta</strong> y el plan Gratis ya funciona en cada partido de hoy, con tu importe libre. " +
+      "Estado actual: <strong>ya tienes cuenta</strong>, con la calculadora desbloqueada y tus saldos guardados. " +
       "Básico y Pro están <strong>próximamente</strong> y todavía no cobramos nada. " +
       "Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada. " +
       "Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.");
@@ -3532,7 +3724,7 @@
       swapSessionHtml(mini.querySelector(".mrm-title"), "Ya tienes cuenta · hacerla realidad");
       swapSessionHtml(mini.querySelector(".mrm-copy"),
         "Ya tienes cuenta: sesión iniciada como <span class=\"mrm-email\">" + email + "</span>. " + stats +
-        " Básico escaneará cada finde; Pro avisará al momento, con hándicaps, combinadas y reparto según tu saldo. " +
+        " Básico enseñará las patas en los escaneos de fin de semana; Pro avisará al momento con patas, casas e importes. " +
         "Confirmas tú manualmente en cada casa: no custodiamos tu dinero.");
       swapSessionHtml(mini.querySelector(".mrm-cta"), "Ir a mi cuenta");
     });
@@ -3558,8 +3750,37 @@
     });
   }
 
+
+  /* Calculadora solo con cuenta gratis: sin sesión, candado visible en cada
+     bloque de cálculo. Las patas de una surebet activa ni siquiera van en el
+     HTML de Gratis (ver plantilla surebet-activa-gratis). */
+  function ensureCalcLocks() {
+    document.querySelectorAll(".putget, .event-calc, .match-detail > .amount-hero").forEach(function (box) {
+      if (box.querySelector(":scope > .calc-lock")) return;
+      var lock = document.createElement("div");
+      lock.className = "calc-lock";
+      lock.innerHTML =
+        '<span class="lock-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>' +
+        "<strong>Calculadora con cuenta gratis</strong>" +
+        "<p>Crea tu cuenta gratis para escribir tu cifra y ver cuánto pones, cuánto cobras y cuánto ganas. Las patas de una surebet activa son de Básico y Pro.</p>" +
+        '<a href="#cuenta">Crear cuenta gratis</a>';
+      box.appendChild(lock);
+    });
+  }
+  function updateCalcLocks(loggedIn) {
+    ensureCalcLocks();
+    document.documentElement.classList.toggle("guest-locked", !loggedIn);
+    document.querySelectorAll(".putget, .event-calc, .match-detail > .amount-hero").forEach(function (box) {
+      Array.prototype.forEach.call(box.children, function (child) {
+        if (child.classList && child.classList.contains("calc-lock")) return;
+        if ("inert" in child) child.inert = !loggedIn;
+      });
+    });
+  }
+
   function updateAuthUI() {
     var loggedIn = !!currentUser;
+    updateCalcLocks(loggedIn);
     if (navAccount) navAccount.textContent = loggedIn ? "Mi cuenta" : "Crear cuenta";
     if (authGuest) authGuest.hidden = loggedIn;
     if (authUserBox) authUserBox.hidden = !loggedIn;

@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre caza surebets entre casas de apuestas legales españolas (.es), calcula las patas según tu saldo y guarda el historial de escaneos. Próximamente. +18. Juega con responsabilidad." />
+<meta name="description" content="Descuadre: calculadora gratuita de surebets entre casas de apuestas legales españolas (.es), sin registro. Escaneos automáticos próximamente en los planes Básico y Pro. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
-<meta property="og:description" content="Escaneos de surebets entre casas legales españolas, patas según tu saldo e historial. Próximamente · aún no cobramos. +18." />
+<meta property="og:description" content="Calculadora gratuita de surebets entre casas legales españolas, sin registro. Escaneos automáticos próximamente. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a47'/%3E%3Cpath d='M20 18h15a14 14 0 0 1 0 28H20z' fill='none' stroke='%232fbf71' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Descuadre — Surebets entre casas .es, calculadas</title>
@@ -80,7 +80,16 @@
     border:2.5px solid var(--red);color:var(--red);background:#fff;
     display:grid;place-items:center;font-weight:800;font-size:.78rem;margin-left:8px;
   }
-  @media (max-width:700px){ .top nav a.hide-s{display:none} .brand small{display:none} }
+  @media (max-width:700px){
+    .top nav .hide-s{display:none}
+    .brand small{display:none}
+    .top-in{gap:8px}
+    .brand{font-size:1.05rem;gap:8px}
+    .brand .mark{width:30px;height:30px}
+    .top nav a{padding:9px 8px;font-size:.9rem}
+    .top nav a.cta{padding:9px 12px;margin-left:2px}
+    .age{width:34px;height:34px;margin-left:4px}
+  }
 
   /* ---------- hero ---------- */
   .hero{padding:56px 0 44px}
@@ -217,6 +226,108 @@
   }
   .sports li span{color:var(--muted);font-weight:450}
 
+  /* ---------- calculadora gratuita ---------- */
+  .calc-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:30px;
+  }
+  .calc-grid{display:grid;gap:34px}
+  @media (min-width:920px){ .calc-grid{grid-template-columns:1.05fr .95fr} }
+  .calc-mode{display:flex;flex-wrap:wrap;background:#e9eff3;border-radius:999px;padding:4px;gap:2px;margin-bottom:24px}
+  .calc-mode button{
+    flex:1 1 150px;appearance:none;border:0;background:transparent;font:inherit;font-weight:650;font-size:.95rem;
+    padding:11px 16px;min-height:48px;border-radius:999px;cursor:pointer;color:var(--ink-2);
+  }
+  .calc-mode button[aria-pressed="true"]{background:var(--surface);color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.14)}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-weight:650;color:var(--navy);font-size:.92rem;margin-bottom:6px}
+  .field label .opt{color:var(--muted);font-weight:450}
+  .field input{
+    width:100%;min-height:50px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);
+    background:#fbfcfd;border:1px solid #c9d6df;border-radius:11px;
+  }
+  .field input:focus{border-color:var(--green);background:#fff}
+  .field-row{display:grid;gap:14px}
+  @media (min-width:560px){ .field-row{grid-template-columns:1fr 1fr} }
+  .calc-leg{
+    border:1px solid var(--line);border-radius:14px;padding:18px;margin:0 0 14px;background:#fbfcfd;
+  }
+  .calc-leg legend{
+    font-weight:720;color:var(--navy);font-size:.95rem;padding:0 8px;
+  }
+  .calc-leg .field{margin-bottom:0}
+  .calc-leg .field-row{grid-template-columns:1fr 130px}
+  @media (max-width:480px){ .calc-leg .field-row{grid-template-columns:1fr 112px} }
+  .calc-leg[hidden]{display:none}
+  .calc-examples{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+  .calc-examples span{width:100%;font-size:.88rem;color:var(--muted);font-weight:600}
+  .chip-btn{
+    appearance:none;font:inherit;font-size:.9rem;font-weight:640;cursor:pointer;
+    min-height:44px;padding:9px 16px;border-radius:999px;
+    background:var(--surface);color:var(--navy);border:1px solid #c9d6df;
+  }
+  .chip-btn:hover{border-color:var(--navy-2);background:#eef3f6}
+  .calc-error{
+    display:none;margin:16px 0 0;padding:13px 16px;border-radius:12px;
+    background:var(--amber-soft);border:1px solid #f0dcb2;color:var(--amber-ink);font-size:.93rem;font-weight:600;
+  }
+  .calc-error.show{display:block}
+
+  .verdict{border-radius:14px;padding:18px 20px;margin-bottom:18px;border:1px solid}
+  .verdict .v-title{font-size:1.22rem;font-weight:760;letter-spacing:-.015em;margin:0 0 4px}
+  .verdict p{margin:0;font-size:.94rem;line-height:1.55}
+  .verdict.yes{background:var(--green-soft);border-color:#a9d8bc;color:#14532d}
+  .verdict.yes .v-title{color:var(--green)}
+  .verdict.no{background:var(--amber-soft);border-color:#f0dcb2;color:var(--amber-ink)}
+  .verdict.no .v-title{color:#8a5f0d}
+  .result-legs{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:11px}
+  .result-leg{
+    border:1px solid var(--line);border-radius:14px;padding:15px 17px;background:#fbfcfd;
+    display:grid;grid-template-columns:1fr auto;gap:2px 16px;
+  }
+  .result-leg .r-who{font-weight:680;color:var(--ink);overflow-wrap:anywhere}
+  .result-leg .r-who small{display:block;color:var(--muted);font-weight:450;font-size:.85rem}
+  .result-leg .r-stake{font-size:1.35rem;font-weight:740;color:var(--navy);text-align:right;letter-spacing:-.02em}
+  .result-leg .r-detail{grid-column:1/-1;color:var(--ink-2);font-size:.92rem;border-top:1px dashed var(--line);padding-top:9px;margin-top:7px;line-height:1.55}
+  .result-leg .r-detail b{color:var(--green)}
+  .calc-stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:18px}
+  .stat{background:#eef3f6;border-radius:14px;padding:15px 17px}
+  .stat .s-lbl{font-size:.82rem;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .stat .s-val{font-size:1.4rem;font-weight:760;color:var(--navy);letter-spacing:-.02em;line-height:1.3}
+  .stat.good{background:var(--green-soft)}
+  .stat.good .s-val{color:var(--green)}
+  .stat.bad .s-val{color:var(--red)}
+  .calc-actions{display:flex;flex-wrap:wrap;gap:11px;align-items:center}
+  .calc-actions .btn{border:0;cursor:pointer;font:inherit}
+  .copy-feedback{color:var(--green);font-weight:650;font-size:.93rem}
+  .calc-summary{
+    width:100%;margin-top:14px;padding:13px 15px;font:inherit;font-size:.92rem;line-height:1.55;
+    border:1px solid #c9d6df;border-radius:12px;background:#fbfcfd;color:var(--ink-2);
+  }
+  .calc-summary[hidden]{display:none}
+  .calc-fine{color:var(--muted);font-size:.87rem;margin:16px 0 0;line-height:1.6}
+  .calc-fine strong{color:var(--ink-2)}
+
+  .free-limits{
+    margin-top:26px;display:grid;gap:0;background:var(--surface);
+    border:1px solid var(--line);border-radius:20px;padding:8px 30px;
+  }
+  @media (min-width:860px){ .free-limits{grid-template-columns:1fr 1fr;column-gap:48px} }
+  .free-limits > div{padding:20px 0}
+  @media (max-width:859px){ .free-limits > div + div{border-top:1px solid var(--line)} }
+  .free-limits h3{margin:0 0 12px;font-size:1.02rem;color:var(--navy)}
+  .free-limits ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .free-limits li{display:flex;gap:10px;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+  .free-limits li svg{flex:none;margin-top:4px;color:var(--green)}
+  .free-limits li.off svg{color:#b6c3cd}
+  .free-limits li b{color:var(--ink)}
+  @media (max-width:560px){
+    .calc-card{padding:22px 18px}
+    .free-limits{padding:4px 20px}
+    .calc-stats{grid-template-columns:1fr 1fr}
+    .stat .s-val{font-size:1.18rem}
+  }
+
   /* ---------- planes ---------- */
   .toggle{
     display:inline-flex;flex-wrap:wrap;background:#e9eff3;border-radius:999px;padding:4px;gap:2px;margin-bottom:12px;
@@ -315,8 +426,8 @@
       <span>Descuadre<small>Surebets entre casas .es</small></span>
     </a>
     <nav aria-label="Secciones">
+      <a href="#calculadora">Calculadora<span class="hide-s">&nbsp;gratuita</span></a>
       <a class="hide-s" href="#como-funciona">Cómo funciona</a>
-      <a class="hide-s" href="#que-hace">Qué hace</a>
       <a class="cta" href="#planes">Planes</a>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
     </nav>
@@ -329,7 +440,7 @@
   <div class="wrap hero">
     <div class="hero-grid">
       <div>
-        <span class="status"><span class="dot" aria-hidden="true"></span> Próximamente · aún no cobramos</span>
+        <span class="status"><span class="dot" aria-hidden="true"></span> Plan Gratis ya funciona · aún no cobramos</span>
         <h1>El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h1>
         <p class="lede">
           Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>:
@@ -338,10 +449,10 @@
           con tu dinero. Nosotros solo hacemos las cuentas.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#planes">Ver los planes</a>
-          <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+          <a class="btn btn-primary" href="#calculadora">Usar la calculadora gratis</a>
+          <a class="btn btn-ghost" href="#planes">Ver los planes</a>
         </div>
-        <p class="hero-note">Estamos preparando la apertura poco a poco. De momento esta página es solo informativa: sin registro y sin tarjeta.</p>
+        <p class="hero-note">El plan Gratis ya funciona en esta misma página: calculadora completa sin registro, sin tarjeta y sin enviar tus datos a ningún sitio. Los escaneos automáticos llegarán con los planes Básico y Pro.</p>
       </div>
 
       <div class="ticket" aria-label="Ejemplo ilustrativo de cálculo de una surebet">
@@ -402,6 +513,159 @@
     </div>
   </div>
 
+  <!-- ============ CALCULADORA GRATUITA (PLAN GRATIS) ============ -->
+  <section id="calculadora">
+    <div class="wrap">
+      <h2>Calculadora gratuita</h2>
+      <p class="sec-lede">
+        Esto es el <strong>plan Gratis funcionando</strong>: mete las cuotas que hayas visto en dos o tres
+        casas .es —tu oportunidad manual— y te calculamos si hay surebet y cuánto poner en cada pata.
+        <strong>Sin registro y sin enviar datos</strong>: todo se calcula en tu navegador.
+      </p>
+
+      <div class="calc-card">
+        <div class="calc-grid">
+          <form id="calc-form" novalidate>
+            <div class="calc-mode" role="group" aria-label="Número de resultados">
+              <button type="button" id="mode-2" aria-pressed="true">2 resultados</button>
+              <button type="button" id="mode-3" aria-pressed="false">1-X-2 · 3 resultados</button>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="calc-event">Evento <span class="opt">(opcional)</span></label>
+                <input type="text" id="calc-event" placeholder="Ej.: Real Madrid – Barça" autocomplete="off" />
+              </div>
+              <div class="field">
+                <label for="calc-market">Mercado <span class="opt">(opcional)</span></label>
+                <input type="text" id="calc-market" placeholder="Ej.: Ganador del partido" autocomplete="off" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="calc-total">Importe total a repartir (€)</label>
+              <input type="text" id="calc-total" inputmode="decimal" value="100" autocomplete="off" />
+            </div>
+
+            <fieldset class="calc-leg" id="leg-box-0">
+              <legend id="leg-title-0">Pata 1 · Resultado 1</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="leg-label-0">Casa o etiqueta</label>
+                  <input type="text" id="leg-label-0" value="Casa A · Local" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="leg-odds-0">Cuota</label>
+                  <input type="text" id="leg-odds-0" inputmode="decimal" value="2,10" autocomplete="off" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-leg" id="leg-box-1">
+              <legend id="leg-title-1">Pata 2 · Resultado 2</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="leg-label-1">Casa o etiqueta</label>
+                  <input type="text" id="leg-label-1" value="Casa B · Visitante" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="leg-odds-1">Cuota</label>
+                  <input type="text" id="leg-odds-1" inputmode="decimal" value="2,05" autocomplete="off" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-leg" id="leg-box-2" hidden>
+              <legend id="leg-title-2">Pata 3 · 2 · Visitante</legend>
+              <div class="field-row">
+                <div class="field">
+                  <label for="leg-label-2">Casa o etiqueta</label>
+                  <input type="text" id="leg-label-2" value="Casa C · Visitante" autocomplete="off" />
+                </div>
+                <div class="field">
+                  <label for="leg-odds-2">Cuota</label>
+                  <input type="text" id="leg-odds-2" inputmode="decimal" value="3,10" autocomplete="off" />
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="calc-error" id="calc-error" role="alert"></p>
+
+            <div class="calc-examples">
+              <span>Ejemplos precargados, para practicar sin dinero:</span>
+              <button type="button" class="chip-btn" id="ex-2">Ejemplo 2 resultados</button>
+              <button type="button" class="chip-btn" id="ex-3">Ejemplo 1-X-2</button>
+              <button type="button" class="chip-btn" id="ex-no">Ejemplo sin surebet</button>
+              <button type="button" class="chip-btn" id="ex-clear">Limpiar</button>
+            </div>
+          </form>
+
+          <div aria-live="polite">
+            <div class="verdict yes" id="verdict">
+              <p class="v-title" id="verdict-title">Hay surebet</p>
+              <p id="verdict-text">La suma de probabilidades implícitas es del 96,40&nbsp;%, por debajo del 100&nbsp;%. Con este reparto, el cobro no depende de qué resultado salga.</p>
+            </div>
+
+            <ul class="result-legs" id="result-legs"></ul>
+
+            <div class="calc-stats">
+              <div class="stat">
+                <div class="s-lbl">Cobro mínimo</div>
+                <div class="s-val mono" id="stat-payout">103,73&nbsp;€</div>
+              </div>
+              <div class="stat good" id="stat-profit-box">
+                <div class="s-lbl">Beneficio mínimo</div>
+                <div class="s-val mono" id="stat-profit">+3,73&nbsp;€</div>
+              </div>
+              <div class="stat good" id="stat-roi-box">
+                <div class="s-lbl">ROI sobre el total</div>
+                <div class="s-val mono" id="stat-roi">+3,73&nbsp;%</div>
+              </div>
+              <div class="stat">
+                <div class="s-lbl">Suma de probabilidades</div>
+                <div class="s-val mono" id="stat-sum">96,40&nbsp;%</div>
+              </div>
+            </div>
+
+            <div class="calc-actions">
+              <button type="button" class="btn btn-primary" id="copy-summary">Copiar resumen</button>
+              <span class="copy-feedback" id="copy-feedback" role="status"></span>
+            </div>
+            <textarea class="calc-summary" id="summary-text" rows="7" readonly hidden aria-label="Resumen del cálculo"></textarea>
+
+            <p class="calc-fine">
+              Importes redondeados a céntimos; el beneficio mínimo ya tiene en cuenta ese redondeo.
+              Comprueba las cuotas en cada casa justo antes de apostar: se mueven en segundos, una casa
+              puede limitarte o anular una apuesta, y <strong>ningún beneficio está garantizado</strong>.
+              Solo mayores de 18 años.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="free-limits">
+        <div>
+          <h3>El plan Gratis incluye</h3>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora completa</b> de 2 resultados y 1-X-2, con patas, cobro, beneficio mínimo y ROI</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b>: tus cuotas, con evento y mercado si quieres anotarlos</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Ejemplos y modo demo</b> para practicar, y resumen copiable</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Lo que el plan Gratis no incluye</h3>
+          <ul>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Escaneos automáticos</b> de casas .es · planes Básico y Pro, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Alertas</b> cuando aparece una surebet · plan Pro, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Combinadas</b> como pata · solo plan Pro, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Informe anual para Hacienda</b> · plan Pro, próximamente</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ CÓMO FUNCIONA ============ -->
   <section id="como-funciona">
     <div class="wrap">
@@ -451,6 +715,7 @@
           <div>
             <h3>Escaneos de surebets</h3>
             <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables, con el historial de cada escaneo guardado para que puedas revisarlo.</p>
+            <span class="plan-chip">Básico y Pro · próximamente</span>
           </div>
         </div>
 
@@ -504,6 +769,7 @@
           <div>
             <h3>Historial de escaneos</h3>
             <p>Cada pasada queda registrada dentro de la app: qué se escaneó, cuándo y qué apareció. Sin humo: si no hay descuadre, no inventamos uno.</p>
+            <span class="plan-chip">Básico y Pro · próximamente</span>
           </div>
         </div>
         <div class="feature wide">
@@ -535,8 +801,8 @@
     <div class="wrap">
       <h2>Planes</h2>
       <p class="sec-lede">
-        Tres planes, sin letra pequeña. <strong>Todavía no cobramos nada</strong>:
-        estos son los precios previstos para cuando abramos, y nadie te va a pedir una tarjeta aquí.
+        Tres planes, sin letra pequeña. <strong>El Gratis ya funciona</strong> en esta página, sin registro.
+        Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada.
       </p>
 
       <div class="toggle" role="group" aria-label="Periodo de facturación">
@@ -553,14 +819,15 @@
           <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
           <p class="price-alt">&nbsp;</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora</b> de surebets y oportunidades manuales</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Modo demo</b> para practicar sin dinero</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Saldos por casa y registro básico</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas · solo en Pro</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora completa</b> de 2 resultados y 1-X-2, ya funcionando en esta web</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b> con tus cuotas, evento y mercado</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Ejemplos y modo demo</b> para practicar, con resumen copiable</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos ni alertas</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas ni informe Hacienda · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
-          <div class="soon">Próximamente</div>
+          <a class="btn btn-primary" href="#calculadora">Usar gratis ahora</a>
         </article>
 
         <!-- Básico -->
@@ -611,9 +878,9 @@
       </div>
 
       <p class="plans-note">
-        Estado actual: <strong>próximamente</strong>. No hay registro, no hay pagos
-        y no recogemos datos en esta página. Cuando abramos, la prueba Pro de 7 días será sin tarjeta:
-        si no te convence, no pagas nada.
+        Estado actual: <strong>el plan Gratis ya funciona</strong> en la calculadora de arriba, sin registro.
+        Básico y Pro están <strong>próximamente</strong>: no hay pagos y no recogemos datos en esta página.
+        Cuando abramos, la prueba Pro de 7 días será sin tarjeta: si no te convence, no pagas nada.
       </p>
     </div>
   </section>
@@ -663,7 +930,7 @@
       <span class="foot-brand"><span class="mark" aria-hidden="true">D</span> Descuadre
         <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
       </span>
-      <span class="foot-status">Próximamente · aún no cobramos · Juega con responsabilidad</span>
+      <span class="foot-status">Plan Gratis disponible · Básico y Pro próximamente · Juega con responsabilidad</span>
     </div>
     <p>
       Descuadre es una herramienta de cálculo y escaneo de cuotas entre casas de apuestas legales españolas
@@ -723,6 +990,274 @@
   if (btnMonthly && btnYearly) {
     btnMonthly.addEventListener("click", function () { setPeriod(false); });
     btnYearly.addEventListener("click", function () { setPeriod(true); });
+  }
+
+  /* ----- Calculadora gratuita (plan Gratis) ----- */
+  var calcForm = document.getElementById("calc-form");
+  if (calcForm) {
+    var mode = 2;
+    var modeBtn2 = document.getElementById("mode-2");
+    var modeBtn3 = document.getElementById("mode-3");
+    var eventInput = document.getElementById("calc-event");
+    var marketInput = document.getElementById("calc-market");
+    var totalInput = document.getElementById("calc-total");
+    var errorBox = document.getElementById("calc-error");
+    var verdictBox = document.getElementById("verdict");
+    var verdictTitle = document.getElementById("verdict-title");
+    var verdictText = document.getElementById("verdict-text");
+    var resultLegs = document.getElementById("result-legs");
+    var statPayout = document.getElementById("stat-payout");
+    var statProfit = document.getElementById("stat-profit");
+    var statProfitBox = document.getElementById("stat-profit-box");
+    var statRoi = document.getElementById("stat-roi");
+    var statRoiBox = document.getElementById("stat-roi-box");
+    var statSum = document.getElementById("stat-sum");
+    var copyBtn = document.getElementById("copy-summary");
+    var copyFeedback = document.getElementById("copy-feedback");
+    var summaryText = document.getElementById("summary-text");
+    var lastSummary = "";
+
+    var legs = [0, 1, 2].map(function (i) {
+      return {
+        box: document.getElementById("leg-box-" + i),
+        title: document.getElementById("leg-title-" + i),
+        label: document.getElementById("leg-label-" + i),
+        odds: document.getElementById("leg-odds-" + i)
+      };
+    });
+    var TITLES = {
+      2: ["Pata 1 · Resultado 1", "Pata 2 · Resultado 2", ""],
+      3: ["Pata 1 · 1 · Local", "Pata 2 · X · Empate", "Pata 3 · 2 · Visitante"]
+    };
+
+    function parseNum(value) {
+      if (typeof value !== "string") return NaN;
+      var clean = value.replace(/\s/g, "").replace(",", ".");
+      if (clean === "") return NaN;
+      return Number(clean);
+    }
+    function pct(n) {
+      return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0%";
+    }
+    function oddsFmt(n) {
+      return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function signedEur(n) { return (n > 0 ? "+" : "") + eur(n); }
+    function signedPct(n) { return (n > 0 ? "+" : "") + pct(n); }
+
+    function renderInvalid(message) {
+      errorBox.textContent = message;
+      errorBox.classList.add("show");
+      verdictBox.className = "verdict no";
+      verdictTitle.textContent = "Faltan datos";
+      verdictText.textContent = message;
+      resultLegs.innerHTML = "";
+      statPayout.textContent = "—";
+      statProfit.textContent = "—";
+      statRoi.textContent = "—";
+      statSum.textContent = "—";
+      statProfitBox.className = "stat";
+      statRoiBox.className = "stat";
+      lastSummary = "";
+      summaryText.hidden = true;
+    }
+
+    function compute() {
+      copyFeedback.textContent = "";
+      var total = parseNum(totalInput.value);
+      if (!isFinite(total) || total <= 0) {
+        renderInvalid("Escribe un importe total mayor que 0 €.");
+        return;
+      }
+      var active = legs.slice(0, mode);
+      var odds = [];
+      for (var i = 0; i < active.length; i++) {
+        var o = parseNum(active[i].odds.value);
+        if (!isFinite(o) || o <= 1) {
+          renderInvalid("La cuota de la pata " + (i + 1) + " debe ser mayor que 1,00. Puedes escribirla con coma, por ejemplo 2,10.");
+          return;
+        }
+        odds.push(o);
+      }
+      errorBox.classList.remove("show");
+      errorBox.textContent = "";
+
+      var inv = odds.map(function (o) { return 1 / o; });
+      var sumInv = inv.reduce(function (a, b) { return a + b; }, 0);
+      var isSurebet = sumInv < 1;
+
+      /* Reparto redondeado a céntimos, sumando exactamente el total */
+      var stakes = inv.map(function (v) { return Math.round(total * v / sumInv * 100) / 100; });
+      var roundedSum = stakes.reduce(function (a, b) { return a + b; }, 0);
+      var diff = Math.round((total - roundedSum) * 100) / 100;
+      if (diff !== 0) {
+        var biggest = stakes.indexOf(Math.max.apply(null, stakes));
+        stakes[biggest] = Math.round((stakes[biggest] + diff) * 100) / 100;
+      }
+      var payouts = stakes.map(function (s, i) { return s * odds[i]; });
+      var minPayout = Math.min.apply(null, payouts);
+      var profit = minPayout - total;
+      var roi = profit / total * 100;
+
+      verdictBox.className = "verdict " + (isSurebet ? "yes" : "no");
+      verdictTitle.textContent = isSurebet ? "Hay surebet" : "No hay surebet";
+      verdictText.textContent = isSurebet
+        ? "La suma de probabilidades implícitas es del " + pct(sumInv * 100) + ", por debajo del 100 %. Con este reparto, el cobro no depende de qué resultado salga."
+        : "La suma de probabilidades implícitas es del " + pct(sumInv * 100) + ", por encima del 100 %. Con estas cuotas, cubrir todos los resultados sale a perder: busca cuotas más altas.";
+
+      resultLegs.innerHTML = "";
+      var summaryLines = [];
+      var eventName = eventInput.value.trim();
+      var marketName = marketInput.value.trim();
+      summaryLines.push("Descuadre · Calculadora gratuita");
+      if (eventName) summaryLines.push("Evento: " + eventName);
+      if (marketName) summaryLines.push("Mercado: " + marketName);
+      summaryLines.push("Importe total: " + eur(total) + " · " + (mode === 2 ? "2 resultados" : "1-X-2"));
+      summaryLines.push(isSurebet ? "Hay surebet (suma de probabilidades: " + pct(sumInv * 100) + ")" : "No hay surebet (suma de probabilidades: " + pct(sumInv * 100) + ")");
+
+      active.forEach(function (leg, i) {
+        var label = leg.label.value.trim() || ("Pata " + (i + 1));
+        var othersInv = sumInv - inv[i];
+        var minOdds = null;
+        if (othersInv < 1) {
+          /* Siguiente céntimo por encima del punto de equilibrio */
+          minOdds = (Math.floor((1 / (1 - othersInv)) * 100) + 1) / 100;
+        }
+
+        var li = document.createElement("li");
+        li.className = "result-leg";
+        var who = document.createElement("div");
+        who.className = "r-who";
+        who.textContent = label;
+        var small = document.createElement("small");
+        small.textContent = TITLES[mode][i] + " · cuota " + oddsFmt(odds[i]);
+        who.appendChild(small);
+        var stake = document.createElement("div");
+        stake.className = "r-stake mono";
+        stake.textContent = eur(stakes[i]);
+        var detail = document.createElement("div");
+        detail.className = "r-detail";
+        var detailText = "Si gana esta pata cobras " + eur(payouts[i]) + ".";
+        if (minOdds !== null) {
+          detailText += " Cuota mínima para que haya surebet con las demás patas: " + oddsFmt(minOdds) + ".";
+        } else {
+          detailText += " Con las demás cuotas, ninguna cuota en esta pata haría surebet.";
+        }
+        detail.textContent = detailText;
+        li.appendChild(who);
+        li.appendChild(stake);
+        li.appendChild(detail);
+        resultLegs.appendChild(li);
+
+        summaryLines.push("- " + label + " (cuota " + oddsFmt(odds[i]) + "): poner " + eur(stakes[i]) + " · cobro si gana " + eur(payouts[i]));
+      });
+
+      summaryLines.push("Cobro mínimo: " + eur(minPayout) + " · Beneficio mínimo: " + signedEur(profit) + " · ROI: " + signedPct(roi));
+      summaryLines.push("Cuotas comprobadas a mano; pueden cambiar. Ningún beneficio está garantizado. +18.");
+      lastSummary = summaryLines.join("\n");
+      summaryText.value = lastSummary;
+
+      statPayout.textContent = eur(minPayout);
+      statProfit.textContent = signedEur(profit);
+      statRoi.textContent = signedPct(roi);
+      statSum.textContent = pct(sumInv * 100);
+      statProfitBox.className = "stat " + (profit >= 0 ? "good" : "bad");
+      statRoiBox.className = "stat " + (roi >= 0 ? "good" : "bad");
+    }
+
+    function setMode(next) {
+      mode = next;
+      modeBtn2.setAttribute("aria-pressed", String(mode === 2));
+      modeBtn3.setAttribute("aria-pressed", String(mode === 3));
+      legs.forEach(function (leg, i) {
+        leg.box.hidden = i >= mode;
+        if (TITLES[mode][i]) leg.title.textContent = TITLES[mode][i];
+      });
+      compute();
+    }
+
+    function loadExample(example) {
+      eventInput.value = example.event || "";
+      marketInput.value = example.market || "";
+      totalInput.value = example.total;
+      example.legs.forEach(function (data, i) {
+        legs[i].label.value = data[0];
+        legs[i].odds.value = data[1];
+      });
+      setMode(example.legs.length);
+    }
+
+    modeBtn2.addEventListener("click", function () { setMode(2); });
+    modeBtn3.addEventListener("click", function () { setMode(3); });
+    [eventInput, marketInput, totalInput].concat(
+      legs.reduce(function (acc, leg) { return acc.concat([leg.label, leg.odds]); }, [])
+    ).forEach(function (input) {
+      input.addEventListener("input", compute);
+    });
+    calcForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      compute();
+    });
+
+    document.getElementById("ex-2").addEventListener("click", function () {
+      loadExample({
+        event: "Ejemplo · Partido a dos resultados",
+        market: "Ganador del partido",
+        total: "100",
+        legs: [["Casa A · Local", "2,10"], ["Casa B · Visitante", "2,05"]]
+      });
+    });
+    document.getElementById("ex-3").addEventListener("click", function () {
+      loadExample({
+        event: "Ejemplo · Partido de fútbol",
+        market: "1-X-2",
+        total: "100",
+        legs: [["Casa A · 1 Local", "2,60"], ["Casa B · X Empate", "3,60"], ["Casa C · 2 Visitante", "3,10"]]
+      });
+    });
+    document.getElementById("ex-no").addEventListener("click", function () {
+      loadExample({
+        event: "Ejemplo · Cuotas sin descuadre",
+        market: "Ganador del partido",
+        total: "100",
+        legs: [["Casa A · Local", "1,95"], ["Casa B · Visitante", "1,90"]]
+      });
+    });
+    document.getElementById("ex-clear").addEventListener("click", function () {
+      eventInput.value = "";
+      marketInput.value = "";
+      totalInput.value = "100";
+      legs[0].label.value = "Casa A";
+      legs[1].label.value = "Casa B";
+      legs[2].label.value = "Casa C";
+      legs.forEach(function (leg) { leg.odds.value = ""; });
+      compute();
+      legs[0].odds.focus();
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!lastSummary) {
+        copyFeedback.textContent = "Primero completa las cuotas.";
+        return;
+      }
+      function done() { copyFeedback.textContent = "Resumen copiado."; }
+      function fallback() {
+        summaryText.hidden = false;
+        summaryText.value = lastSummary;
+        summaryText.focus();
+        summaryText.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        copyFeedback.textContent = ok ? "Resumen copiado." : "Copia el resumen de la caja de abajo.";
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummary).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+
+    compute();
   }
 })();
 </script>

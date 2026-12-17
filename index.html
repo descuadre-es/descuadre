@@ -1517,6 +1517,61 @@
   }
 
   .rs-fine{margin:10px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+
+  /* banner primera pantalla: la primera gratis, sin letra pequeña */
+  .first-free-banner{
+    display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;
+    background:var(--surface);border:2px solid var(--green);border-radius:20px;
+    padding:24px 28px;margin-bottom:14px;box-shadow:var(--shadow);
+  }
+  .ffb-main{flex:1 1 420px;min-width:0}
+  .ffb-title{
+    margin:0;font-size:clamp(1.75rem,4.6vw,2.5rem);line-height:1.12;
+    font-weight:840;letter-spacing:-.03em;color:var(--navy);text-wrap:balance;
+  }
+  .ffb-title .ffb-free{color:var(--green)}
+  .first-free-banner[data-state="free-used"] .ffb-title,
+  .first-free-banner[data-state="pro"] .ffb-title{font-size:clamp(1.45rem,3.8vw,2.05rem)}
+  .ffb-sub{margin:9px 0 0;font-size:clamp(1.02rem,2.4vw,1.16rem);line-height:1.5;color:var(--ink);font-weight:620;max-width:56ch}
+  .ffb-steps{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0 0;padding:0;list-style:none}
+  .ffb-steps li{
+    display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);
+    color:#14532d;border-radius:999px;padding:7px 14px 7px 8px;
+    font-size:.9rem;font-weight:700;line-height:1.3;
+  }
+  .ffb-steps .n{
+    flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green);color:#fff;font-size:.82rem;font-weight:800;
+  }
+  .ffb-steps[hidden]{display:none!important}
+  .ffb-note{margin:14px 0 0;font-size:.96rem;line-height:1.55;color:var(--ink-2);max-width:62ch}
+  .ffb-note strong{color:var(--ink)}
+  .ffb-action{flex:0 1 300px;display:flex;flex-direction:column;align-items:stretch;gap:11px;min-width:min(100%,250px)}
+  .ffb-cta{
+    display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    min-height:58px;padding:14px 24px;border-radius:14px;background:var(--green);
+    color:#fff;font-size:1.06rem;font-weight:800;letter-spacing:-.01em;text-decoration:none;
+    transition:background .15s ease;
+  }
+  .ffb-cta:hover{background:#096a3a}
+  .first-free-banner[data-state="free-used"] .ffb-cta{background:var(--navy)}
+  .first-free-banner[data-state="free-used"] .ffb-cta:hover{background:var(--navy-2)}
+  .ffb-secondary{
+    align-self:center;color:var(--navy-2);font-weight:680;font-size:.95rem;
+    text-decoration:underline;text-underline-offset:3px;padding:6px 8px;
+  }
+  .ffb-secondary[hidden]{display:none!important}
+  .ffb-age-row{display:flex;align-items:center;gap:10px;justify-content:center;color:var(--ink-2);font-size:.92rem;font-weight:650;margin:0}
+  .ffb-age{
+    flex:none;width:40px;height:40px;border-radius:50%;border:2.5px solid var(--red);
+    color:var(--red);background:#fff;display:grid;place-items:center;
+    font-weight:840;font-size:.8rem;
+  }
+  @media (max-width:640px){
+    .first-free-banner{padding:20px 18px;border-radius:18px;gap:16px}
+    .ffb-action{flex:1 1 100%}
+    .ffb-cta{width:100%}
+  }
   @media (max-width:640px){
     .slogan{max-width:none;font-size:1.12rem}
     .ts-detail{font-size:.94rem}
@@ -1557,6 +1612,29 @@
 
   <!-- ============ HERO: LOGO, ESLOGAN Y SEMÁFORO DE HOY ============ -->
   <div class="wrap hero">
+    <!-- Banner primera pantalla: qué es gratis, qué es Pro y qué
+         toca hacer, según la sesión. Lo actualiza el JS con el
+         estado real de la cuenta (sin cuenta / primera disponible /
+         primera reclamada / Pro). Sin letra pequeña: si ahora no
+         hay ninguna activa, se dice; beneficio nunca garantizado. -->
+    <div class="first-free-banner" id="first-free-banner" data-state="guest" role="region" aria-labelledby="ffb-title">
+      <div class="ffb-main">
+        <p class="ffb-title" id="ffb-title">Tu primera surebet, <span class="ffb-free">gratis</span></p>
+        <p class="ffb-sub" id="ffb-sub">Crea tu cuenta, reclámala con patas, casas e importes. Las siguientes, en Pro.</p>
+        <ol class="ffb-steps" id="ffb-steps" aria-label="Cómo funciona">
+          <li><span class="n" aria-hidden="true">1</span><span id="ffb-step-1">Crea tu cuenta gratis</span></li>
+          <li><span class="n" aria-hidden="true">2</span><span>Reclama la primera con patas</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span>Las siguientes, en Pro</span></li>
+        </ol>
+        <p class="ffb-note" id="ffb-note"><strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.</p>
+      </div>
+      <div class="ffb-action">
+        <a class="ffb-cta" id="ffb-cta" href="#cuenta">Crear cuenta gratis</a>
+        <a class="ffb-secondary" id="ffb-secondary" href="#cuenta">Ya tengo cuenta · Iniciar sesión</a>
+        <p class="ffb-age-row"><span class="ffb-age" role="img" aria-label="Solo para mayores de 18 años">+18</span> Solo para mayores de edad</p>
+      </div>
+    </div>
+
     <div class="brand-hero">
       <div>
         <div class="logo-lockup">
@@ -4844,7 +4922,116 @@
     return "<strong>Esta puede ser tu primera gratis:</strong> ves las patas, casas e importes. " +
       "Al pulsar «Reclamar mi primera gratis» quedará guardada en tu cuenta y marcada como usada; las siguientes activas serán Pro.";
   }
+  /* Banner de primera pantalla: mismo estado real que el resto de
+     la página, dicho en claro nada más entrar. */
+  function activeSurebetBox() {
+    var found = null;
+    document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
+      if (!found && !isSurebetExpired(box)) found = box;
+    });
+    return found;
+  }
+  function updateFirstFreeBanner() {
+    var banner = document.getElementById("first-free-banner");
+    if (!banner) return;
+    var state = freeClaimState();
+    var hasActive = !!activeSurebetBox();
+    var title = document.getElementById("ffb-title");
+    var sub = document.getElementById("ffb-sub");
+    var note = document.getElementById("ffb-note");
+    var cta = document.getElementById("ffb-cta");
+    var secondary = document.getElementById("ffb-secondary");
+    var steps = document.getElementById("ffb-steps");
+    var step1 = document.getElementById("ffb-step-1");
+    var sig = state + "|" + (hasActive ? "active" : "none") + "|" +
+      (entitlementCheckFailed ? "failed" : "-");
+    if (banner.getAttribute("data-ffb-sig") === sig) return;
+    banner.setAttribute("data-ffb-sig", sig);
+    banner.setAttribute("data-state", state);
+    if (steps) steps.hidden = !(state === "guest" || state === "free-available");
+    if (step1) step1.textContent = state === "guest" ? "Crea tu cuenta gratis" : "Cuenta creada";
+    if (state === "free-used") {
+      title.textContent = "Primera gratis reclamada · Hazte Pro para las siguientes";
+      sub.textContent = "Ya probaste la primera entera, con patas, casas e importes. Pro desbloquea todas las siguientes y te avisa en el momento, antes de que caduquen.";
+      note.innerHTML = "<strong>Sin letra pequeña:</strong> Pro está en preparación y <strong>aún no cobramos nada</strong>. Mira los planes y decide con calma. El beneficio es teórico, nunca garantizado.";
+      cta.textContent = "Hazte Pro para las siguientes";
+      cta.setAttribute("href", "#planes");
+      secondary.textContent = "Ver la diferencia Gratis vs Pro";
+      secondary.setAttribute("href", "#comparativa");
+      secondary.hidden = false;
+    } else if (state === "pro") {
+      title.textContent = "Plan Pro activo";
+      sub.textContent = "Todas las surebets activas desbloqueadas, con patas, casas e importes y aviso inmediato.";
+      note.innerHTML = "Confirma cada pata tú mismo en su casa: tu dinero sigue en tus cuentas. El beneficio es teórico, nunca garantizado.";
+      cta.textContent = "Ver los eventos de hoy";
+      cta.setAttribute("href", "#eventos-hoy");
+      secondary.hidden = true;
+    } else if (state === "free-available") {
+      title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
+      sub.textContent = "Ya tienes cuenta: reclámala con patas, casas e importes. Las siguientes, en Pro.";
+      note.innerHTML = hasActive
+        ? "<strong>Hay una surebet activa ahora:</strong> pulsa el botón, revisa las patas y reclámala antes de que caduque. El beneficio es teórico, nunca garantizado."
+        : "<strong>Ahora mismo no hay ninguna surebet activa</strong> (mira el semáforo de abajo): tu primera sigue disponible y queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.";
+      cta.textContent = "Reclamar mi primera gratis";
+      cta.setAttribute("href", hasActive ? "#hacerla-realidad" : "#eventos-hoy");
+      secondary.textContent = "Ver cómo funciona Gratis vs Pro";
+      secondary.setAttribute("href", "#comparativa");
+      secondary.hidden = false;
+    } else if (state === "checking") {
+      title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
+      sub.textContent = entitlementCheckFailed
+        ? "Ya tienes cuenta, pero no hemos podido comprobar si tu primera gratis sigue disponible."
+        : "Ya tienes cuenta. Estamos comprobando si tu primera gratis sigue disponible…";
+      note.innerHTML = entitlementCheckFailed
+        ? "Recarga la página para volver a intentarlo. El beneficio es teórico, nunca garantizado."
+        : "Un momento: en cuanto lo sepamos, este banner te dirá si puedes reclamarla o si toca Pro.";
+      cta.textContent = entitlementCheckFailed ? "Ir a mi cuenta" : "Comprobando tu cuenta…";
+      cta.setAttribute("href", "#cuenta");
+      secondary.hidden = true;
+    } else {
+      title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
+      sub.textContent = "Crea tu cuenta, reclámala con patas, casas e importes. Las siguientes, en Pro.";
+      note.innerHTML = hasActive
+        ? "<strong>Sin tarjeta y hay una activa ahora:</strong> crea tu cuenta y reclámala con las patas visibles antes de que caduque. El beneficio es teórico, nunca garantizado."
+        : "<strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.";
+      cta.textContent = "Crear cuenta gratis";
+      cta.setAttribute("href", "#cuenta");
+      secondary.textContent = "Ya tengo cuenta · Iniciar sesión";
+      secondary.setAttribute("href", "#cuenta");
+      secondary.hidden = false;
+    }
+  }
+  (function () {
+    var cta = document.getElementById("ffb-cta");
+    var secondary = document.getElementById("ffb-secondary");
+    if (cta) cta.addEventListener("click", function (event) {
+      var state = freeClaimState();
+      if (state === "guest") {
+        event.preventDefault();
+        goToAuth("signup");
+        return;
+      }
+      if (state === "free-available") {
+        var box = activeSurebetBox();
+        if (box) {
+          event.preventDefault();
+          if (window.openCategoryFor) window.openCategoryFor(box);
+          var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          var claimBtn = box.querySelector("[data-make-real]");
+          if (claimBtn) window.setTimeout(function () { claimBtn.focus({ preventScroll: true }); }, 500);
+        }
+      }
+    });
+    if (secondary) secondary.addEventListener("click", function (event) {
+      if (freeClaimState() === "guest") {
+        event.preventDefault();
+        goToAuth("login");
+      }
+    });
+  })();
   function updateEntitlementUI() {
+    updateFirstFreeBanner();
     var state = freeClaimState();
     var statusHtml = freeClaimStatusHtml();
     ["free-claim-status", "free-claim-account-status"].forEach(function (id) {

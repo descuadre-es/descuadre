@@ -196,6 +196,8 @@
   .features{display:grid;gap:0}
   @media (min-width:860px){ .features{grid-template-columns:1fr 1fr;column-gap:56px} }
   .feature{display:flex;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+  @media (min-width:860px){ .feature.wide{grid-column:1/-1} }
+  .feature.wide p{max-width:72ch}
   .feature .ic{
     flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
     background:var(--green-soft);color:var(--green);
@@ -504,6 +506,16 @@
             <p>Cada pasada queda registrada dentro de la app: qué se escaneó, cuándo y qué apareció. Sin humo: si no hay descuadre, no inventamos uno.</p>
           </div>
         </div>
+        <div class="feature wide">
+          <div class="ic" aria-hidden="true">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+          </div>
+          <div>
+            <h3>Combinadas como pata de la surebet</h3>
+            <p>Cuando una pata simple se queda corta, Descuadre puede montar esa pata como combinada de dos selecciones para subir su cuota y mejorar el descuadre, recalculando el resto de patas según tu saldo. Solo con partidos no correlacionados y reglas de anulación compatibles entre casas: si no cuadran, no se propone. Disponible únicamente en el plan Pro.</p>
+            <span class="plan-chip">Solo Plan Pro</span>
+          </div>
+        </div>
       </div>
 
       <h3 class="sports-title">Deportes que escaneamos</h3>
@@ -545,6 +557,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Modo demo</b> para practicar sin dinero</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Saldos por casa y registro básico</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
           <div class="soon">Próximamente</div>
@@ -565,6 +578,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto y deportes extra rotando</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de escaneos</b> dentro de la app</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Cálculo de patas según tu saldo en cada casa</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
           <div class="soon">Próximamente · aún no cobramos</div>
@@ -584,6 +598,7 @@
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Básico</b></span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Combinadas</b> como pata para mejorar el descuadre · solo en Pro</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Alertas</b> cuando aparece una surebet</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Filtros avanzados</b> por casa, mercado y beneficio mínimo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso de cuenta en riesgo</b> de limitación</span></li>

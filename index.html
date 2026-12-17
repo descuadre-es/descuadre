@@ -2295,6 +2295,105 @@
     .paper-op{padding:18px}
     .invite-btn{width:100%}
   }
+
+  /* ---------- desde el día 1: 5 usuarios simulados ---------- */
+  .day1{
+    grid-column:1/-1;min-width:0;border-radius:30px;padding:36px;
+    color:#eaf3fa;border:1px solid rgba(47,191,113,.5);
+    background:
+      radial-gradient(640px 340px at 96% 0%,rgba(47,191,113,.34),transparent 64%),
+      linear-gradient(150deg,#0d2f52,#07182c 58%,#07301f 140%);
+    box-shadow:var(--shadow);
+  }
+  .day1-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;
+    background:rgba(47,191,113,.18);color:#7ce8ab;border:1px solid rgba(47,191,113,.55);
+    font-size:.82rem;font-weight:820;letter-spacing:.03em;
+  }
+  .day1-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:none}
+  .day1-title{margin:16px 0 10px;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.12;letter-spacing:-.032em;font-weight:900;color:#fff;max-width:24ch;text-wrap:balance}
+  .day1-title .hl{color:#4ad18a}
+  .day1-lede{margin:0;color:#cfe0ee;font-size:1.03rem;line-height:1.65;max-width:76ch}
+  .day1-lede strong{color:#fff}
+  .day1-counters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 8px}
+  .day1-counter{background:rgba(4,16,30,.55);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;min-width:0}
+  .day1-counter .dc-lbl{display:block;font-size:.78rem;font-weight:780;letter-spacing:.04em;text-transform:uppercase;color:#9fc6ae;line-height:1.4}
+  .day1-counter .dc-val{display:block;margin-top:5px;font-size:clamp(1.35rem,3vw,1.9rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .day1-counter .dc-sub{display:block;margin-top:4px;font-size:.86rem;color:#b9cfdf;line-height:1.45}
+  .day1-progress{margin:14px 0 4px}
+  .day1-progress .dp-track{height:10px;border-radius:999px;background:rgba(255,255,255,.14);overflow:hidden}
+  .day1-progress .dp-fill{height:100%;width:3.3%;border-radius:999px;background:linear-gradient(90deg,#159a55,#4ad18a)}
+  .day1-progress p{margin:8px 0 0;color:#b9cfdf;font-size:.9rem;line-height:1.55}
+  .day1-progress strong{color:#fff}
+  .day1-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 0}
+  .day1-mode{
+    appearance:none;font:inherit;text-align:left;cursor:pointer;min-height:56px;
+    border-radius:16px;padding:14px 16px;line-height:1.45;
+    background:rgba(255,255,255,.07);color:#cfe0ee;border:1.5px solid rgba(255,255,255,.22);
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .day1-mode strong{display:block;color:#fff;font-size:1rem;letter-spacing:-.01em;margin-bottom:2px}
+  .day1-mode span{font-size:.88rem}
+  .day1-mode:hover{border-color:rgba(74,209,138,.8)}
+  .day1-mode[aria-pressed="true"]{background:rgba(47,191,113,.2);border-color:var(--green-bright);color:#eaf3fa}
+  .day1-mode-note{margin:12px 0 0;color:#b9cfdf;font-size:.93rem;line-height:1.6}
+  .day1-mode-note strong{color:#7ce8ab}
+  .day1-users{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:20px 0 0;padding:0;list-style:none}
+  .day1-user{background:#fff;color:var(--ink);border-radius:20px;padding:18px;min-width:0}
+  .day1-user .du-who{display:block;font-size:.8rem;font-weight:820;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .day1-user .du-start{display:block;margin-top:3px;font-weight:760;color:var(--navy);font-variant-numeric:tabular-nums}
+  .day1-user .du-now-lbl{display:block;margin-top:14px;font-size:.78rem;font-weight:780;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .day1-user .du-now{display:block;font-size:clamp(1.3rem,2.4vw,1.65rem);font-weight:900;letter-spacing:-.03em;line-height:1.2;color:var(--green);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .day1-user .du-gain{display:inline-block;margin-top:7px;background:var(--green-soft);color:#0b5c34;border:1px solid #a9d8bc;border-radius:999px;padding:3px 10px;font-weight:800;font-size:.86rem;font-variant-numeric:tabular-nums}
+  .day1-user .du-put{display:block;margin-top:11px;color:var(--ink-2);font-size:.87rem;line-height:1.5}
+  .day1-grid{display:grid;gap:14px;margin-top:14px}
+  @media (min-width:980px){.day1-grid{grid-template-columns:1.15fr .85fr;align-items:stretch}}
+  .day1-panel{background:rgba(4,16,30,.55);border:1px solid rgba(255,255,255,.16);border-radius:20px;padding:20px 22px;min-width:0}
+  .day1-panel h3{margin:0 0 6px;font-size:1.08rem;color:#fff;letter-spacing:-.015em}
+  .day1-panel .dp-sub{margin:0 0 14px;color:#b9cfdf;font-size:.92rem;line-height:1.6}
+  .day1-chart{width:100%;height:auto;display:block}
+  .day1-chart .axis{stroke:rgba(255,255,255,.25);stroke-width:1}
+  .day1-chart .grid{stroke:rgba(255,255,255,.1);stroke-width:1}
+  .day1-chart .line{fill:none;stroke:#4ad18a;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+  .day1-chart .area{fill:rgba(47,191,113,.18);stroke:none}
+  .day1-chart .pt{fill:#07182c;stroke:#4ad18a;stroke-width:3}
+  .day1-chart text{fill:#b9cfdf;font-size:12px;font-weight:650}
+  .day1-chart .end-lbl{fill:#7ce8ab;font-size:14px;font-weight:850}
+  .day1-ledger{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .day1-ledger li{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);border-radius:14px;padding:13px 15px;color:#dbe9f4;font-size:.94rem;line-height:1.55}
+  .day1-ledger b{color:#fff}
+  .day1-ledger .dl-roi{color:#4ad18a;font-weight:850;white-space:nowrap}
+  .day1-table-wrap{margin-top:14px}
+  .day1-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+  .day1-table caption{text-align:left;color:#fff;font-weight:820;font-size:1.02rem;padding:0 0 10px}
+  .day1-table th,.day1-table td{padding:10px 12px;border-top:1px solid rgba(255,255,255,.14);text-align:right;color:#dbe9f4;font-size:.93rem;white-space:nowrap}
+  .day1-table th:first-child,.day1-table td:first-child{text-align:left;white-space:normal}
+  .day1-table thead th{border-top:0;color:#9fc6ae;font-size:.8rem;letter-spacing:.03em;text-transform:uppercase}
+  .day1-table tbody th{color:#fff;font-weight:760}
+  .day1-warn{
+    margin:16px 0 0;border:1px solid #f0dcb2;background:var(--amber-soft);
+    border-radius:16px;padding:16px 18px;color:var(--amber-ink);font-size:.94rem;line-height:1.65;
+  }
+  .day1-warn strong{color:#5c4208}
+  .day1-future{margin:14px 0 0;color:#b9cfdf;font-size:.94rem;line-height:1.65}
+  .day1-future strong{color:#fff}
+  @media (max-width:980px){
+    .day1-counters{grid-template-columns:1fr 1fr}
+    .day1-users{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:700px){
+    .day1{padding:26px 20px;border-radius:26px}
+    .day1-modes{grid-template-columns:1fr}
+    .day1-users{grid-template-columns:1fr 1fr}
+    .day1-user:last-child{grid-column:1/-1}
+    .day1-panel{padding:18px}
+    .day1-table thead{display:none}
+    .day1-table,.day1-table tbody,.day1-table tr,.day1-table th,.day1-table td{display:block;width:100%}
+    .day1-table tr{border-top:1px solid rgba(255,255,255,.14);padding:10px 0}
+    .day1-table th,.day1-table td{border-top:0;padding:4px 0;text-align:left;white-space:normal}
+    .day1-table td{display:flex;justify-content:space-between;gap:14px}
+    .day1-table td::before{content:attr(data-label);color:#9fc6ae;font-weight:700}
+  }
 </style>
 </head>
 <body>
@@ -2498,7 +2597,7 @@
           <div class="paper-stat">
             <span class="ps-lbl">Operaciones en papel</span>
             <span class="ps-val">1</span>
-            <span class="ps-sub">detectada y caducada</span>
+            <span class="ps-sub">detectada, caducada y cerrada</span>
           </div>
           <div class="paper-stat">
             <span class="ps-lbl">Simulado por operación</span>
@@ -2506,9 +2605,9 @@
             <span class="ps-sub">sin dinero real</span>
           </div>
           <div class="paper-stat good total">
-            <span class="ps-lbl">Total teórico pendiente de cerrar</span>
-            <span class="ps-val">0&nbsp;€ a +28,47&nbsp;€</span>
-            <span class="ps-sub">según el resultado final · teórico, nunca prometido</span>
+            <span class="ps-lbl">Total teórico cerrado</span>
+            <span class="ps-val">+28,47&nbsp;€</span>
+            <span class="ps-sub">con 300&nbsp;€ simulados · teórico, nunca prometido</span>
           </div>
         </div>
 
@@ -2516,7 +2615,7 @@
           <div class="paper-op-head">
             <h3 id="paper-op-title">Granada – Athletic Club<small>Hándicap asiático 1.0 · detectada el 17 dic 2026, 20:28 CET · caducó a las 21:00, al empezar el partido</small></h3>
             <span class="paper-badges">
-              <span class="paper-badge expired">Caducada · en papel</span>
+              <span class="paper-badge expired">Cerrada · Granada 0–6 Athletic</span>
               <span class="paper-badge roi">ROI teórico +9,49&nbsp;%</span>
             </span>
           </div>
@@ -2536,7 +2635,7 @@
             <li><span>El Athletic gana por 2 o más</span><span class="sc-money">Cobras 328,47&nbsp;€ <small>(+28,47&nbsp;€)</small></span></li>
             <li class="refund"><span>El Athletic gana por exactamente 1</span><span class="sc-money">Devolución: 300&nbsp;€ <small>(0&nbsp;€)</small></span></li>
           </ul>
-          <p class="paper-op-note"><strong>Estado: caducada, pendiente de cerrar</strong> con el resultado final del partido. Las cuotas son las de las 20:28 y ya no son válidas: esto es el registro de la simulación, no una oportunidad para apostar ahora.</p>
+          <p class="paper-op-note"><strong>Estado: cerrada.</strong> El partido acabó <strong>Granada 0–6 Athletic Club</strong>: ganó la pata <strong>Athletic −1</strong> de bet365.es y los 300&nbsp;€ simulados habrían cobrado <strong>328,47&nbsp;€ (+28,47&nbsp;€ teóricos)</strong>. Las cuotas eran las de las 20:28 y ya no son válidas: esto es el registro de la simulación, no una oportunidad para apostar ahora.</p>
         </article>
 
         <div class="paper-next">
@@ -2562,6 +2661,156 @@
         </a>
         <p class="invite-note">No accedemos a tus contactos ni enviamos nada por ti: el mensaje solo sale si tú lo envías desde tu WhatsApp. Solo para mayores de 18 años.</p>
       </div>
+
+      <!-- ============ DESDE EL DÍA 1 · 17 DIC 2026 ============
+           Cinco usuarios SIMULADOS (100 / 300 / 600 / 1.000 / 5.500 €)
+           que hacen en papel todas las surebets registradas desde la
+           fundación. Se actualiza día a día al cerrar cada operación:
+           al mes será el resumen del primer mes y al año, el del
+           primer año, con el nº total de surebets registradas.
+           Día 1 cerrado: Granada 0–6 Athletic Club, hándicap asiático
+           1.0, ganó la pata Athletic −1 (bet365.es, cuota 2,05),
+           ROI teórico +9,49 % (factor de cobro 1,094886…).
+           Los saldos los calcula el JS de abajo desde la lista de
+           operaciones; el HTML lleva ya las cifras de «reinvertir
+           todo» por si el JS no carga. -->
+      <article class="day1" id="desde-dia-1" aria-labelledby="day1-title">
+        <span class="day1-eyebrow"><span class="dot" aria-hidden="true"></span>Desde el día 1 · fundación: 17 dic 2026 · actualizado cada día</span>
+        <h2 class="day1-title" id="day1-title">¿Y si hubieras empezado <span class="hl">el primer día</span>?</h2>
+        <p class="day1-lede">Cinco usuarios <strong>simulados</strong> —con <strong>100&nbsp;€, 300&nbsp;€, 600&nbsp;€, 1.000&nbsp;€ y 5.500&nbsp;€</strong>— hacen en papel <strong>todas las surebets que registramos desde hoy</strong>, día a día. Al cumplir un mes enseñaremos el mes entero; al año, el año entero: <strong>cuántas surebets hubo y cuánto habría sumado</strong> cada capital reinvirtiendo. Sin elegir solo las buenas: entran todas, también las que salgan a devolución.</p>
+
+        <div class="day1-counters" aria-label="Contadores desde la fundación">
+          <div class="day1-counter">
+            <span class="dc-lbl">Desde la fundación</span>
+            <span class="dc-val" id="day1-days">Día 1</span>
+            <span class="dc-sub" id="day1-days-sub">17 dic 2026 · primer día registrado</span>
+          </div>
+          <div class="day1-counter">
+            <span class="dc-lbl">Surebets registradas</span>
+            <span class="dc-val" id="day1-ops">1</span>
+            <span class="dc-sub">1 cerrada · 0 en curso</span>
+          </div>
+          <div class="day1-counter">
+            <span class="dc-lbl">Rumbo al primer mes</span>
+            <span class="dc-val" id="day1-month">Día 1 de 31</span>
+            <span class="dc-sub">primer mes completo: 17 ene 2027</span>
+          </div>
+          <div class="day1-counter">
+            <span class="dc-lbl">Rumbo al primer año</span>
+            <span class="dc-val">17 dic 2027</span>
+            <span class="dc-sub">un año de registro, día a día</span>
+          </div>
+        </div>
+        <div class="day1-progress" aria-hidden="true">
+          <div class="dp-track"><div class="dp-fill" id="day1-progress-fill"></div></div>
+          <p id="day1-progress-text"><strong>Día 1 de 31</strong> del primer mes. Cada día que cerremos operaciones, esta barra y los saldos se actualizan.</p>
+        </div>
+
+        <div class="day1-modes" role="group" aria-label="Cómo reinvierte cada usuario simulado">
+          <button type="button" class="day1-mode" data-day1-mode="todo" aria-pressed="true">
+            <strong>Reinvertir todo</strong>
+            <span>El 100&nbsp;% del saldo en cada surebet, una tras otra. Si dos coinciden a la vez, todo va a la primera.</span>
+          </button>
+          <button type="button" class="day1-mode" data-day1-mode="proporcional" aria-pressed="false">
+            <strong>Proporcional · 50&nbsp;%</strong>
+            <span>Solo la mitad del saldo por operación; la otra mitad queda en reserva. No hace falta reinvertirlo todo.</span>
+          </button>
+          <button type="button" class="day1-mode" data-day1-mode="paralelo" aria-pressed="false">
+            <strong>En paralelo</strong>
+            <span>Si coinciden varias surebets, el saldo se reparte a partes iguales entre todas: ningún euro se usa dos veces y no te pierdes ninguna.</span>
+          </button>
+        </div>
+        <p class="day1-mode-note" id="day1-mode-note" role="status"><strong>Reinvertir todo:</strong> el día 1 solo hubo 1 surebet registrada, así que «todo» y «en paralelo» coinciden hoy. La diferencia aparecerá cuando coincidan varias a la vez.</p>
+
+        <ul class="day1-users" aria-label="Saldo simulado de cada usuario">
+          <li class="day1-user" data-day1-user="100">
+            <span class="du-who">Usuario simulado</span>
+            <span class="du-start">empezó con 100&nbsp;€</span>
+            <span class="du-now-lbl">Saldo tras el día 1</span>
+            <span class="du-now" data-du-now>109,49&nbsp;€</span>
+            <span class="du-gain" data-du-gain>+9,49&nbsp;€ · +9,49&nbsp;%</span>
+            <span class="du-put" data-du-put>Puso los 100&nbsp;€ enteros en la surebet del día 1.</span>
+          </li>
+          <li class="day1-user" data-day1-user="300">
+            <span class="du-who">Usuario simulado</span>
+            <span class="du-start">empezó con 300&nbsp;€</span>
+            <span class="du-now-lbl">Saldo tras el día 1</span>
+            <span class="du-now" data-du-now>328,47&nbsp;€</span>
+            <span class="du-gain" data-du-gain>+28,47&nbsp;€ · +9,49&nbsp;%</span>
+            <span class="du-put" data-du-put>Puso los 300&nbsp;€ enteros en la surebet del día 1.</span>
+          </li>
+          <li class="day1-user" data-day1-user="600">
+            <span class="du-who">Usuario simulado</span>
+            <span class="du-start">empezó con 600&nbsp;€</span>
+            <span class="du-now-lbl">Saldo tras el día 1</span>
+            <span class="du-now" data-du-now>656,93&nbsp;€</span>
+            <span class="du-gain" data-du-gain>+56,93&nbsp;€ · +9,49&nbsp;%</span>
+            <span class="du-put" data-du-put>Puso los 600&nbsp;€ enteros en la surebet del día 1.</span>
+          </li>
+          <li class="day1-user" data-day1-user="1000">
+            <span class="du-who">Usuario simulado</span>
+            <span class="du-start">empezó con 1.000&nbsp;€</span>
+            <span class="du-now-lbl">Saldo tras el día 1</span>
+            <span class="du-now" data-du-now>1.094,89&nbsp;€</span>
+            <span class="du-gain" data-du-gain>+94,89&nbsp;€ · +9,49&nbsp;%</span>
+            <span class="du-put" data-du-put>Puso los 1.000&nbsp;€ enteros en la surebet del día 1.</span>
+          </li>
+          <li class="day1-user" data-day1-user="5500">
+            <span class="du-who">Usuario simulado</span>
+            <span class="du-start">empezó con 5.500&nbsp;€</span>
+            <span class="du-now-lbl">Saldo tras el día 1</span>
+            <span class="du-now" data-du-now>6.021,87&nbsp;€</span>
+            <span class="du-gain" data-du-gain>+521,87&nbsp;€ · +9,49&nbsp;%</span>
+            <span class="du-put" data-du-put>Puso los 5.500&nbsp;€ enteros en la surebet del día 1.</span>
+          </li>
+        </ul>
+
+        <div class="day1-grid">
+          <div class="day1-panel">
+            <h3>Evolución del saldo</h3>
+            <p class="dp-sub">Índice base 100: los cinco capitales crecen al mismo ritmo en porcentaje, así que una sola línea vale para todos. <span id="day1-chart-note">Reinvirtiendo todo: 100 → 109,49 tras el día 1.</span></p>
+            <svg class="day1-chart" id="day1-chart" viewBox="0 0 640 270" role="img" aria-label="Gráfico de evolución: el saldo simulado pasa de índice 100 el día 0 a 109,49 tras el día 1, reinvirtiendo todo">
+              <line class="grid" x1="56" y1="42" x2="612" y2="42"></line>
+              <line class="grid" x1="56" y1="130" x2="612" y2="130"></line>
+              <line class="axis" x1="56" y1="218" x2="612" y2="218"></line>
+              <text x="48" y="46" text-anchor="end" data-chart-y-top>110</text>
+              <text x="48" y="134" text-anchor="end">105</text>
+              <text x="48" y="222" text-anchor="end">100</text>
+              <polygon class="area" data-chart-area points="86,218 582,52 582,218"></polygon>
+              <polyline class="line" data-chart-line points="86,218 582,52"></polyline>
+              <circle class="pt" cx="86" cy="218" r="6" data-chart-pt-start></circle>
+              <circle class="pt" cx="582" cy="52" r="6" data-chart-pt-end></circle>
+              <text class="end-lbl" x="582" y="34" text-anchor="middle" data-chart-end>109,49</text>
+              <text x="86" y="244" text-anchor="middle">Día 0 · 17 dic</text>
+              <text x="582" y="244" text-anchor="middle" data-chart-x-end>Día 1 cerrado</text>
+            </svg>
+          </div>
+          <div class="day1-panel">
+            <h3>Registro, operación a operación</h3>
+            <p class="dp-sub">Todas las surebets detectadas desde la fundación, en orden. Este registro es el que alimenta los saldos de arriba.</p>
+            <ol class="day1-ledger">
+              <li><b>Día 1 · 17 dic 2026 — Granada 0–6 Athletic Club.</b> Hándicap asiático 1.0 (Codere.es 2,35 · bet365.es 2,05). Ganó la pata <b>Athletic −1</b>. <span class="dl-roi">ROI +9,49&nbsp;%</span> · cerrada.</li>
+            </ol>
+            <p class="dp-sub" style="margin:14px 0 0">La siguiente surebet que detectemos y cerremos entrará aquí como día 2, 3… y los cinco saldos se recalcularán con ella. Si un día no hay ninguna, no se inventa ninguna.</p>
+          </div>
+        </div>
+
+        <div class="day1-panel day1-table-wrap">
+          <table class="day1-table" id="day1-table">
+            <caption>Evolución por usuario simulado, día a día</caption>
+            <thead>
+              <tr><th scope="col">Momento</th><th scope="col">100&nbsp;€</th><th scope="col">300&nbsp;€</th><th scope="col">600&nbsp;€</th><th scope="col">1.000&nbsp;€</th><th scope="col">5.500&nbsp;€</th></tr>
+            </thead>
+            <tbody data-day1-tbody>
+              <tr><th scope="row">Día 0 · 17 dic 2026, al fundar</th><td data-label="100 €">100,00&nbsp;€</td><td data-label="300 €">300,00&nbsp;€</td><td data-label="600 €">600,00&nbsp;€</td><td data-label="1.000 €">1.000,00&nbsp;€</td><td data-label="5.500 €">5.500,00&nbsp;€</td></tr>
+              <tr><th scope="row">Día 1 cerrado · Granada 0–6 Athletic (+9,49&nbsp;%)</th><td data-label="100 €">109,49&nbsp;€</td><td data-label="300 €">328,47&nbsp;€</td><td data-label="600 €">656,93&nbsp;€</td><td data-label="1.000 €">1.094,89&nbsp;€</td><td data-label="5.500 €">6.021,87&nbsp;€</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="day1-future"><strong>Cómo lo contaremos:</strong> al mes, «en nuestro primer mes registramos X surebets; quien hubiera empezado con 300&nbsp;€ y reinvertido todo tendría hoy Y&nbsp;€ en papel». Al año, lo mismo con el año entero. Y si no quieres reinvertirlo todo, ahí están el modo proporcional y el paralelo, con sus cifras.</p>
+        <p class="day1-warn"><strong>Ojo, que esto es una simulación teórica, no dinero real:</strong> estos cinco usuarios no existen y nadie ha apostado estos importes. Supone que cada surebet se coloca entera, a las cuotas registradas y sin que ninguna casa limite el importe, cambie la cuota o anule una pata — en la práctica eso pasa, y escalar a capitales como 5.500&nbsp;€ puede ser imposible en una sola operación. El saldo además tendría que estar repartido entre las casas de cada pata. <strong>Impuestos no incluidos</strong> y ningún beneficio futuro está garantizado: lo de arriba es lo que habría pasado en papel, no una promesa. +18.</p>
+      </article>
     </section>
 
     <!-- ============ QUÉ ES UNA SUREBET, AL PRINCIPIO ============
@@ -7709,6 +7958,204 @@
   });
   window.addEventListener("hashchange", function () { mark(window.location.hash || "#inicio"); });
   mark(window.location.hash || "#inicio");
+})();
+</script>
+<script>
+/* ============================================================
+   DESDE EL DÍA 1 · 5 usuarios simulados (100/300/600/1.000/5.500 €)
+   Para actualizar cada día: añade una tanda a DAY1_BATCHES por cada
+   cierre. Una tanda = surebets que se solapan en el tiempo (en
+   paralelo se reparten el saldo); tandas seguidas reinvierten lo
+   cobrado. factor = cobrado / puesto en esa surebet (1 si hubo
+   devolución total). Día 1: Granada 0–6 Athletic, hándicap asiático
+   1.0, ganó Athletic −1, ROI +9,49 % -> factor 1,094886…
+   ============================================================ */
+(function () {
+  "use strict";
+  var root = document.getElementById("desde-dia-1");
+  if (!root) return;
+
+  var CAPITALS = [100, 300, 600, 1000, 5500];
+  var DAY1_BATCHES = [
+    { label: "Día 1 cerrado · Granada 0–6 Athletic (+9,49 %)", factors: [1.0948863636363635] }
+  ];
+  var MODES = {
+    todo: "Reinvertir todo",
+    proporcional: "Proporcional · 50 %",
+    paralelo: "En paralelo"
+  };
+  var mode = "todo";
+
+  var eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+  function fmt(n) { return eur.format(n); }
+  function fmtPct(n) {
+    return (n >= 0 ? "+" : "") + n.toFixed(2).replace(".", ",") + " %";
+  }
+
+  /* Saldo tras cada tanda, para un capital y un modo.
+     - todo: 100 % a la primera surebet de la tanda.
+     - proporcional: 50 % del saldo por operación, sin pasar del
+       100 % en total si coinciden varias; el resto, en reserva.
+     - paralelo: saldo repartido a partes iguales entre las
+       surebets simultáneas; ningún euro se usa dos veces. */
+  function series(capital, m) {
+    var bal = capital;
+    var out = [bal];
+    var lastPut = 0;
+    DAY1_BATCHES.forEach(function (batch) {
+      var n = batch.factors.length;
+      var sum = batch.factors.reduce(function (a, b) { return a + b; }, 0);
+      if (m === "todo") {
+        lastPut = bal;
+        bal = bal * batch.factors[0];
+      } else if (m === "proporcional") {
+        var frac = Math.min(0.5, 1 / n);
+        lastPut = bal * frac * n;
+        bal = bal * (1 - frac * n + frac * sum);
+      } else {
+        lastPut = bal;
+        bal = bal * (sum / n);
+      }
+      out.push(bal);
+    });
+    return { balances: out, lastPut: lastPut };
+  }
+
+  var note = document.getElementById("day1-mode-note");
+  var chartNote = document.getElementById("day1-chart-note");
+  var NOTES = {
+    todo: "<strong>Reinvertir todo:</strong> el día 1 solo hubo 1 surebet registrada, así que «todo» y «en paralelo» coinciden hoy. La diferencia aparecerá cuando coincidan varias a la vez.",
+    proporcional: "<strong>Proporcional · 50 %:</strong> cada usuario puso solo la mitad de su saldo en la surebet del día 1 y guardó la otra mitad en reserva. Crece más despacio, pero nunca lo tiene todo en juego.",
+    paralelo: "<strong>En paralelo:</strong> el día 1 solo hubo 1 surebet registrada, así que hoy coincide con «reinvertir todo». Cuando coincidan varias, el saldo se repartirá entre todas sin usar el mismo euro dos veces."
+  };
+
+  function render() {
+    var all = CAPITALS.map(function (c) { return series(c, mode); });
+
+    /* tarjetas de usuario */
+    root.querySelectorAll("[data-day1-user]").forEach(function (card, i) {
+      var cap = CAPITALS[i];
+      var bal = all[i].balances[all[i].balances.length - 1];
+      card.querySelector("[data-du-now]").textContent = fmt(bal);
+      card.querySelector("[data-du-gain]").textContent =
+        (bal - cap >= 0 ? "+" : "") + fmt(bal - cap) + " · " + fmtPct((bal / cap - 1) * 100);
+      var put = all[i].lastPut;
+      var when = DAY1_BATCHES.length === 1 ? "en la surebet del día 1" : "en la última tanda registrada";
+      card.querySelector("[data-du-put]").textContent =
+        mode === "proporcional"
+          ? "Puso " + fmt(put) + " (la mitad) " + when + "; el resto, en reserva."
+          : "Puso los " + fmt(put) + " enteros " + when + ".";
+    });
+
+    /* tabla de evolución */
+    var tbody = root.querySelector("[data-day1-tbody]");
+    var rows = ["<tr><th scope=\"row\">Día 0 · 17 dic 2026, al fundar</th>" +
+      CAPITALS.map(function (c) {
+        return "<td data-label=\"" + fmt(c).replace(",00", "") + "\">" + fmt(c) + "</td>";
+      }).join("") + "</tr>"];
+    DAY1_BATCHES.forEach(function (batch, b) {
+      rows.push("<tr><th scope=\"row\">" + batch.label + "</th>" +
+        CAPITALS.map(function (c, i) {
+          return "<td data-label=\"" + fmt(c).replace(",00", "") + "\">" + fmt(all[i].balances[b + 1]) + "</td>";
+        }).join("") + "</tr>");
+    });
+    tbody.innerHTML = rows.join("");
+
+    /* gráfico: índice base 100 (mismo % para los cinco) */
+    var index = all[0].balances.map(function (b) { return b / CAPITALS[0] * 100; });
+    var yMin = Math.min.apply(null, index.concat([100]));
+    var yMax = Math.max.apply(null, index.concat([100]));
+    if (yMax - yMin < 2) { yMax = yMin + 2; }
+    var x0 = 86, x1 = 582, yTop = 42, yBot = 218;
+    var pts = index.map(function (v, i) {
+      var x = index.length === 1 ? x0 : x0 + (x1 - x0) * i / (index.length - 1);
+      var y = yBot - (v - yMin) / (yMax - yMin) * (yBot - yTop);
+      return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
+    });
+    var line = pts.map(function (p) { return p.join(","); }).join(" ");
+    root.querySelector("[data-chart-line]").setAttribute("points", line);
+    root.querySelector("[data-chart-area]").setAttribute("points",
+      line + " " + pts[pts.length - 1][0] + "," + yBot + " " + pts[0][0] + "," + yBot);
+    var ptStart = root.querySelector("[data-chart-pt-start]");
+    var ptEnd = root.querySelector("[data-chart-pt-end]");
+    ptStart.setAttribute("cx", pts[0][0]); ptStart.setAttribute("cy", pts[0][1]);
+    ptEnd.setAttribute("cx", pts[pts.length - 1][0]); ptEnd.setAttribute("cy", pts[pts.length - 1][1]);
+    var endLbl = root.querySelector("[data-chart-end]");
+    var endVal = index[index.length - 1];
+    endLbl.textContent = endVal.toFixed(2).replace(".", ",");
+    endLbl.setAttribute("x", pts[pts.length - 1][0]);
+    endLbl.setAttribute("y", Math.max(24, pts[pts.length - 1][1] - 16));
+    var texts = root.querySelectorAll(".day1-chart text");
+    if (texts.length >= 3) {
+      texts[0].textContent = Math.round(yMax);
+      texts[1].textContent = Math.round((yMax + yMin) / 2);
+      texts[2].textContent = Math.round(yMin);
+    }
+    var chart = document.getElementById("day1-chart");
+    if (chart) {
+      chart.setAttribute("aria-label",
+        "Gráfico de evolución: el saldo simulado pasa de índice 100 el día 0 a " +
+        endVal.toFixed(2).replace(".", ",") + " tras " + DAY1_BATCHES.length +
+        (DAY1_BATCHES.length === 1 ? " tanda registrada" : " tandas registradas") +
+        ", en modo " + MODES[mode]);
+    }
+    if (chartNote) {
+      chartNote.textContent = MODES[mode] + ": 100 → " +
+        endVal.toFixed(2).replace(".", ",") +
+        (DAY1_BATCHES.length === 1 ? " tras el día 1." : " hasta hoy.");
+    }
+    if (note) note.innerHTML = NOTES[mode];
+
+    root.querySelectorAll("[data-day1-mode]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.getAttribute("data-day1-mode") === mode ? "true" : "false");
+    });
+  }
+
+  root.querySelectorAll("[data-day1-mode]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      mode = btn.getAttribute("data-day1-mode");
+      render();
+    });
+  });
+
+  /* contadores: días / meses / año desde la fundación */
+  var founding = new Date(2026, 11, 17);
+  var now = new Date();
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var days = Math.max(1, Math.floor((today - founding) / 86400000) + 1);
+  var months = (today.getFullYear() - founding.getFullYear()) * 12 +
+    (today.getMonth() - founding.getMonth()) - (today.getDate() < 17 ? 1 : 0);
+  if (months < 0) months = 0;
+  var daysEl = document.getElementById("day1-days");
+  var daysSub = document.getElementById("day1-days-sub");
+  var monthEl = document.getElementById("day1-month");
+  var fill = document.getElementById("day1-progress-fill");
+  var progressText = document.getElementById("day1-progress-text");
+  if (daysEl) daysEl.textContent = "Día " + days;
+  if (daysSub) {
+    daysSub.textContent = months === 0
+      ? "17 dic 2026 · primer mes en curso"
+      : months + (months === 1 ? " mes" : " meses") + " completos desde el 17 dic 2026";
+  }
+  var ops = DAY1_BATCHES.reduce(function (a, b) { return a + b.factors.length; }, 0);
+  var opsEl = document.getElementById("day1-ops");
+  if (opsEl) opsEl.textContent = ops;
+  if (days <= 31) {
+    if (monthEl) monthEl.textContent = "Día " + days + " de 31";
+    if (fill) fill.style.width = (days / 31 * 100) + "%";
+    if (progressText) {
+      progressText.innerHTML = "<strong>Día " + days + " de 31</strong> del primer mes. " +
+        "Cada día que cerremos operaciones, esta barra y los saldos se actualizan.";
+    }
+  } else {
+    if (monthEl) monthEl.textContent = months + (months === 1 ? " mes" : " meses");
+    if (fill) fill.style.width = Math.min(100, days / 365 * 100) + "%";
+    if (progressText) {
+      progressText.innerHTML = "<strong>" + days + " días</strong> desde la fundación, rumbo al primer año (17 dic 2027).";
+    }
+  }
+
+  render();
 })();
 </script>
 </body>

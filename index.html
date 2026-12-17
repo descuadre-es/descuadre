@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: Gratis te deja probarlo de verdad — eventos y marcadores cada minuto, información completa de los partidos, calculadora con tu importe, cuenta con saldos y operaciones, historial de caducadas y 1 surebet de prueba con patas en el escaneo de fin de semana. Pro te avisa antes de que caduque, con todas las activas al momento. Aún no cobramos. +18." />
+<meta name="description" content="Descuadre: Gratis te deja probarlo de verdad — eventos y marcadores cada minuto, información completa de los partidos, calculadora con tu importe, cuenta con saldos y operaciones, historial de caducadas y tu primera surebet activa gratis con patas al reclamarla con tu cuenta; las siguientes, en Pro, que te avisa antes de que caduque con todas las activas al momento. Aún no cobramos. +18." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
@@ -763,7 +763,7 @@
   }
   .calc-lock a:hover{background:#096a3a}
 
-  /* tarjeta de activa en Gratis que no es la de prueba: evento y ROI, patas con candado */
+  /* tarjeta de activa tras la primera gratis: evento y ROI, patas con candado */
   .active-locked .locked-legs{margin-top:14px;background:rgba(255,255,255,.82)}
   .active-locked .sa-cta{
     margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
@@ -775,6 +775,60 @@
     flex:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 17px;border-radius:11px;
     background:var(--green-bright);color:var(--navy);font-weight:760;text-decoration:none;
   }
+
+  /* ----- primera gratis: candado de plan en surebets activas -----
+     Sin cuenta, o con la primera ya reclamada en Gratis, de una activa
+     solo se ven evento y ROI. La primera reclamada y Pro ven las patas.
+     Las caducadas (historial) nunca se bloquean. */
+  .surebet-alert.is-plan-locked .amount-hero,
+  .surebet-alert.is-plan-locked ul,
+  .surebet-alert.is-plan-locked .sa-scenarios,
+  .surebet-alert.is-plan-locked .sa-others,
+  .surebet-alert.is-plan-locked .sa-warn,
+  .surebet-alert.is-plan-locked .simple-scenarios-title,
+  .surebet-alert.is-plan-locked [data-make-real],
+  .surebet-alert.is-plan-locked [data-operation-status],
+  .surebet-alert.is-plan-locked [data-balance-check]{display:none!important}
+  .plan-lock{margin-top:14px}
+  .plan-lock .locked-legs{margin-top:0;background:rgba(255,255,255,.82)}
+  .plan-lock .sa-cta{
+    margin-top:12px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
+    background:var(--navy);color:#eaf3fa;border-radius:12px;padding:15px 17px;line-height:1.6;font-size:.95rem;
+  }
+  .plan-lock .sa-cta p{margin:0;flex:1 1 280px;min-width:0}
+  .plan-lock .sa-cta strong{color:#fff}
+  .plan-lock .sa-cta a{
+    flex:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 17px;border-radius:11px;
+    background:var(--green-bright);color:var(--navy);font-weight:760;text-decoration:none;
+  }
+  .plan-lock .sa-cta a:hover{background:#4ad18a}
+  .free-claim-banner{
+    margin:14px 0 0;border:1px solid #a9d8bc;background:var(--green-soft);color:#14532d;
+    border-radius:12px;padding:13px 16px;font-size:.94rem;line-height:1.6;
+  }
+  .free-claim-banner strong{color:var(--green)}
+  .free-claim-banner[hidden],.plan-lock[hidden]{display:none!important}
+  .free-claim-status{
+    margin:16px 0 0;border:1px solid #a9d8bc;background:#f6fbf8;color:#14532d;
+    border-radius:12px;padding:13px 16px;font-size:.94rem;line-height:1.6;
+  }
+  .free-claim-status strong{color:var(--navy)}
+  .free-claim-status a{font-weight:760}
+  .first-free-steps{
+    margin-top:18px;background:var(--surface);border:1px solid var(--line);
+    border-radius:16px;padding:20px 22px;
+  }
+  .first-free-steps h4{margin:0 0 6px;font-size:1.08rem;color:var(--navy);letter-spacing:-.01em}
+  .first-free-steps>p{margin:0 0 14px;color:var(--ink-2);line-height:1.6}
+  .first-free-steps ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  @media (min-width:860px){.first-free-steps ol{grid-template-columns:repeat(3,1fr)}}
+  .first-free-steps li{display:flex;gap:11px;color:var(--ink-2);line-height:1.55;font-size:.95rem}
+  .first-free-steps li b{color:var(--ink)}
+  .first-free-steps .n{
+    flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:760;font-size:.9rem;margin-top:1px;
+  }
+  .first-free-steps li:last-child .n{background:var(--green)}
 
   /* ---------- planes ---------- */
   .toggle{
@@ -1536,7 +1590,7 @@
           <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó al empezar el partido (21:00).</p>
           <p class="ts-updated" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</p>
           <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-          <p class="ts-note"><strong>En Gratis ya sirve:</strong> eventos cada minuto, información completa, historial y <strong>1 surebet de prueba con patas</strong> en el escaneo de finde. Ningún beneficio está garantizado.</p>
+          <p class="ts-note"><strong>En Gratis ya sirve:</strong> eventos cada minuto, información completa, historial y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Ningún beneficio está garantizado.</p>
         </div>
       </div>
 
@@ -1561,11 +1615,13 @@
       </div>
 
 
-      <!-- Plantilla reutilizable · estado VERDE en Gratis.
-           Gratis incluye 1 surebet de prueba con patas visibles en el escaneo
-           de fin de semana: esa sí se publica entera. Para el resto de activas,
-           en Gratis solo evento y ROI, sin patas en el HTML. Básico ve todas
-           las del fin de semana; Pro, todas al momento con aviso inmediato.
+      <!-- Plantilla reutilizable · estado VERDE.
+           Modelo primera gratis: la cuenta gratis reclama 1 surebet activa
+           con patas; al guardarla queda marcada (profiles.free_used si existe
+           la columna y, en todo caso, como operación guardada) y las
+           siguientes activas se bloquean con CTA a Pro. Pro desbloquea
+           todas. La tarjeta activa se publica como [data-surebet-calc] con
+           sus patas y el JS aplica el candado según plan y operaciones.
            Al caducar, pasa al historial, completo también en Gratis. -->
       <template id="semaforo-verde-gratis">
         <div class="today-status today-status--green" role="status" aria-label="Estado de hoy: hay una surebet activa">
@@ -1577,7 +1633,7 @@
           <div class="ts-body">
             <p class="ts-label">Semáforo de hoy</p>
             <p class="ts-title">Hay una surebet activa</p>
-            <p class="ts-detail">Evento · <span class="ts-roi">ROI +0,00&nbsp;%</span> · si es tu surebet de prueba del finde, las patas van visibles en Gratis.</p>
+            <p class="ts-detail">Evento · <span class="ts-roi">ROI +0,00&nbsp;%</span> · con tu cuenta gratis reclamas tu primera activa con patas; las siguientes, en Pro.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#comparativa">Ver qué desbloquea Pro <span aria-hidden="true">→</span></a>
             <p class="ts-note">Gratis te deja probarlo de verdad; Pro te avisa antes de que caduque. Ningún beneficio está garantizado.</p>
@@ -1585,22 +1641,22 @@
         </div>
       </template>
 
-      <!-- Plantilla reutilizable · surebet ACTIVA en Gratis que NO es la de prueba:
-           solo evento y ROI; patas con candado y sin ningún dato real de pata.
-           La 1 surebet de prueba del escaneo de fin de semana se publica con
-           patas visibles. Sustituye evento, ROI y hora; no añadas casas. -->
+      <!-- Plantilla de referencia · cómo se ve una ACTIVA bloqueada cuando
+           ya se reclamó la primera gratis (o sin cuenta): solo evento y ROI,
+           patas con candado. En la tarjeta real [data-surebet-calc] este
+           candado lo inserta el JS según profiles.plan y nº de operaciones. -->
       <template id="surebet-activa-gratis">
         <div class="surebet-alert active-locked" data-kickoff="" role="note" aria-label="Surebet activa, patas bloqueadas en Gratis">
           <div class="sa-head">
             <h4>Surebet activa</h4>
             <span class="sa-roi">ROI +0,00&nbsp;%</span>
           </div>
-          <p class="simple-match">Evento · esta no es tu surebet de prueba: en Gratis se ve el evento y su ROI</p>
+          <p class="simple-match">Evento · ya has reclamado tu primera gratis: de esta activa se ve el evento y su ROI</p>
           <div class="locked-legs">
             <p class="ll-title">Patas bloqueadas en Gratis</p>
             <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
             <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
-            <p class="ll-note">Tu surebet de prueba del escaneo de fin de semana sí va con patas visibles en Gratis. Cuando esta caduque, entrará en el historial completo, también en Gratis.</p>
+            <p class="ll-note">Tu primera activa sí fue con patas visibles al reclamarla. Cuando esta caduque, entrará en el historial completo, también en Gratis.</p>
           </div>
           <div class="sa-cta">
             <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque:</strong> aviso inmediato y todas las activas con patas, casas e importes al momento. En Básico, todas las patas de los escaneos de fin de semana.</p>
@@ -1624,7 +1680,7 @@
             <p class="ts-detail">0 surebets activas · con las cuotas consultadas hasta el momento, hoy no hay descuadre que aprovechar.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-            <p class="ts-note"><strong>En Gratis ya sirve:</strong> eventos y marcadores <strong>cada minuto</strong>, información completa de cada partido e historial de caducadas. Y en el escaneo de fin de semana, <strong>1 surebet de prueba con las patas visibles</strong>. Pro añade el aviso inmediato y todas las activas al momento. Ningún beneficio está garantizado.</p>
+            <p class="ts-note"><strong>En Gratis ya sirve:</strong> eventos y marcadores <strong>cada minuto</strong>, información completa de cada partido e historial de caducadas. Y con tu cuenta, <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla; las siguientes, en Pro. Pro añade el aviso inmediato y todas las activas al momento. Ningún beneficio está garantizado.</p>
           </div>
         </div>
       </template>
@@ -1684,7 +1740,7 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Eventos de hoy y mañana <strong>primero por deporte y dentro de cada deporte por competición</strong>, con el estado y el marcador refrescados <strong>cada minuto</strong>. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta surebets activas —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, en el escaneo de fin de semana tu <strong>surebet de prueba va con las patas visibles</strong> en Gratis; el resto se ve con evento y ROI, y al caducar entra en el historial completo.</p>
+      <p class="sec-lede">Eventos de hoy y mañana <strong>primero por deporte y dentro de cada deporte por competición</strong>, con el estado y el marcador refrescados <strong>cada minuto</strong>. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta surebets activas —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, con tu cuenta gratis reclamas <strong>tu primera surebet activa con las patas visibles</strong>; las siguientes se ven con evento y ROI hasta hacerte Pro, y al caducar entra en el historial completo.</p>
       <p class="leagues-covered"><strong>Escáner mundial en casas .es:</strong> todos los deportes y competiciones del mundo donde el mercado sea de 2 o 3 resultados y se pueda cubrir entero. Ahora mismo hay partidos cargados en Fútbol (España, Conference League, Bundesliga, Serie A, Francia y Países Bajos); el resto de deportes entrará en los próximos escaneos, rotando por el cupo gratuito de cuotas. Fuera lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados.</p>
       <span class="live-refresh" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span><span class="updated">Cuotas de la última consulta, 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
@@ -2359,7 +2415,7 @@
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>: partidos de hoy y mañana por deporte y competición</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Información completa de cada partido</b>: cuotas .es, ficha por equipo, histórico y cuánto pones / cuánto cobras</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>1 surebet de prueba con patas visibles</b> cuando haya escaneo de fin de semana</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta gratis; las siguientes, en Pro</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> con la cuenta gratis: escribes tu cifra y ves pones, cobras y beneficio</span></li>
           </ul>
         </div>
@@ -2367,7 +2423,7 @@
           <h3 class="session-swap" id="fl-account-title">Tu cuenta gratis y lo que añade Pro</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="fl-account-line"><b>Cuenta gratis: calculadora, saldos y operaciones</b> · guardas tus casas, cuánto tienes en cada una y lo que preparas</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Básico: todas las patas del fin de semana</b>, no solo la de prueba · próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Básico: todas las patas del fin de semana</b>, no solo tu primera gratis · próximamente</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: aviso inmediato y todas las activas con patas al momento</b>, mercados amplios y combinadas · próximamente</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · próximamente</span></li>
           </ul>
@@ -2389,7 +2445,7 @@
         <div class="surebets-extra">
         <p class="rs-warn"><strong>Aún no hay 10 eventos distintos:</strong> esta lista se irá llenando con cada escaneo, un evento por fila. Los demás mercados detectados en este mismo partido están en su información completa, no cuentan como eventos distintos. Y ojo: si el Athletic ganaba por exactamente 1, te devolvían todo lo puesto (beneficio 0 en ese escenario). Beneficio teórico, nunca garantizado.</p>
         <div class="rs-pro">
-          <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> En Gratis tienes los partidos y marcadores cada minuto, la información completa, la calculadora con tu importe, tu cuenta con saldos y operaciones, este historial de caducadas y, cuando haya escaneo de fin de semana, <strong>1 surebet de prueba con las patas visibles</strong> para probarla entera. Pro es para no perderte ninguna: aviso inmediato y todas las activas con patas al momento.</p>
+          <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> En Gratis tienes los partidos y marcadores cada minuto, la información completa, la calculadora con tu importe, tu cuenta con saldos y operaciones, este historial de caducadas y <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla con tu cuenta para probarla entera; las siguientes, en Pro. Pro es para no perderte ninguna: aviso inmediato y todas las activas con patas al momento.</p>
           <a href="#comparativa">Ver la diferencia Gratis vs Pro</a>
         </div>
         </div>
@@ -2401,8 +2457,8 @@
         <p class="mr-lede session-swap" id="mr-lede">
           <strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong>
           En Gratis tienes eventos y marcadores cada minuto, la información completa de los partidos, la calculadora
-          con tu importe, tu cuenta con saldos y operaciones, el historial de caducadas y 1 surebet de prueba con
-          patas visibles en el escaneo de fin de semana. Pro es el paso siguiente: aviso inmediato y todas las
+          con tu importe, tu cuenta con saldos y operaciones, el historial de caducadas y tu primera surebet activa gratis con
+          patas visibles al reclamarla con tu cuenta. Pro es el paso siguiente: aviso inmediato y todas las
           activas con patas al momento, mercados amplios, combinadas, reparto por saldo e informe para Hacienda.
           Por eso tiene sentido pagar 19,99&nbsp;€: no por poder probarlo, sino por no perderte ninguna.
         </p>
@@ -2429,7 +2485,7 @@
             <span class="n" aria-hidden="true">2</span>
             <div>
               <h3>Según tu plan, ves las patas</h3>
-              <p>En Gratis, tu <strong>surebet de prueba del finde va con patas visibles</strong>. <strong>Básico</strong> enseña todas las del fin de semana y <strong>Pro</strong> te avisa al momento de todas las activas, con patas, casas e importes repartidos <strong>según tu saldo</strong> en cada casa.</p>
+              <p>En Gratis, tu <strong>primera surebet activa va con patas visibles al reclamarla con tu cuenta</strong>. <strong>Básico</strong> enseña todas las del fin de semana y <strong>Pro</strong> te avisa al momento de todas las activas, con patas, casas e importes repartidos <strong>según tu saldo</strong> en cada casa.</p>
             </div>
           </li>
           <li>
@@ -2449,7 +2505,7 @@
             <p class="tier-for">Para probarlo de verdad, sin registrarte.</p>
             <ul>
               <li><b>Eventos y marcadores cada minuto</b>, por deporte y competición</li>
-              <li><b>Información completa de los partidos</b> y <b>1 surebet de prueba con patas</b> en el escaneo de finde</li>
+              <li><b>Información completa de los partidos</b> y, de una surebet activa, el <b>evento y su ROI</b> (las patas de tu primera, con cuenta gratis)</li>
               <li><b>Historial de caducadas completo</b>, con patas y beneficio teórico</li>
               <li>Sin aviso inmediato: eso, y todas las activas, es Pro</li>
             </ul>
@@ -2464,7 +2520,7 @@
               <li>Todo lo de sin cuenta</li>
               <li><b>Calculadora con tu importe</b>: pones, cobras y beneficio</li>
               <li><b>Guarda tus casas, saldos y operaciones</b></li>
-              <li><b>Tu surebet de prueba del finde, con patas visibles</b> para colocarla</li>
+              <li><b>Reclama tu primera surebet activa con patas visibles</b> y colócala entera; al guardarla queda marcada y las siguientes son Pro</li>
             </ul>
           </article>
 
@@ -2475,7 +2531,7 @@
             <p class="tier-for">Para quien apuesta cada fin de semana.</p>
             <ul>
               <li>Todo lo de la cuenta gratis</li>
-              <li><b>Todas las patas de cada escaneo de fin de semana</b>, no solo la de prueba</li>
+              <li><b>Todas las patas de cada escaneo de fin de semana</b>, no solo tu primera gratis</li>
               <li>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes rotando por cupo gratuito</li>
               <li><b>Historial de escaneos</b>: qué se miró, cuándo y qué apareció</li>
               <li>Sin aviso inmediato: para llegar al momento está Pro</li>
@@ -2490,7 +2546,7 @@
             <ul>
               <li>Todo lo de Básico</li>
               <li><b>Aviso inmediato</b> cuando aparece una surebet</li>
-              <li><b>Todas las activas con patas, casas e importes al momento</b></li>
+              <li><b>Todas las activas con patas, casas e importes al momento</b>, también tras reclamar tu primera gratis</li>
               <li><b>Mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</li>
               <li><b>Combinadas</b> como pata para mejorar el descuadre</li>
               <li><b>Reparto según tu saldo</b> en cada casa</li>
@@ -2528,7 +2584,7 @@
   <section id="cuenta">
     <div class="wrap">
       <h2>Tu cuenta Descuadre</h2>
-      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con email y contraseña: desbloqueas la <strong>calculadora con tu importe</strong> y guardamos tu perfil, tus saldos por casa y las operaciones que prepares. Y en el escaneo de fin de semana tendrás tu <strong>surebet de prueba con las patas visibles</strong> para colocarla entera. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
+      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con email y contraseña: desbloqueas la <strong>calculadora con tu importe</strong> y guardamos tu perfil, tus saldos por casa y las operaciones que prepares. Y tendrás tu <strong>primera surebet activa con las patas visibles</strong> para colocarla entera al reclamarla; las siguientes serán Pro. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
 
       <div class="account-grid">
         <div class="account-card" aria-label="Crear cuenta o iniciar sesión">
@@ -2576,9 +2632,10 @@
             <h3>Ya tienes cuenta</h3>
             <div class="session-box">
               <p>Sesión iniciada como<br /><strong id="user-email"></strong></p>
-              <span class="plan-pill">Plan gratis</span>
+              <span class="plan-pill" id="plan-pill">Plan gratis</span>
             </div>
-            <p>Tu <strong>calculadora ya está desbloqueada</strong> en cada partido. Guarda tus saldos a la derecha y registra tus operaciones; tu surebet de prueba del finde irá con patas visibles, y confirmarás tú en cada casa.</p>
+            <p>Tu <strong>calculadora ya está desbloqueada</strong> en cada partido. Guarda tus saldos a la derecha y registra tus operaciones; tu primera surebet activa irá con patas visibles al reclamarla, y confirmarás tú en cada casa.</p>
+            <p class="free-claim-status" id="free-claim-account-status" role="status"><strong>Tu primera gratis:</strong> comprobando tu cuenta…</p>
             <div class="account-actions">
               <a class="btn btn-primary" href="#eventos-hoy">Ver surebets de hoy</a>
               <button type="button" class="btn btn-ghost" id="auth-signout">Cerrar sesión</button>
@@ -2669,7 +2726,7 @@
       <h2>Planes</h2>
       <p class="sec-lede session-swap" id="plans-lede">
         Tres planes, sin letra pequeña. <strong>Gratis te deja probarlo de verdad</strong>: partidos cada minuto, información completa,
-        calculadora con tu importe, cuenta con saldos y operaciones, historial de caducadas y 1 surebet de prueba con patas el finde.
+        calculadora con tu importe, cuenta con saldos y operaciones, historial de caducadas y tu primera surebet activa gratis con patas al reclamarla.
         <strong>Pro te avisa antes de que caduque</strong>. Básico y Pro están en preparación y todavía no cobramos nada.
       </p>
 
@@ -2686,13 +2743,13 @@
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Información completa de los partidos</b>: cuotas .es, fichas, histórico y pones / cobras</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> y <b>cuenta con saldos y operaciones</b> guardados</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>, con patas, casas y beneficio teórico</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>1 surebet de prueba con patas visibles</b> cuando haya escaneo de fin de semana</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta gratis; las siguientes, en Pro</span></li>
             </ul>
-            <div class="locked-legs" aria-label="Ejemplo de cómo se ven en Gratis las surebets activas que no son la de prueba">
+            <div class="locked-legs" aria-label="Ejemplo de cómo se ven las surebets activas siguientes tras reclamar tu primera gratis">
               <p class="ll-title">Y el resto de activas, en Gratis</p>
               <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
               <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
-              <p class="ll-note">Tu surebet de prueba del finde va entera, con patas. Las demás activas se ven con evento y ROI en Gratis; en Pro, todas con patas y aviso inmediato.</p>
+              <p class="ll-note">Tu primera surebet activa gratis va entera, con patas. Las demás activas se ven con evento y ROI en Gratis; en Pro, todas con patas y aviso inmediato.</p>
             </div>
           </article>
           <article class="compare-card pro">
@@ -2708,9 +2765,19 @@
             </ul>
           </article>
         </div>
+        <div class="first-free-steps" aria-labelledby="first-free-title">
+          <h4 id="first-free-title">Así funciona: la primera gratis, las próximas en Pro</h4>
+          <p>Como una muestra para probarlo entero, pero atada a tu cuenta para que no se pueda repetir creando cuentas sin más.</p>
+          <ol>
+            <li><span class="n" aria-hidden="true">1</span><span><b>Crea tu cuenta gratis.</b> Sin cuenta ves los eventos, el historial y, de una surebet activa, solo el evento y su ROI.</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span><b>Reclama tu primera activa.</b> Con la cuenta gratis ves sus patas, casas e importes; al pulsar «Reclamar mi primera gratis» queda guardada como operación en tu cuenta y tu primera queda marcada como usada.</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span><b>Las siguientes, en Pro.</b> Tras reclamar la primera, las demás activas se ven con evento y ROI y las patas con candado. <b>Pro las desbloquea todas</b>, con aviso inmediato antes de que caduquen.</span></li>
+          </ol>
+          <p class="free-claim-status" id="free-claim-status" role="status"><strong>Tu primera gratis:</strong> crea tu cuenta gratis para poder reclamarla cuando haya una surebet activa. <a href="#cuenta">Crear cuenta gratis</a></p>
+        </div>
         <div class="compare-middle">
-          <p><b>Cuenta gratis · 0&nbsp;€:</b> calculadora con tu importe, casas, saldos y operaciones guardados, y tu surebet de prueba del finde con patas.</p>
-          <p><b>Básico · 9,99&nbsp;€/mes previsto:</b> <b>todas las patas</b> de los escaneos de fin de semana, no solo la de prueba. Sin aviso inmediato.</p>
+          <p><b>Cuenta gratis · 0&nbsp;€:</b> calculadora con tu importe, casas, saldos y operaciones guardados, y tu primera surebet activa gratis con patas al reclamarla.</p>
+          <p><b>Básico · 9,99&nbsp;€/mes previsto:</b> <b>todas las patas</b> de los escaneos de fin de semana, no solo tu primera gratis. Sin aviso inmediato.</p>
         </div>
         <p class="compare-note">Básico y Pro están en preparación y <strong>todavía no cobramos nada</strong>. Cuando abra Pro tendrá 7 días de prueba sin tarjeta. Ningún beneficio está garantizado: la cuota puede moverse o una casa puede limitarte.</p>
       </div>
@@ -2731,7 +2798,7 @@
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>, por deporte y competición</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Información completa de los partidos</b>: cuotas .es, fichas e histórico</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>1 surebet de prueba con patas visibles</b> en el escaneo de finde</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta; las siguientes, en Pro</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="plan-free-account-line"><b>Con cuenta gratis: calculadora con tu importe</b> y tus casas, saldos y operaciones guardados</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin aviso inmediato ni todas las activas: eso es Pro (Básico abre todas las del finde)</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin mercados amplios en tiempo real, combinadas, reparto por saldo ni informe Hacienda · solo en Pro</span></li>
@@ -2751,7 +2818,7 @@
           <p class="price-alt" data-monthly="o 99&nbsp;€/año · 2 meses gratis" data-yearly="equivale a 8,25&nbsp;€/mes">o 99&nbsp;€/año · 2 meses gratis</p>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo de <b>Gratis y la cuenta gratis</b>: calculadora y saldos incluidos</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Todas las patas de los escaneos de fin de semana</b>, no solo la de prueba de Gratis</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Todas las patas de los escaneos de fin de semana</b>, no solo tu primera gratis</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes rotando por cupo gratuito</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de escaneos</b> dentro de la app</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Panel con <b>todas</b> las surebets detectadas cada fin de semana, con sus patas visibles</span></li>
@@ -2789,7 +2856,7 @@
 
       <p class="plans-note session-swap" id="plans-note">
         Estado actual: <strong>Gratis ya funciona y sirve</strong>: partidos y marcadores cada minuto, información completa, historial de caducadas
-        y tu surebet de prueba con patas en el escaneo de finde. La <strong>cuenta gratis ya está abierta</strong> con calculadora, saldos y operaciones.
+        y tu primera surebet activa gratis con patas al reclamarla con tu cuenta; las siguientes, en Pro. La <strong>cuenta gratis ya está abierta</strong> con calculadora, saldos y operaciones.
         Básico y Pro están <strong>próximamente</strong> y todavía no cobramos nada.
         Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada.
         Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
@@ -2814,15 +2881,15 @@
         <p class="lede">
           Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>.
           Y el Gratis <strong>sí sirve</strong>: eventos y marcadores <strong>cada minuto</strong>, información completa
-          de los partidos, calculadora con tu importe y <strong>1 surebet de prueba con patas visibles</strong>
-          en el escaneo de fin de semana. Pro te avisa <strong>antes de que caduque</strong>, con todas las
+          de los partidos, calculadora con tu importe y <strong>tu primera surebet activa con patas visibles</strong>
+          al reclamarla con tu cuenta gratis. Pro te avisa <strong>antes de que caduque</strong>, con todas las
           activas al momento. Tú apuestas en tus cuentas, con tu dinero.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary session-swap" id="hero-account-cta" href="#cuenta">Crear cuenta gratis</a>
           <a class="btn btn-ghost" href="#eventos-hoy">Ver partidos de hoy</a>
         </div>
-        <p class="hero-note session-swap" id="hero-note">Gratis incluye partidos y marcadores <strong>cada minuto</strong>, información completa, historial de caducadas y <strong>1 surebet de prueba con patas</strong> en el escaneo de finde. Con la <strong>cuenta gratis</strong> sumas la calculadora con tu importe y guardas casas, saldos y operaciones. Sin tarjeta y sin custodiar tu dinero. <a href="#comparativa">Gratis vs Pro, claro</a>.</p>
+        <p class="hero-note session-swap" id="hero-note">Gratis incluye partidos y marcadores <strong>cada minuto</strong>, información completa, historial de caducadas y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Con la <strong>cuenta gratis</strong> sumas la calculadora con tu importe y guardas casas, saldos y operaciones. Sin tarjeta y sin custodiar tu dinero. <a href="#comparativa">Gratis vs Pro, claro</a>.</p>
       </div>
     </div>
   <!-- ============ CÓMO FUNCIONA ============ -->
@@ -2873,8 +2940,8 @@
           </div>
           <div>
             <h3>Escaneos de surebets</h3>
-            <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables. En Gratis ves el historial completo y tu surebet de prueba del finde con patas; Básico abre todas las del fin de semana y Pro avisa de todas al momento.</p>
-            <span class="plan-chip">Gratis: 1 de prueba el finde · Pro: todas al momento</span>
+            <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables. En Gratis ves el historial completo y tu primera surebet activa gratis con patas; Básico abre todas las del fin de semana y Pro avisa de todas al momento.</p>
+            <span class="plan-chip">Gratis: la primera con patas · Pro: todas al momento</span>
           </div>
         </div>
 
@@ -3304,6 +3371,9 @@
     }
     var checkEl = box.querySelector("[data-balance-check]");
     if (checkEl) checkEl.textContent = "";
+    /* Al caducar entra en el historial completo: se retira el candado
+       de plan (primera gratis / Pro) si lo tenía puesto. */
+    if (typeof updateEntitlementUI === "function") updateEntitlementUI();
     var card = box.closest(".match-item");
     if (card) {
       var badge = card.querySelector("[data-surebet-badge]");
@@ -4086,7 +4156,7 @@
       '<span class="copy-feedback" role="status"></span></div>';
     html += '<div class="make-real-mini" data-make-real-mini><div class="mrm-text">' +
       '<strong class="mrm-title session-swap">El siguiente paso: hacerla realidad</strong>' +
-      '<p class="mrm-copy session-swap">Con la cuenta gratis tienes calculadora, saldos y operaciones, y tu surebet de prueba del finde con patas visibles. Básico abrirá todas las del fin de semana y Pro avisará al momento de todas las activas. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
+      '<p class="mrm-copy session-swap">Con la cuenta gratis tienes calculadora, saldos y operaciones, y tu primera surebet activa gratis con patas visibles al reclamarla. Básico abrirá todas las del fin de semana y Pro avisará al momento de todas las activas. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
       '<a class="btn mrm-cta session-swap" href="#cuenta">Crear cuenta gratis</a></div>';
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + home + " – " + away + '"></textarea>';
     html += '<p class="calc-note">' + (isLive
@@ -4509,6 +4579,19 @@
   var lastOperationTitle = "";
   var lastRegisteredSignature = "";
   var registeringOperation = false;
+  /* ----- Modelo primera gratis -----
+     Cuenta gratis: reclama 1 surebet activa con patas. Al guardarla
+     queda marcada en profiles.free_used (si la columna existe) y, en
+     todo caso, como operación guardada en operations. Las siguientes
+     activas se bloquean con CTA a Pro; Pro desbloquea todas.
+     Regla de patas en una activa: plan pro, o gratis sin ninguna
+     operación y sin free_used. La activa ya reclamada (misma operación
+     guardada) sigue visible para poder colocarla. */
+  var currentPlan = null; /* null = aún sin comprobar; "free" | "pro" | … */
+  var profileFreeUsed = false;
+  var entitlementCheckFailed = false;
+  var savedOperationKeys = {};
+  var justClaimedBox = null;
 
   function setFormMessage(el, text, type) {
     if (!el) return;
@@ -4663,6 +4746,187 @@
     return operation;
   }
 
+  function normalizePlan(plan) {
+    var value = String(plan || "").trim().toLowerCase();
+    if (!value) return null;
+    if (value === "gratis" || value === "free") return "free";
+    if (value === "básico" || value === "basico" || value === "basic") return "basic";
+    return value;
+  }
+  function isProPlan() { return normalizePlan(currentPlan) === "pro"; }
+  function operationKey(event, market) {
+    return String(event || "").trim().toLowerCase() + "|" +
+      String(market || "").trim().toLowerCase();
+  }
+  function boxOperationKey(box) {
+    return box ? operationKey(box.getAttribute("data-event"), box.getAttribute("data-market")) : "";
+  }
+  function boxAlreadyClaimed(box) {
+    if (!box) return false;
+    if (justClaimedBox && box === justClaimedBox) return true;
+    var keys = savedOperationKeys || {};
+    return !!keys[boxOperationKey(box)];
+  }
+  /* guest | checking | free-available | free-used | pro */
+  function freeClaimState() {
+    if (!currentUser) return "guest";
+    if (isProPlan()) return "pro";
+    if (profileFreeUsed || (operationsCount !== null && operationsCount !== undefined && operationsCount >= 1)) {
+      return "free-used";
+    }
+    if (currentPlan === null || currentPlan === undefined ||
+        operationsCount === null || operationsCount === undefined) {
+      return "checking";
+    }
+    return "free-available";
+  }
+  function canSeeLegsForBox(box) {
+    var state = freeClaimState();
+    if (state === "pro" || state === "free-available") return true;
+    return boxAlreadyClaimed(box);
+  }
+  function freeClaimStatusHtml() {
+    var state = freeClaimState();
+    if (state === "pro") {
+      return "<strong>Plan Pro:</strong> todas las surebets activas desbloqueadas, con patas al momento.";
+    }
+    if (state === "free-available") {
+      return "<strong>Tu primera gratis está disponible:</strong> cuando haya una surebet activa verás sus patas y podrás reclamarla; " +
+        "al guardarla quedará marcada como usada y las siguientes serán Pro.";
+    }
+    if (state === "free-used") {
+      return "<strong>Ya has reclamado tu primera gratis.</strong> Las siguientes surebets activas se ven con evento y ROI y las patas con candado: " +
+        "<a href=\"#planes\">Pro las desbloquea todas</a> (en preparación, aún no cobramos).";
+    }
+    if (state === "checking") {
+      return entitlementCheckFailed
+        ? "<strong>Tu primera gratis:</strong> no hemos podido comprobar tu cuenta ahora mismo. Recarga la página para volver a intentarlo."
+        : "<strong>Tu primera gratis:</strong> comprobando tu cuenta…";
+    }
+    return "<strong>Tu primera gratis:</strong> crea tu cuenta gratis para poder reclamarla cuando haya una surebet activa. " +
+      "<a href=\"#cuenta\">Crear cuenta gratis</a>";
+  }
+  function planLockHtml(state) {
+    var legs =
+      '<div class="locked-legs">' +
+      '<p class="ll-title">Patas bloqueadas</p>' +
+      '<div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>' +
+      '<div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>' +
+      "</div>";
+    if (state === "guest") {
+      return legs +
+        '<div class="sa-cta"><p><strong>Tu primera surebet activa es gratis, con patas.</strong> ' +
+        "Crea tu cuenta gratis y reclámala: verás casas, cuotas e importes para colocarla entera. Las siguientes serán Pro.</p>" +
+        '<a href="#cuenta">Crear cuenta y reclamar mi primera gratis</a></div>';
+    }
+    if (state === "checking") {
+      return legs +
+        '<div class="sa-cta"><p><strong>Comprobando tu cuenta…</strong> ' +
+        (entitlementCheckFailed
+          ? "No hemos podido comprobar si tu primera gratis sigue disponible. Recarga la página para volver a intentarlo."
+          : "Un momento: estamos comprobando tu plan y si tu primera gratis sigue disponible.") +
+        "</p></div>";
+    }
+    return legs +
+      '<div class="sa-cta"><p><strong>Ya has reclamado tu primera gratis.</strong> ' +
+      "De esta activa ves el evento y su ROI; las patas, casas e importes se desbloquean con <strong>Pro</strong>, " +
+      "que además te avisa al momento antes de que caduque. Pro está en preparación y aún no cobramos.</p>" +
+      '<a href="#planes">Quiero Pro para las siguientes</a></div>';
+  }
+  function freeClaimBannerHtml(state, claimed) {
+    if (state === "pro") {
+      return "<strong>Plan Pro:</strong> todas las activas desbloqueadas. Guarda la operación y confirma cada pata en su casa.";
+    }
+    if (claimed) {
+      return "<strong>Primera gratis reclamada:</strong> estas son las patas de tu operación guardada, para que puedas colocarla. " +
+        "La próxima surebet activa será Pro.";
+    }
+    return "<strong>Esta puede ser tu primera gratis:</strong> ves las patas, casas e importes. " +
+      "Al pulsar «Reclamar mi primera gratis» quedará guardada en tu cuenta y marcada como usada; las siguientes activas serán Pro.";
+  }
+  function updateEntitlementUI() {
+    var state = freeClaimState();
+    var statusHtml = freeClaimStatusHtml();
+    ["free-claim-status", "free-claim-account-status"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el && el.getAttribute("data-entitlement-html") !== statusHtml) {
+        el.setAttribute("data-entitlement-html", statusHtml);
+        el.innerHTML = statusHtml;
+      }
+    });
+    var pill = document.getElementById("plan-pill");
+    if (pill) {
+      pill.textContent = state === "pro" ? "Plan Pro"
+        : state === "free-used" ? "Plan gratis · primera reclamada"
+        : state === "free-available" ? "Plan gratis · primera disponible"
+        : "Plan gratis";
+    }
+    document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
+      var lock = box.querySelector(":scope > .plan-lock");
+      var banner = box.querySelector(":scope > .free-claim-banner");
+      if (isSurebetExpired(box)) {
+        box.classList.remove("is-plan-locked");
+        box.removeAttribute("data-entitlement-sig");
+        if (lock) lock.hidden = true;
+        if (banner) banner.hidden = true;
+        return;
+      }
+      var claimed = boxAlreadyClaimed(box);
+      var canSee = canSeeLegsForBox(box);
+      var sig = state + "|" + (canSee ? "open" : "locked") + "|" + (claimed ? "claimed" : "-") +
+        "|" + (entitlementCheckFailed ? "failed" : "-");
+      if (box.getAttribute("data-entitlement-sig") === sig) return;
+      box.setAttribute("data-entitlement-sig", sig);
+      var anchor = box.querySelector(".simple-match") || box.querySelector(".sa-head");
+      if (!lock) {
+        lock = document.createElement("div");
+        lock.className = "plan-lock";
+        lock.setAttribute("role", "note");
+        if (anchor && anchor.parentNode === box) anchor.insertAdjacentElement("afterend", lock);
+        else box.appendChild(lock);
+      }
+      if (!banner) {
+        banner = document.createElement("p");
+        banner.className = "free-claim-banner";
+        if (anchor && anchor.parentNode === box) anchor.insertAdjacentElement("afterend", banner);
+        else box.appendChild(banner);
+      }
+      if (canSee) {
+        box.classList.remove("is-plan-locked");
+        lock.hidden = true;
+        banner.hidden = false;
+        banner.innerHTML = freeClaimBannerHtml(state, claimed);
+      } else {
+        box.classList.add("is-plan-locked");
+        banner.hidden = true;
+        lock.hidden = false;
+        lock.innerHTML = planLockHtml(state);
+        lock.setAttribute("aria-label", state === "guest"
+          ? "Surebet activa: patas bloqueadas sin cuenta, tu primera es gratis al crearla"
+          : "Surebet activa: patas bloqueadas, ya reclamaste tu primera gratis y las siguientes son Pro");
+      }
+      var button = box.querySelector("[data-make-real]");
+      if (button && canSee && !button.disabled) {
+        button.textContent = makeRealButtonLabel(box);
+      }
+    });
+  }
+  async function markFreeUsedInProfile() {
+    profileFreeUsed = true;
+    if (!supabaseClient || !currentUser) return;
+    /* Si la columna free_used existe, queda marcada ahí; si no, la
+       operación guardada en operations ya marca la primera como usada. */
+    var attempts = [
+      { free_used: true },
+      { free_used: true, free_used_at: new Date().toISOString() }
+    ];
+    for (var i = 0; i < attempts.length; i++) {
+      var result = await supabaseClient.from("profiles")
+        .update(attempts[i]).eq("id", currentUser.id);
+      if (!result.error) return;
+    }
+  }
+
   function updateBalanceChecks() {
     document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
       var checkEl = box.querySelector("[data-balance-check]");
@@ -4731,12 +4995,26 @@
       (breakdown ? " (" + breakdown + ")" : " · aún no has guardado saldos por casa");
     var operationsText = operationsCount === null
       ? "<strong>Operaciones guardadas:</strong> cargando…"
-      : "<strong>Operaciones recientes guardadas:</strong> " + operationsCount +
+      : "<strong>Operaciones guardadas:</strong> " + operationsCount +
         (lastOperationTitle ? " · última: " + escapeHtml(lastOperationTitle) : "");
-    return balancesText + " · " + operationsText + ".";
+    var claimState = freeClaimState();
+    var claimText = claimState === "pro"
+      ? "<strong>Plan Pro:</strong> todas las activas desbloqueadas"
+      : claimState === "free-available"
+        ? "<strong>Tu primera gratis:</strong> disponible para reclamar"
+        : claimState === "free-used"
+          ? "<strong>Tu primera gratis:</strong> ya reclamada · las siguientes, en Pro"
+          : "<strong>Tu primera gratis:</strong> comprobando…";
+    return balancesText + " · " + operationsText + " · " + claimText + ".";
   }
-  function makeRealButtonLabel() {
-    return currentUser ? "Guardar operación" : "Hacerla realidad · guardar operación";
+  function makeRealButtonLabel(box) {
+    var state = freeClaimState();
+    if (state === "guest") return "Crear cuenta y reclamar mi primera gratis";
+    if (state === "free-available") return "Reclamar mi primera gratis · guardar operación";
+    if (state === "pro") return "Guardar operación";
+    if (box && boxAlreadyClaimed(box)) return "Guardar operación";
+    if (state === "checking") return "Comprobando tu cuenta…";
+    return "Ver Pro para las siguientes";
   }
   function updateSessionUI() {
     var loggedIn = !!currentUser;
@@ -4748,19 +5026,19 @@
     swapById("hero-account-cta", "Ir a mi cuenta");
     swapById("hero-note",
       "Ya tienes cuenta (<strong>" + email + "</strong>): tu <strong>calculadora está desbloqueada</strong> y tus saldos se guardan en <a href=\"#cuenta\">tu cuenta</a>. " +
-      "Y tu surebet de prueba del finde irá con patas visibles. Sin custodiar tu dinero.");
+      "Y tu primera surebet activa irá con patas visibles al reclamarla. Sin custodiar tu dinero.");
     swapById("fl-guest-title", "Con tu cuenta ya tienes");
     swapById("fl-account-title", "Lo que añade un plan de pago");
     swapById("fl-account-line",
-      "<b>Calculadora, saldos y operaciones</b> · ya activos en tu cuenta gratis, con tu surebet de prueba del finde");
+      "<b>Calculadora, saldos y operaciones</b> · ya activos en tu cuenta gratis, con tu primera surebet activa gratis");
     swapById("account-lede",
       "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Tu calculadora está desbloqueada y aquí están tu perfil, " +
-      "tus saldos por casa y las operaciones que guardes, y tu surebet de prueba del finde con patas visibles. " +
+      "tus saldos por casa y las operaciones que guardes, y tu primera surebet activa gratis con patas visibles al reclamarla. " +
       "<strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos ni te pediremos las claves de las casas.");
     swapById("mr-lede",
       "<strong>Ya tienes cuenta.</strong> <strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> " +
       "Con tu sesión iniciada tienes partidos cada minuto, información completa, calculadora desbloqueada, casas, saldos y operaciones, " +
-      "historial de caducadas y tu surebet de prueba del finde con patas visibles. Pro añade aviso inmediato y todas las activas al momento. " +
+      "historial de caducadas y tu primera surebet activa gratis con patas visibles al reclamarla. Pro añade aviso inmediato y todas las activas al momento. " +
       "Por eso tiene sentido pagar 19,99&nbsp;€: no por poder probarlo, sino por no perderte ninguna.");
     swapById("mr-step1-title", "Ya tienes cuenta");
     swapById("mr-step1-text",
@@ -4780,7 +5058,7 @@
     swapById("plan-free-cta", "Ir a mi cuenta");
     swapById("plans-lede",
       "Tres planes, sin letra pequeña. <strong>Ya tienes cuenta</strong>: calculadora desbloqueada, casas, saldos y operaciones guardados " +
-      "y tu surebet de prueba del finde con patas visibles. Pro te avisa antes de que caduque, con todas las activas al momento. " +
+      "y tu primera surebet activa gratis con patas visibles al reclamarla. Pro te avisa antes de que caduque, con todas las activas al momento. " +
       "Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada.");
     swapById("plan-free-account-line",
       "Ya tienes cuenta: <b>calculadora desbloqueada</b> y tus casas, saldos y operaciones guardados");
@@ -4798,6 +5076,14 @@
       var summaryStats = summary.querySelector("[data-session-stats]");
       if (summaryStats) summaryStats.innerHTML = stats;
     }
+    var mrSaveBtn = document.getElementById("mr-save-operation");
+    if (mrSaveBtn && !mrSaveBtn.disabled) {
+      var mrState = freeClaimState();
+      mrSaveBtn.textContent = mrState === "free-available"
+        ? "Reclamar mi primera gratis"
+        : mrState === "free-used" ? "Ver Pro para las siguientes"
+        : "Guardar operación";
+    }
 
     document.querySelectorAll("[data-make-real-mini]").forEach(function (mini) {
       swapSessionHtml(mini.querySelector(".mrm-title"), "Ya tienes cuenta · hacerla realidad");
@@ -4814,24 +5100,31 @@
       var statusEl = box.querySelector("[data-operation-status]");
       if (button && (!button.disabled || (!loggedIn && button.textContent === "Operación guardada"))) {
         button.disabled = false;
-        button.textContent = makeRealButtonLabel();
+        button.textContent = makeRealButtonLabel(box);
       }
       if (statusEl && !loggedIn && statusEl.className.indexOf("success") !== -1) {
         statusEl.className = "operation-status";
         swapSessionHtml(statusEl, "");
       } else if (statusEl && statusEl.className.indexOf("success") === -1 &&
           statusEl.className.indexOf("error") === -1 && !registeringOperation) {
+        var claimState = freeClaimState();
+        var houses = Array.prototype.map.call(box.querySelectorAll("[data-leg]"), function (leg) {
+          return leg.getAttribute("data-house") || "";
+        }).filter(Boolean).join(" y ");
         swapSessionHtml(statusEl,
-          "Ya tienes cuenta (" + email + "): pulsa «Guardar operación» y la guardaremos en tu cuenta. " +
-          "Después confirmas tú cada pata en Codere.es y bet365.es: no custodiamos tu dinero. " +
-          "Verifica Granada +1 y Athletic −1 en cada casa antes de confirmar.");
+          (claimState === "free-available"
+            ? "Ya tienes cuenta (" + email + ") y tu primera gratis está disponible: pulsa «Reclamar mi primera gratis» y quedará guardada y marcada como usada. "
+            : "Ya tienes cuenta (" + email + "): pulsa «Guardar operación» y la guardaremos en tu cuenta. ") +
+          "Después confirmas tú cada pata" + (houses ? " en " + escapeHtml(houses) : " en cada casa") +
+          ": no custodiamos tu dinero. Verifica el signo de cada selección en su casa antes de confirmar.");
       }
     });
+    updateEntitlementUI();
   }
 
 
   /* Calculadora con cuenta gratis: sin sesión, candado visible en cada
-     bloque de cálculo. La surebet de prueba del finde va con patas visibles
+     bloque de cálculo. La primera surebet activa va con patas visibles al reclamarla con tu cuenta
      en Gratis; el resto de activas, sin patas en el HTML (ver plantilla). */
   function ensureCalcLocks() {
     document.querySelectorAll(".putget, .event-calc, .match-detail > .amount-hero").forEach(function (box) {
@@ -4905,19 +5198,52 @@
     updateBalanceChecks();
   }
 
+  function applyProfileRow(row) {
+    if (!row) return;
+    currentPlan = normalizePlan(row.plan) || "free";
+    profileFreeUsed = row.free_used === true || row.free_used === 1 ||
+      row.free_used === "true" || !!row.free_used_at ||
+      row.free_claim_used === true || !!row.free_claimed_at;
+  }
   async function ensureProfile(user) {
     if (!supabaseClient || !user) return;
-    var now = new Date().toISOString();
-    var payloads = [
-      { id: user.id, email: user.email || null, plan: "free", updated_at: now },
-      { id: user.id, email: user.email || null, plan: "free" },
-      { id: user.id, email: user.email || null },
-      { id: user.id }
-    ];
-    for (var i = 0; i < payloads.length; i++) {
-      var result = await supabaseClient.from("profiles").upsert(payloads[i], { onConflict: "id" });
-      if (!result.error) return;
+    /* Leer el perfil sin pisar nunca el plan: un upsert con plan "free"
+       degradaría a un usuario Pro en cada inicio de sesión. */
+    var existing = await supabaseClient.from("profiles")
+      .select("*").eq("id", user.id).maybeSingle();
+    if (!existing.error && existing.data) {
+      applyProfileRow(existing.data);
+      if (user.email && existing.data.email !== user.email) {
+        var upd = await supabaseClient.from("profiles")
+          .update({ email: user.email, updated_at: new Date().toISOString() })
+          .eq("id", user.id);
+        if (upd.error) {
+          await supabaseClient.from("profiles").update({ email: user.email }).eq("id", user.id);
+        }
+      }
+      updateEntitlementUI();
+      return;
     }
+    if (!existing.error && !existing.data) {
+      var payloads = [
+        { id: user.id, email: user.email || null, plan: "free" },
+        { id: user.id, email: user.email || null },
+        { id: user.id }
+      ];
+      for (var i = 0; i < payloads.length; i++) {
+        var inserted = await supabaseClient.from("profiles").insert(payloads[i]);
+        if (!inserted.error) {
+          currentPlan = "free";
+          profileFreeUsed = false;
+          updateEntitlementUI();
+          return;
+        }
+      }
+    }
+    /* Sin poder leer ni crear el perfil, el nº de operaciones decide
+       la primera gratis; no afirmamos un plan que no hemos leído. */
+    entitlementCheckFailed = true;
+    updateEntitlementUI();
   }
 
   async function loadBalances(user) {
@@ -4949,20 +5275,32 @@
     updateBalanceChecks();
   }
 
-  function renderOperations(rows) {
-    operationsCount = rows ? rows.length : 0;
+  function renderOperations(rows, totalCount, allRows) {
+    var all = allRows || rows || [];
+    operationsCount = typeof totalCount === "number" ? totalCount : all.length;
     lastOperationTitle = rows && rows.length
       ? (rows[0].event || rows[0].title || rows[0].name || "")
       : "";
+    /* La primera operación guardada marca la primera gratis como usada;
+       su evento sigue visible para poder colocarla. */
+    savedOperationKeys = {};
+    all.forEach(function (row) {
+      savedOperationKeys[operationKey(row.event || row.title || row.name, row.market)] = true;
+      if (row.is_first === true || row.free_claim === true ||
+          row.claim_type === "primera_gratis" || row.status === "primera_gratis") {
+        profileFreeUsed = true;
+      }
+    });
     if (!operationsList || !operationsEmpty) { updateSessionUI(); return; }
     operationsList.innerHTML = "";
     if (!rows || !rows.length) {
       operationsEmpty.hidden = false;
-      operationsEmpty.textContent = "Todavía no has guardado ninguna operación. Cuando pulses «Guardar operación» en una surebet, aparecerá aquí.";
+      operationsEmpty.textContent = "Todavía no has guardado ninguna operación: tu primera surebet activa gratis sigue disponible para reclamarla cuando haya una activa.";
       updateSessionUI();
       return;
     }
     operationsEmpty.hidden = true;
+    var oldest = all.length && operationsCount <= all.length ? all[all.length - 1] : null;
     rows.forEach(function (row) {
       var li = document.createElement("li");
       var left = document.createElement("span");
@@ -4970,6 +5308,10 @@
       title.textContent = row.event || row.title || row.name || "Operación guardada";
       left.appendChild(title);
       var details = [];
+      if (row === oldest || row.is_first === true || row.free_claim === true ||
+          row.claim_type === "primera_gratis" || row.status === "primera_gratis") {
+        details.push("tu primera gratis");
+      }
       if (row.market) details.push(row.market);
       var dateValue = row.created_at || row.inserted_at || row.createdAt;
       if (dateValue) {
@@ -4978,7 +5320,9 @@
           details.push(date.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }));
         }
       }
-      if (row.status) details.push(row.status === "preparada" ? "preparada, pendiente de confirmar en las casas" : row.status);
+      if (row.status && row.status !== "primera_gratis") {
+        details.push(row.status === "preparada" ? "preparada, pendiente de confirmar en las casas" : row.status);
+      }
       if (details.length) left.appendChild(document.createTextNode(" · " + details.join(" · ")));
       var right = document.createElement("span");
       right.className = "op-money";
@@ -4989,8 +5333,8 @@
       if (profit === undefined || profit === null) profit = row.profit;
       if (profit === undefined || profit === null) profit = row.benefit;
       var money = [];
-      if (isFinite(Number(total))) money.push("Pones " + eur(Number(total)));
-      if (isFinite(Number(profit))) money.push("beneficio teórico " + signedEur(Number(profit)));
+      if (isFinite(Number(total)) && total !== null && total !== undefined) money.push("Pones " + eur(Number(total)));
+      if (isFinite(Number(profit)) && profit !== null && profit !== undefined) money.push("beneficio teórico " + signedEur(Number(profit)));
       right.textContent = money.join(" · ");
       li.appendChild(left);
       if (right.textContent) li.appendChild(right);
@@ -5006,18 +5350,28 @@
       .select("*")
       .eq("user_id", user.id)
       .order("created_at", { ascending: false })
-      .limit(5);
+      .limit(100);
     if (result.error) {
-      result = await supabaseClient.from("operations").select("*").eq("user_id", user.id).limit(5);
+      result = await supabaseClient.from("operations").select("*").eq("user_id", user.id).limit(100);
     }
     if (result.error) {
+      entitlementCheckFailed = true;
       if (operationsEmpty) {
         operationsEmpty.hidden = false;
         operationsEmpty.textContent = "Estás dentro, pero no hemos podido cargar tus operaciones guardadas ahora mismo.";
       }
+      updateEntitlementUI();
       return;
     }
-    renderOperations(result.data || []);
+    var rows = result.data || [];
+    var totalCount = rows.length;
+    if (rows.length >= 100) {
+      var counted = await supabaseClient.from("operations")
+        .select("id", { count: "exact", head: true }).eq("user_id", user.id);
+      if (!counted.error && typeof counted.count === "number") totalCount = counted.count;
+    }
+    entitlementCheckFailed = false;
+    renderOperations(rows.slice(0, 5), totalCount, rows);
   }
 
   async function handleUser(user, fromAuth) {
@@ -5029,6 +5383,11 @@
       savedBalances = {};
       operationsCount = null;
       lastOperationTitle = "";
+      currentPlan = null;
+      profileFreeUsed = false;
+      entitlementCheckFailed = false;
+      savedOperationKeys = {};
+      justClaimedBox = null;
       balanceInputs.forEach(function (input) { input.value = ""; });
       updateBalancesTotal();
       updateAuthUI();
@@ -5039,6 +5398,11 @@
       savedBalances = {};
       operationsCount = null;
       lastOperationTitle = "";
+      currentPlan = null;
+      profileFreeUsed = false;
+      entitlementCheckFailed = false;
+      savedOperationKeys = {};
+      justClaimedBox = null;
       updateSessionUI();
       await ensureProfile(currentUser);
       await loadBalances(currentUser);
@@ -5055,7 +5419,7 @@
     }
   }
 
-  async function insertOperation(operation) {
+  async function insertOperation(operation, isFirstFreeClaim) {
     var base = {
       user_id: currentUser.id,
       event: operation.event,
@@ -5067,7 +5431,17 @@
       legs: operation.legs,
       status: operation.status
     };
-    var payloads = [
+    if (isFirstFreeClaim) {
+      operation.is_first = true;
+      operation.claim_type = "primera_gratis";
+    }
+    var payloads = isFirstFreeClaim ? [
+      Object.assign({}, base, { is_first: true, claim_type: "primera_gratis" }),
+      Object.assign({}, base, { is_first: true }),
+      Object.assign({}, base, { free_claim: true }),
+      Object.assign({}, base, { status: "primera_gratis" })
+    ] : [];
+    payloads = payloads.concat([
       base,
       { user_id: currentUser.id, event: operation.event, market: operation.market, total_amount: operation.total_amount, expected_payout: operation.expected_payout, expected_profit: operation.expected_profit, roi: operation.roi, legs: operation.legs },
       { user_id: currentUser.id, event: operation.event, market: operation.market, total_amount: operation.total_amount, expected_profit: operation.expected_profit, legs: operation.legs, status: operation.status },
@@ -5076,7 +5450,7 @@
       { user_id: currentUser.id, event: operation.event, amount: operation.total_amount, profit: operation.expected_profit, legs: operation.legs },
       { user_id: currentUser.id, event: operation.event, total: operation.total_amount, profit: operation.expected_profit, data: operation },
       { user_id: currentUser.id, details: operation }
-    ];
+    ]);
     var lastError = null;
     for (var i = 0; i < payloads.length; i++) {
       var result = await supabaseClient.from("operations").insert(payloads[i]);
@@ -5106,10 +5480,10 @@
       pendingBox = box;
       if (statusEl) {
         statusEl.className = "operation-status error";
-        statusEl.textContent = "Primero crea tu cuenta gratis o inicia sesión. Al entrar guardaremos esta operación y volverás aquí para abrir Codere y bet365.";
+        statusEl.textContent = "Primero crea tu cuenta gratis o inicia sesión para reclamar tu primera surebet gratis. Al entrar la guardaremos y volverás aquí para abrir cada casa.";
       }
       setAuthMode("signup");
-      setFormMessage(authMessage, "Crea tu cuenta gratis o inicia sesión y guardaremos la operación de Granada – Athletic Club que acabas de preparar.", "info");
+      setFormMessage(authMessage, "Crea tu cuenta gratis o inicia sesión y reclamaremos tu primera surebet gratis: " + operation.event + ".", "info");
       var accountSection = document.getElementById("cuenta");
       if (accountSection) {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5126,6 +5500,28 @@
       }
       return false;
     }
+    var claimState = freeClaimState();
+    if (claimState === "checking") {
+      if (statusEl) {
+        statusEl.className = "operation-status error";
+        statusEl.textContent = entitlementCheckFailed
+          ? "No hemos podido comprobar tu cuenta. Recarga la página y vuelve a intentarlo."
+          : "Estamos comprobando tu cuenta y si tu primera gratis sigue disponible. Espera un momento y vuelve a pulsar.";
+      }
+      updateEntitlementUI();
+      return false;
+    }
+    if (claimState === "free-used" && !boxAlreadyClaimed(box)) {
+      updateEntitlementUI();
+      var plansSection = document.getElementById("planes");
+      if (plansSection) {
+        var reduceMotion2 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (window.openCategoryFor) window.openCategoryFor(plansSection);
+        plansSection.scrollIntoView({ behavior: reduceMotion2 ? "auto" : "smooth", block: "start" });
+      }
+      return false;
+    }
+    var isFirstFreeClaim = claimState === "free-available";
     if (operation.signature === lastRegisteredSignature) {
       if (statusEl) {
         statusEl.className = "operation-status success";
@@ -5137,37 +5533,49 @@
     registeringOperation = true;
     if (button) {
       button.disabled = true;
-      button.textContent = "Guardando operación…";
+      button.textContent = isFirstFreeClaim ? "Reclamando tu primera gratis…" : "Guardando operación…";
     }
     if (statusEl) {
       statusEl.className = "operation-status";
-      statusEl.textContent = "Guardando la operación en tu cuenta…";
+      statusEl.textContent = isFirstFreeClaim
+        ? "Reclamando tu primera gratis y guardándola en tu cuenta…"
+        : "Guardando la operación en tu cuenta…";
     }
     try {
-      var error = await insertOperation(operation);
+      var error = await insertOperation(operation, isFirstFreeClaim);
       if (error) throw error;
       lastRegisteredSignature = operation.signature;
+      if (isFirstFreeClaim) {
+        justClaimedBox = box;
+        savedOperationKeys[boxOperationKey(box)] = true;
+        await markFreeUsedInProfile();
+      }
       if (button) {
         button.disabled = true;
-        button.textContent = "Operación guardada";
+        button.textContent = isFirstFreeClaim
+          ? "Primera gratis reclamada · operación guardada"
+          : "Operación guardada";
       }
       if (statusEl) {
         statusEl.className = "operation-status success";
-        statusEl.textContent = "Operación guardada en tu cuenta. Ahora abre " +
+        statusEl.textContent = (isFirstFreeClaim
+          ? "Primera gratis reclamada y guardada en tu cuenta: queda marcada como usada y la próxima surebet activa será Pro. Ahora abre "
+          : "Operación guardada en tu cuenta. Ahora abre ") +
           operation.legs.map(function (leg) { return leg.bookmaker; }).join(" y ") +
-          " y confirma cada pata con estas cifras. Verifica el signo del hándicap antes de confirmar.";
+          " y confirma cada pata con estas cifras. Verifica el signo de cada selección antes de confirmar.";
       }
+      updateEntitlementUI();
       await loadOperations(currentUser);
       updateBalanceChecks();
       return true;
     } catch (error) {
       if (button) {
         button.disabled = false;
-        button.textContent = makeRealButtonLabel();
+        button.textContent = makeRealButtonLabel(box);
       }
       if (statusEl) {
         statusEl.className = "operation-status error";
-        statusEl.textContent = "No hemos podido guardar la operación en tu cuenta. Puedes abrir las casas igualmente, pero revisa tu conexión y vuelve a pulsar «Hacerla realidad» para registrarla.";
+        statusEl.textContent = "No hemos podido guardar la operación en tu cuenta, así que tu primera gratis no se ha consumido. Revisa tu conexión y vuelve a pulsar para registrarla.";
       }
       return false;
     } finally {
@@ -5193,13 +5601,15 @@
         if (!operation || operation.signature !== lastRegisteredSignature) {
           if (button) {
             button.disabled = false;
-            button.textContent = makeRealButtonLabel();
+            button.textContent = makeRealButtonLabel(box);
           }
           if (statusEl && statusEl.className.indexOf("success") !== -1) {
             statusEl.className = "operation-status";
-            statusEl.textContent = currentUser
-              ? "Has cambiado la cifra. Pulsa «Guardar operación» para guardar esta nueva operación en tu cuenta."
-              : "Has cambiado la cifra. Pulsa «Hacerla realidad» para guardar esta nueva operación.";
+            statusEl.textContent = !currentUser
+              ? "Has cambiado la cifra. Crea tu cuenta gratis para reclamar tu primera surebet con estas cifras."
+              : freeClaimState() === "free-available"
+                ? "Has cambiado la cifra. Pulsa «Reclamar mi primera gratis» para guardarla con estas cifras."
+                : "Has cambiado la cifra. Pulsa «Guardar operación» para guardar esta nueva operación en tu cuenta.";
           }
         }
         updateBalanceChecks();
@@ -5210,8 +5620,21 @@
   var mrSaveOperationBtn = document.getElementById("mr-save-operation");
   if (mrSaveOperationBtn) {
     mrSaveOperationBtn.addEventListener("click", function () {
-      var box = document.querySelector("[data-surebet-calc]");
-      if (!box) return;
+      var box = null;
+      document.querySelectorAll("[data-surebet-calc]").forEach(function (candidate) {
+        if (!box && !isSurebetExpired(candidate)) box = candidate;
+      });
+      if (!box) box = document.querySelector("[data-surebet-calc]");
+      if (!box || isSurebetExpired(box)) return;
+      if (freeClaimState() === "free-used" && !boxAlreadyClaimed(box)) {
+        var plansSection = document.getElementById("planes");
+        if (plansSection) {
+          var reduceMotion0 = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (window.openCategoryFor) window.openCategoryFor(plansSection);
+          plansSection.scrollIntoView({ behavior: reduceMotion0 ? "auto" : "smooth", block: "start" });
+        }
+        return;
+      }
       var node = box;
       while (node) {
         if (node.tagName === "DETAILS") node.open = true;

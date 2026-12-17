@@ -1592,6 +1592,15 @@
   .ffb-explain a{color:var(--green);font-weight:760;text-decoration:underline;text-underline-offset:3px}
   .ffb-explain a:hover{color:#096a3a}
 
+  /* Usuario Pro: ya sabe qué es una surebet, así que fuera toda la
+     explicación (sección, enlace del banner y definición de «pata»)
+     y directa a lo funcional: semáforo, eventos, calculadora y cuenta.
+     Invitados y Gratis la siguen viendo: es el gancho de entrada.
+     La clase la pone el JS al comprobar profiles.plan = pro. */
+  html.pro-user #que-es,
+  html.pro-user .ffb-gloss,
+  html.pro-user .ffb-explain{display:none!important}
+
   /* ---------- qué es una surebet, al principio ---------- */
   .surebet-intro{
     margin-top:14px;background:var(--surface);border:1px solid var(--line);
@@ -1906,7 +1915,9 @@
     <!-- ============ QUÉ ES UNA SUREBET, AL PRINCIPIO ============
          Explicación para quien entra sin saber qué es: definición,
          ejemplo real de hoy, cómo funciona, qué necesitas y lo
-         bueno y lo malo, sin humo ni beneficio garantizado. -->
+         bueno y lo malo, sin humo ni beneficio garantizado.
+         Con plan Pro se oculta entera (html.pro-user): ya sabe de
+         qué va y va directo a lo funcional. -->
     <section class="surebet-intro" id="que-es" aria-labelledby="si-title">
       <div class="si-head">
         <div>
@@ -5242,8 +5253,10 @@
     });
   })();
   function updateEntitlementUI() {
-    updateFirstFreeBanner();
     var state = freeClaimState();
+    /* Pro ya sabe de qué va: sin apartado explicativo, solo lo funcional. */
+    document.documentElement.classList.toggle("pro-user", state === "pro");
+    updateFirstFreeBanner();
     var statusHtml = freeClaimStatusHtml();
     ["free-claim-status", "free-claim-account-status"].forEach(function (id) {
       var el = document.getElementById(id);

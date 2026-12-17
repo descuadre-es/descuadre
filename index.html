@@ -334,11 +334,31 @@
   .field{margin-bottom:16px}
   .field label{display:block;font-weight:650;color:var(--navy);font-size:.92rem;margin-bottom:6px}
   .field label .opt{color:var(--muted);font-weight:450}
-  .field input{
+  .field input,.field select{
     width:100%;min-height:50px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);
     background:#fbfcfd;border:1px solid #c9d6df;border-radius:11px;
   }
-  .field input:focus{border-color:var(--green);background:#fff}
+  .field select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:640;color:var(--navy);
+    background-color:#fff;padding-right:38px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%230e2a47' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 14px center;
+  }
+  .field input:focus,.field select:focus{border-color:var(--green);background-color:#fff}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(47,191,113,.55);outline-offset:2px;border-radius:6px}
+
+  /* casas .es visibles */
+  .houses-row{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;margin:0 0 18px;box-shadow:var(--shadow);
+  }
+  .houses-row h3{margin:0 0 4px;font-size:1.08rem;color:var(--navy);letter-spacing:-.01em}
+  .houses-row p{margin:0 0 14px;color:var(--ink-2);font-size:.94rem;line-height:1.55}
+  .house-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+  .house-chips li{
+    border:1px solid #b9c9d4;background:#eef3f6;color:var(--navy);
+    border-radius:999px;padding:8px 14px;font-weight:700;font-size:.92rem;line-height:1.2;
+  }
   .field-row{display:grid;gap:14px}
   @media (min-width:560px){ .field-row{grid-template-columns:1fr 1fr} }
   .calc-leg{
@@ -591,8 +611,30 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Programación real de hoy, <strong>jueves 17 de diciembre de 2026</strong>: dieciseisavos de final de la Copa del Rey, a partido único. <strong>Cada partido lleva su calculadora integrada</strong>: pulsa «Calcular surebet» en la tarjeta y los equipos ya salen puestos como 1, X y 2. Solo tienes que meter el importe total y, por cada resultado, la casa y la cuota que hayas visto. Sin cuotas precargadas: eso llegará cuando activemos el feed de pago.</p>
+      <p class="sec-lede">Programación real de hoy, <strong>jueves 17 de diciembre de 2026</strong>: dieciseisavos de final de la Copa del Rey, a partido único. <strong>Cada partido lleva su calculadora integrada</strong>: pulsa «Calcular surebet» en la tarjeta y los equipos ya salen puestos como 1, X y 2. Solo tienes que meter el importe total y, por cada resultado, elegir la casa en el desplegable y meter la cuota que hayas visto en ella. Sin cuotas precargadas: eso llegará cuando activemos el feed de pago.</p>
       <span class="updated">Actualizado 17 dic 2026, ~20:05 CET · los resultados en juego pueden cambiar</span>
+
+      <div class="houses-row" aria-label="Casas de apuestas españolas disponibles">
+        <h3>Casas .es disponibles</h3>
+        <p>Estas son las casas que puedes elegir en cada pata. Abre «Calcular surebet» en un partido y, en cada resultado 1, X y 2, elige la casa en el desplegable y mete la cuota que veas en ella.</p>
+        <ul class="house-chips">
+          <li>bet365.es</li>
+          <li>Winamax.es</li>
+          <li>Codere.es</li>
+          <li>Betfair.es</li>
+          <li>Bwin.es</li>
+          <li>888sport.es</li>
+          <li>Betway.es</li>
+          <li>LeoVegas.es</li>
+          <li>PokerStars.es</li>
+          <li>PAF.es</li>
+          <li>Luckia</li>
+          <li>Sportium</li>
+          <li>William Hill</li>
+          <li>Retabet</li>
+          <li>Versus</li>
+        </ul>
+      </div>
 
       <div class="events-grid">
         <article class="event-card" data-home="Cádiz" data-away="Sporting de Gijón" data-time="19:00" data-live="1">
@@ -729,7 +771,7 @@
           <h3>El plan Gratis incluye</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 en cada partido</b>, con los equipos ya puestos: patas, cobro, beneficio mínimo y ROI al lado del evento</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b>: solo importe, casa y cuota por resultado; nada de escribir equipos</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b>: solo importe, casa en el desplegable y cuota por resultado; nada de escribir equipos ni casas</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación, información del evento y resumen copiable del cálculo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
           </ul>
@@ -1082,21 +1124,32 @@
       { sign: "X", name: "Empate", role: "Empate" },
       { sign: "2", name: away, role: "Visitante" }
     ];
+    var houses = [
+      "bet365.es", "Winamax.es", "Codere.es", "Betfair.es", "Bwin.es",
+      "888sport.es", "Betway.es", "LeoVegas.es", "PokerStars.es", "PAF.es",
+      "Luckia", "Sportium", "William Hill", "Retabet", "Versus"
+    ];
+    var defaultHouses = ["bet365.es", "Winamax.es", "Codere.es"];
     var uid = "ev" + cardIndex;
 
     var html = "";
     html += "<h4>Surebet 1-X-2 · " + home + " – " + away + "</h4>";
-    html += '<p class="calc-intro">Los equipos ya están puestos. Mete el importe total y, en cada resultado, la casa y la cuota que hayas visto: el reparto se calcula aquí mismo, junto al partido.</p>';
+    html += '<p class="calc-intro">Los equipos ya están puestos. Mete el importe total y, en cada resultado, elige la casa en el desplegable y mete la cuota que hayas visto en ella: el reparto se calcula aquí mismo, junto al partido.</p>';
     html += '<div class="field"><label for="' + uid + '-total">Importe total a repartir (€)</label>' +
       '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Importe en euros" autocomplete="off" /></div>';
 
     outcomes.forEach(function (o, i) {
+      var options = houses.map(function (house) {
+        return '<option value="' + house + '"' +
+          (house === defaultHouses[i] ? " selected" : "") + ">" + house + "</option>";
+      }).join("");
       html += '<div class="leg-row">' +
         '<div class="leg-head"><span class="leg-badge' + (o.sign === "X" ? " draw" : "") + '" aria-hidden="true">' + o.sign + "</span>" +
         '<span class="leg-name">' + o.name + "<small>" + o.sign + " · " + o.role + "</small></span></div>" +
         '<div class="leg-inputs">' +
-          '<div class="field"><label for="' + uid + "-house-" + i + '">Casa</label>' +
-          '<input type="text" id="' + uid + "-house-" + i + '" placeholder="Casa .es" autocomplete="off" /></div>' +
+          '<div class="field"><label for="' + uid + "-house-" + i + '">Casa de apuestas</label>' +
+          '<select id="' + uid + "-house-" + i + '" aria-label="Casa de apuestas para el ' + o.sign + ", " + o.name + '">' +
+          options + "</select></div>" +
           '<div class="field"><label for="' + uid + "-odds-" + i + '">Cuota</label>' +
           '<input type="text" id="' + uid + "-odds-" + i + '" inputmode="decimal" placeholder="Cuota" autocomplete="off" /></div>' +
         "</div></div>";
@@ -1255,7 +1308,7 @@
 
     clearBtn.addEventListener("click", function () {
       totalInput.value = "";
-      houseInputs.forEach(function (input) { input.value = ""; });
+      houseInputs.forEach(function (input, i) { input.value = defaultHouses[i]; });
       oddsInputs.forEach(function (input) { input.value = ""; });
       compute();
       totalInput.focus();
@@ -1284,7 +1337,10 @@
     });
 
     totalInput.addEventListener("input", compute);
-    houseInputs.forEach(function (input) { input.addEventListener("input", compute); });
+    houseInputs.forEach(function (input) {
+      input.addEventListener("input", compute);
+      input.addEventListener("change", compute);
+    });
     oddsInputs.forEach(function (input) { input.addEventListener("input", compute); });
 
     compute();

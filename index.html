@@ -2190,6 +2190,111 @@
     .ts-title{font-size:1.75rem}
     .ffb-title{font-size:2.05rem}
   }
+
+  /* ---------- modo papel público + invitar ---------- */
+  .hero .paper-invite{order:3}
+  .hero .surebet-intro{order:4}
+  .paper-invite{
+    padding:0;scroll-margin-top:84px;
+    display:grid;gap:20px;align-items:stretch;
+  }
+  @media (min-width:980px){.paper-invite{grid-template-columns:1.38fr .82fr}}
+  .paper-card,.invite-card{border-radius:30px;padding:34px 36px;box-shadow:var(--shadow);min-width:0}
+  .paper-card{background:linear-gradient(180deg,#ffffff,#f4faf6);border:1px solid rgba(255,255,255,.16)}
+  .paper-eyebrow,.invite-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;border-radius:999px;
+    padding:6px 14px;font-size:.82rem;font-weight:820;letter-spacing:.03em;
+  }
+  .paper-eyebrow{background:var(--green-soft);color:#0b5c34;border:1px solid #c4e4d2}
+  .paper-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:none}
+  .paper-title{margin:16px 0 10px;font-size:clamp(1.9rem,4.4vw,2.7rem);line-height:1.12;letter-spacing:-.032em;font-weight:900;color:var(--navy);max-width:20ch;text-wrap:balance}
+  .paper-title .hl{color:var(--green)}
+  .paper-lede{margin:0;color:var(--ink-2);font-size:1.03rem;line-height:1.65;max-width:66ch}
+  .paper-lede strong{color:var(--ink)}
+  .paper-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 18px}
+  .paper-stat{background:#eef5f1;border:1px solid #d7e8dd;border-radius:18px;padding:16px 18px;min-width:0}
+  .paper-stat .ps-lbl{display:block;font-size:.8rem;font-weight:780;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .paper-stat .ps-val{display:block;margin-top:5px;font-size:clamp(1.45rem,3.4vw,2rem);font-weight:900;letter-spacing:-.03em;line-height:1.15;color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .paper-stat.good{background:var(--green-soft);border-color:#a9d8bc}
+  .paper-stat.good .ps-val{color:var(--green)}
+  .paper-stat .ps-sub{display:block;margin-top:4px;font-size:.86rem;color:var(--ink-2);line-height:1.45}
+  .paper-op{border:1.5px solid #c9d6df;border-radius:22px;padding:22px;background:#fff}
+  .paper-op-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
+  .paper-op-head h3{margin:0;font-size:1.28rem;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
+  .paper-op-head h3 small{display:block;margin-top:3px;font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0}
+  .paper-badges{display:flex;gap:8px;flex-wrap:wrap}
+  .paper-badge{border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:800;line-height:1.35;white-space:nowrap}
+  .paper-badge.expired{background:var(--red-soft);color:#8c1d22;border:1px solid #f0c9c9}
+  .paper-badge.roi{background:var(--green-soft);color:#0b5c34;border:1px solid #a9d8bc}
+  .paper-legs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+  @media (min-width:640px){.paper-legs{grid-template-columns:1fr 1fr}}
+  .paper-legs li{border:1px solid var(--line);border-radius:16px;background:#fbfcfd;padding:15px 17px;min-width:0}
+  .paper-legs .pl-put{display:block;font-size:1.3rem;font-weight:880;letter-spacing:-.02em;color:var(--navy);font-variant-numeric:tabular-nums}
+  .paper-legs .pl-what{display:block;margin-top:2px;color:var(--ink-2);font-size:.94rem;line-height:1.5}
+  .paper-scenarios-title{margin:20px 0 10px;font-size:1rem;font-weight:820;color:var(--navy);letter-spacing:-.01em}
+  .paper-scenarios{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .paper-scenarios li{
+    display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;
+    background:#eef5f1;border-radius:12px;padding:11px 15px;color:var(--ink-2);font-size:.96rem;line-height:1.55;
+  }
+  .paper-scenarios li.refund{background:var(--amber-soft);color:var(--amber-ink)}
+  .paper-scenarios .sc-money{font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .paper-scenarios li.refund .sc-money{color:var(--amber-ink)}
+  .paper-scenarios .sc-money small{font-weight:700}
+  .paper-op-note{margin:14px 0 0;color:var(--muted);font-size:.9rem;line-height:1.6}
+  .paper-op-note strong{color:var(--ink-2)}
+  .paper-next{
+    margin-top:16px;border:1.5px dashed #9db8ca;border-radius:22px;padding:20px 22px;background:#f7fafc;
+  }
+  .paper-next h3{margin:0 0 6px;font-size:1.08rem;color:var(--navy);letter-spacing:-.015em}
+  .paper-next p{margin:0;color:var(--ink-2);font-size:.96rem;line-height:1.65}
+  .paper-next strong{color:var(--ink)}
+  .paper-fine{margin:16px 0 0;color:var(--muted);font-size:.9rem;line-height:1.65}
+  .paper-fine strong{color:var(--ink-2)}
+
+  .invite-card{
+    background:
+      radial-gradient(420px 300px at 100% 0%,rgba(47,191,113,.45),transparent 64%),
+      linear-gradient(155deg,#0d2f52,#07301f 135%);
+    border:1px solid rgba(47,191,113,.55);color:#eaf3fa;
+    display:flex;flex-direction:column;
+  }
+  .invite-eyebrow{align-self:flex-start;background:rgba(47,191,113,.2);color:#7ce8ab;border:1px solid rgba(47,191,113,.55)}
+  .invite-title{margin:16px 0 10px;font-size:clamp(1.9rem,4.4vw,2.55rem);line-height:1.12;letter-spacing:-.032em;font-weight:900;color:#fff;max-width:16ch;text-wrap:balance}
+  .invite-title .hl{color:#4ad18a}
+  .invite-lede{margin:0;color:#cfe0ee;font-size:1.02rem;line-height:1.65}
+  .invite-lede strong{color:#fff}
+  .invite-rule{
+    margin:20px 0 0;border:1px solid rgba(255,255,255,.24);background:rgba(4,16,30,.5);
+    border-radius:18px;padding:16px 18px;color:#dbe9f4;font-size:.97rem;line-height:1.65;
+  }
+  .invite-rule strong{color:#fff}
+  .invite-msg{
+    margin:16px 0 0;background:#fff;color:var(--ink);border-radius:18px 18px 18px 6px;
+    padding:16px 18px;font-size:.97rem;line-height:1.6;overflow-wrap:anywhere;
+  }
+  .invite-msg .im-lbl{display:block;margin-bottom:6px;font-size:.78rem;font-weight:820;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+  .invite-msg a{color:var(--green);font-weight:700}
+  .invite-btn{
+    margin-top:20px;display:inline-flex;align-items:center;justify-content:center;gap:11px;
+    min-height:62px;padding:15px 26px;border-radius:17px;text-decoration:none;
+    background:linear-gradient(135deg,#35d17c,#159a55);color:#06281a;
+    font-size:1.1rem;font-weight:880;letter-spacing:-.01em;
+    box-shadow:0 20px 38px -18px rgba(47,191,113,.95);
+    transition:background .15s ease;
+  }
+  .invite-btn:hover{background:linear-gradient(135deg,#4ad18a,#1cab60)}
+  .invite-btn svg{flex:none}
+  .invite-note{margin:14px 0 0;color:#a9c2d6;font-size:.9rem;line-height:1.6}
+  .rs-paper-link{margin:14px 0 0;font-size:.95rem}
+  .rs-paper-link a{color:#7ce8ab;font-weight:780}
+  @media (max-width:700px){
+    .paper-card,.invite-card{padding:26px 20px;border-radius:26px}
+    .paper-stats{grid-template-columns:1fr 1fr}
+    .paper-stat.total{grid-column:1/-1}
+    .paper-op{padding:18px}
+    .invite-btn{width:100%}
+  }
 </style>
 </head>
 <body>
@@ -2203,6 +2308,7 @@
     <nav aria-label="Secciones">
       <a class="hide-s" href="#eventos-hoy">Eventos</a>
       <a class="hide-s" href="#hacerla-realidad">Surebets</a>
+      <a class="hide-s" href="#modo-papel">Modo papel</a>
       <a class="hide-s" href="#planes">Planes</a>
       <span class="nav-auth session-swap" id="nav-auth-guest">
         <button type="button" class="nav-login" id="nav-login">Iniciar sesión</button>
@@ -2301,6 +2407,7 @@
           </li>
         </ol>
         <p class="rs-fine">Beneficio teórico, nunca garantizado: si el Athletic ganaba por exactamente 1, devolución total y beneficio 0&nbsp;€.</p>
+        <p class="rs-paper-link"><a href="#modo-papel">Verla en el modo papel público, con escenarios ↓</a> · <a href="#invitar">Invitar por WhatsApp</a></p>
       </div>
 
 
@@ -2374,6 +2481,88 @@
         </div>
       </template>
     </div>
+
+    <!-- ============ MODO PAPEL PÚBLICO + INVITAR ============
+         Prueba sin dinero real: cada surebet detectada se simula
+         con 300 € y se cierra tras el evento. Primera operación:
+         Granada–Athletic (caducada). Las del escaneo del finde
+         entran aquí. Invitar: WhatsApp con mensaje ya escrito;
+         la primera gratis es una por persona, invite o no. -->
+    <section class="paper-invite" id="modo-papel" aria-labelledby="paper-title">
+      <div class="paper-card">
+        <span class="paper-eyebrow"><span class="dot" aria-hidden="true"></span>Modo papel · público · sin dinero real</span>
+        <h2 class="paper-title" id="paper-title">Lo probamos en papel, <span class="hl">delante de todos</span></h2>
+        <p class="paper-lede">Cada surebet que detectamos se simula como si pusiéramos <strong>300&nbsp;€ en total</strong>, siempre la misma cifra para poder comparar. No se apuesta ni un euro: al acabar el evento publicamos aquí <strong>qué habría pasado</strong>, salga bien, salga a devolución o salga mal.</p>
+
+        <div class="paper-stats" aria-label="Resumen del modo papel">
+          <div class="paper-stat">
+            <span class="ps-lbl">Operaciones en papel</span>
+            <span class="ps-val">1</span>
+            <span class="ps-sub">detectada y caducada</span>
+          </div>
+          <div class="paper-stat">
+            <span class="ps-lbl">Simulado por operación</span>
+            <span class="ps-val">300&nbsp;€</span>
+            <span class="ps-sub">sin dinero real</span>
+          </div>
+          <div class="paper-stat good total">
+            <span class="ps-lbl">Total teórico pendiente de cerrar</span>
+            <span class="ps-val">0&nbsp;€ a +28,47&nbsp;€</span>
+            <span class="ps-sub">según el resultado final · teórico, nunca prometido</span>
+          </div>
+        </div>
+
+        <article class="paper-op" aria-labelledby="paper-op-title">
+          <div class="paper-op-head">
+            <h3 id="paper-op-title">Granada – Athletic Club<small>Hándicap asiático 1.0 · detectada el 17 dic 2026, 20:28 CET · caducó a las 21:00, al empezar el partido</small></h3>
+            <span class="paper-badges">
+              <span class="paper-badge expired">Caducada · en papel</span>
+              <span class="paper-badge roi">ROI teórico +9,49&nbsp;%</span>
+            </span>
+          </div>
+          <ul class="paper-legs">
+            <li>
+              <span class="pl-put">Pata 1 · 139,77&nbsp;€</span>
+              <span class="pl-what">en <b>Codere.es</b> · Granada +1 · cuota 2,35</span>
+            </li>
+            <li>
+              <span class="pl-put">Pata 2 · 160,23&nbsp;€</span>
+              <span class="pl-what">en <b>bet365.es</b> · Athletic Club −1 · cuota 2,05</span>
+            </li>
+          </ul>
+          <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
+          <ul class="paper-scenarios">
+            <li><span>Empate o gana el Granada</span><span class="sc-money">Cobras 328,46&nbsp;€ <small>(+28,46&nbsp;€)</small></span></li>
+            <li><span>El Athletic gana por 2 o más</span><span class="sc-money">Cobras 328,47&nbsp;€ <small>(+28,47&nbsp;€)</small></span></li>
+            <li class="refund"><span>El Athletic gana por exactamente 1</span><span class="sc-money">Devolución: 300&nbsp;€ <small>(0&nbsp;€)</small></span></li>
+          </ul>
+          <p class="paper-op-note"><strong>Estado: caducada, pendiente de cerrar</strong> con el resultado final del partido. Las cuotas son las de las 20:28 y ya no son válidas: esto es el registro de la simulación, no una oportunidad para apostar ahora.</p>
+        </article>
+
+        <div class="paper-next">
+          <h3>Próximas operaciones: el escaneo del finde</h3>
+          <p>El <strong>sábado y el domingo sobre las 12:00</strong> escaneamos fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un finde no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
+        </div>
+
+        <p class="paper-fine"><strong>Sin prometer nada:</strong> el total de arriba es teórico y depende del resultado; en la práctica las cuotas se mueven, una casa puede limitar el importe o anular una apuesta, y lo simulado en papel no garantiza operaciones futuras. Por eso lo enseñamos entero, también cuando salga a 0&nbsp;€.</p>
+      </div>
+
+      <div class="invite-card" id="invitar" aria-labelledby="invite-title">
+        <span class="invite-eyebrow">Invitar</span>
+        <h2 class="invite-title" id="invite-title">Pásaselo a un amigo. <span class="hl">Su primera, gratis.</span></h2>
+        <p class="invite-lede">Un toque y se abre <strong>WhatsApp con el mensaje ya escrito</strong>: eliges el contacto y lo envías. Tu amigo entra, crea su cuenta gratis y reclama <strong>su primera surebet activa con patas</strong>.</p>
+        <p class="invite-rule"><strong>La primera gratis es una por persona, invite o no.</strong> Invitar no te da otra gratis a ti, y quien recibe la invitación tampoco tiene dos: cada cuenta tiene la suya, una sola vez.</p>
+        <p class="invite-msg">
+          <span class="im-lbl">Mensaje que se enviará</span>
+          Te paso Descuadre: detecta surebets entre casas españolas (.es) y tu primera es gratis. Aquí gana la banca y ganas tú: <a href="https://descuadre.dpdns.org/">https://descuadre.dpdns.org/</a> (+18)
+        </p>
+        <a class="invite-btn" href="https://wa.me/?text=Te%20paso%20Descuadre%3A%20detecta%20surebets%20entre%20casas%20espa%C3%B1olas%20%28.es%29%20y%20tu%20primera%20es%20gratis.%20Aqu%C3%AD%20gana%20la%20banca%20y%20ganas%20t%C3%BA%3A%20https%3A//descuadre.dpdns.org/%20%28%2B18%29" target="_blank" rel="noopener noreferrer" aria-label="Invitar por WhatsApp: se abre WhatsApp con el mensaje de invitación ya escrito">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
+          Invitar por WhatsApp
+        </a>
+        <p class="invite-note">No accedemos a tus contactos ni enviamos nada por ti: el mensaje solo sale si tú lo envías desde tu WhatsApp. Solo para mayores de 18 años.</p>
+      </div>
+    </section>
 
     <!-- ============ QUÉ ES UNA SUREBET, AL PRINCIPIO ============
          Explicación para quien entra sin saber qué es: definición,

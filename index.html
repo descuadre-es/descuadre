@@ -316,7 +316,7 @@
   .h2h ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
   .h2h li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px dashed #c9e6d5;padding-top:7px;color:var(--ink-2);font-size:.92rem}
   .h2h li b{color:var(--ink)}
-  .h2h .score{font-weight:760;color:var(--navy);flex:none}
+  .h2h .score{font-weight:760;color:var(--navy);flex:1 1 160px;text-align:right;overflow-wrap:anywhere}
   .info-note{margin:12px 0 0;color:var(--muted);font-size:.86rem;line-height:1.6}
   .scorers{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
   .scorers h3{margin:0 0 8px;color:var(--navy);font-size:1.12rem}
@@ -593,6 +593,89 @@
     .cta-row .btn{flex:1 1 150px}
     .rg{padding:24px 20px}
   }
+
+  /* ---------- lista compacta de partidos (acordeón) ---------- */
+  .events-grid{gap:10px}
+  @media (min-width:920px){.events-grid{grid-template-columns:1fr}}
+  .match-item{padding:0;overflow:hidden}
+  .match-item[open]{border-color:#a9bfce}
+  .event-card summary.match-row{
+    display:grid;grid-template-columns:96px 1fr auto 26px;align-items:center;gap:14px;
+    padding:15px 18px;cursor:pointer;list-style:none;min-height:72px;
+  }
+  .match-row::-webkit-details-marker{display:none}
+  .match-row:hover{background:#f7fafc}
+  .match-row:focus-visible{outline:3px solid rgba(47,191,113,.55);outline-offset:-3px}
+  .mr-time{font-size:1.18rem;font-weight:780;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+  .mr-status{display:block;font-size:.74rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.35}
+  .mr-status.live{color:var(--amber-ink)}
+  .mr-status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d99a16;margin-right:6px;vertical-align:1px}
+  .mr-teams{min-width:0}
+  .mr-teams strong{display:block;font-size:1.06rem;color:var(--navy);letter-spacing:-.01em;line-height:1.3}
+  .mr-teams small{display:block;color:var(--muted);font-size:.87rem;line-height:1.4;margin-top:2px}
+  .mr-teams small .mr-score{color:var(--green);font-weight:740}
+  .mr-odds{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .mr-odds b{color:var(--muted);font-size:.74rem;font-weight:800;margin-right:5px}
+  .mr-noodds{
+    color:var(--amber-ink);background:var(--amber-soft);border:1px solid #f0dcb2;
+    border-radius:999px;padding:6px 11px;font-size:.82rem;font-weight:650;white-space:nowrap;line-height:1.3;
+  }
+  .mr-chev{color:var(--muted);text-align:center;font-size:.9rem;transition:transform .18s ease}
+  .match-item[open] .mr-chev{transform:rotate(180deg)}
+  .match-detail{padding:2px 22px 22px;border-top:1px solid var(--line)}
+  .match-detail .event-top,.match-detail>h3{display:none}
+  .match-detail .event-score,.match-detail .event-meta{margin-top:16px}
+  .match-detail .event-score+.event-meta{margin-top:0}
+  .match-detail .event-actions{display:none}
+  .match-detail .event-calc{margin-top:18px}
+  @media (max-width:640px){
+    .match-row{grid-template-columns:66px 1fr 22px;gap:10px;padding:14px 15px}
+    .mr-time{font-size:1.02rem}
+    .mr-odds,.mr-noodds{grid-column:2/3;justify-content:flex-start}
+    .mr-chev{grid-column:3;grid-row:1}
+    .match-detail{padding:2px 16px 18px}
+  }
+  /* casas y goleadores, plegados por defecto */
+  details.houses-row{padding:0 22px}
+  details.houses-row>summary,details.scorers>summary{
+    cursor:pointer;list-style:none;min-height:54px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-weight:720;color:var(--navy);font-size:1.02rem;letter-spacing:-.01em;
+  }
+  details.houses-row>summary::-webkit-details-marker,details.scorers>summary::-webkit-details-marker{display:none}
+  details.houses-row>summary span,details.scorers>summary span{color:var(--muted);font-weight:600;font-size:.86rem}
+  details.houses-row>summary::after,details.scorers>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .18s ease}
+  details.houses-row[open]>summary::after,details.scorers[open]>summary::after{transform:rotate(180deg)}
+  details.houses-row .house-chips{margin-bottom:20px}
+  details.scorers{padding-top:2px;padding-bottom:8px}
+  details.scorers[open]{padding-bottom:24px}
+
+  /* grupos por competición y filtro por liga */
+  .leagues-covered{color:var(--ink-2);margin:0 0 16px;font-size:.96rem}
+  .league-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+  .league-filters button{
+    appearance:none;font:inherit;font-size:.92rem;font-weight:650;cursor:pointer;
+    min-height:44px;padding:9px 16px;border-radius:999px;
+    background:var(--surface);color:var(--navy);border:1px solid #c9d6df;
+  }
+  .league-filters button:hover{border-color:var(--navy-2)}
+  .league-filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .league-group{margin-bottom:24px}
+  .league-group[hidden]{display:none}
+  .league-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+    margin:0 0 10px;font-size:1.06rem;color:var(--navy);letter-spacing:-.01em;
+  }
+  .league-head span{color:var(--muted);font-size:.86rem;font-weight:600}
+  .mr-odds>span{
+    border:1px solid #c9d6df;background:#fbfcfd;border-radius:10px;padding:6px 10px;
+    font-weight:730;color:var(--navy);font-size:.94rem;white-space:nowrap;line-height:1.3;
+  }
+  @media (max-width:640px){
+    .mr-status{font-size:.68rem}
+    .mr-odds{gap:5px}
+    .mr-odds>span{padding:5px 7px;font-size:.85rem}
+    .mr-odds b{margin-right:3px}
+  }
 </style>
 </head>
 <body>
@@ -677,12 +760,23 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Programación real de hoy, <strong>jueves 17 de diciembre de 2026</strong>: dieciseisavos de final de la Copa del Rey, a partido único. En los partidos que aún no han empezado verás <strong>las cuotas reales .es ya puestas en la tarjeta</strong> —las mejores cuotas 1X2 entre casas españolas, consultadas hoy hacia las 20:12— y, justo debajo, <strong>cuánto pones en cada pata y cuánto cobras si sale cada resultado</strong> con 100&nbsp;€ repartidos. La calculadora viene rellenada con esas cuotas y ese importe: cámbialo y se recalcula al momento. Los dos partidos en juego no tienen cuotas en directo en el plan de datos gratuito, así que ahí la calculadora es manual. En «Información del evento» tienes la ficha de cada equipo: posición en su liga, entrenador, XI probable o convocatoria, bajas, camino en Copa e histórico de enfrentamientos con balance y últimos resultados.</p>
-      <span class="updated">Cuotas actualizadas 17 dic 2026, ~20:12 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
+      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición. <strong>Toca un partido</strong> para verlo todo: cuotas .es con su casa, cuánto pones y cuánto cobras y la calculadora ya rellenada; en la Copa, también plantilla, posición e histórico.</p>
+      <p class="leagues-covered"><strong>Ligas cubiertas:</strong> España (Copa del Rey), UEFA Conference League, Bundesliga, Serie A, Francia (Coupe de France), Países Bajos (Eredivisie) y el resto según el calendario.</p>
+      <span class="updated">Cuotas actualizadas 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
-      <div class="houses-row" aria-label="Casas de apuestas españolas disponibles">
-        <h3>Casas .es disponibles</h3>
-        <p>Estas son las casas entre las que comparamos. En Granada–Athletic y Real Ávila–Real Madrid la mejor cuota de cada resultado ya sale puesta en su tarjeta, con su casa; en la calculadora puedes cambiar la casa de cada pata en el desplegable.</p>
+      <div class="league-filters" role="group" aria-label="Filtrar partidos por liga">
+        <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="espana" aria-pressed="false">España</button>
+        <button type="button" data-filter="conference" aria-pressed="false">Conference League</button>
+        <button type="button" data-filter="bundesliga" aria-pressed="false">Bundesliga</button>
+        <button type="button" data-filter="serie-a" aria-pressed="false">Serie A</button>
+        <button type="button" data-filter="francia" aria-pressed="false">Francia</button>
+        <button type="button" data-filter="paises-bajos" aria-pressed="false">Países Bajos</button>
+      </div>
+
+      <details class="houses-row">
+        <summary>Casas .es disponibles <span>15 casas entre las que comparamos</span></summary>
+        <p>Estas son las casas entre las que comparamos. En Granada–Athletic y Real Ávila–Real Madrid la mejor cuota de cada resultado ya sale en su fila y, con su casa, dentro del detalle; en la calculadora puedes cambiar la casa de cada pata en el desplegable.</p>
         <ul class="house-chips">
           <li>bet365.es</li>
           <li>Winamax.es</li>
@@ -700,10 +794,14 @@
           <li>Retabet</li>
           <li>Versus</li>
         </ul>
-      </div>
+      </details>
 
-      <div class="events-grid">
-        <article class="event-card" data-home="Cádiz" data-away="Sporting de Gijón" data-time="19:00" data-live="1">
+      <div class="league-group" data-league="espana">
+        <h3 class="league-head">Hoy · Copa del Rey <span>España</span></h3>
+        <div class="events-grid">
+        <details class="event-card match-item" data-home="Cádiz" data-away="Sporting de Gijón" data-time="19:00" data-live="1" data-open="1">
+          <summary class="match-row" aria-label="Ver detalle de Cádiz contra Sporting de Gijón"><span class="mr-time mono">19:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Cádiz – Sporting de Gijón</strong><small><span class="mr-score">1-0 al descanso</span> · Copa del Rey · Nuevo Mirandilla</small></span><span class="mr-noodds">Sin cuotas en directo</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">19:00<small>hora peninsular</small></div>
             <span class="event-state live">En juego · descanso</span>
@@ -715,7 +813,7 @@
             <strong>En juego · cuotas en directo no disponibles en el plan de datos gratuito</strong>
             <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
           </div>
-          <details>
+          <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
 
             <dl class="event-info">
@@ -744,10 +842,13 @@
               <span class="chev" aria-hidden="true">▾</span>
             </button>
           </div>
-          <div class="event-calc" hidden></div>
-        </article>
+          <div class="event-calc"></div>
+        </div>
+        </details>
 
-        <article class="event-card" data-home="Andorra" data-away="Tenerife" data-time="19:00" data-live="1">
+        <details class="event-card match-item" data-home="Andorra" data-away="Tenerife" data-time="19:00" data-live="1" data-open="1">
+          <summary class="match-row" aria-label="Ver detalle de Andorra contra Tenerife"><span class="mr-time mono">19:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Andorra – Tenerife</strong><small><span class="mr-score">1-0 al descanso</span> · Copa del Rey · Estadi Nacional</small></span><span class="mr-noodds">Sin cuotas en directo</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">19:00<small>hora peninsular</small></div>
             <span class="event-state live">En juego · descanso</span>
@@ -759,7 +860,7 @@
             <strong>En juego · cuotas en directo no disponibles en el plan de datos gratuito</strong>
             <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
           </div>
-          <details>
+          <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
 
             <dl class="event-info">
@@ -788,10 +889,13 @@
               <span class="chev" aria-hidden="true">▾</span>
             </button>
           </div>
-          <div class="event-calc" hidden></div>
-        </article>
+          <div class="event-calc"></div>
+        </div>
+        </details>
 
-        <article class="event-card" data-home="Granada" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
+        <details class="event-card match-item" data-home="Granada" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
+          <summary class="match-row" aria-label="Ver detalle de Granada contra Athletic Club"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Granada – Athletic Club</strong><small>Copa del Rey · Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">7,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,25</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,40</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">21:00<small>hora peninsular</small></div>
             <span class="event-state">Esta noche</span>
@@ -816,7 +920,7 @@
               <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
             </div>
           </div>
-          <details>
+          <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
 
             <dl class="event-info">
@@ -844,10 +948,13 @@
               <span class="chev" aria-hidden="true">▾</span>
             </button>
           </div>
-          <div class="event-calc" hidden></div>
-        </article>
+          <div class="event-calc"></div>
+        </div>
+        </details>
 
-        <article class="event-card" data-home="Real Ávila" data-away="Real Madrid" data-time="21:00" data-odds="46.00,26.00,1.03" data-houses="LeoVegas.es,Betway.es,888sport.es" data-amount="100" data-open="1">
+        <details class="event-card match-item" data-home="Real Ávila" data-away="Real Madrid" data-time="21:00" data-odds="46.00,26.00,1.03" data-houses="LeoVegas.es,Betway.es,888sport.es" data-amount="100" data-open="1">
+          <summary class="match-row" aria-label="Ver detalle de Real Ávila contra Real Madrid"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Real Ávila – Real Madrid</strong><small>Copa del Rey · Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">46,00</span></span><span><b>X</b><span class="mono" data-row-odds="1">26,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,03</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">21:00<small>hora peninsular</small></div>
             <span class="event-state">Esta noche</span>
@@ -872,7 +979,7 @@
               <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
             </div>
           </div>
-          <details>
+          <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
 
             <dl class="event-info">
@@ -900,12 +1007,268 @@
               <span class="chev" aria-hidden="true">▾</span>
             </button>
           </div>
-          <div class="event-calc" hidden></div>
-        </article>
+          <div class="event-calc"></div>
+        </div>
+        </details>
+        </div>
       </div>
 
-      <div class="scorers">
-        <h3>Goleadores de la Copa del Rey</h3>
+      <div class="league-group" data-league="conference">
+        <h3 class="league-head">Hoy · UEFA Conference League <span>Europa</span></h3>
+        <div class="events-grid">
+        <details class="event-card match-item" data-home="Ajax" data-away="Getafe" data-time="21:00" data-odds="1.444,5.2,6.75" data-houses="888sport.es,Winamax.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Ajax contra Getafe"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Ajax – Getafe</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,444</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,20</span></span><span><b>2</b><span class="mono" data-row-odds="2">6,75</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">21:00</div></div>
+          <h3>Ajax – Getafe</h3>
+          <p class="event-meta">UEFA Conference League · 21:00, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Ajax contra Getafe">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Ajax</span><span class="odds-val mono" data-odds-val="0">1,444</span><span class="odds-house" data-odds-house="0">888sport.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">5,20</span><span class="odds-house" data-odds-house="1">Winamax.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Getafe</span><span class="odds-val mono" data-odds-val="2">6,75</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">67,04&nbsp;€</b> al <b>1 · Ajax</b></span><span class="get">Cobras <span data-get="0">96,81&nbsp;€</span> si gana el Ajax</span></li>
+                <li><span>Pones <b data-put="1">18,62&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,82&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">14,34&nbsp;€</b> al <b>2 · Getafe</b></span><span class="get">Cobras <span data-get="2">96,80&nbsp;€</span> si gana el Getafe</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        <details class="event-card match-item" data-home="Mónaco" data-away="Lincoln Red Imps" data-time="21:00" data-odds="1.03,29.0,46.0" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Mónaco contra Lincoln Red Imps"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Mónaco – Lincoln Red Imps</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,03</span></span><span><b>X</b><span class="mono" data-row-odds="1">29,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">46,00</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">21:00</div></div>
+          <h3>Mónaco – Lincoln Red Imps</h3>
+          <p class="event-meta">UEFA Conference League · 21:00, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Mónaco contra Lincoln Red Imps">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Mónaco</span><span class="odds-val mono" data-odds-val="0">1,03</span><span class="odds-house" data-odds-house="0">888sport.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">29,00</span><span class="odds-house" data-odds-house="1">Betway.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Lincoln Red Imps</span><span class="odds-val mono" data-odds-val="2">46,00</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">94,52&nbsp;€</b> al <b>1 · Mónaco</b></span><span class="get">Cobras <span data-get="0">97,36&nbsp;€</span> si gana el Mónaco</span></li>
+                <li><span>Pones <b data-put="1">3,36&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">97,44&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">2,12&nbsp;€</b> al <b>2 · Lincoln Red Imps</b></span><span class="get">Cobras <span data-get="2">97,52&nbsp;€</span> si gana el Lincoln Red Imps</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,36&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,64&nbsp;€</b> (ROI <b data-summary-roi>-2,64&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        <details class="event-card match-item" data-home="Atalanta" data-away="Mjällby" data-time="21:00" data-odds="1.154,9.0,18.0" data-houses="Betway.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Atalanta contra Mjällby"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Atalanta – Mjällby</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,154</span></span><span><b>X</b><span class="mono" data-row-odds="1">9,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">18,00</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">21:00</div></div>
+          <h3>Atalanta – Mjällby</h3>
+          <p class="event-meta">UEFA Conference League · 21:00, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Atalanta contra Mjällby">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Atalanta</span><span class="odds-val mono" data-odds-val="0">1,154</span><span class="odds-house" data-odds-house="0">Betway.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">9,00</span><span class="odds-house" data-odds-house="1">Betway.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Mjällby</span><span class="odds-val mono" data-odds-val="2">18,00</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">83,87&nbsp;€</b> al <b>1 · Atalanta</b></span><span class="get">Cobras <span data-get="0">96,79&nbsp;€</span> si gana el Atalanta</span></li>
+                <li><span>Pones <b data-put="1">10,75&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,75&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">5,38&nbsp;€</b> al <b>2 · Mjällby</b></span><span class="get">Cobras <span data-get="2">96,84&nbsp;€</span> si gana el Mjällby</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,75&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,25&nbsp;€</b> (ROI <b data-summary-roi>-3,25&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <div class="league-group" data-league="bundesliga">
+        <h3 class="league-head">Mañana 18 dic · Bundesliga <span>Alemania</span></h3>
+        <div class="events-grid">
+        <details class="event-card match-item" data-home="Bayern" data-away="Werder Bremen" data-time="20:30" data-odds="1.375,5.8,7.5" data-houses="Betway.es,PAF.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Bayern contra Werder Bremen"><span class="mr-time mono">20:30<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Bayern – Werder Bremen</strong><small>Bundesliga</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,375</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,80</span></span><span><b>2</b><span class="mono" data-row-odds="2">7,50</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">20:30</div></div>
+          <h3>Bayern – Werder Bremen</h3>
+          <p class="event-meta">Bundesliga · 20:30, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Bayern contra Werder Bremen">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Bayern</span><span class="odds-val mono" data-odds-val="0">1,375</span><span class="odds-house" data-odds-house="0">Betway.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">5,80</span><span class="odds-house" data-odds-house="1">PAF.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Werder Bremen</span><span class="odds-val mono" data-odds-val="2">7,50</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">70,40&nbsp;€</b> al <b>1 · Bayern</b></span><span class="get">Cobras <span data-get="0">96,80&nbsp;€</span> si gana el Bayern</span></li>
+                <li><span>Pones <b data-put="1">16,69&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,80&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">12,91&nbsp;€</b> al <b>2 · Werder Bremen</b></span><span class="get">Cobras <span data-get="2">96,83&nbsp;€</span> si gana el Werder Bremen</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <div class="league-group" data-league="serie-a">
+        <h3 class="league-head">Mañana 18 dic · Serie A <span>Italia</span></h3>
+        <div class="events-grid">
+        <details class="event-card match-item" data-home="Frosinone" data-away="Lazio" data-time="18:30" data-odds="3.2,4.0,2.14" data-houses="bet365.es,bet365.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Frosinone contra Lazio"><span class="mr-time mono">18:30<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Frosinone – Lazio</strong><small>Serie A</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">3,20</span></span><span><b>X</b><span class="mono" data-row-odds="1">4,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">2,14</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">18:30</div></div>
+          <h3>Frosinone – Lazio</h3>
+          <p class="event-meta">Serie A · 18:30, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Frosinone contra Lazio">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Frosinone</span><span class="odds-val mono" data-odds-val="0">3,20</span><span class="odds-house" data-odds-house="0">bet365.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">4,00</span><span class="odds-house" data-odds-house="1">bet365.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Lazio</span><span class="odds-val mono" data-odds-val="2">2,14</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">30,35&nbsp;€</b> al <b>1 · Frosinone</b></span><span class="get">Cobras <span data-get="0">97,12&nbsp;€</span> si gana el Frosinone</span></li>
+                <li><span>Pones <b data-put="1">24,28&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">97,12&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">45,37&nbsp;€</b> al <b>2 · Lazio</b></span><span class="get">Cobras <span data-get="2">97,09&nbsp;€</span> si gana el Lazio</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,09&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,91&nbsp;€</b> (ROI <b data-summary-roi>-2,91&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        <details class="event-card match-item" data-home="Lecce" data-away="Inter" data-time="20:45" data-odds="9.5,6.0,1.286" data-houses="PAF.es,bet365.es,Betway.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Lecce contra Inter"><span class="mr-time mono">20:45<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Lecce – Inter</strong><small>Serie A</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">9,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">6,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,286</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">20:45</div></div>
+          <h3>Lecce – Inter</h3>
+          <p class="event-meta">Serie A · 20:45, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Lecce contra Inter">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Lecce</span><span class="odds-val mono" data-odds-val="0">9,50</span><span class="odds-house" data-odds-house="0">PAF.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">6,00</span><span class="odds-house" data-odds-house="1">bet365.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Inter</span><span class="odds-val mono" data-odds-val="2">1,286</span><span class="odds-house" data-odds-house="2">Betway.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">10,03&nbsp;€</b> al <b>1 · Lecce</b></span><span class="get">Cobras <span data-get="0">95,28&nbsp;€</span> si gana el Lecce</span></li>
+                <li><span>Pones <b data-put="1">15,88&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">95,28&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">74,09&nbsp;€</b> al <b>2 · Inter</b></span><span class="get">Cobras <span data-get="2">95,28&nbsp;€</span> si gana el Inter</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,28&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,72&nbsp;€</b> (ROI <b data-summary-roi>-4,72&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <div class="league-group" data-league="francia">
+        <h3 class="league-head">Mañana 18 dic · Coupe de France <span>Francia</span></h3>
+        <div class="events-grid">
+        <details class="event-card match-item" data-home="Niza" data-away="Toulouse" data-time="18:00" data-odds="2.15,3.8,3.2" data-houses="888sport.es,PAF.es,Codere.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Niza contra Toulouse"><span class="mr-time mono">18:00<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Niza – Toulouse</strong><small>Coupe de France</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">2,15</span></span><span><b>X</b><span class="mono" data-row-odds="1">3,80</span></span><span><b>2</b><span class="mono" data-row-odds="2">3,20</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">18:00</div></div>
+          <h3>Niza – Toulouse</h3>
+          <p class="event-meta">Coupe de France · 18:00, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Niza contra Toulouse">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Niza</span><span class="odds-val mono" data-odds-val="0">2,15</span><span class="odds-house" data-odds-house="0">888sport.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">3,80</span><span class="odds-house" data-odds-house="1">PAF.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Toulouse</span><span class="odds-val mono" data-odds-val="2">3,20</span><span class="odds-house" data-odds-house="2">Codere.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">44,69&nbsp;€</b> al <b>1 · Niza</b></span><span class="get">Cobras <span data-get="0">96,08&nbsp;€</span> si gana el Niza</span></li>
+                <li><span>Pones <b data-put="1">25,28&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,06&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">30,03&nbsp;€</b> al <b>2 · Toulouse</b></span><span class="get">Cobras <span data-get="2">96,10&nbsp;€</span> si gana el Toulouse</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,06&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,94&nbsp;€</b> (ROI <b data-summary-roi>-3,94&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <div class="league-group" data-league="paises-bajos">
+        <h3 class="league-head">Mañana 18 dic · Eredivisie <span>Países Bajos</span></h3>
+        <div class="events-grid">
+        <details class="event-card match-item" data-home="Telstar" data-away="Willem II" data-time="20:00" data-odds="1.75,4.0,4.5" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+          <summary class="match-row" aria-label="Ver detalle de Telstar contra Willem II"><span class="mr-time mono">20:00<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Telstar – Willem II</strong><small>Eredivisie</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,75</span></span><span><b>X</b><span class="mono" data-row-odds="1">4,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">4,50</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <div class="match-detail">
+          <div class="event-top"><div class="event-time mono">20:00</div></div>
+          <h3>Telstar – Willem II</h3>
+          <p class="event-meta">Eredivisie · 20:00, hora peninsular</p>
+          <div class="odds-wrap">
+            <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:20 CET</span></div>
+            <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Telstar contra Willem II">
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">1</span><span class="odds-team">Telstar</span><span class="odds-val mono" data-odds-val="0">1,75</span><span class="odds-house" data-odds-house="0">888sport.es</span></div>
+              <div class="odds-cell"><span class="odds-sign draw" aria-hidden="true">X</span><span class="odds-team">Empate</span><span class="odds-val mono" data-odds-val="1">4,00</span><span class="odds-house" data-odds-house="1">Betway.es</span></div>
+              <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Willem II</span><span class="odds-val mono" data-odds-val="2">4,50</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
+              </div>
+            <div class="putget" data-putget>
+              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <ul>
+                <li><span>Pones <b data-put="0">54,76&nbsp;€</b> al <b>1 · Telstar</b></span><span class="get">Cobras <span data-get="0">95,83&nbsp;€</span> si gana el Telstar</span></li>
+                <li><span>Pones <b data-put="1">23,95&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">95,80&nbsp;€</span> si hay empate</span></li>
+                <li><span>Pones <b data-put="2">21,29&nbsp;€</b> al <b>2 · Willem II</b></span><span class="get">Cobras <span data-get="2">95,80&nbsp;€</span> si gana el Willem II</span></li>
+                </ul>
+              <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,20&nbsp;€</b> (ROI <b data-summary-roi>-4,20&nbsp;%</b>).</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+            </div>
+          </div>
+          <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
+          <div class="event-calc"></div>
+          </div>
+        </details>
+        </div>
+      </div>
+
+      <details class="scorers">
+        <summary>Goleadores de la Copa del Rey <span>y fuentes de esta sección</span></summary>
         <p>Datos con <strong>fecha de corte 4 de diciembre de 2026</strong> y con cautela: las fuentes publicadas no coinciden del todo entre sí, así que no afirmamos un pichichi oficial. Estos eran los líderes según la fuente consultada en esa fecha; los partidos jugados desde entonces pueden haber movido la tabla.</p>
         <ul>
           <li><span><b>Khalid Noureddine</b> · CE Europa</span><span class="goals mono">5 goles</span></li>
@@ -920,13 +1283,13 @@
           <a href="https://www.estadiodeportivo.com/futbol/sevilla-fc/de-la-sequia-al-empacho-nuevo-pichichi-del-sevilla-tercer-maximo-goleador-de-la-copa-del-rey-y-en-el-podio-en-la-liga-de-suecia-20261204-551894.html" target="_blank" rel="noopener noreferrer">Estadio Deportivo — goleadores de Copa (4 dic)</a>.
           Previas de Betfair, bet365 y FC Andorra consultadas el 17 dic 2026 para posiciones, entrenadores, XI probables, bajas e históricos. Cuotas 1X2 de casas .es consultadas el 17 dic 2026 hacia las 20:12 CET; pueden cambiar y los resultados en juego también.
         </p>
-      </div>
+      </details>
 
       <div class="free-limits">
         <div>
           <h3>El plan Gratis incluye</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas reales .es en la tarjeta</b> de los partidos por jugar, con el «pones esto / cobras esto» de cada pata y si hay o no surebet</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas reales .es en la fila</b> de los partidos por jugar y, con su casa, en su detalle, con el «pones esto / cobras esto» de cada pata y si hay o no surebet</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 ya rellenada</b> con esas cuotas y 100&nbsp;€ de importe editable; en los partidos en juego, manual con casas en el desplegable</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación, ficha por equipo (posición, entrenador, plantilla/XI probable, bajas, camino en Copa e histórico) y resumen copiable</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
@@ -1099,7 +1462,7 @@
           <p class="price-alt">&nbsp;</p>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 integrada</b> en cada partido de hoy, ya funcionando en esta web</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas reales .es ya puestas</b> en los partidos por jugar, con cuánto pones y cuánto cobras en cada pata</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas reales .es ya puestas</b> en la fila de los partidos por jugar, con cuánto pones y cuánto cobras en cada pata</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos ni alertas</span></li>
@@ -1249,6 +1612,34 @@
     btnYearly.addEventListener("click", function () { setPeriod(true); });
   }
 
+
+
+  /* ----- Filtro por liga ----- */
+  var filterBtns = document.querySelectorAll(".league-filters button[data-filter]");
+  var leagueGroups = document.querySelectorAll(".league-group[data-league]");
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      leagueGroups.forEach(function (g) {
+        var show = f === "todas" || g.getAttribute("data-league") === f;
+        g.hidden = !show;
+        if (!show) g.querySelectorAll(".match-item[open]").forEach(function (m) { m.open = false; });
+      });
+    });
+  });
+
+  /* ----- Lista de partidos: solo uno abierto a la vez ----- */
+  var matchItems = document.querySelectorAll(".match-item");
+  matchItems.forEach(function (item) {
+    item.addEventListener("toggle", function () {
+      if (!item.open) return;
+      matchItems.forEach(function (other) {
+        if (other !== item && other.open) other.open = false;
+      });
+    });
+  });
+
   /* ----- Calculadora integrada en cada partido (plan Gratis) ----- */
   function parseNum(value) {
     if (typeof value !== "string") return NaN;
@@ -1260,7 +1651,7 @@
     return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0%";
   }
   function oddsFmt(n) {
-    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
   }
   function signedEur(n) { return (n > 0 ? "+" : "") + eur(n); }
   function signedPct(n) { return (n > 0 ? "+" : "") + pct(n); }
@@ -1291,6 +1682,7 @@
     var hasPreOdds = preOdds.length === 3 && preHouses.length === 3;
     if (hasPreOdds) defaultHouses = preHouses;
     var defaultAmount = card.getAttribute("data-amount") || "";
+    var oddsTime = card.getAttribute("data-odds-time") || "20:12";
     var startOpen = card.getAttribute("data-open") === "1";
     var closedLabel = isLive ? "Calcular surebet (manual)" : "Calcular surebet";
     var uid = "ev" + cardIndex;
@@ -1298,7 +1690,7 @@
     var html = "";
     html += "<h4>Surebet 1-X-2 · " + home + " – " + away + "</h4>";
     html += '<p class="calc-intro">' + (hasPreOdds
-      ? "Cuotas reales .es ya puestas: son las mejores cuotas 1X2 entre casas españolas consultadas el 17 dic 2026 hacia las 20:12 CET, con 100 € de importe por defecto. Cambia el importe (o cualquier casa y cuota) y el «pones esto / cobras esto» se recalcula al momento."
+      ? "Cuotas reales .es ya puestas: son las mejores cuotas 1X2 entre casas españolas consultadas el 17 dic 2026 hacia las " + oddsTime + " CET, con 100 € de importe por defecto. Cambia el importe (o cualquier casa y cuota) y el «pones esto / cobras esto» se recalcula al momento."
       : "Calculadora manual: en directo no tenemos cuotas en el plan de datos gratuito. Elige la casa en cada resultado y mete la cuota que veas en ella, junto al importe total: el reparto se calcula aquí mismo.") + "</p>";
     html += '<div class="field"><label for="' + uid + '-total">Importe total a repartir (€)</label>' +
       '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Importe en euros" autocomplete="off" value="' + defaultAmount + '" /></div>';
@@ -1340,7 +1732,7 @@
     html += '<p class="calc-note">' + (isLive
       ? "Partido en juego: las cuotas en directo se mueven muy rápido y el mercado puede cerrarse. "
       : hasPreOdds
-        ? "Cuotas consultadas el 17 dic 2026 hacia las 20:12 CET. "
+        ? "Cuotas consultadas el 17 dic 2026 hacia las " + oddsTime + " CET. "
         : "") +
       "Las cuotas pueden cambiar: verifica cada cuota en su casa antes de confirmar la apuesta. Una casa puede limitarte o anular una apuesta, y <strong>ningún beneficio está garantizado</strong>. Importes redondeados a céntimos. Solo mayores de 18 años.</p>";
 
@@ -1371,6 +1763,7 @@
     var summaryText = panel.querySelector(".calc-summary");
     var lastSummary = "";
     var boardOdds = card.querySelectorAll("[data-odds-val]");
+    var rowOdds = card.querySelectorAll("[data-row-odds]");
     var boardHouses = card.querySelectorAll("[data-odds-house]");
     var putEls = card.querySelectorAll("[data-put]");
     var getEls = card.querySelectorAll("[data-get]");
@@ -1384,6 +1777,11 @@
     function syncBoard() {
       boardOdds.forEach(function (el) {
         var i = Number(el.getAttribute("data-odds-val"));
+        var o = parseNum(oddsInputs[i].value);
+        el.textContent = isFinite(o) && o > 1 ? oddsFmt(o) : "—";
+      });
+      rowOdds.forEach(function (el) {
+        var i = Number(el.getAttribute("data-row-odds"));
         var o = parseNum(oddsInputs[i].value);
         el.textContent = isFinite(o) && o > 1 ? oddsFmt(o) : "—";
       });
@@ -1500,7 +1898,7 @@
 
       summaryLines.push("Cobro mínimo: " + eur(minPayout) + " · Beneficio mínimo: " + signedEur(profit) + " · ROI: " + signedPct(roi));
       summaryLines.push(hasPreOdds
-        ? "Cuotas .es consultadas el 17 dic 2026 ~20:12 CET; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18."
+        ? "Cuotas .es consultadas el 17 dic 2026 ~" + oddsTime + " CET; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18."
         : "Cuotas metidas a mano; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18.");
       lastSummary = summaryLines.join("\n");
       summaryText.value = lastSummary;

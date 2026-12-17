@@ -2375,6 +2375,37 @@
     border-radius:16px;padding:16px 18px;color:var(--amber-ink);font-size:.94rem;line-height:1.65;
   }
   .day1-warn strong{color:#5c4208}
+  /* aviso responsable: el capital alto es simulación, no recomendación */
+  .day1-limits{
+    margin:22px 0 4px;background:#fff;color:var(--ink);border-radius:20px;
+    padding:24px 26px;display:grid;gap:20px 34px;border:2px solid #f0c46a;
+  }
+  @media (min-width:900px){.day1-limits{grid-template-columns:1.08fr .92fr;align-items:start}}
+  .day1-limits .dl-chip{
+    display:inline-block;background:var(--amber-soft);color:var(--amber-ink);
+    border:1px solid #f0dcb2;border-radius:999px;padding:4px 12px;
+    font-size:.8rem;font-weight:820;letter-spacing:.02em;
+  }
+  .day1-limits h3{margin:12px 0 9px;font-size:1.32rem;line-height:1.25;letter-spacing:-.02em;color:var(--navy);text-wrap:balance}
+  .day1-limits p{margin:0;color:var(--ink-2);line-height:1.65;font-size:.97rem}
+  .day1-limits p strong{color:var(--ink)}
+  .day1-limits .dl-range{
+    margin-top:14px;background:var(--green-soft);border:1px solid #a9d8bc;
+    border-radius:13px;padding:13px 16px;color:#14532d;
+  }
+  .day1-limits .dl-range strong{color:var(--green)}
+  .day1-limits ul{list-style:none;margin:0;padding:0;display:grid;gap:0}
+  .day1-limits li{
+    display:flex;gap:11px;padding:12px 0;color:var(--ink-2);
+    font-size:.95rem;line-height:1.58;border-top:1px solid var(--line);
+  }
+  .day1-limits li:first-child{border-top:0;padding-top:2px}
+  .day1-limits li svg{flex:none;margin-top:3px;color:var(--green)}
+  .day1-limits li b{color:var(--ink)}
+  @media (max-width:700px){
+    .day1-limits{padding:21px 19px}
+    .day1-limits h3{font-size:1.22rem}
+  }
   .day1-future{margin:14px 0 0;color:#b9cfdf;font-size:.94rem;line-height:1.65}
   .day1-future strong{color:#fff}
   @media (max-width:980px){
@@ -2678,6 +2709,21 @@
         <span class="day1-eyebrow"><span class="dot" aria-hidden="true"></span>Desde el día 1 · fundación: 17 dic 2026 · actualizado cada día</span>
         <h2 class="day1-title" id="day1-title">¿Y si hubieras empezado <span class="hl">el primer día</span>?</h2>
         <p class="day1-lede">Cinco usuarios <strong>simulados</strong> —con <strong>100&nbsp;€, 300&nbsp;€, 600&nbsp;€, 1.000&nbsp;€ y 5.500&nbsp;€</strong>— hacen en papel <strong>todas las surebets que registramos desde hoy</strong>, día a día. Al cumplir un mes enseñaremos el mes entero; al año, el año entero: <strong>cuántas surebets hubo y cuánto habría sumado</strong> cada capital reinvirtiendo. Sin elegir solo las buenas: entran todas, también las que salgan a devolución.</p>
+
+        <div class="day1-limits" id="limites-casas" role="note" aria-labelledby="day1-limits-title">
+          <div>
+            <span class="dl-chip">Antes de copiarlo en real</span>
+            <h3 id="day1-limits-title">5.500&nbsp;€ es un ejemplo simulado, no una recomendación</h3>
+            <p><strong>No hay una cantidad segura contra los límites</strong> —ni 5.000&nbsp;€ ni ninguna otra—. Cada casa decide qué importe acepta y puede limitar una apuesta o una cuenta aunque apuestes poco. Por eso en real conviene <strong>empezar pequeño</strong> y asumir que una limitación puede llegar igualmente.</p>
+            <p class="dl-range"><strong>Orientación prudente:</strong> entre <strong>100 y 600&nbsp;€ en total por surebet</strong>, según tu saldo, empezando por la parte baja. Es una referencia de prudencia, no una garantía de que no te limiten.</p>
+          </div>
+          <ul aria-label="Medidas prudentes para reducir el riesgo de limitación">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>No concentres todo</b> en una sola surebet ni en una sola casa: deja reserva y no hace falta reinvertirlo todo.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparte el saldo entre casas</b>, para tener cada pata cubierta sin mover importes grandes de golpe.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Solo importes asumibles:</b> nunca dinero que necesites para vivir, pagar facturas o saldar deudas.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Si una casa te limita, acéptalo.</b> Nada de multicuentas ni cuentas de terceros: incumplen las condiciones y pueden acabar en cierre.</span></li>
+          </ul>
+        </div>
 
         <div class="day1-counters" aria-label="Contadores desde la fundación">
           <div class="day1-counter">

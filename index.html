@@ -1545,6 +1545,12 @@
   .ffb-steps[hidden]{display:none!important}
   .ffb-note{margin:14px 0 0;font-size:.96rem;line-height:1.55;color:var(--ink-2);max-width:62ch}
   .ffb-note strong{color:var(--ink)}
+  .ffb-gloss{
+    margin:14px 0 0;background:var(--green-soft);border:1px solid #c9e6d5;
+    border-radius:12px;padding:11px 14px;font-size:.96rem;line-height:1.55;
+    color:#14532d;max-width:62ch;
+  }
+  .ffb-gloss strong{color:#0b3d22}
   .ffb-action{flex:0 1 300px;display:flex;flex-direction:column;align-items:stretch;gap:11px;min-width:min(100%,250px)}
   .ffb-cta{
     display:inline-flex;align-items:center;justify-content:center;text-align:center;
@@ -1610,6 +1616,13 @@
   .si-lede .si-money{color:var(--green);font-weight:790;white-space:nowrap}
   .si-pitch{margin:14px 0 0;color:var(--ink);font-weight:650;line-height:1.6;max-width:56ch}
   .si-pitch strong{color:var(--green)}
+  .si-gloss{
+    margin:22px 0 0;background:var(--green-soft);border:1px solid #c9e6d5;
+    border-radius:14px;padding:15px 18px;color:#14532d;
+    font-size:1.05rem;line-height:1.55;
+  }
+  .si-gloss strong{color:#0b3d22}
+  .si-gloss .si-gloss-ex{display:block;margin-top:4px;font-size:.95rem;color:#1d5c3a}
 
   .si-example{
     background:linear-gradient(135deg,var(--navy) 0%,#081e36 70%,#0a2e22 145%);
@@ -1750,6 +1763,7 @@
           <li><span class="n" aria-hidden="true">2</span><span>Reclama la primera con patas</span></li>
           <li><span class="n" aria-hidden="true">3</span><span>Las siguientes, en Pro</span></li>
         </ol>
+        <p class="ffb-gloss"><strong>¿Qué es una pata?</strong> Cada apuesta que forma la surebet. Por ejemplo: una pata en una casa cubre un resultado y otra pata en otra casa cubre el contrario; entre todas, cubres todo salga lo que salga.</p>
         <p class="ffb-note" id="ffb-note"><strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.</p>
         <p class="ffb-explain"><a href="#que-es">¿Qué es una surebet? Te lo explicamos en 30 segundos, con lo bueno y lo malo ↓</a></p>
       </div>
@@ -1898,7 +1912,7 @@
         <div>
           <span class="si-pill">En 30 segundos, sin humo</span>
           <h2 class="si-title" id="si-title">Dos casas no se ponen de acuerdo. Tú cubres todo y <span class="hl">cobras salga lo que salga</span>.</h2>
-          <p class="si-lede">Eso es una <strong>surebet</strong>. Cuando dos casas .es ponen cuotas que no encajan entre sí, apuestas a <strong>todos los resultados</strong> repartiendo tu dinero entre ellas: gane quien gane, la pata que acierta paga más de lo que pusiste en total. No adivinas el partido: <strong>haces cuentas contra el descuadre</strong>.</p>
+          <p class="si-lede">Eso es una <strong>surebet</strong>. Cuando dos casas .es ponen cuotas que no encajan entre sí, apuestas a <strong>todos los resultados</strong> repartiendo tu dinero entre ellas. A cada una de esas apuestas la llamamos <strong>una pata</strong>: gane quien gane, la pata que acierta paga más de lo que pusiste en total. No adivinas el partido: <strong>haces cuentas contra el descuadre</strong>.</p>
           <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina cogerlas todas, a tiempo, semana tras semana. Por eso <strong>la primera te la damos gratis</strong>: para que lo compruebes con tus propios ojos.</p>
         </div>
         <div class="si-example" aria-label="Ejemplo real de hoy: Granada contra Athletic Club">
@@ -1907,8 +1921,8 @@
             <span class="si-ex-tag">Caducó a las 21:00</span>
           </div>
           <ul class="si-legs">
-            <li><span class="si-put">139,77&nbsp;€</span><span class="si-what">en <b>Codere.es</b> · Granada +1 · cuota 2,35</span></li>
-            <li><span class="si-put">160,23&nbsp;€</span><span class="si-what">en <b>bet365.es</b> · Athletic −1 · cuota 2,05</span></li>
+            <li><span class="si-put">Pata 1 · 139,77&nbsp;€</span><span class="si-what">en <b>Codere.es</b> · Granada +1 · cuota 2,35</span></li>
+            <li><span class="si-put">Pata 2 · 160,23&nbsp;€</span><span class="si-what">en <b>bet365.es</b> · Athletic −1 · cuota 2,05</span></li>
           </ul>
           <div class="si-result">
             <span class="si-r-lbl">Pones 300&nbsp;€ en total<br>y cobras 328,47&nbsp;€</span>
@@ -1917,6 +1931,8 @@
           <p class="si-ex-fine">Si el Athletic ganaba por exactamente 1, <strong>te devolvían los 300&nbsp;€</strong> y el beneficio era 0&nbsp;€. Beneficio teórico, nunca garantizado.</p>
         </div>
       </div>
+
+      <p class="si-gloss"><strong>Pata = cada apuesta que forma la surebet. Normalmente son dos: una en cada casa.</strong><span class="si-gloss-ex">En el ejemplo de arriba: la pata 1 va en Codere.es y la pata 2 en bet365.es. Entre las dos cubres todos los resultados.</span></p>
 
       <ol class="si-steps" aria-label="Cómo funciona">
         <li>

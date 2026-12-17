@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: cuotas reales de casas .es y calculadora gratuita de surebets en cada partido de hoy — cuánto pones en cada pata y cuánto cobras si sale cada resultado. Sin registro. +18. Juega con responsabilidad." />
+<meta name="description" content="Descuadre: cuotas de casas .es y calculadora gratuita de surebets en cada partido de hoy. Escribe la cifra que quieras poner y mira cuánto pones en cada pata, cuánto cobras y cuánto ganas. Cuenta gratis, Básico y Pro próximamente. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
@@ -790,6 +790,111 @@
     border-radius:12px;padding:13px 15px;color:#8c1d22;font-size:.94rem;line-height:1.6;
   }
   .surebet-alert .sa-warn strong{display:block;font-size:.98rem;margin-bottom:3px}
+
+  /* ---------- «¿Cuánto quieres poner?» · importe libre, bien visible ---------- */
+  .amount-hero{
+    background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;
+    display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:0 0 14px;
+  }
+  .putget .amount-hero{margin-bottom:14px}
+  .surebet-alert .amount-hero{margin:14px 0}
+  .match-detail>.amount-hero{margin-top:18px}
+  .amount-hero .ah-text{flex:1 1 200px;min-width:0}
+  .amount-hero label{display:block;font-size:1.1rem;font-weight:790;letter-spacing:-.015em;line-height:1.3;cursor:pointer}
+  .amount-hero .ah-hint{display:block;color:#b9cbdc;font-size:.88rem;line-height:1.5;margin-top:3px}
+  .amount-input-wrap{position:relative;flex:0 1 190px;min-width:150px}
+  .amount-input-wrap input{
+    width:100%;min-height:58px;padding:10px 42px 10px 16px;font:inherit;
+    font-size:1.5rem;font-weight:780;letter-spacing:-.02em;color:var(--navy);
+    background:#fff;border:2px solid #fff;border-radius:12px;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .amount-input-wrap input:focus{border-color:var(--green-bright);outline:none}
+  .amount-input-wrap .ah-eur{
+    position:absolute;right:16px;top:50%;transform:translateY(-50%);
+    font-size:1.25rem;font-weight:760;color:var(--muted);pointer-events:none;
+  }
+  .amount-chips{display:flex;flex-wrap:wrap;gap:8px;flex:1 1 100%}
+  .amount-chips button{
+    appearance:none;font:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
+    min-height:42px;padding:8px 16px;border-radius:999px;
+    background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);
+  }
+  .amount-chips button:hover{border-color:#fff}
+  .amount-chips button[aria-pressed="true"]{background:var(--green-bright);border-color:var(--green-bright);color:var(--navy)}
+
+  /* ---------- «Hacerla realidad» ---------- */
+  .sa-real{
+    margin-top:14px;background:#fff;border:1px solid #a9d8bc;border-radius:12px;padding:16px;
+  }
+  .sa-real h5{margin:0 0 6px;font-size:1.02rem;color:var(--navy);letter-spacing:-.01em}
+  .sa-real p{margin:0 0 12px;color:var(--ink-2);font-size:.94rem;line-height:1.6}
+  .sa-real p strong{color:var(--ink)}
+  .sa-real .btn{min-height:48px}
+  .make-real-mini{
+    margin-top:16px;background:var(--navy);color:#fff;border-radius:14px;padding:16px 18px;
+    display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;
+  }
+  .make-real-mini .mrm-text{flex:1 1 280px;min-width:0}
+  .make-real-mini strong{display:block;font-size:1rem;letter-spacing:-.01em;margin-bottom:4px}
+  .make-real-mini p{margin:0;color:#c7d5e2;font-size:.9rem;line-height:1.55}
+  .make-real-mini .btn{background:var(--green-bright);color:var(--navy);min-height:48px;flex:none}
+  .make-real-mini .btn:hover{background:#4ad18a}
+
+  .make-real-panel{
+    background:linear-gradient(128deg,var(--navy) 0%,#0a2038 58%,#0c3323 135%);
+    color:#fff;border-radius:26px;padding:38px 40px;box-shadow:var(--shadow);
+    border-bottom:5px solid var(--green-bright);
+  }
+  .make-real-panel h2{color:#fff;max-width:28ch}
+  .make-real-panel .mr-lede{color:#d7e4ef;max-width:72ch;margin:0 0 30px;font-size:1.04rem;line-height:1.65}
+  .make-real-panel .mr-lede strong{color:#fff}
+  .mr-steps{display:grid;gap:22px;margin:0 0 34px;padding:0;list-style:none}
+  @media (min-width:860px){.mr-steps{grid-template-columns:repeat(3,1fr);gap:30px}}
+  .mr-steps li{display:flex;gap:14px;align-items:flex-start}
+  .mr-steps .n{
+    flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green-bright);color:var(--navy);font-weight:800;font-size:.95rem;
+  }
+  .mr-steps h3{margin:4px 0 6px;font-size:1.02rem;color:#fff;letter-spacing:-.01em}
+  .mr-steps p{margin:0;color:#b9cbdc;font-size:.94rem;line-height:1.6}
+  .mr-steps p strong{color:#fff}
+  .tiers{display:grid;gap:16px;align-items:stretch}
+  @media (min-width:640px){.tiers{grid-template-columns:1fr 1fr}}
+  @media (min-width:1024px){.tiers{grid-template-columns:repeat(4,1fr)}}
+  .tier{background:var(--surface);color:var(--ink);border-radius:18px;padding:22px;display:flex;flex-direction:column}
+  .tier.featured{outline:3px solid var(--green-bright);outline-offset:-3px}
+  .tier .tier-tag{
+    align-self:flex-start;font-size:.72rem;font-weight:760;letter-spacing:.05em;text-transform:uppercase;
+    background:#e8eff5;color:var(--navy-2);border-radius:999px;padding:4px 11px;margin-bottom:12px;
+  }
+  .tier.featured .tier-tag{background:var(--green);color:#fff}
+  .tier h3{margin:0;font-size:1.14rem;color:var(--navy);letter-spacing:-.015em}
+  .tier .tier-price{margin:8px 0 4px;font-size:1.7rem;font-weight:780;letter-spacing:-.03em;color:var(--navy);line-height:1.1}
+  .tier .tier-price small{font-size:.9rem;font-weight:620;color:var(--muted);letter-spacing:0}
+  .tier .tier-for{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.5}
+  .tier ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .tier li{color:var(--ink-2);font-size:.93rem;line-height:1.5;border-top:1px dashed var(--line);padding-top:9px}
+  .tier li b{color:var(--ink)}
+  .mr-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:32px}
+  .mr-cta .btn[disabled]{
+    background:var(--green-bright);color:var(--navy);border:0;cursor:not-allowed;
+    font:inherit;font-weight:760;opacity:.92;
+  }
+  .mr-cta .soon-pill{
+    background:var(--amber-soft);color:var(--amber-ink);border:1px solid #f0dcb2;
+    border-radius:999px;padding:5px 12px;font-size:.84rem;font-weight:720;
+  }
+  .mr-cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .mr-cta .btn-ghost:hover{border-color:#fff}
+  .mr-note{margin:18px 0 0;color:#b9cbdc;font-size:.92rem;line-height:1.65;max-width:78ch}
+  .mr-note strong{color:#fff}
+  @media (max-width:560px){
+    .make-real-panel{padding:28px 22px;border-radius:22px}
+    .amount-hero{padding:15px}
+    .amount-input-wrap{flex:1 1 150px}
+    .make-real-mini .btn{flex:1 1 100%}
+  }
 </style>
 </head>
 <body>
@@ -802,7 +907,7 @@
     </a>
     <nav aria-label="Secciones">
       <a href="#eventos-hoy">Eventos<span class="hide-s">&nbsp;de hoy</span></a>
-      <a class="hide-s" href="#eventos-hoy">Calcular surebet</a>
+      <a class="hide-s" href="#hacerla-realidad">Hacerla realidad</a>
       <a class="hide-s" href="#como-funciona">Cómo funciona</a>
       <a class="cta" href="#planes">Planes</a>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
@@ -884,7 +989,7 @@
           <a class="btn btn-primary" href="#eventos-hoy">Calcular surebet en un partido</a>
           <a class="btn btn-ghost" href="#planes">Ver planes</a>
         </div>
-        <p class="hero-note">El plan Gratis ya funciona en esta misma página: cada partido de hoy lleva su calculadora integrada, con los equipos ya puestos. Sin registro, sin tarjeta y sin enviar tus datos a ningún sitio. Los escaneos automáticos llegarán con los planes Básico y Pro.</p>
+        <p class="hero-note">El plan Gratis ya funciona en esta misma página: cada partido de hoy lleva su calculadora integrada y <strong>escribes la cifra que quieras poner</strong>. Sin registro y sin tarjeta. La cuenta gratis guardará tus casas y saldos; Básico escaneará cada finde y Pro te avisará al momento. <a href="#hacerla-realidad">Así se hace realidad</a>.</p>
       </div>
 
       <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
@@ -930,7 +1035,7 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición. <strong>Toca un partido</strong> para verlo todo: cuotas .es con su casa, cuánto pones y cuánto cobras y la calculadora ya rellenada; en la Copa, también plantilla, posición e histórico. El escáner ya mira también mercados amplios —hándicaps, ambos marcan, más/menos goles—, que es donde suelen aparecer los descuadres: si detecta uno, lo verás marcado en la fila del partido.</p>
+      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición. <strong>Toca un partido</strong> para verlo todo: cuotas .es con su casa, el campo <strong>«¿Cuánto quieres poner?»</strong> para escribir tu cifra y ver al momento cuánto pones en cada pata, cuánto cobras y cuánto ganas, y la calculadora ya rellenada; en la Copa, también plantilla, posición e histórico. El escáner ya mira también mercados amplios —hándicaps, ambos marcan, más/menos goles—, que es donde suelen aparecer los descuadres: si detecta uno, lo verás marcado en la fila del partido.</p>
       <p class="leagues-covered"><strong>Ligas cubiertas:</strong> España (Copa del Rey), UEFA Conference League, Bundesliga, Serie A, Francia (Coupe de France), Países Bajos (Eredivisie) y el resto según el calendario.</p>
       <span class="updated">Cuotas actualizadas 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
@@ -1072,19 +1177,41 @@
           </div>
           <h3>Granada – Athletic Club</h3>
           <p class="event-meta">Nuevo Los Cármenes, Granada · M+ LaLiga 2</p>
-          <div class="surebet-alert" role="note" aria-label="Surebet detectada en hándicap para Granada contra Athletic Club">
+          <div class="surebet-alert" data-surebet-calc data-odds="2.35,2.05" role="note" aria-label="Surebet detectada en hándicap para Granada contra Athletic Club">
             <div class="sa-head">
               <h4>Surebet detectada en hándicap</h4>
               <span class="sa-roi">ROI teórico +9,49&nbsp;%</span>
             </div>
             <p class="sa-sub">Escáner de mercados amplios · Hándicap asiático 1.0 · cuotas consultadas el 17 dic 2026, ~20:28 CET. En el 1X2 no hay surebet; el descuadre está en este mercado menos mirado.</p>
+            <div class="amount-hero">
+              <div class="ah-text">
+                <label for="sa-granada-amount">¿Cuánto quieres poner en esta surebet?</label>
+                <span class="ah-hint">Escribe tu cifra: el reparto, lo que cobras y lo que ganas se recalculan al momento.</span>
+              </div>
+              <div class="amount-input-wrap">
+                <input type="text" id="sa-granada-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-describedby="sa-granada-total" />
+                <span class="ah-eur" aria-hidden="true">€</span>
+              </div>
+              <div class="amount-chips" role="group" aria-label="Importes rápidos para esta surebet">
+                <button type="button" data-amount-chip="50" aria-pressed="false">50&nbsp;€</button>
+                <button type="button" data-amount-chip="100" aria-pressed="false">100&nbsp;€</button>
+                <button type="button" data-amount-chip="300" aria-pressed="true">300&nbsp;€</button>
+                <button type="button" data-amount-chip="500" aria-pressed="false">500&nbsp;€</button>
+                <button type="button" data-amount-chip="1000" aria-pressed="false">1.000&nbsp;€</button>
+              </div>
+            </div>
             <ul>
-              <li><span>Pones <b>139,77&nbsp;€</b> al <b>Granada</b> · hándicap asiático 1.0 · cuota <b class="mono">2,35</b> en <b>Codere.es</b></span><span class="get">Cobras ≈ 328,47&nbsp;€</span></li>
-              <li><span>Pones <b>160,23&nbsp;€</b> al <b>Athletic Club</b> · hándicap asiático 1.0 · cuota <b class="mono">2,05</b> en <b>bet365.es</b></span><span class="get">Cobras ≈ 328,47&nbsp;€</span></li>
+              <li><span>Pones <b data-sa-put="0">139,77&nbsp;€</b> al <b>Granada</b> · hándicap asiático 1.0 · cuota <b class="mono">2,35</b> en <b>Codere.es</b></span><span class="get">Cobras ≈ <span data-sa-get="0">328,46&nbsp;€</span></span></li>
+              <li><span>Pones <b data-sa-put="1">160,23&nbsp;€</b> al <b>Athletic Club</b> · hándicap asiático 1.0 · cuota <b class="mono">2,05</b> en <b>bet365.es</b></span><span class="get">Cobras ≈ <span data-sa-get="1">328,47&nbsp;€</span></span></li>
             </ul>
-            <p class="sa-total">Con <b>300&nbsp;€</b> en total, el reparto de arriba cobra <b>≈&nbsp;328,47&nbsp;€</b> salga la pata que salga: <b>≈&nbsp;+28,47&nbsp;€</b> teóricos, siempre que ambas cuotas y la línea sigan tal cual al confirmar.</p>
+            <p class="sa-total" id="sa-granada-total" aria-live="polite">Con <b data-sa-total>300,00&nbsp;€</b> en total, el reparto de arriba cobra <b data-sa-payout>≈&nbsp;328,46&nbsp;€</b> salga la pata que salga: ganas <b data-sa-profit>≈&nbsp;+28,46&nbsp;€</b> teóricos (ROI <b data-sa-roi>+9,49&nbsp;%</b>), siempre que ambas cuotas y la línea sigan tal cual al confirmar.</p>
             <p class="sa-others"><strong>Otros descuadres detectados en este partido</strong> (misma consulta): hándicap europeo 2.0 <b>+5,50&nbsp;%</b> · hándicap asiático 2.0 <b>+5,31&nbsp;%</b> · hándicap asiático 1.25 <b>+4,14&nbsp;%</b>.</p>
             <p class="sa-warn"><strong>Antes de confirmar, verifica en cada casa:</strong> el signo del hándicap (+/−) de cada pata, las reglas de devolución o anulación si el partido acaba justo en la línea, y que la cuota siga siendo la misma. La cuota puede cambiar o la casa puede limitar el importe aceptado; si una pata se mueve, el descuadre puede desaparecer. Ningún beneficio está garantizado.</p>
+            <div class="sa-real">
+              <h5>El siguiente paso: hacerla realidad</h5>
+              <p><strong>1.</strong> Crea tu cuenta gratis (próximamente) y guarda en qué casas tienes saldo. <strong>2.</strong> Te repartimos tu importe entre las patas según ese saldo y te avisamos según tu plan. <strong>3.</strong> Confirmas tú, manualmente, cada pata en tu cuenta de Codere.es y bet365.es: <strong>no custodiamos tu dinero ni apostamos por ti</strong>.</p>
+              <a class="btn btn-primary" href="#hacerla-realidad">Crear cuenta gratis · próximamente</a>
+            </div>
           </div>
           <div class="odds-wrap">
             <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:12 CET</span></div>
@@ -1101,7 +1228,7 @@
                 <li><span>Pones <b data-put="2">68,81&nbsp;€</b> al <b>2 · Athletic Club</b></span><span class="get">Cobras <span data-get="2">96,33&nbsp;€</span> si gana el Athletic</span></li>
               </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,30&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,70&nbsp;€</b> (ROI <b data-summary-roi>-3,70&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <details open>
@@ -1160,7 +1287,7 @@
                 <li><span>Pones <b data-put="2">94,16&nbsp;€</b> al <b>2 · Real Madrid</b></span><span class="get">Cobras <span data-get="2">96,98&nbsp;€</span> si gana el Madrid</span></li>
               </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,98&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,02&nbsp;€</b> (ROI <b data-summary-roi>-3,02&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <details open>
@@ -1221,7 +1348,7 @@
                 <li><span>Pones <b data-put="2">14,34&nbsp;€</b> al <b>2 · Getafe</b></span><span class="get">Cobras <span data-get="2">96,80&nbsp;€</span> si gana el Getafe</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1249,7 +1376,7 @@
                 <li><span>Pones <b data-put="2">2,12&nbsp;€</b> al <b>2 · Lincoln Red Imps</b></span><span class="get">Cobras <span data-get="2">97,52&nbsp;€</span> si gana el Lincoln Red Imps</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,36&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,64&nbsp;€</b> (ROI <b data-summary-roi>-2,64&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1277,7 +1404,7 @@
                 <li><span>Pones <b data-put="2">5,38&nbsp;€</b> al <b>2 · Mjällby</b></span><span class="get">Cobras <span data-get="2">96,84&nbsp;€</span> si gana el Mjällby</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,75&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,25&nbsp;€</b> (ROI <b data-summary-roi>-3,25&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1311,7 +1438,7 @@
                 <li><span>Pones <b data-put="2">12,91&nbsp;€</b> al <b>2 · Werder Bremen</b></span><span class="get">Cobras <span data-get="2">96,83&nbsp;€</span> si gana el Werder Bremen</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1345,7 +1472,7 @@
                 <li><span>Pones <b data-put="2">45,37&nbsp;€</b> al <b>2 · Lazio</b></span><span class="get">Cobras <span data-get="2">97,09&nbsp;€</span> si gana el Lazio</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,09&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,91&nbsp;€</b> (ROI <b data-summary-roi>-2,91&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1373,7 +1500,7 @@
                 <li><span>Pones <b data-put="2">74,09&nbsp;€</b> al <b>2 · Inter</b></span><span class="get">Cobras <span data-get="2">95,28&nbsp;€</span> si gana el Inter</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,28&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,72&nbsp;€</b> (ROI <b data-summary-roi>-4,72&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1407,7 +1534,7 @@
                 <li><span>Pones <b data-put="2">30,03&nbsp;€</b> al <b>2 · Toulouse</b></span><span class="get">Cobras <span data-get="2">96,10&nbsp;€</span> si gana el Toulouse</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,06&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,94&nbsp;€</b> (ROI <b data-summary-roi>-3,94&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1441,7 +1568,7 @@
                 <li><span>Pones <b data-put="2">21,29&nbsp;€</b> al <b>2 · Willem II</b></span><span class="get">Cobras <span data-get="2">95,80&nbsp;€</span> si gana el Willem II</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,20&nbsp;€</b> (ROI <b data-summary-roi>-4,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. La calculadora de abajo ya viene rellenada con estas cuotas y 100&nbsp;€; cambia el importe y el «pones / cobras» se recalcula aquí mismo.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -1471,23 +1598,131 @@
 
       <div class="free-limits">
         <div>
-          <h3>El plan Gratis incluye</h3>
+          <h3>Sin cuenta, gratis ya incluye</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas reales .es en la fila</b> de los partidos por jugar y, con su casa, en su detalle, con el «pones esto / cobras esto» de cada pata y si hay o no surebet</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 ya rellenada</b> con esas cuotas y 100&nbsp;€ de importe editable; en los partidos en juego, manual con casas en el desplegable</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación, ficha por equipo (posición, entrenador, plantilla/XI probable, bajas, camino en Copa e histórico) y resumen copiable</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Los partidos de hoy y mañana</b> por ligas, con ficha por equipo e histórico en la Copa</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas .es con retraso y limitadas</b>: las de la última consulta, con su casa, no en tiempo real</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b>: escribes la cifra que quieras poner y ves cuánto pones en cada pata, cuánto cobras y cuánto ganas</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
           </ul>
         </div>
         <div>
-          <h3>Lo que el plan Gratis no incluye</h3>
+          <h3>Lo que necesita cuenta o plan</h3>
           <ul>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Escaneos automáticos</b> de casas .es · planes Básico y Pro, próximamente</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Alertas</b> cuando aparece una surebet · plan Pro, próximamente</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Combinadas</b> como pata · solo plan Pro, próximamente</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Informe anual para Hacienda</b> · plan Pro, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Guardar tus casas y saldos</b> y aviso básico cuando haya surebet · cuenta gratis, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Escaneos de fin de semana e historial</b> de escaneos · plan Básico, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Alertas inmediatas</b>, mercados amplios y hándicaps en tiempo real cuando haya feed, y <b>combinadas</b> · plan Pro, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · plan Pro, próximamente</span></li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HACERLA REALIDAD: CUENTA Y MODELO ============ -->
+  <section id="hacerla-realidad">
+    <div class="wrap">
+      <div class="make-real-panel">
+        <h2>Hacerla realidad: de ver el descuadre a colocarlo</h2>
+        <p class="mr-lede">
+          <strong>Ver el descuadre es gratis. Llegar a tiempo es lo que se paga.</strong>
+          Sin cuenta ves los partidos, las cuotas de la última consulta —con retraso y limitadas— y calculas
+          con la cifra que quieras poner. Para que te avisemos cuando aparezca una surebet, guardemos tus casas
+          y saldos y te repartamos el importe, necesitas cuenta; y para enterarte al momento, antes de que la
+          cuota se mueva, está Pro. Por eso tiene sentido pagar 19,99&nbsp;€: no por la calculadora, sino por el aviso a tiempo.
+        </p>
+
+        <ol class="mr-steps">
+          <li>
+            <span class="n" aria-hidden="true">1</span>
+            <div>
+              <h3>Crea tu cuenta gratis</h3>
+              <p>Próximamente. Nos dices <strong>en qué casas .es tienes cuenta y cuánto saldo</strong> tienes en cada una. Nunca tus claves de las casas ni tu dinero.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">2</span>
+            <div>
+              <h3>Te avisamos y te lo repartimos</h3>
+              <p>Según tu plan te llega el aviso y el reparto de <strong>tu importe entre las patas, según tu saldo</strong> en cada casa, para que ninguna pata te deje tirado.</p>
+            </div>
+          </li>
+          <li>
+            <span class="n" aria-hidden="true">3</span>
+            <div>
+              <h3>Confirmas tú, en cada casa</h3>
+              <p>Cada apuesta la confirmas <strong>manualmente en tu cuenta de cada casa</strong>. Descuadre no custodia tu dinero ni apuesta por ti.</p>
+            </div>
+          </li>
+        </ol>
+
+        <div class="tiers">
+          <article class="tier">
+            <span class="tier-tag">Ya funciona</span>
+            <h3>Sin cuenta · Gratis</h3>
+            <p class="tier-price mono">0&nbsp;€</p>
+            <p class="tier-for">Para mirar y calcular, sin registrarte.</p>
+            <ul>
+              <li><b>Partidos de hoy y mañana</b> por ligas, con su ficha e histórico</li>
+              <li><b>Cuotas .es con retraso y limitadas</b>, de la última consulta</li>
+              <li><b>Calculadora con tu importe</b>: pones, cobras y beneficio al momento</li>
+              <li>Sin avisos y sin guardar tus casas ni saldos</li>
+            </ul>
+          </article>
+
+          <article class="tier">
+            <span class="tier-tag">Próximamente</span>
+            <h3>Cuenta gratis</h3>
+            <p class="tier-price mono">0&nbsp;€</p>
+            <p class="tier-for">Tu perfil, para no empezar de cero cada vez.</p>
+            <ul>
+              <li>Todo lo de sin cuenta</li>
+              <li><b>Guarda tus casas y saldos</b></li>
+              <li><b>Aviso básico</b> cuando el semáforo se ponga en verde</li>
+              <li>Sin escaneos de fin de semana ni alertas inmediatas</li>
+            </ul>
+          </article>
+
+          <article class="tier">
+            <span class="tier-tag">Próximamente</span>
+            <h3>Básico</h3>
+            <p class="tier-price mono">9,99&nbsp;€<small>/mes · o 99&nbsp;€/año</small></p>
+            <p class="tier-for">Para quien apuesta cada fin de semana.</p>
+            <ul>
+              <li>Todo lo de la cuenta gratis</li>
+              <li><b>Escaneos cada fin de semana</b> en casas .es</li>
+              <li>Fútbol, tenis, baloncesto y deportes extra rotando</li>
+              <li><b>Historial de escaneos</b>: qué se miró, cuándo y qué apareció</li>
+            </ul>
+          </article>
+
+          <article class="tier featured">
+            <span class="tier-tag">El completo · próximamente</span>
+            <h3>Pro</h3>
+            <p class="tier-price mono">19,99&nbsp;€<small>/mes · o 199&nbsp;€/año</small></p>
+            <p class="tier-for">Para enterarte al momento, no cuando ya se movió.</p>
+            <ul>
+              <li>Todo lo de Básico</li>
+              <li><b>Alertas inmediatas</b> cuando aparece una surebet</li>
+              <li><b>Mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</li>
+              <li><b>Combinadas</b> como pata para mejorar el descuadre</li>
+              <li><b>Reparto según tu saldo</b> en cada casa</li>
+              <li><b>Informe anual para Hacienda</b></li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="mr-cta">
+          <button type="button" class="btn" disabled aria-describedby="mr-cta-note">Crear cuenta gratis</button>
+          <span class="soon-pill">Próximamente</span>
+          <a class="btn btn-ghost" href="#planes">Ver planes y precios</a>
+        </div>
+        <p class="mr-note" id="mr-cta-note">
+          El registro <strong>aún no está abierto</strong>: todavía no pedimos datos ni pagos, y en esta página no se
+          recoge nada de lo que escribes. Cuando abra, la cuenta gratis será gratis y Pro tendrá 7 días de prueba
+          sin tarjeta. Y siempre igual: <strong>apostar se confirma manualmente en cada casa, con tu dinero en tus
+          cuentas; nosotros no lo custodiamos</strong> y ningún beneficio está garantizado. +18.
+        </p>
       </div>
     </div>
   </section>
@@ -1513,14 +1748,14 @@
           <div class="n" aria-hidden="true">2</div>
           <div>
             <h3>Calculamos las patas</h3>
-            <p>Repartimos el importe entre casas teniendo en cuenta el saldo que tienes en cada una, para que ninguna pata te deje tirado.</p>
+            <p>Escribes la cifra que quieras poner y repartimos ese importe entre las patas; con cuenta y plan Pro, teniendo en cuenta el saldo que tienes en cada casa.</p>
           </div>
         </div>
         <div class="step">
           <div class="n" aria-hidden="true">3</div>
           <div>
             <h3>Tú apuestas, en tus cuentas</h3>
-            <p>Colocas cada pata tú mismo en tu cuenta de cada casa. Descuadre no custodia tu dinero ni apuesta por ti.</p>
+            <p>Confirmas cada pata manualmente en tu cuenta de cada casa. Descuadre no custodia tu dinero ni apuesta por ti.</p>
           </div>
         </div>
       </div>
@@ -1551,7 +1786,8 @@
           </div>
           <div>
             <h3>Patas según tu saldo</h3>
-            <p>El reparto se calcula con lo que tienes en cada casa, no con un importe ideal que luego no puedes cubrir.</p>
+            <p>Con tu cuenta guardas tus casas y saldos, y en Pro el reparto se calcula con lo que tienes en cada casa, no con un importe ideal que luego no puedes cubrir.</p>
+            <span class="plan-chip">Cuenta gratis + Pro · próximamente</span>
           </div>
         </div>
 
@@ -1627,8 +1863,8 @@
     <div class="wrap">
       <h2>Planes</h2>
       <p class="sec-lede">
-        Tres planes, sin letra pequeña. <strong>El Gratis ya funciona</strong> en esta página, sin registro.
-        Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada.
+        Tres planes, sin letra pequeña. <strong>El Gratis ya funciona</strong> en esta página, sin registro: partidos, cuotas con retraso y calculadora con tu importe.
+        La cuenta gratis, Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada. <a href="#hacerla-realidad">Qué incluye cada nivel y por qué pagar</a>.
       </p>
 
       <div class="toggle" role="group" aria-label="Periodo de facturación">
@@ -1645,12 +1881,12 @@
           <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
           <p class="price-alt">&nbsp;</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 integrada</b> en cada partido de hoy, ya funcionando en esta web</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas reales .es ya puestas</b> en la fila de los partidos por jugar, con cuánto pones y cuánto cobras en cada pata</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> en cada partido: escribes la cifra que quieras poner y ves pones, cobras y beneficio</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas .es con retraso y limitadas</b>, de la última consulta, con su casa en cada resultado</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos ni alertas</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas ni informe Hacienda · solo en Pro</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador. <b>Cuenta gratis próximamente</b>: guardará tus casas y saldos, con aviso básico</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos de fin de semana, historial ni alertas inmediatas</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin hándicaps en tiempo real, combinadas, reparto por saldo ni informe Hacienda · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
           <a class="btn btn-primary" href="#eventos-hoy">Usar gratis ahora</a>
@@ -1670,8 +1906,8 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos de fin de semana</b> en casas españolas .es</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto y deportes extra rotando</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de escaneos</b> dentro de la app</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Cálculo de patas según tu saldo en cada casa</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas · solo en Pro</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Panel con las surebets detectadas cada fin de semana</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin alertas inmediatas, hándicaps en tiempo real, combinadas ni reparto por saldo · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
           <div class="soon">Próximamente · aún no cobramos</div>
@@ -1690,12 +1926,12 @@
           <p class="trial">Al abrir: 7 días gratis, sin tarjeta.</p>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Básico</b></span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b> y <b>mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Combinadas</b> como pata para mejorar el descuadre · solo en Pro</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Alertas</b> cuando aparece una surebet</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Alertas inmediatas</b> cuando aparece una surebet</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Filtros avanzados</b> por casa, mercado y beneficio mínimo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso de cuenta en riesgo</b> de limitación</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto óptimo</b> de saldo entre casas</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto según tu saldo</b> en cada casa, y reparto óptimo entre casas</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Informe anual</b> para Hacienda</span></li>
           </ul>
           <div class="spacer"></div>
@@ -1704,9 +1940,10 @@
       </div>
 
       <p class="plans-note">
-        Estado actual: <strong>el plan Gratis ya funciona</strong> en la calculadora de cada partido de hoy, sin registro.
-        Básico y Pro están <strong>próximamente</strong>: no hay pagos y no recogemos datos en esta página.
+        Estado actual: <strong>el plan Gratis ya funciona</strong> en cada partido de hoy, sin registro y con tu importe libre.
+        La cuenta gratis, Básico y Pro están <strong>próximamente</strong>: no hay registro ni pagos todavía y no recogemos datos en esta página.
         Cuando abramos, la prueba Pro de 7 días será sin tarjeta: si no te convence, no pagas nada.
+        Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
       </p>
     </div>
   </section>
@@ -1863,6 +2100,66 @@
   function signedEur(n) { return (n > 0 ? "+" : "") + eur(n); }
   function signedPct(n) { return (n > 0 ? "+" : "") + pct(n); }
 
+  /* ----- Alerta surebet: «¿Cuánto quieres poner?» recalcula patas, cobro y beneficio ----- */
+  document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
+    var odds = (box.getAttribute("data-odds") || "").split(",").map(function (v) { return Number(v); })
+      .filter(function (v) { return isFinite(v) && v > 1; });
+    var input = box.querySelector("[data-amount-input]");
+    if (!input || odds.length < 2) return;
+    var putEls = box.querySelectorAll("[data-sa-put]");
+    var getEls = box.querySelectorAll("[data-sa-get]");
+    var totalEl = box.querySelector("[data-sa-total]");
+    var payoutEl = box.querySelector("[data-sa-payout]");
+    var profitEl = box.querySelector("[data-sa-profit]");
+    var roiEl = box.querySelector("[data-sa-roi]");
+    var chips = box.querySelectorAll("[data-amount-chip]");
+    function syncChips() {
+      var v = parseNum(input.value);
+      chips.forEach(function (chip) {
+        chip.setAttribute("aria-pressed", String(isFinite(v) && v === Number(chip.getAttribute("data-amount-chip"))));
+      });
+    }
+    function computeSa() {
+      var total = parseNum(input.value);
+      if (!isFinite(total) || total <= 0) {
+        putEls.forEach(function (el) { el.textContent = "—"; });
+        getEls.forEach(function (el) { el.textContent = "—"; });
+        if (totalEl) totalEl.textContent = "—";
+        if (payoutEl) payoutEl.textContent = "—";
+        if (profitEl) profitEl.textContent = "—";
+        if (roiEl) roiEl.textContent = "—";
+        syncChips();
+        return;
+      }
+      var inv = odds.map(function (o) { return 1 / o; });
+      var sumInv = inv.reduce(function (a, b) { return a + b; }, 0);
+      var stakes = inv.map(function (v) { return Math.round(total * v / sumInv * 100) / 100; });
+      var diff = Math.round((total - stakes.reduce(function (a, b) { return a + b; }, 0)) * 100) / 100;
+      if (diff !== 0) {
+        var biggest = stakes.indexOf(Math.max.apply(null, stakes));
+        stakes[biggest] = Math.round((stakes[biggest] + diff) * 100) / 100;
+      }
+      var payouts = stakes.map(function (stake, i) { return stake * odds[i]; });
+      var minPayout = Math.min.apply(null, payouts);
+      var profit = minPayout - total;
+      putEls.forEach(function (el) { el.textContent = eur(stakes[Number(el.getAttribute("data-sa-put"))]); });
+      getEls.forEach(function (el) { el.textContent = eur(payouts[Number(el.getAttribute("data-sa-get"))]); });
+      if (totalEl) totalEl.textContent = eur(total);
+      if (payoutEl) payoutEl.textContent = "≈\u00A0" + eur(minPayout);
+      if (profitEl) profitEl.textContent = "≈\u00A0" + signedEur(profit);
+      if (roiEl) roiEl.textContent = signedPct(profit / total * 100);
+      syncChips();
+    }
+    input.addEventListener("input", computeSa);
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        input.value = chip.getAttribute("data-amount-chip");
+        computeSa();
+      });
+    });
+    computeSa();
+  });
+
   document.querySelectorAll(".event-card[data-home]").forEach(function (card, cardIndex) {
     var home = card.getAttribute("data-home");
     var away = card.getAttribute("data-away");
@@ -1897,10 +2194,10 @@
     var html = "";
     html += "<h4>Surebet 1-X-2 · " + home + " – " + away + "</h4>";
     html += '<p class="calc-intro">' + (hasPreOdds
-      ? "Cuotas reales .es ya puestas: son las mejores cuotas 1X2 entre casas españolas consultadas el 17 dic 2026 hacia las " + oddsTime + " CET, con 100 € de importe por defecto. Cambia el importe (o cualquier casa y cuota) y el «pones esto / cobras esto» se recalcula al momento."
-      : "Calculadora manual: en directo no tenemos cuotas en el plan de datos gratuito. Elige la casa en cada resultado y mete la cuota que veas en ella, junto al importe total: el reparto se calcula aquí mismo.") + "</p>";
-    html += '<div class="field"><label for="' + uid + '-total">Importe total a repartir (€)</label>' +
-      '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Importe en euros" autocomplete="off" value="' + defaultAmount + '" /></div>';
+      ? "Cuotas .es ya puestas: son las mejores cuotas 1X2 entre casas españolas consultadas el 17 dic 2026 hacia las " + oddsTime + " CET (con retraso, no en tiempo real). Escribe la cifra que quieras poner —arriba, en «¿Cuánto quieres poner?», o aquí— y el «pones esto / cobras esto» y el beneficio se recalculan al momento. También puedes cambiar cualquier casa y cuota."
+      : "Calculadora manual: en directo no tenemos cuotas en el plan de datos gratuito. Escribe la cifra que quieras poner, elige la casa en cada resultado y mete la cuota que veas en ella: el reparto, lo que cobras y el beneficio se calculan aquí mismo.") + "</p>";
+    html += '<div class="field"><label for="' + uid + '-total">¿Cuánto quieres poner? · Importe total a repartir (€)</label>' +
+      '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Tu cifra en euros" autocomplete="off" value="' + defaultAmount + '" /></div>';
 
     outcomes.forEach(function (o, i) {
       var options = houses.map(function (house) {
@@ -1935,6 +2232,10 @@
       '<button type="button" class="btn btn-primary" data-action="copy">Copiar resumen</button>' +
       '<button type="button" class="chip-btn" data-action="clear">' + (hasPreOdds ? "Restablecer cuotas" : "Limpiar") + "</button>" +
       '<span class="copy-feedback" role="status"></span></div>';
+    html += '<div class="make-real-mini"><div class="mrm-text">' +
+      "<strong>El siguiente paso: hacerla realidad</strong>" +
+      "<p>Con cuenta gratis (próximamente) guardarás tus casas y saldos y recibirás un aviso básico. Básico escanea cada finde; Pro avisa al momento, con hándicaps, combinadas y reparto según tu saldo. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>" +
+      '<a class="btn" href="#hacerla-realidad">Crear cuenta gratis · próximamente</a></div>';
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + home + " – " + away + '"></textarea>';
     html += '<p class="calc-note">' + (isLive
       ? "Partido en juego: las cuotas en directo se mueven muy rápido y el mercado puede cerrarse. "
@@ -1980,6 +2281,56 @@
     var sumPayout = card.querySelector("[data-summary-payout]");
     var sumProfit = card.querySelector("[data-summary-profit]");
     var sumRoi = card.querySelector("[data-summary-roi]");
+
+    /* Campo prominente «¿Cuánto quieres poner?», sincronizado con el importe de la calculadora */
+    var amountHero = document.createElement("div");
+    amountHero.className = "amount-hero";
+    var heroLabel = card.querySelector(".surebet-alert")
+      ? "¿Y en el 1X2, cuánto quieres poner?"
+      : "¿Cuánto quieres poner?";
+    var heroHint = hasPreOdds
+      ? "Escribe tu cifra: cuánto pones en cada pata, cuánto cobras y cuánto ganas se recalcula al momento."
+      : "Escribe tu cifra y mete abajo las cuotas en directo de cada casa: el reparto, lo que cobras y el beneficio se calculan al momento.";
+    amountHero.innerHTML =
+      '<div class="ah-text"><label for="' + uid + '-amount">' + heroLabel + "</label>" +
+      '<span class="ah-hint">' + heroHint + "</span></div>" +
+      '<div class="amount-input-wrap"><input type="text" id="' + uid + '-amount" data-amount-input ' +
+      'inputmode="decimal" autocomplete="off" placeholder="Tu cifra" value="' + defaultAmount + '" />' +
+      '<span class="ah-eur" aria-hidden="true">€</span></div>' +
+      '<div class="amount-chips" role="group" aria-label="Importes rápidos">' +
+      [50, 100, 300, 500, 1000].map(function (v) {
+        return '<button type="button" data-amount-chip="' + v + '" aria-pressed="false">' +
+          (v === 1000 ? "1.000" : v) + "&nbsp;€</button>";
+      }).join("") + "</div>";
+    if (putgetBox) {
+      putgetBox.insertBefore(amountHero, putgetBox.firstChild);
+    } else {
+      var liveBox = card.querySelector(".live-no-odds");
+      if (liveBox && liveBox.parentNode) liveBox.parentNode.insertBefore(amountHero, liveBox);
+      else panel.insertBefore(amountHero, panel.firstChild);
+    }
+    var heroInput = amountHero.querySelector("[data-amount-input]");
+    var heroChips = amountHero.querySelectorAll("[data-amount-chip]");
+    function syncHeroChips() {
+      var v = parseNum(totalInput.value);
+      heroChips.forEach(function (chip) {
+        chip.setAttribute("aria-pressed", String(isFinite(v) && v === Number(chip.getAttribute("data-amount-chip"))));
+      });
+    }
+    heroInput.addEventListener("input", function () {
+      totalInput.value = heroInput.value;
+      compute();
+      syncHeroChips();
+    });
+    heroChips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        heroInput.value = chip.getAttribute("data-amount-chip");
+        totalInput.value = heroInput.value;
+        compute();
+        syncHeroChips();
+      });
+    });
+    syncHeroChips();
 
     function syncBoard() {
       boardOdds.forEach(function (el) {
@@ -2137,12 +2488,14 @@
 
     clearBtn.addEventListener("click", function () {
       totalInput.value = defaultAmount;
+      heroInput.value = defaultAmount;
       houseInputs.forEach(function (input, i) { input.value = defaultHouses[i]; });
       oddsInputs.forEach(function (input, i) {
         input.value = hasPreOdds ? oddsFmt(parseFloat(preOdds[i])) : "";
       });
       compute();
-      totalInput.focus();
+      syncHeroChips();
+      heroInput.focus();
     });
 
     copyBtn.addEventListener("click", function () {
@@ -2167,7 +2520,11 @@
       }
     });
 
-    totalInput.addEventListener("input", compute);
+    totalInput.addEventListener("input", function () {
+      heroInput.value = totalInput.value;
+      compute();
+      syncHeroChips();
+    });
     houseInputs.forEach(function (input) {
       input.addEventListener("input", compute);
       input.addEventListener("change", compute);

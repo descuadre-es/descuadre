@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: calculadora gratuita de surebets entre casas de apuestas legales españolas (.es), sin registro. Escaneos automáticos próximamente en los planes Básico y Pro. +18. Juega con responsabilidad." />
+<meta name="description" content="Descuadre: calculadora gratuita de surebets integrada en cada partido de hoy, entre casas de apuestas legales españolas (.es), sin registro. Escaneos automáticos próximamente en los planes Básico y Pro. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
-<meta property="og:description" content="Calculadora gratuita de surebets entre casas legales españolas, sin registro. Escaneos automáticos próximamente. +18." />
+<meta property="og:description" content="Calculadora gratuita de surebets junto a cada partido, entre casas legales españolas, sin registro. Escaneos automáticos próximamente. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a47'/%3E%3Cpath d='M20 18h15a14 14 0 0 1 0 28H20z' fill='none' stroke='%232fbf71' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Descuadre — Surebets entre casas .es, calculadas</title>
@@ -265,6 +265,59 @@
   .sources{margin:20px 0 0;color:var(--muted);font-size:.88rem;line-height:1.7}
   .updated{display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:#14532d;border:1px solid #c9e6d5;border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:650;margin-bottom:18px}
 
+
+  /* calculadora integrada en cada evento */
+  .event-actions{margin-top:16px}
+  .calc-toggle{
+    width:100%;appearance:none;border:0;cursor:pointer;font:inherit;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+    min-height:50px;padding:12px 18px;border-radius:12px;
+    background:var(--green);color:#fff;font-weight:700;font-size:.98rem;
+    transition:background .15s ease;
+  }
+  .calc-toggle:hover{background:#096a3a}
+  .calc-toggle .chev{transition:transform .18s ease;font-size:.85rem;line-height:1}
+  .calc-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .event-calc{
+    margin-top:14px;border:1px solid #c9e6d5;background:#f6fbf8;
+    border-radius:16px;padding:18px;
+  }
+  .event-calc[hidden]{display:none}
+  .event-calc h4{margin:0 0 4px;font-size:1rem;color:var(--navy);letter-spacing:-.01em}
+  .event-calc .calc-intro{margin:0 0 16px;color:var(--ink-2);font-size:.92rem;line-height:1.55}
+  .event-calc .field{margin-bottom:14px}
+  .leg-row{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+  .leg-head{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+  .leg-badge{
+    flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:.98rem;
+  }
+  .leg-badge.draw{background:#e8eff5;color:var(--navy)}
+  .leg-name{font-weight:720;color:var(--navy);line-height:1.3}
+  .leg-name small{display:block;color:var(--muted);font-weight:500;font-size:.82rem}
+  .leg-inputs{display:grid;grid-template-columns:1fr 118px;gap:10px}
+  @media (max-width:420px){ .leg-inputs{grid-template-columns:1fr 104px} }
+  .leg-inputs .field{margin-bottom:0}
+  .event-calc .verdict{margin:16px 0 14px;padding:15px 17px}
+  .event-calc .verdict .v-title{font-size:1.12rem}
+  .stake-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
+  .stake-row{
+    display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;
+  }
+  .stake-row .s-who{font-weight:680;color:var(--ink);line-height:1.35}
+  .stake-row .s-who small{display:block;color:var(--muted);font-weight:450;font-size:.83rem}
+  .stake-row .s-amount{font-size:1.22rem;font-weight:760;color:var(--navy);letter-spacing:-.02em;text-align:right}
+  .stake-row .s-pay{grid-column:1/-1;color:var(--ink-2);font-size:.88rem;border-top:1px dashed var(--line);padding-top:7px;margin-top:5px}
+  .stake-row .s-pay b{color:var(--green)}
+  .mini-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:14px}
+  .mini-stats .stat{padding:13px 15px;background:var(--surface);border:1px solid var(--line)}
+  .mini-stats .stat.good{background:var(--green-soft);border-color:#c9e6d5}
+  .mini-stats .s-val{font-size:1.22rem}
+  .event-calc .calc-actions .btn{min-height:46px;padding:10px 18px}
+  .event-calc .calc-note{color:var(--muted);font-size:.85rem;line-height:1.55;margin:14px 0 0}
+  .event-calc .calc-note strong{color:var(--ink-2)}
+
   /* ---------- calculadora gratuita ---------- */
   .calc-card{
     background:var(--surface);border:1px solid var(--line);border-radius:20px;
@@ -466,7 +519,7 @@
     </a>
     <nav aria-label="Secciones">
       <a href="#eventos-hoy">Eventos<span class="hide-s">&nbsp;de hoy</span></a>
-      <a class="hide-s" href="#calculadora">Calculadora gratuita</a>
+      <a class="hide-s" href="#eventos-hoy">Calcular surebet</a>
       <a class="hide-s" href="#como-funciona">Cómo funciona</a>
       <a class="cta" href="#planes">Planes</a>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
@@ -489,10 +542,10 @@
           con tu dinero. Nosotros solo hacemos las cuentas.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#calculadora">Usar la calculadora gratis</a>
-          <a class="btn btn-ghost" href="#eventos-hoy">Eventos de hoy</a>
+          <a class="btn btn-primary" href="#eventos-hoy">Calcular surebet en un partido</a>
+          <a class="btn btn-ghost" href="#planes">Ver planes</a>
         </div>
-        <p class="hero-note">El plan Gratis ya funciona en esta misma página: calculadora completa sin registro, sin tarjeta y sin enviar tus datos a ningún sitio. Los escaneos automáticos llegarán con los planes Básico y Pro.</p>
+        <p class="hero-note">El plan Gratis ya funciona en esta misma página: cada partido de hoy lleva su calculadora integrada, con los equipos ya puestos. Sin registro, sin tarjeta y sin enviar tus datos a ningún sitio. Los escaneos automáticos llegarán con los planes Básico y Pro.</p>
       </div>
 
       <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
@@ -507,7 +560,7 @@
           <li><span class="match">Granada – Athletic Club<small>Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="time mono">21:00</span></li>
           <li><span class="match">Real Ávila – Real Madrid<small>Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="time mono">21:00</span></li>
         </ul>
-        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0">Actualizado 17 dic 2026, ~20:05 CET; los resultados en juego pueden cambiar. <a href="#eventos-hoy">Ver información de cada evento</a>.</p>
+        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0">Actualizado 17 dic 2026, ~20:05 CET; los resultados en juego pueden cambiar. <a href="#eventos-hoy">Calcula la surebet e información de cada evento</a>.</p>
       </div>
     </div>
   </div>
@@ -538,11 +591,11 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Programación real de hoy, <strong>jueves 17 de diciembre de 2026</strong>: dieciseisavos de final de la Copa del Rey, a partido único. Sin cuotas ni casas todavía: eso llegará cuando activemos el feed de pago. De momento, la información del evento, con sus fuentes.</p>
+      <p class="sec-lede">Programación real de hoy, <strong>jueves 17 de diciembre de 2026</strong>: dieciseisavos de final de la Copa del Rey, a partido único. <strong>Cada partido lleva su calculadora integrada</strong>: pulsa «Calcular surebet» en la tarjeta y los equipos ya salen puestos como 1, X y 2. Solo tienes que meter el importe total y, por cada resultado, la casa y la cuota que hayas visto. Sin cuotas precargadas: eso llegará cuando activemos el feed de pago.</p>
       <span class="updated">Actualizado 17 dic 2026, ~20:05 CET · los resultados en juego pueden cambiar</span>
 
       <div class="events-grid">
-        <article class="event-card">
+        <article class="event-card" data-home="Cádiz" data-away="Sporting de Gijón" data-time="19:00" data-live="1">
           <div class="event-top">
             <div class="event-time mono">19:00<small>hora peninsular</small></div>
             <span class="event-state live">En juego · descanso</span>
@@ -561,9 +614,16 @@
               <div><dt>Fuente</dt><dd><a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación y resultados de Copa del Rey de hoy (El Folio)</a></dd></div>
             </dl>
           </details>
+          <div class="event-actions">
+            <button type="button" class="calc-toggle" aria-expanded="false">
+              <span class="calc-toggle-label">Calcular surebet</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div class="event-calc" hidden></div>
         </article>
 
-        <article class="event-card">
+        <article class="event-card" data-home="Andorra" data-away="Tenerife" data-time="19:00" data-live="1">
           <div class="event-top">
             <div class="event-time mono">19:00<small>hora peninsular</small></div>
             <span class="event-state live">En juego · descanso</span>
@@ -582,9 +642,16 @@
               <div><dt>Fuente</dt><dd><a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación y resultados de Copa del Rey de hoy (El Folio)</a></dd></div>
             </dl>
           </details>
+          <div class="event-actions">
+            <button type="button" class="calc-toggle" aria-expanded="false">
+              <span class="calc-toggle-label">Calcular surebet</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div class="event-calc" hidden></div>
         </article>
 
-        <article class="event-card">
+        <article class="event-card" data-home="Granada" data-away="Athletic Club" data-time="21:00">
           <div class="event-top">
             <div class="event-time mono">21:00<small>hora peninsular</small></div>
             <span class="event-state">Esta noche</span>
@@ -602,9 +669,16 @@
               <div><dt>Fuente</dt><dd><a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación de Copa del Rey de hoy (El Folio)</a></dd></div>
             </dl>
           </details>
+          <div class="event-actions">
+            <button type="button" class="calc-toggle" aria-expanded="false">
+              <span class="calc-toggle-label">Calcular surebet</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div class="event-calc" hidden></div>
         </article>
 
-        <article class="event-card">
+        <article class="event-card" data-home="Real Ávila" data-away="Real Madrid" data-time="21:00">
           <div class="event-top">
             <div class="event-time mono">21:00<small>hora peninsular</small></div>
             <span class="event-state">Esta noche</span>
@@ -622,6 +696,13 @@
               <div><dt>Fuentes</dt><dd><a href="https://www.realmadrid.com/es-ES/noticias/futbol/primer-equipo/actualidad/horarios-de-los-dieciseisavos-de-final-de-la-copa-del-rey-15-12-2026" target="_blank" rel="noopener noreferrer">Horarios de los dieciseisavos (Real Madrid)</a> · <a href="https://elfolio.es/partidos-de-copa-del-rey-hoy-17-de-diciembre/" target="_blank" rel="noopener noreferrer">Programación de hoy (El Folio)</a></dd></div>
             </dl>
           </details>
+          <div class="event-actions">
+            <button type="button" class="calc-toggle" aria-expanded="false">
+              <span class="calc-toggle-label">Calcular surebet</span>
+              <span class="chev" aria-hidden="true">▾</span>
+            </button>
+          </div>
+          <div class="event-calc" hidden></div>
         </article>
       </div>
 
@@ -642,143 +723,14 @@
           Actualizado 17 dic 2026, ~20:05 CET; los resultados en juego pueden cambiar.
         </p>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ CALCULADORA GRATUITA (PLAN GRATIS) ============ -->
-  <section id="calculadora" class="alt">
-    <div class="wrap">
-      <h2>Calculadora gratuita</h2>
-      <p class="sec-lede">
-        Esto es el <strong>plan Gratis funcionando</strong>: mete las cuotas que hayas visto en dos o tres
-        casas .es —tu oportunidad manual— y te calculamos si hay surebet y cuánto poner en cada pata.
-        <strong>Sin registro y sin enviar datos</strong>: todo se calcula en tu navegador.
-      </p>
-
-      <div class="calc-card">
-        <div class="calc-grid">
-          <form id="calc-form" novalidate>
-            <div class="calc-mode" role="group" aria-label="Número de resultados">
-              <button type="button" id="mode-2" aria-pressed="true">2 resultados</button>
-              <button type="button" id="mode-3" aria-pressed="false">1-X-2 · 3 resultados</button>
-            </div>
-
-            <div class="field-row">
-              <div class="field">
-                <label for="calc-event">Evento <span class="opt">(opcional)</span></label>
-                <input type="text" id="calc-event" placeholder="Nombre del evento" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="calc-market">Mercado <span class="opt">(opcional)</span></label>
-                <input type="text" id="calc-market" placeholder="Nombre del mercado" autocomplete="off" />
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="calc-total">Importe total a repartir (€)</label>
-              <input type="text" id="calc-total" inputmode="decimal" placeholder="Importe en euros" autocomplete="off" />
-            </div>
-
-            <fieldset class="calc-leg" id="leg-box-0">
-              <legend id="leg-title-0">Pata 1 · Resultado 1</legend>
-              <div class="field-row">
-                <div class="field">
-                  <label for="leg-label-0">Casa o etiqueta</label>
-                  <input type="text" id="leg-label-0" placeholder="Casa y resultado" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="leg-odds-0">Cuota</label>
-                  <input type="text" id="leg-odds-0" inputmode="decimal" placeholder="Cuota" autocomplete="off" />
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="calc-leg" id="leg-box-1">
-              <legend id="leg-title-1">Pata 2 · Resultado 2</legend>
-              <div class="field-row">
-                <div class="field">
-                  <label for="leg-label-1">Casa o etiqueta</label>
-                  <input type="text" id="leg-label-1" placeholder="Casa y resultado" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="leg-odds-1">Cuota</label>
-                  <input type="text" id="leg-odds-1" inputmode="decimal" placeholder="Cuota" autocomplete="off" />
-                </div>
-              </div>
-            </fieldset>
-
-            <fieldset class="calc-leg" id="leg-box-2" hidden>
-              <legend id="leg-title-2">Pata 3 · 2 · Visitante</legend>
-              <div class="field-row">
-                <div class="field">
-                  <label for="leg-label-2">Casa o etiqueta</label>
-                  <input type="text" id="leg-label-2" placeholder="Casa y resultado" autocomplete="off" />
-                </div>
-                <div class="field">
-                  <label for="leg-odds-2">Cuota</label>
-                  <input type="text" id="leg-odds-2" inputmode="decimal" placeholder="Cuota" autocomplete="off" />
-                </div>
-              </div>
-            </fieldset>
-
-            <p class="calc-error" id="calc-error" role="alert"></p>
-
-            <div class="calc-examples">
-              <span>La calculadora empieza vacía: escribe tus cuotas reales y calcula al momento.</span>
-              <button type="button" class="chip-btn" id="ex-clear">Limpiar</button>
-            </div>
-          </form>
-
-          <div aria-live="polite">
-            <div class="verdict no" id="verdict">
-              <p class="v-title" id="verdict-title">Faltan datos</p>
-              <p id="verdict-text">Escribe el importe total y las cuotas de cada pata para ver si hay surebet.</p>
-            </div>
-
-            <ul class="result-legs" id="result-legs"></ul>
-
-            <div class="calc-stats">
-              <div class="stat">
-                <div class="s-lbl">Cobro mínimo</div>
-                <div class="s-val mono" id="stat-payout">—</div>
-              </div>
-              <div class="stat" id="stat-profit-box">
-                <div class="s-lbl">Beneficio mínimo</div>
-                <div class="s-val mono" id="stat-profit">—</div>
-              </div>
-              <div class="stat" id="stat-roi-box">
-                <div class="s-lbl">ROI sobre el total</div>
-                <div class="s-val mono" id="stat-roi">—</div>
-              </div>
-              <div class="stat">
-                <div class="s-lbl">Suma de probabilidades</div>
-                <div class="s-val mono" id="stat-sum">—</div>
-              </div>
-            </div>
-
-            <div class="calc-actions">
-              <button type="button" class="btn btn-primary" id="copy-summary">Copiar resumen</button>
-              <span class="copy-feedback" id="copy-feedback" role="status"></span>
-            </div>
-            <textarea class="calc-summary" id="summary-text" rows="7" readonly hidden aria-label="Resumen del cálculo"></textarea>
-
-            <p class="calc-fine">
-              Importes redondeados a céntimos; el beneficio mínimo ya tiene en cuenta ese redondeo.
-              Comprueba las cuotas en cada casa justo antes de apostar: se mueven en segundos, una casa
-              puede limitarte o anular una apuesta, y <strong>ningún beneficio está garantizado</strong>.
-              Solo mayores de 18 años.
-            </p>
-          </div>
-        </div>
-      </div>
 
       <div class="free-limits">
         <div>
           <h3>El plan Gratis incluye</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora completa</b> de 2 resultados y 1-X-2, con patas, cobro, beneficio mínimo y ROI</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b>: tus cuotas, con evento y mercado si quieres anotarlos</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable del cálculo</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 en cada partido</b>, con los equipos ya puestos: patas, cobro, beneficio mínimo y ROI al lado del evento</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b>: solo importe, casa y cuota por resultado; nada de escribir equipos</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación, información del evento y resumen copiable del cálculo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: <b>nada de lo que escribas sale de tu navegador</b></span></li>
           </ul>
         </div>
@@ -796,7 +748,7 @@
   </section>
 
   <!-- ============ CÓMO FUNCIONA ============ -->
-  <section id="como-funciona">
+  <section id="como-funciona" class="alt">
     <div class="wrap">
       <h2>Cómo funciona</h2>
       <p class="sec-lede">
@@ -831,7 +783,7 @@
   </section>
 
   <!-- ============ QUÉ HACE ============ -->
-  <section id="que-hace" class="alt">
+  <section id="que-hace">
     <div class="wrap">
       <h2>Qué hace Descuadre</h2>
       <p class="sec-lede">Herramientas pensadas para quien hace surebets en España: casas .es, saldos repartidos y los papeles en regla.</p>
@@ -926,7 +878,7 @@
   </section>
 
   <!-- ============ PLANES ============ -->
-  <section id="planes">
+  <section id="planes" class="alt">
     <div class="wrap">
       <h2>Planes</h2>
       <p class="sec-lede">
@@ -948,15 +900,15 @@
           <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
           <p class="price-alt">&nbsp;</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora completa</b> de 2 resultados y 1-X-2, ya funcionando en esta web</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b> con tus cuotas, evento y mercado</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora 1-X-2 integrada</b> en cada partido de hoy, ya funcionando en esta web</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Oportunidad manual</b> con tus cuotas por resultado, sin escribir equipos</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos ni alertas</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin combinadas ni informe Hacienda · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
-          <a class="btn btn-primary" href="#calculadora">Usar gratis ahora</a>
+          <a class="btn btn-primary" href="#eventos-hoy">Usar gratis ahora</a>
         </article>
 
         <!-- Básico -->
@@ -1007,7 +959,7 @@
       </div>
 
       <p class="plans-note">
-        Estado actual: <strong>el plan Gratis ya funciona</strong> en la calculadora de arriba, sin registro.
+        Estado actual: <strong>el plan Gratis ya funciona</strong> en la calculadora de cada partido de hoy, sin registro.
         Básico y Pro están <strong>próximamente</strong>: no hay pagos y no recogemos datos en esta página.
         Cuando abramos, la prueba Pro de 7 días será sin tarjeta: si no te convence, no pagas nada.
       </p>
@@ -1015,7 +967,7 @@
   </section>
 
   <!-- ============ HONESTIDAD ============ -->
-  <section id="honestidad" class="alt">
+  <section id="honestidad">
     <div class="wrap">
       <h2>Lo que Descuadre no es</h2>
       <p class="sec-lede">Sin letra pequeña: esto es lo que conviene saber antes de que abras la app.</p>
@@ -1099,73 +1051,109 @@
     btnYearly.addEventListener("click", function () { setPeriod(true); });
   }
 
-  /* ----- Calculadora gratuita (plan Gratis) ----- */
-  var calcForm = document.getElementById("calc-form");
-  if (calcForm) {
-    var mode = 2;
-    var modeBtn2 = document.getElementById("mode-2");
-    var modeBtn3 = document.getElementById("mode-3");
-    var eventInput = document.getElementById("calc-event");
-    var marketInput = document.getElementById("calc-market");
-    var totalInput = document.getElementById("calc-total");
-    var errorBox = document.getElementById("calc-error");
-    var verdictBox = document.getElementById("verdict");
-    var verdictTitle = document.getElementById("verdict-title");
-    var verdictText = document.getElementById("verdict-text");
-    var resultLegs = document.getElementById("result-legs");
-    var statPayout = document.getElementById("stat-payout");
-    var statProfit = document.getElementById("stat-profit");
-    var statProfitBox = document.getElementById("stat-profit-box");
-    var statRoi = document.getElementById("stat-roi");
-    var statRoiBox = document.getElementById("stat-roi-box");
-    var statSum = document.getElementById("stat-sum");
-    var copyBtn = document.getElementById("copy-summary");
-    var copyFeedback = document.getElementById("copy-feedback");
-    var summaryText = document.getElementById("summary-text");
+  /* ----- Calculadora integrada en cada partido (plan Gratis) ----- */
+  function parseNum(value) {
+    if (typeof value !== "string") return NaN;
+    var clean = value.replace(/\s/g, "").replace(",", ".");
+    if (clean === "") return NaN;
+    return Number(clean);
+  }
+  function pct(n) {
+    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0%";
+  }
+  function oddsFmt(n) {
+    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function signedEur(n) { return (n > 0 ? "+" : "") + eur(n); }
+  function signedPct(n) { return (n > 0 ? "+" : "") + pct(n); }
+
+  document.querySelectorAll(".event-card[data-home]").forEach(function (card, cardIndex) {
+    var home = card.getAttribute("data-home");
+    var away = card.getAttribute("data-away");
+    var time = card.getAttribute("data-time") || "";
+    var isLive = card.getAttribute("data-live") === "1";
+    var toggle = card.querySelector(".calc-toggle");
+    var toggleLabel = card.querySelector(".calc-toggle-label");
+    var panel = card.querySelector(".event-calc");
+    if (!toggle || !panel) return;
+
+    var outcomes = [
+      { sign: "1", name: home, role: "Local" },
+      { sign: "X", name: "Empate", role: "Empate" },
+      { sign: "2", name: away, role: "Visitante" }
+    ];
+    var uid = "ev" + cardIndex;
+
+    var html = "";
+    html += "<h4>Surebet 1-X-2 · " + home + " – " + away + "</h4>";
+    html += '<p class="calc-intro">Los equipos ya están puestos. Mete el importe total y, en cada resultado, la casa y la cuota que hayas visto: el reparto se calcula aquí mismo, junto al partido.</p>';
+    html += '<div class="field"><label for="' + uid + '-total">Importe total a repartir (€)</label>' +
+      '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Importe en euros" autocomplete="off" /></div>';
+
+    outcomes.forEach(function (o, i) {
+      html += '<div class="leg-row">' +
+        '<div class="leg-head"><span class="leg-badge' + (o.sign === "X" ? " draw" : "") + '" aria-hidden="true">' + o.sign + "</span>" +
+        '<span class="leg-name">' + o.name + "<small>" + o.sign + " · " + o.role + "</small></span></div>" +
+        '<div class="leg-inputs">' +
+          '<div class="field"><label for="' + uid + "-house-" + i + '">Casa</label>' +
+          '<input type="text" id="' + uid + "-house-" + i + '" placeholder="Casa .es" autocomplete="off" /></div>' +
+          '<div class="field"><label for="' + uid + "-odds-" + i + '">Cuota</label>' +
+          '<input type="text" id="' + uid + "-odds-" + i + '" inputmode="decimal" placeholder="Cuota" autocomplete="off" /></div>' +
+        "</div></div>";
+    });
+
+    html += '<div aria-live="polite">' +
+      '<div class="verdict no"><p class="v-title">Faltan datos</p>' +
+      "<p>Escribe el importe total y las tres cuotas (1, X y 2) para ver si hay surebet en este partido.</p></div>" +
+      '<ul class="stake-list"></ul>' +
+      '<div class="mini-stats">' +
+        '<div class="stat"><div class="s-lbl">Cobro mínimo</div><div class="s-val mono" data-stat="payout">—</div></div>' +
+        '<div class="stat" data-box="profit"><div class="s-lbl">Beneficio mínimo</div><div class="s-val mono" data-stat="profit">—</div></div>' +
+        '<div class="stat" data-box="roi"><div class="s-lbl">ROI</div><div class="s-val mono" data-stat="roi">—</div></div>' +
+      "</div></div>";
+
+    html += '<div class="calc-actions">' +
+      '<button type="button" class="btn btn-primary" data-action="copy">Copiar resumen</button>' +
+      '<button type="button" class="chip-btn" data-action="clear">Limpiar</button>' +
+      '<span class="copy-feedback" role="status"></span></div>';
+    html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + home + " – " + away + '"></textarea>';
+    html += '<p class="calc-note">' + (isLive
+      ? "Partido en juego: las cuotas en directo se mueven muy rápido y el mercado puede cerrarse. "
+      : "") +
+      "Comprueba cada cuota en su casa justo antes de apostar: se mueven en segundos, una casa puede limitarte o anular una apuesta, y <strong>ningún beneficio está garantizado</strong>. Importes redondeados a céntimos. Solo mayores de 18 años.</p>";
+
+    panel.innerHTML = html;
+    panel.id = uid + "-panel";
+    toggle.setAttribute("aria-controls", panel.id);
+
+    var totalInput = panel.querySelector("#" + uid + "-total");
+    var houseInputs = outcomes.map(function (_, i) { return panel.querySelector("#" + uid + "-house-" + i); });
+    var oddsInputs = outcomes.map(function (_, i) { return panel.querySelector("#" + uid + "-odds-" + i); });
+    var verdictBox = panel.querySelector(".verdict");
+    var verdictTitle = panel.querySelector(".v-title");
+    var verdictText = verdictBox.querySelector("p:last-child");
+    var stakeList = panel.querySelector(".stake-list");
+    var statPayout = panel.querySelector('[data-stat="payout"]');
+    var statProfit = panel.querySelector('[data-stat="profit"]');
+    var statRoi = panel.querySelector('[data-stat="roi"]');
+    var profitBox = panel.querySelector('[data-box="profit"]');
+    var roiBox = panel.querySelector('[data-box="roi"]');
+    var copyBtn = panel.querySelector('[data-action="copy"]');
+    var clearBtn = panel.querySelector('[data-action="clear"]');
+    var copyFeedback = panel.querySelector(".copy-feedback");
+    var summaryText = panel.querySelector(".calc-summary");
     var lastSummary = "";
 
-    var legs = [0, 1, 2].map(function (i) {
-      return {
-        box: document.getElementById("leg-box-" + i),
-        title: document.getElementById("leg-title-" + i),
-        label: document.getElementById("leg-label-" + i),
-        odds: document.getElementById("leg-odds-" + i)
-      };
-    });
-    var TITLES = {
-      2: ["Pata 1 · Resultado 1", "Pata 2 · Resultado 2", ""],
-      3: ["Pata 1 · 1 · Local", "Pata 2 · X · Empate", "Pata 3 · 2 · Visitante"]
-    };
-
-    function parseNum(value) {
-      if (typeof value !== "string") return NaN;
-      var clean = value.replace(/\s/g, "").replace(",", ".");
-      if (clean === "") return NaN;
-      return Number(clean);
-    }
-    function pct(n) {
-      return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0%";
-    }
-    function oddsFmt(n) {
-      return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-    function signedEur(n) { return (n > 0 ? "+" : "") + eur(n); }
-    function signedPct(n) { return (n > 0 ? "+" : "") + pct(n); }
-
     function renderInvalid(message) {
-      var allEmpty = !totalInput.value.trim() && legs.slice(0, mode).every(function (leg) { return !leg.odds.value.trim(); });
-      errorBox.textContent = allEmpty ? "" : message;
-      errorBox.classList.toggle("show", !allEmpty);
       verdictBox.className = "verdict no";
       verdictTitle.textContent = "Faltan datos";
       verdictText.textContent = message;
-      resultLegs.innerHTML = "";
+      stakeList.innerHTML = "";
       statPayout.textContent = "—";
       statProfit.textContent = "—";
       statRoi.textContent = "—";
-      statSum.textContent = "—";
-      statProfitBox.className = "stat";
-      statRoiBox.className = "stat";
+      profitBox.className = "stat";
+      roiBox.className = "stat";
       lastSummary = "";
       summaryText.hidden = true;
     }
@@ -1174,27 +1162,23 @@
       copyFeedback.textContent = "";
       var total = parseNum(totalInput.value);
       if (!isFinite(total) || total <= 0) {
-        renderInvalid("Escribe un importe total mayor que 0 €.");
+        renderInvalid("Escribe un importe total mayor que 0 € y las tres cuotas del 1-X-2.");
         return;
       }
-      var active = legs.slice(0, mode);
       var odds = [];
-      for (var i = 0; i < active.length; i++) {
-        var o = parseNum(active[i].odds.value);
+      for (var i = 0; i < outcomes.length; i++) {
+        var o = parseNum(oddsInputs[i].value);
         if (!isFinite(o) || o <= 1) {
-          renderInvalid("La cuota de la pata " + (i + 1) + " debe ser mayor que 1,00. Puedes escribirla con coma, por ejemplo 2,10.");
+          renderInvalid("La cuota del " + outcomes[i].sign + " (" + outcomes[i].name + ") debe ser mayor que 1,00. Puedes escribirla con coma, por ejemplo 2,10.");
           return;
         }
         odds.push(o);
       }
-      errorBox.classList.remove("show");
-      errorBox.textContent = "";
 
       var inv = odds.map(function (o) { return 1 / o; });
       var sumInv = inv.reduce(function (a, b) { return a + b; }, 0);
       var isSurebet = sumInv < 1;
 
-      /* Reparto redondeado a céntimos, sumando exactamente el total */
       var stakes = inv.map(function (v) { return Math.round(total * v / sumInv * 100) / 100; });
       var roundedSum = stakes.reduce(function (a, b) { return a + b; }, 0);
       var diff = Math.round((total - roundedSum) * 100) / 100;
@@ -1208,56 +1192,46 @@
       var roi = profit / total * 100;
 
       verdictBox.className = "verdict " + (isSurebet ? "yes" : "no");
-      verdictTitle.textContent = isSurebet ? "Hay surebet" : "No hay surebet";
+      verdictTitle.textContent = isSurebet ? "Hay surebet en este partido" : "No hay surebet en este partido";
       verdictText.textContent = isSurebet
-        ? "La suma de probabilidades implícitas es del " + pct(sumInv * 100) + ", por debajo del 100 %. Con este reparto, el cobro no depende de qué resultado salga."
-        : "La suma de probabilidades implícitas es del " + pct(sumInv * 100) + ", por encima del 100 %. Con estas cuotas, cubrir todos los resultados sale a perder: busca cuotas más altas.";
+        ? "La suma de probabilidades implícitas del 1-X-2 es del " + pct(sumInv * 100) + ", por debajo del 100 %. Con este reparto, el cobro no depende de si gana el " + home + ", hay empate o gana el " + away + "."
+        : "La suma de probabilidades implícitas del 1-X-2 es del " + pct(sumInv * 100) + ", por encima del 100 %. Con estas cuotas, cubrir los tres resultados sale a perder: busca cuotas más altas en alguna casa.";
 
-      resultLegs.innerHTML = "";
-      var summaryLines = [];
-      var eventName = eventInput.value.trim();
-      var marketName = marketInput.value.trim();
-      summaryLines.push("Descuadre · Calculadora gratuita");
-      if (eventName) summaryLines.push("Evento: " + eventName);
-      if (marketName) summaryLines.push("Mercado: " + marketName);
-      summaryLines.push("Importe total: " + eur(total) + " · " + (mode === 2 ? "2 resultados" : "1-X-2"));
-      summaryLines.push(isSurebet ? "Hay surebet (suma de probabilidades: " + pct(sumInv * 100) + ")" : "No hay surebet (suma de probabilidades: " + pct(sumInv * 100) + ")");
+      stakeList.innerHTML = "";
+      var summaryLines = [
+        "Descuadre · " + home + " – " + away + (time ? " (" + time + ")" : "") + " · 1-X-2",
+        "Importe total: " + eur(total),
+        isSurebet
+          ? "Hay surebet (suma de probabilidades: " + pct(sumInv * 100) + ")"
+          : "No hay surebet (suma de probabilidades: " + pct(sumInv * 100) + ")"
+      ];
 
-      active.forEach(function (leg, i) {
-        var label = leg.label.value.trim() || ("Pata " + (i + 1));
-        var othersInv = sumInv - inv[i];
-        var minOdds = null;
-        if (othersInv < 1) {
-          /* Siguiente céntimo por encima del punto de equilibrio */
-          minOdds = (Math.floor((1 / (1 - othersInv)) * 100) + 1) / 100;
-        }
-
+      outcomes.forEach(function (outcome, i) {
+        var house = houseInputs[i].value.trim();
         var li = document.createElement("li");
-        li.className = "result-leg";
+        li.className = "stake-row";
         var who = document.createElement("div");
-        who.className = "r-who";
-        who.textContent = label;
+        who.className = "s-who";
+        who.textContent = outcome.sign + " · " + outcome.name;
         var small = document.createElement("small");
-        small.textContent = TITLES[mode][i] + " · cuota " + oddsFmt(odds[i]);
+        small.textContent = (house ? house + " · " : "") + "cuota " + oddsFmt(odds[i]);
         who.appendChild(small);
-        var stake = document.createElement("div");
-        stake.className = "r-stake mono";
-        stake.textContent = eur(stakes[i]);
-        var detail = document.createElement("div");
-        detail.className = "r-detail";
-        var detailText = "Si gana esta pata cobras " + eur(payouts[i]) + ".";
-        if (minOdds !== null) {
-          detailText += " Cuota mínima para que haya surebet con las demás patas: " + oddsFmt(minOdds) + ".";
-        } else {
-          detailText += " Con las demás cuotas, ninguna cuota en esta pata haría surebet.";
-        }
-        detail.textContent = detailText;
+        var amount = document.createElement("div");
+        amount.className = "s-amount mono";
+        amount.textContent = eur(stakes[i]);
+        var pay = document.createElement("div");
+        pay.className = "s-pay";
+        pay.textContent = "Pon " + eur(stakes[i]) + " al " + outcome.sign + (house ? " en " + house : "") +
+          "; si sale, cobras " + eur(payouts[i]) + ".";
         li.appendChild(who);
-        li.appendChild(stake);
-        li.appendChild(detail);
-        resultLegs.appendChild(li);
+        li.appendChild(amount);
+        li.appendChild(pay);
+        stakeList.appendChild(li);
 
-        summaryLines.push("- " + label + " (cuota " + oddsFmt(odds[i]) + "): poner " + eur(stakes[i]) + " · cobro si gana " + eur(payouts[i]));
+        summaryLines.push("- " + outcome.sign + " " + outcome.name +
+          (house ? " (" + house + ")" : "") +
+          " cuota " + oddsFmt(odds[i]) + ": poner " + eur(stakes[i]) +
+          " · cobro si sale " + eur(payouts[i]));
       });
 
       summaryLines.push("Cobro mínimo: " + eur(minPayout) + " · Beneficio mínimo: " + signedEur(profit) + " · ROI: " + signedPct(roi));
@@ -1268,34 +1242,28 @@
       statPayout.textContent = eur(minPayout);
       statProfit.textContent = signedEur(profit);
       statRoi.textContent = signedPct(roi);
-      statSum.textContent = pct(sumInv * 100);
-      statProfitBox.className = "stat " + (profit >= 0 ? "good" : "bad");
-      statRoiBox.className = "stat " + (roi >= 0 ? "good" : "bad");
+      profitBox.className = "stat " + (profit >= 0 ? "good" : "bad");
+      roiBox.className = "stat " + (roi >= 0 ? "good" : "bad");
     }
 
-    function setMode(next) {
-      mode = next;
-      modeBtn2.setAttribute("aria-pressed", String(mode === 2));
-      modeBtn3.setAttribute("aria-pressed", String(mode === 3));
-      legs.forEach(function (leg, i) {
-        leg.box.hidden = i >= mode;
-        if (TITLES[mode][i]) leg.title.textContent = TITLES[mode][i];
-      });
-      compute();
-    }
+    toggle.addEventListener("click", function () {
+      var willOpen = panel.hidden;
+      panel.hidden = !willOpen;
+      toggle.setAttribute("aria-expanded", String(willOpen));
+      toggleLabel.textContent = willOpen ? "Cerrar calculadora" : "Calcular surebet";
+    });
 
-    document.getElementById("ex-clear").addEventListener("click", function () {
-      eventInput.value = "";
-      marketInput.value = "";
+    clearBtn.addEventListener("click", function () {
       totalInput.value = "";
-      legs.forEach(function (leg) { leg.label.value = ""; leg.odds.value = ""; });
+      houseInputs.forEach(function (input) { input.value = ""; });
+      oddsInputs.forEach(function (input) { input.value = ""; });
       compute();
       totalInput.focus();
     });
 
     copyBtn.addEventListener("click", function () {
       if (!lastSummary) {
-        copyFeedback.textContent = "Primero completa las cuotas.";
+        copyFeedback.textContent = "Primero completa importe y cuotas.";
         return;
       }
       function done() { copyFeedback.textContent = "Resumen copiado."; }
@@ -1315,24 +1283,12 @@
       }
     });
 
-    modeBtn2.addEventListener("click", function () { setMode(2); });
-    modeBtn3.addEventListener("click", function () { setMode(3); });
-
-    [eventInput, marketInput, totalInput].forEach(function (input) {
-      input.addEventListener("input", compute);
-    });
-    legs.forEach(function (leg) {
-      leg.label.addEventListener("input", compute);
-      leg.odds.addEventListener("input", compute);
-    });
-
-    calcForm.addEventListener("submit", function (event) {
-      event.preventDefault();
-      compute();
-    });
+    totalInput.addEventListener("input", compute);
+    houseInputs.forEach(function (input) { input.addEventListener("input", compute); });
+    oddsInputs.forEach(function (input) { input.addEventListener("input", compute); });
 
     compute();
-  }
+  });
 })();
 </script>
 </body>

@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Descuadre caza surebets entre casas de apuestas legales españolas (.es), calcula las patas según tu saldo y guarda el historial de escaneos. Próximamente. +18. Juega con responsabilidad." />
+<link rel="canonical" href="https://descuadre.dpdns.org/" />
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
+<meta property="og:description" content="Escaneos de surebets entre casas legales españolas, patas según tu saldo e historial. Próximamente · aún no cobramos. +18." />
+<meta property="og:url" content="https://descuadre.dpdns.org/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b100e'/%3E%3Cpath d='M18 20h18a12 12 0 0 1 0 24H18z' fill='none' stroke='%23a3e635' stroke-width='6'/%3E%3C/svg%3E" />
+<title>Descuadre — Surebets entre casas .es, calculadas</title>
+<style>
+  :root{
+    --bg:#0b100e;
+    --bg-2:#0f1613;
+    --panel:#121b17;
+    --panel-2:#16211c;
+    --line:#24332b;
+    --line-soft:#1b2821;
+    --ink:#eef5ef;
+    --ink-2:#b9c9bd;
+    --ink-3:#8ba392;
+    --lime:#a3e635;
+    --lime-ink:#16240a;
+    --mint:#34d399;
+    --amber:#fbbf24;
+    --red:#f87171;
+    --radius:18px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 480px at 85% -120px, rgba(163,230,53,.10), transparent 60%),
+      radial-gradient(700px 420px at -10% 30%, rgba(52,211,153,.07), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  a{color:var(--lime)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+
+  /* ---------- top bar ---------- */
+  header.top{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,16,14,.86);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .top-in{display:flex;align-items:center;gap:14px;min-height:60px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em;color:var(--ink);text-decoration:none;padding:8px 0}
+  .brand .mark{
+    width:32px;height:32px;border-radius:9px;flex:none;
+    background:var(--panel-2);border:1px solid var(--line);
+    display:grid;place-items:center;color:var(--lime);
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:1rem;
+  }
+  .top nav{margin-left:auto;display:flex;align-items:center;gap:6px}
+  .top nav a{
+    color:var(--ink-2);text-decoration:none;font-size:.95rem;font-weight:600;
+    padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .top nav a:hover{color:var(--ink);background:var(--panel)}
+  .age{
+    flex:none;width:36px;height:36px;border-radius:50%;
+    border:2px solid var(--red);color:#fff;background:#7f1d1d;
+    display:grid;place-items:center;font-weight:800;font-size:.8rem;
+  }
+  @media (max-width:640px){ .top nav a.hide-s{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:56px;padding-bottom:40px}
+  .status{
+    display:inline-flex;align-items:center;gap:9px;
+    border:1px solid rgba(251,191,36,.45);color:var(--amber);
+    background:rgba(251,191,36,.08);
+    padding:7px 14px;border-radius:999px;font-weight:700;font-size:.9rem;
+  }
+  .status .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);flex:none}
+  h1{
+    font-size:clamp(2.1rem,6.2vw,3.7rem);
+    line-height:1.05;letter-spacing:-.03em;
+    margin:22px 0 16px;max-width:15ch;font-weight:850;
+  }
+  h1 .hl{color:var(--lime)}
+  .lede{font-size:clamp(1.05rem,2.6vw,1.25rem);color:var(--ink-2);max-width:56ch;margin:0 0 28px}
+  .lede strong{color:var(--ink)}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:50px;padding:12px 22px;border-radius:13px;
+    font-weight:750;font-size:1rem;text-decoration:none;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--lime);color:var(--lime-ink)}
+  .btn-primary:hover{background:#bef264}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink-3)}
+  .hero-note{color:var(--ink-3);font-size:.92rem;margin:16px 0 0}
+
+  .hero-grid{display:grid;gap:36px}
+  @media (min-width:920px){
+    .hero{padding-top:76px;padding-bottom:56px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}
+  }
+
+  /* ---------- example ticket ---------- */
+  .ticket{
+    background:linear-gradient(180deg,var(--panel-2),var(--panel));
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .ticket-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+  .ticket-head .t{font-weight:800;letter-spacing:-.01em}
+  .tag{
+    font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--amber);border:1px solid rgba(251,191,36,.45);
+    padding:4px 9px;border-radius:999px;white-space:nowrap;
+  }
+  .ticket p.sub{color:var(--ink-3);font-size:.9rem;margin:0 0 18px}
+  .leg{
+    display:grid;grid-template-columns:1fr auto;gap:4px 14px;
+    padding:14px 0;border-top:1px dashed var(--line);
+  }
+  .leg .who{font-weight:700}
+  .leg .who small{display:block;color:var(--ink-3);font-weight:500;font-size:.85rem}
+  .leg .odds{font-size:1.35rem;font-weight:800;color:var(--lime);text-align:right}
+  .leg .stake{grid-column:1/-1;color:var(--ink-2);font-size:.95rem}
+  .leg .stake b{color:var(--ink)}
+  .ticket-total{
+    border-top:1px dashed var(--line);padding-top:16px;margin-top:2px;
+    display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;
+  }
+  .ticket-total .lbl{color:var(--ink-2);font-size:.95rem}
+  .ticket-total .val{font-size:1.5rem;font-weight:850;color:var(--mint)}
+  .slider-row{margin-top:18px}
+  .slider-row label{display:flex;justify-content:space-between;font-size:.92rem;color:var(--ink-2);margin-bottom:8px}
+  .slider-row label b{color:var(--ink)}
+  input[type=range]{width:100%;height:40px;accent-color:var(--lime);margin:0;cursor:pointer}
+  .ticket .fine{color:var(--ink-3);font-size:.83rem;margin:10px 0 0}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  section + section{border-top:1px solid var(--line-soft)}
+  h2{font-size:clamp(1.6rem,4vw,2.3rem);letter-spacing:-.025em;line-height:1.12;margin:0 0 12px;font-weight:830}
+  .sec-lede{color:var(--ink-2);max-width:62ch;margin:0 0 32px;font-size:1.05rem}
+
+  .steps{display:grid;gap:16px}
+  @media (min-width:820px){ .steps{grid-template-columns:repeat(3,1fr)} }
+  .step{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px}
+  .step .n{
+    width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+    background:rgba(163,230,53,.12);color:var(--lime);
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:800;margin-bottom:14px;
+  }
+  .step h3{margin:0 0 8px;font-size:1.12rem;letter-spacing:-.01em}
+  .step p{margin:0;color:var(--ink-2)}
+
+  .features{display:grid;gap:16px}
+  @media (min-width:820px){ .features{grid-template-columns:1fr 1fr} }
+  .feature{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:24px;display:flex;gap:16px;
+  }
+  .feature .ic{
+    flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--panel-2);border:1px solid var(--line);color:var(--lime);
+  }
+  .feature h3{margin:2px 0 6px;font-size:1.08rem}
+  .feature p{margin:0;color:var(--ink-2)}
+  .feature .plan-chip{
+    display:inline-block;margin-top:10px;font-size:.75rem;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--mint);border:1px solid rgba(52,211,153,.4);
+    padding:3px 9px;border-radius:999px;
+  }
+
+  .sports{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .sports li{
+    border:1px solid var(--line);background:var(--panel);
+    padding:10px 18px;border-radius:999px;font-weight:700;
+  }
+  .sports li span{color:var(--ink-3);font-weight:500}
+
+  /* ---------- pricing ---------- */
+  .toggle{
+    display:inline-flex;background:var(--panel);border:1px solid var(--line);
+    border-radius:999px;padding:4px;gap:4px;margin-bottom:8px;
+  }
+  .toggle button{
+    appearance:none;border:0;background:transparent;color:var(--ink-2);
+    font:inherit;font-weight:750;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px;
+  }
+  .toggle button[aria-pressed="true"]{background:var(--lime);color:var(--lime-ink)}
+  .toggle-note{color:var(--ink-3);font-size:.92rem;margin:0 0 28px}
+
+  .plans{display:grid;gap:18px;align-items:stretch}
+  @media (min-width:920px){ .plans{grid-template-columns:repeat(3,1fr)} }
+  .plan{
+    background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+    padding:28px 24px;display:flex;flex-direction:column;position:relative;
+  }
+  .plan.featured{border-color:rgba(163,230,53,.55);background:linear-gradient(180deg,rgba(163,230,53,.07),var(--panel) 55%)}
+  .plan .badge{
+    position:absolute;top:-13px;left:24px;
+    background:var(--lime);color:var(--lime-ink);
+    font-size:.75rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;
+    padding:5px 12px;border-radius:999px;
+  }
+  .plan h3{margin:0;font-size:1.2rem}
+  .plan .for{color:var(--ink-3);font-size:.93rem;margin:4px 0 20px}
+  .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price .amount{font-size:2.5rem;font-weight:870;letter-spacing:-.03em;line-height:1}
+  .price .per{color:var(--ink-2);font-weight:600}
+  .price-alt{color:var(--mint);font-weight:700;font-size:.93rem;min-height:1.45em;margin:8px 0 0}
+  .trial{
+    margin:16px 0 0;padding:12px 14px;border-radius:12px;
+    background:rgba(163,230,53,.10);border:1px solid rgba(163,230,53,.35);
+    font-weight:700;font-size:.95rem;
+  }
+  .plan ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:11px}
+  .plan li{display:flex;gap:10px;color:var(--ink-2)}
+  .plan li svg{flex:none;margin-top:4px;color:var(--lime)}
+  .plan li b{color:var(--ink);font-weight:650}
+  .plan li.off{color:var(--ink-3)}
+  .plan li.off svg{color:var(--ink-3)}
+  .plan .spacer{flex:1}
+  .plan .soon{
+    display:flex;align-items:center;justify-content:center;min-height:50px;
+    border:1px dashed var(--line);border-radius:13px;color:var(--ink-2);
+    font-weight:750;background:rgba(255,255,255,.02);text-align:center;padding:10px 14px;
+  }
+  .plans-note{color:var(--ink-3);font-size:.93rem;margin:22px 0 0;max-width:70ch}
+
+  /* ---------- honesty / responsible ---------- */
+  .honest{display:grid;gap:16px}
+  @media (min-width:820px){ .honest{grid-template-columns:1fr 1fr} }
+  .honest .card{background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px}
+  .honest h3{margin:0 0 10px;font-size:1.1rem}
+  .honest p{margin:0 0 10px;color:var(--ink-2)}
+  .honest p:last-child{margin-bottom:0}
+  .honest strong{color:var(--ink)}
+  .rg{
+    border:1px solid rgba(248,113,113,.4);background:rgba(248,113,113,.06);
+    border-radius:var(--radius);padding:26px;display:flex;gap:18px;flex-wrap:wrap;
+  }
+  .rg .age{width:52px;height:52px;font-size:1.05rem;border-width:3px}
+  .rg .body{flex:1;min-width:min(100%,320px)}
+  .rg h3{margin:0 0 8px;font-size:1.2rem}
+  .rg p{margin:0 0 10px;color:var(--ink-2)}
+  .rg p:last-child{margin-bottom:0}
+  .rg strong{color:var(--ink)}
+
+  footer{border-top:1px solid var(--line-soft);padding:36px 0 48px;color:var(--ink-3);font-size:.92rem}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+  .foot-brand{display:flex;align-items:center;gap:10px;color:var(--ink-2);font-weight:750}
+  footer p{margin:14px 0 0;max-width:78ch}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio" aria-label="Descuadre, ir al inicio">
+      <span class="mark" aria-hidden="true">D</span> Descuadre
+    </a>
+    <nav aria-label="Secciones">
+      <a class="hide-s" href="#como-funciona">Cómo funciona</a>
+      <a class="hide-s" href="#que-hace">Qué hace</a>
+      <a href="#planes">Planes</a>
+      <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+
+  <!-- ============ HERO ============ -->
+  <div class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <span class="status"><span class="dot" aria-hidden="true"></span> Próximamente · aún no cobramos</span>
+        <h1>El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h1>
+        <p class="lede">
+          Descuadre caza <strong>surebets entre casas de apuestas legales españolas (.es)</strong>:
+          cuando dos casas valoran el mismo partido de forma distinta, te dice cuánto poner en cada
+          pata <strong>según el saldo que tengas en cada casa</strong>. Tú apuestas en tus cuentas,
+          con tu dinero. Nosotros solo hacemos las cuentas.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#planes">Ver los planes</a>
+          <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
+        </div>
+        <p class="hero-note">Sin registro y sin tarjeta: esta página es solo informativa mientras preparamos la apertura.</p>
+      </div>
+
+      <div class="ticket" aria-label="Ejemplo ilustrativo de cálculo de una surebet">
+        <div class="ticket-head">
+          <span class="t">Así se ve un descuadre</span>
+          <span class="tag">Ejemplo</span>
+        </div>
+        <p class="sub">Partido a dos resultados. Dos casas .es, dos precios distintos para el mismo evento.</p>
+
+        <div class="leg">
+          <div class="who">Casa A · Gana el local<small>cuota en una casa .es</small></div>
+          <div class="odds mono">2,10</div>
+          <div class="stake">Pata 1: <b class="mono" id="stake-a">49,40&nbsp;€</b></div>
+        </div>
+        <div class="leg">
+          <div class="who">Casa B · Gana el visitante<small>cuota en otra casa .es</small></div>
+          <div class="odds mono">2,05</div>
+          <div class="stake">Pata 2: <b class="mono" id="stake-b">50,60&nbsp;€</b></div>
+        </div>
+
+        <div class="ticket-total">
+          <span class="lbl">En este ejemplo, gane quien gane, la casa que acierta devuelve</span>
+          <span class="val mono" id="payout">103,74&nbsp;€</span>
+        </div>
+
+        <div class="slider-row">
+          <label for="total">Importe total del ejemplo <b class="mono" id="total-label">100&nbsp;€</b></label>
+          <input type="range" id="total" min="20" max="1000" step="10" value="100" />
+        </div>
+        <p class="fine">
+          Ejemplo ilustrativo con cuotas inventadas, no una oportunidad real. En la práctica las cuotas
+          se mueven en segundos, una casa puede limitarte o anular una apuesta, y
+          <strong>ningún beneficio está garantizado</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CÓMO FUNCIONA ============ -->
+  <section id="como-funciona">
+    <div class="wrap">
+      <h2>Cómo funciona</h2>
+      <p class="sec-lede">
+        Una <em>surebet</em> aparece cuando la suma de probabilidades que implican las cuotas de
+        varias casas baja del 100&nbsp;%. Cubriendo todos los resultados con el reparto correcto,
+        el retorno deja de depender de quién gane. Descuadre encuentra esos momentos y hace el reparto por ti.
+      </p>
+      <div class="steps">
+        <div class="step">
+          <div class="n" aria-hidden="true">1</div>
+          <h3>Escaneamos las casas .es</h3>
+          <p>Comparamos cuotas de casas legales españolas en busca de descuadres entre ellas, mercado a mercado.</p>
+        </div>
+        <div class="step">
+          <div class="n" aria-hidden="true">2</div>
+          <h3>Calculamos las patas</h3>
+          <p>Repartimos el importe entre casas teniendo en cuenta el saldo que tienes en cada una, para que ninguna pata te deje tirado.</p>
+        </div>
+        <div class="step">
+          <div class="n" aria-hidden="true">3</div>
+          <h3>Tú apuestas, en tus cuentas</h3>
+          <p>Colocas cada pata tú mismo en tu cuenta de cada casa. Descuadre no custodia tu dinero ni apuesta por ti.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUÉ HACE ============ -->
+  <section id="que-hace">
+    <div class="wrap">
+      <h2>Qué hace Descuadre</h2>
+      <p class="sec-lede">Herramientas pensadas para el <em>surebetter</em> español: casas .es, saldos repartidos y papeles en regla.</p>
+
+      <div class="features">
+        <div class="feature">
+          <div class="ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div>
+            <h3>Escaneos de surebets</h3>
+            <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables, con el historial de cada escaneo guardado para que puedas revisarlo.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5M3 13l2-5 2 5a3.5 3.5 0 0 1-4 0Zm14 0 2-5 2 5a3.5 3.5 0 0 1-4 0Z"/></svg>
+          </div>
+          <div>
+            <h3>Patas según tu saldo</h3>
+            <p>El reparto se calcula con lo que tienes en cada casa, no con un importe ideal que luego no puedes cubrir.</p>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          </div>
+          <div>
+            <h3>Alertas y filtros</h3>
+            <p>Aviso cuando aparece una surebet y filtros por casa, mercado y beneficio mínimo, para ver solo lo que encaja contigo.</p>
+            <span class="plan-chip">Plan Pro</span>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h3>Aviso de riesgo de limitación</h3>
+            <p>Señales de que una casa puede estar a punto de limitar tu cuenta, y reparto óptimo del saldo entre casas para alargar su vida.</p>
+            <span class="plan-chip">Plan Pro</span>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+          </div>
+          <div>
+            <h3>Informe anual para Hacienda</h3>
+            <p>Resumen del año con tus operaciones y el beneficio neto, listo para preparar la declaración sin pelearte con capturas de pantalla.</p>
+            <span class="plan-chip">Plan Pro</span>
+          </div>
+        </div>
+
+        <div class="feature">
+          <div class="ic" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg>
+          </div>
+          <div>
+            <h3>Historial de escaneos</h3>
+            <p>Cada pasada queda registrada dentro de la app: qué se escaneó, cuándo y qué apareció. Sin humo: si no hay descuadre, no inventamos uno.</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="margin:40px 0 16px;font-size:1.15rem">Deportes que escaneamos</h3>
+      <ul class="sports">
+        <li>Fútbol</li>
+        <li>Tenis</li>
+        <li>Baloncesto</li>
+        <li>Boxeo</li>
+        <li>MMA</li>
+        <li>Esports <span>· Counter-Strike, League of Legends, Valorant</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PLANES ============ -->
+  <section id="planes">
+    <div class="wrap">
+      <h2>Planes</h2>
+      <p class="sec-lede">
+        Tres planes, sin letra pequeña. <strong style="color:var(--ink)">Todavía no cobramos nada</strong>:
+        estos son los precios previstos para cuando abramos, y nadie te va a pedir una tarjeta aquí.
+      </p>
+
+      <div class="toggle" role="group" aria-label="Periodo de facturación">
+        <button type="button" id="btn-monthly" aria-pressed="true">Mensual</button>
+        <button type="button" id="btn-yearly" aria-pressed="false">Anual · 2 meses gratis</button>
+      </div>
+      <p class="toggle-note" id="toggle-note">Precios mensuales previstos. El plan anual sale a dos meses gratis.</p>
+
+      <div class="plans">
+        <!-- Gratis -->
+        <article class="plan">
+          <h3>Gratis</h3>
+          <p class="for">Para probar el método sin pagar.</p>
+          <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
+          <p class="price-alt">&nbsp;</p>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora</b> de surebets y oportunidades manuales</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Modo demo</b> para practicar sin dinero</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Saldos por casa y registro básico</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos automáticos</span></li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="soon">Próximamente</div>
+        </article>
+
+        <!-- Básico -->
+        <article class="plan">
+          <h3>Básico</h3>
+          <p class="for">Para quien apuesta cada fin de semana.</p>
+          <div class="price">
+            <span class="amount mono" data-monthly="9,99&nbsp;€" data-yearly="99&nbsp;€">9,99&nbsp;€</span>
+            <span class="per" data-monthly="/mes" data-yearly="/año">/mes</span>
+          </div>
+          <p class="price-alt" data-monthly="o 99&nbsp;€/año · 2 meses gratis" data-yearly="equivale a 8,25&nbsp;€/mes">o 99&nbsp;€/año · 2 meses gratis</p>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Gratis</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos de fin de semana</b> en casas españolas .es</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto y deportes extra rotando</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de escaneos</b> dentro de la app</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Cálculo de patas según tu saldo en cada casa</span></li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="soon">Próximamente · aún no cobramos</div>
+        </article>
+
+        <!-- Pro -->
+        <article class="plan featured">
+          <span class="badge">El completo</span>
+          <h3>Pro</h3>
+          <p class="for">Para quien va en serio con las surebets.</p>
+          <div class="price">
+            <span class="amount mono" data-monthly="19,99&nbsp;€" data-yearly="199&nbsp;€">19,99&nbsp;€</span>
+            <span class="per" data-monthly="/mes" data-yearly="/año">/mes</span>
+          </div>
+          <p class="price-alt" data-monthly="o 199&nbsp;€/año · 2 meses gratis" data-yearly="equivale a 16,58&nbsp;€/mes">o 199&nbsp;€/año · 2 meses gratis</p>
+          <p class="trial">Al abrir: 7 días gratis, sin tarjeta.</p>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Básico</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Alertas</b> cuando aparece una surebet</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Filtros avanzados</b> por casa, mercado y beneficio mínimo</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso de cuenta en riesgo</b> de limitación</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto óptimo</b> de saldo entre casas</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Informe anual</b> para Hacienda</span></li>
+          </ul>
+          <div class="spacer"></div>
+          <div class="soon">Próximamente · aún no cobramos</div>
+        </article>
+      </div>
+
+      <p class="plans-note">
+        Estado actual: <strong style="color:var(--amber)">próximamente</strong>. No hay registro, no hay pagos
+        y no recogemos datos en esta página. Cuando abramos, la prueba Pro de 7 días será sin tarjeta:
+        si no te convence, no pagas nada.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ HONESTIDAD ============ -->
+  <section id="honestidad">
+    <div class="wrap">
+      <h2>Lo que Descuadre no es</h2>
+      <p class="sec-lede">Sin letra pequeña: esto es lo que conviene saber antes de que abras la app.</p>
+      <div class="honest">
+        <div class="card">
+          <h3>Tu dinero, tus cuentas</h3>
+          <p><strong>No custodiamos dinero ni apostamos por ti.</strong> Tus saldos viven en tus cuentas de cada casa .es, a tu nombre, y cada apuesta la colocas tú.</p>
+          <p>Descuadre es una calculadora con escáner: encuentra el descuadre y reparte las patas. Nada más, y nada menos.</p>
+        </div>
+        <div class="card">
+          <h3>Ningún beneficio garantizado</h3>
+          <p>Una surebet bien ejecutada cubre todos los resultados, pero <strong>la ejecución real tiene riesgos</strong>: la cuota puede moverse entre pata y pata, una casa puede limitar tu cuenta o anular una apuesta por error manifiesto, y un descuadre puede desaparecer antes de que llegues.</p>
+          <p>Quien te prometa beneficio garantizado te está vendiendo humo. Nosotros preferimos que lo sepas antes.</p>
+        </div>
+      </div>
+
+      <div class="rg" style="margin-top:18px">
+        <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
+        <div class="body">
+          <h3>Juego responsable</h3>
+          <p>
+            Descuadre es solo para <strong>mayores de 18 años</strong>. Apostar debe ser un ocio con un
+            presupuesto cerrado, nunca una forma de pagar facturas ni de recuperar pérdidas.
+            Pon límites de depósito en tus casas y respétalos también cuando el método «parezca» seguro.
+          </p>
+          <p>
+            Si el juego deja de ser un ocio, para y busca ayuda: el portal <strong>JugarBIEN</strong> de la
+            Dirección General de Ordenación del Juego (DGOJ) reúne recursos de apoyo y autoexclusión, y la
+            línea gratuita de FEJAR atiende en el <strong class="mono">900&nbsp;200&nbsp;225</strong>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-in">
+      <span class="foot-brand"><span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span> Descuadre</span>
+      <span>Próximamente · aún no cobramos</span>
+    </div>
+    <p>
+      Descuadre es una herramienta de cálculo y escaneo de cuotas entre casas de apuestas legales españolas.
+      No es una casa de apuestas, no custodia fondos y no garantiza beneficio alguno. Las cuotas cambian
+      constantemente y las casas pueden limitar cuentas o anular apuestas según sus condiciones.
+      Juega con responsabilidad. Solo mayores de 18 años.
+    </p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ----- Ejemplo ilustrativo: reparto de patas ----- */
+  var ODDS_A = 2.10, ODDS_B = 2.05;
+  var slider = document.getElementById("total");
+  var totalLabel = document.getElementById("total-label");
+  var stakeA = document.getElementById("stake-a");
+  var stakeB = document.getElementById("stake-b");
+  var payout = document.getElementById("payout");
+
+  function eur(n) {
+    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0€";
+  }
+  function updateExample() {
+    var total = Number(slider.value);
+    var invA = 1 / ODDS_A, invB = 1 / ODDS_B, sum = invA + invB;
+    var a = total * invA / sum;
+    var b = total - a;
+    totalLabel.textContent = total.toLocaleString("es-ES") + "\u00A0€";
+    stakeA.textContent = eur(a);
+    stakeB.textContent = eur(b);
+    payout.textContent = eur(a * ODDS_A);
+  }
+  if (slider) {
+    slider.addEventListener("input", updateExample);
+    updateExample();
+  }
+
+  /* ----- Planes: mensual / anual ----- */
+  var btnMonthly = document.getElementById("btn-monthly");
+  var btnYearly = document.getElementById("btn-yearly");
+  var note = document.getElementById("toggle-note");
+  var swappables = document.querySelectorAll("[data-monthly][data-yearly]");
+
+  function setPeriod(yearly) {
+    btnMonthly.setAttribute("aria-pressed", String(!yearly));
+    btnYearly.setAttribute("aria-pressed", String(yearly));
+    swappables.forEach(function (el) {
+      el.innerHTML = yearly ? el.getAttribute("data-yearly") : el.getAttribute("data-monthly");
+    });
+    note.textContent = yearly
+      ? "Precios anuales previstos: dos meses gratis frente a pagar mes a mes."
+      : "Precios mensuales previstos. El plan anual sale a dos meses gratis.";
+  }
+  if (btnMonthly && btnYearly) {
+    btnMonthly.addEventListener("click", function () { setPeriod(false); });
+    btnYearly.addEventListener("click", function () { setPeriod(true); });
+  }
+})();
+</script>
+</body>
+</html>

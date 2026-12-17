@@ -173,6 +173,58 @@
   .today-status--red .ts-cta{background:var(--navy)}
   .today-status--red .ts-cta:hover{background:var(--navy-2)}
   .ts-note{margin:13px 0 0;color:var(--ink-2);font-size:.86rem;line-height:1.55}
+
+  /* últimas surebets detectadas, junto al semáforo */
+  .recent-surebets{
+    grid-column:1/-1;background:var(--surface);color:var(--ink);
+    border-radius:20px;padding:26px;
+  }
+  .rs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 18px;flex-wrap:wrap}
+  .rs-title{margin:0;font-size:1.42rem;line-height:1.22;font-weight:790;letter-spacing:-.02em;color:var(--navy)}
+  .rs-badge{
+    flex:none;background:var(--red-soft);color:#8c1d22;border:1px solid #f0c9c9;
+    border-radius:999px;padding:5px 13px;font-weight:760;font-size:.86rem;line-height:1.35;white-space:nowrap;
+  }
+  .rs-sub{margin:8px 0 18px;color:var(--ink-2);font-size:.97rem;line-height:1.6;max-width:78ch}
+  .rs-sub strong{color:var(--ink)}
+  .rs-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  @media (min-width:920px){ .rs-list{grid-template-columns:1fr 1fr;gap:10px 16px} }
+  .rs-item{
+    display:flex;justify-content:space-between;align-items:center;gap:8px 16px;
+    border:1px solid var(--line);border-radius:14px;background:#fbfcfd;padding:13px 16px;min-width:0;
+  }
+  .rs-market{min-width:0;font-weight:720;color:var(--navy);line-height:1.35}
+  .rs-market small{display:block;color:var(--muted);font-weight:550;font-size:.86rem;margin-top:2px}
+  .rs-figures{flex:none;text-align:right}
+  .rs-roi{
+    display:inline-block;background:var(--green-soft);color:var(--green);
+    border-radius:999px;padding:3px 10px;font-weight:780;font-size:.88rem;line-height:1.35;white-space:nowrap;
+  }
+  .rs-profit{display:block;margin-top:4px;font-size:1.18rem;font-weight:780;color:var(--green);letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+  .rs-profit small{display:block;font-size:.74rem;font-weight:650;color:var(--muted);letter-spacing:0}
+  .rs-warn{
+    margin:16px 0 0;border:1px solid #f0dcb2;background:var(--amber-soft);
+    border-radius:12px;padding:13px 16px;color:var(--amber-ink);font-size:.93rem;line-height:1.6;
+  }
+  .rs-warn strong{color:#5c4208}
+  .rs-pro{
+    margin-top:12px;background:var(--navy);color:#eaf3fa;border-radius:12px;
+    padding:15px 18px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
+  }
+  .rs-pro p{margin:0;flex:1 1 300px;min-width:0;font-size:.95rem;line-height:1.6}
+  .rs-pro strong{color:#fff}
+  .rs-pro a{
+    flex:none;display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;
+    border-radius:11px;background:var(--green-bright);color:var(--navy);
+    font-weight:750;font-size:.94rem;text-decoration:none;
+  }
+  .rs-pro a:hover{background:#4ad18a}
+  @media (max-width:560px){
+    .recent-surebets{padding:20px 18px}
+    .rs-title{font-size:1.28rem}
+    .rs-item{padding:12px 14px}
+    .rs-profit{font-size:1.08rem}
+  }
   @media (max-width:560px){
     .brand-hero{padding:28px 24px;border-radius:22px;margin-bottom:38px}
     .logo-lockup{gap:16px}
@@ -1158,6 +1210,64 @@
           <p class="ts-updated">Actualizado hoy, 17 dic 2026 · 21:08 CET</p>
           <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
           <p class="ts-note">Seguimos escaneando: en cuanto una casa se descuadre, el semáforo se pone en verde. Ningún beneficio está garantizado.</p>
+        </div>
+      </div>
+
+      <!-- Últimas surebets detectadas: las 10 reales del Granada–Athletic,
+           consultadas el 17 dic 2026 a las 20:28 CET y caducadas al
+           empezar el partido (21:00). Beneficio teórico con 300 €. -->
+      <div class="recent-surebets" aria-labelledby="rs-title">
+        <div class="rs-head">
+          <h2 class="rs-title" id="rs-title">Últimas surebets detectadas</h2>
+          <span class="rs-badge">Caducadas</span>
+        </div>
+        <p class="rs-sub"><strong>Granada – Athletic Club</strong> · detectadas el 17 dic 2026 a las <strong>20:28 CET</strong> y caducadas al empezar el partido (21:00). Esto es lo que se habría podido ganar con cada una poniendo <strong>300 € en total</strong>, si confirmabas ambas cuotas tal cual:</p>
+        <ol class="rs-list">
+          <li class="rs-item">
+            <span class="rs-market">Hándicap asiático 1.0<small>Codere · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +9,49&nbsp;%</span><span class="rs-profit">+28,47&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap europeo 2.0<small>Bwin · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +5,50&nbsp;%</span><span class="rs-profit">+16,50&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap asiático 2.0<small>Codere · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +5,31&nbsp;%</span><span class="rs-profit">+15,93&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap europeo 3.0<small>Bwin · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +4,22&nbsp;%</span><span class="rs-profit">+12,66&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap asiático 1.25<small>PAF · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +4,14&nbsp;%</span><span class="rs-profit">+12,42&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap asiático 2.5<small>Winamax · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +3,83&nbsp;%</span><span class="rs-profit">+11,49&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap asiático 1.75<small>PAF · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +3,12&nbsp;%</span><span class="rs-profit">+9,36&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap europeo 1.0<small>Betway · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +2,99&nbsp;%</span><span class="rs-profit">+8,97&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Hándicap asiático 0.5<small>Codere · bet365</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +2,88&nbsp;%</span><span class="rs-profit">+8,64&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">Más/Menos 2.0<small>bet365 · Winamax</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +0,61&nbsp;%</span><span class="rs-profit">+1,83&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+        </ol>
+        <p class="rs-warn"><strong>Ojo, no se suman entre sí:</strong> las diez son del mismo partido, así que elegías una, no las diez. Y en los hándicaps enteros (1.0, 2.0, 3.0) un resultado exacto puede devolverte todo lo puesto: beneficio 0 en ese escenario. Beneficio teórico, nunca garantizado.</p>
+        <div class="rs-pro">
+          <p><strong>Con la cuenta Pro, el aviso te llega al momento</strong> en cuanto aparece una surebet así, para que llegues antes de que caduque y no la veas ya en rojo.</p>
+          <a href="#planes">Ver el plan Pro</a>
         </div>
       </div>
 

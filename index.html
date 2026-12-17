@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: en Gratis, semáforo y eventos con retraso y, si hay una surebet activa, solo el evento y su ROI, sin patas ni casas. Con cuenta gratis, calculadora con tu importe y tus saldos guardados. Básico verá las patas en los escaneos de fin de semana y Pro recibirá aviso y patas al momento. Aún no cobramos. +18. Juega con responsabilidad." />
+<meta name="description" content="Descuadre: en Gratis, estado de los partidos refrescado cada minuto y, si hay una surebet activa, solo el evento y su ROI con retraso, sin patas ni casas. Con cuenta gratis, calculadora con tu importe y tus saldos guardados. Básico verá las patas en los escaneos de fin de semana y Pro recibirá aviso y patas al momento. Aún no cobramos. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
@@ -881,6 +881,19 @@
   .mr-status{display:block;font-size:.74rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-top:3px;line-height:1.35}
   .mr-status.live{color:var(--amber-ink)}
   .mr-status.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#d99a16;margin-right:6px;vertical-align:1px}
+  .mr-status.finished{color:var(--green)}
+  .event-state.finished{background:var(--green-soft);color:#14532d;border:1px solid #c9e6d5}
+  .mr-teams small .mr-score.stale{color:var(--muted);font-weight:600}
+  .live-refresh{
+    display:inline-flex;align-items:center;gap:8px;background:var(--surface);color:var(--navy);
+    border:1px solid #b9c9d4;border-radius:999px;padding:6px 13px;
+    font-size:.86rem;font-weight:700;margin:0 8px 18px 0;vertical-align:top;
+  }
+  .live-refresh::before{
+    content:"";width:8px;height:8px;border-radius:50%;background:var(--green-bright);flex:none;
+    box-shadow:0 0 0 4px rgba(47,191,113,.18);
+  }
+  .ts-updated{font-weight:650}
   .mr-teams{min-width:0}
   .mr-teams strong{display:block;font-size:1.06rem;color:var(--navy);letter-spacing:-.01em;line-height:1.3}
   .mr-teams small{display:block;color:var(--muted);font-size:.87rem;line-height:1.4;margin-top:2px}
@@ -1357,7 +1370,7 @@
            Para una futura surebet activa: estado VERDE aquí y
            data-kickoff con la hora de inicio en su tarjeta; el JS la
            caduca solo al llegar esa hora y pone el semáforo en rojo. -->
-      <div class="today-status today-status--red" id="today-status" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas. La del Granada contra Athletic Club caducó al empezar el partido a las 21:00">
+      <div class="today-status today-status--red" id="today-status" data-active-until="2026-12-17T21:00:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas. La del Granada contra Athletic Club caducó al empezar el partido a las 21:00">
         <div class="traffic" aria-hidden="true">
           <span class="lamp red"></span>
           <span class="lamp amber"></span>
@@ -1367,9 +1380,9 @@
           <p class="ts-label">Semáforo de hoy</p>
           <p class="ts-title">Hoy en rojo</p>
           <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó al empezar el partido (21:00).</p>
-          <p class="ts-updated">Actualizado hoy, 17 dic 2026 · 21:08 CET</p>
+          <p class="ts-updated" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</p>
           <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-          <p class="ts-note"><strong>En Gratis, el semáforo y los eventos van con retraso.</strong> Si hay una surebet activa, aquí solo verás el evento y su ROI: las patas, las casas y los importes van con candado. Ningún beneficio está garantizado.</p>
+          <p class="ts-note"><strong>El estado de los partidos se refresca cada minuto; en Gratis, la surebet activa va con retraso.</strong> Si hay una activa, aquí solo verás el evento y su ROI: las patas, las casas y los importes van con candado. Ningún beneficio está garantizado.</p>
         </div>
       </div>
 
@@ -1460,7 +1473,7 @@
             <p class="ts-detail">0 surebets activas · con las cuotas consultadas hasta el momento, hoy no hay descuadre que aprovechar.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-            <p class="ts-note"><strong>En Gratis, el semáforo y los eventos van con retraso.</strong> Si hay una surebet activa, aquí solo verás el evento y su ROI: las patas, las casas y los importes van con candado. Ningún beneficio está garantizado.</p>
+            <p class="ts-note"><strong>El estado de los partidos se refresca cada minuto; en Gratis, la surebet activa va con retraso.</strong> Si hay una activa, aquí solo verás el evento y su ROI: las patas, las casas y los importes van con candado. Ningún beneficio está garantizado.</p>
           </div>
         </div>
       </template>
@@ -1472,7 +1485,7 @@
         <h2 class="hero-headline">El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h2>
         <p class="lede">
           Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>.
-          En Gratis ves el semáforo y los eventos <strong>con retraso</strong> y, si hay una activa,
+          El estado de los partidos se refresca <strong>cada minuto</strong> y, en Gratis, si hay una surebet activa,
           solo el evento y su ROI. Las patas, las casas y los importes llegan con Básico el fin de
           semana y con Pro <strong>al momento</strong>. Tú apuestas en tus cuentas, con tu dinero.
         </p>
@@ -1480,7 +1493,7 @@
           <a class="btn btn-primary session-swap" id="hero-account-cta" href="#cuenta">Crear cuenta gratis</a>
           <a class="btn btn-ghost" href="#eventos-hoy">Ver partidos de hoy</a>
         </div>
-        <p class="hero-note session-swap" id="hero-note">Sin cuenta: semáforo y eventos <strong>con retraso</strong>, surebet activa solo con evento y ROI, e historial de caducadas completo. Con la <strong>cuenta gratis</strong> desbloqueas la calculadora con tu importe y guardas casas y saldos, pero las patas activas siguen con candado. Sin tarjeta y sin custodiar tu dinero. <a href="#comparativa">Gratis vs Pro, claro</a>.</p>
+        <p class="hero-note session-swap" id="hero-note">Sin cuenta: partidos actualizados <strong>cada minuto</strong>, surebet activa con retraso y solo con evento y ROI, e historial de caducadas completo. Con la <strong>cuenta gratis</strong> desbloqueas la calculadora con tu importe y guardas casas y saldos, pero las patas activas siguen con candado. Sin tarjeta y sin custodiar tu dinero. <a href="#comparativa">Gratis vs Pro, claro</a>.</p>
       </div>
 
       <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
@@ -1490,12 +1503,12 @@
         </div>
         <p class="sub" style="color:var(--muted);font-size:.92rem;margin:0">Dieciseisavos de final, a partido único. Hora peninsular.</p>
         <ul class="today-list">
-          <li><span class="match">Cádiz – Sporting de Gijón<small>Al descanso: 1-0 · gol de Pascual (10')</small></span><span class="time mono">19:00</span></li>
-          <li><span class="match">Andorra – Tenerife<small>Al descanso: 1-0</small></span><span class="time mono">19:00</span></li>
-          <li><span class="match">Granada – Athletic Club<small>En juego desde las 21:00 · Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="time mono">21:00</span></li>
-          <li><span class="match">Real Ávila – Real Madrid<small>En juego desde las 21:00 · Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="time mono">21:00</span></li>
+          <li data-home="Cádiz" data-away="Sporting de Gijón" data-detail="gol de Pascual (10')"><span class="match">Cádiz – Sporting de Gijón<small>Finalizado · último marcador conocido: 1-0 al descanso · gol de Pascual (10')</small></span><span class="time mono">19:00</span></li>
+          <li data-home="Andorra" data-away="Tenerife" data-detail=""><span class="match">Andorra – Tenerife<small>Finalizado · último marcador conocido: 1-0 al descanso</small></span><span class="time mono">19:00</span></li>
+          <li data-home="Granada" data-away="Athletic Club" data-detail="Nuevo Los Cármenes · M+ LaLiga 2"><span class="match">Granada – Athletic Club<small>En juego desde las 21:00 · Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="time mono">21:00</span></li>
+          <li data-home="Real Ávila" data-away="Real Madrid" data-detail="Municipal Adolfo Suárez · Movistar Plus+"><span class="match">Real Ávila – Real Madrid<small>En juego desde las 21:00 · Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="time mono">21:00</span></li>
         </ul>
-        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0">Actualizado 17 dic 2026, ~20:12 CET; los resultados en juego pueden cambiar. <a href="#eventos-hoy">Cuotas .es, cuánto pones y cuánto cobras en cada evento</a>.</p>
+        <p class="fine" style="color:var(--muted);font-size:.86rem;margin:16px 0 0"><span data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span>. <a href="#eventos-hoy">Cuotas .es, cuánto pones y cuánto cobras en cada evento</a>.</p>
       </div>
     </div>
   </div>
@@ -1526,9 +1539,9 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Eventos de hoy y mañana <strong>primero por deporte y dentro de cada deporte por competición</strong>, con retraso en Gratis. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta una surebet activa —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, en Gratis solo verás el <strong>evento y su ROI</strong>: patas, casas e importes van con candado hasta Básico o Pro. Una vez caducada, entra en el historial completo.</p>
+      <p class="sec-lede">Eventos de hoy y mañana <strong>primero por deporte y dentro de cada deporte por competición</strong>, con el estado y el marcador refrescados <strong>cada minuto</strong>. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta una surebet activa —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, en Gratis solo verás el <strong>evento y su ROI</strong>: patas, casas e importes van con candado hasta Básico o Pro. Una vez caducada, entra en el historial completo.</p>
       <p class="leagues-covered"><strong>Escáner mundial en casas .es:</strong> todos los deportes y competiciones del mundo donde el mercado sea de 2 o 3 resultados y se pueda cubrir entero. Ahora mismo hay partidos cargados en Fútbol (España, Conference League, Bundesliga, Serie A, Francia y Países Bajos); el resto de deportes entrará en los próximos escaneos, rotando por el cupo gratuito de cuotas. Fuera lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados.</p>
-      <span class="updated">Con retraso en Gratis · cuotas de la última consulta, 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
+      <span class="live-refresh" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span><span class="updated">Cuotas con retraso en Gratis · última consulta, 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
       <p class="filter-label" id="sport-filter-label">1 · Deporte</p>
       <div class="sport-filters" role="group" aria-labelledby="sport-filter-label">
@@ -1582,19 +1595,19 @@
       <div class="league-group" data-league="espana">
         <h4 class="league-head">Hoy · Copa del Rey <span>España</span></h4>
         <div class="events-grid">
-        <details class="event-card match-item" data-home="Cádiz" data-kickoff="2026-12-17T19:00:00+01:00" data-away="Sporting de Gijón" data-time="19:00" data-live="1" data-open="1">
-          <summary class="match-row" aria-label="Ver detalle de Cádiz contra Sporting de Gijón"><span class="mr-time mono">19:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Cádiz – Sporting de Gijón</strong><small><span class="mr-score">1-0 al descanso</span> · Copa del Rey · Nuevo Mirandilla</small></span><span class="mr-noodds">Sin cuotas en directo</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+        <details class="event-card match-item" data-home="Cádiz" data-last-known-score="1-0" data-last-known-label="al descanso" data-kickoff="2026-12-17T19:00:00+01:00" data-estimated-end="2026-12-17T21:00:00+01:00" data-duration-minutes="120" data-away="Sporting de Gijón" data-time="19:00" data-live="1" data-open="1">
+          <summary class="match-row" aria-label="Ver detalle de Cádiz contra Sporting de Gijón"><span class="mr-time mono">19:00<span class="mr-status finished">Finalizado</span></span><span class="mr-teams"><strong>Cádiz – Sporting de Gijón</strong><small><span class="mr-score stale">Último conocido: 1-0 al descanso</span> · Copa del Rey · Nuevo Mirandilla</small></span><span class="mr-noodds">Partido finalizado</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">19:00<small>hora peninsular</small></div>
-            <span class="event-state live">En juego · descanso</span>
+            <span class="event-state finished">Finalizado</span>
           </div>
           <h3>Cádiz – Sporting de Gijón</h3>
-          <p class="event-score">Al descanso: Cádiz 1-0 Sporting · gol de Pascual en el 10'</p>
+          <p class="event-score">Finalizado según la hora estimada de fin (21:00). Último marcador conocido: Cádiz 1-0 Sporting de Gijón al descanso, gol de Pascual en el 10'; resultado final sin confirmar en esta ficha.</p>
           <p class="event-meta">Nuevo Mirandilla (JP Financial Estadio Cádiz) · M+ LaLiga 3</p>
           <div class="live-no-odds">
-            <strong>En juego · cuotas en directo no disponibles en el plan de datos gratuito</strong>
-            <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
+            <strong>Partido finalizado · cuotas en directo ya no aplican</strong>
+            <span>Este partido ya terminó según su hora estimada de fin: no coloques apuestas con el marcador antiguo. La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.</span>
           </div>
           <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
@@ -1602,7 +1615,7 @@
             <dl class="event-info">
               <div><dt>Competición</dt><dd>Copa del Rey · dieciseisavos de final, a partido único · 19:00, hora peninsular</dd></div>
               <div><dt>Estadio</dt><dd>Nuevo Mirandilla / JP Financial Estadio Cádiz · aforo aprox. 20.776 · TV: M+ LaLiga 3</dd></div>
-              <div><dt>Contexto</dt><dd>Al descanso, Cádiz 1-0 Sporting, gol de Pascual (10'), según fuente consultada hacia las 20:02 del 17 dic 2026. El marcador puede haber cambiado.</dd></div>
+              <div><dt>Contexto</dt><dd>Partido finalizado según la hora estimada de fin (21:00). El último marcador conocido era Cádiz 1-0 Sporting, gol de Pascual (10'), consultado hacia las 20:02 del 17 dic 2026; no se muestra como resultado final sin confirmación.</dd></div>
             </dl>
             <div class="team-fichas">
             <div class="team-ficha"><h4>Cádiz</h4><span class="team-pos">21º en Segunda · 15 pts</span><dl>
@@ -1629,19 +1642,19 @@
         </div>
         </details>
 
-        <details class="event-card match-item" data-home="Andorra" data-kickoff="2026-12-17T19:00:00+01:00" data-away="Tenerife" data-time="19:00" data-live="1" data-open="1">
-          <summary class="match-row" aria-label="Ver detalle de Andorra contra Tenerife"><span class="mr-time mono">19:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Andorra – Tenerife</strong><small><span class="mr-score">1-0 al descanso</span> · Copa del Rey · Estadi Nacional</small></span><span class="mr-noodds">Sin cuotas en directo</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+        <details class="event-card match-item" data-home="Andorra" data-last-known-score="1-0" data-last-known-label="al descanso" data-kickoff="2026-12-17T19:00:00+01:00" data-estimated-end="2026-12-17T21:00:00+01:00" data-duration-minutes="120" data-away="Tenerife" data-time="19:00" data-live="1" data-open="1">
+          <summary class="match-row" aria-label="Ver detalle de Andorra contra Tenerife"><span class="mr-time mono">19:00<span class="mr-status finished">Finalizado</span></span><span class="mr-teams"><strong>Andorra – Tenerife</strong><small><span class="mr-score stale">Último conocido: 1-0 al descanso</span> · Copa del Rey · Estadi Nacional</small></span><span class="mr-noodds">Partido finalizado</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">19:00<small>hora peninsular</small></div>
-            <span class="event-state live">En juego · descanso</span>
+            <span class="event-state finished">Finalizado</span>
           </div>
           <h3>Andorra – Tenerife</h3>
-          <p class="event-score">Al descanso: Andorra 1-0 Tenerife</p>
+          <p class="event-score">Finalizado según la hora estimada de fin (21:00). Último marcador conocido: Andorra 1-0 Tenerife al descanso; resultado final sin confirmar en esta ficha.</p>
           <p class="event-meta">Estadi Nacional, Andorra la Vella · M+ LaLiga 4</p>
           <div class="live-no-odds">
-            <strong>En juego · cuotas en directo no disponibles en el plan de datos gratuito</strong>
-            <span>Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span>
+            <strong>Partido finalizado · cuotas en directo ya no aplican</strong>
+            <span>Este partido ya terminó según su hora estimada de fin: no coloques apuestas con el marcador antiguo. La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.</span>
           </div>
           <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
@@ -1649,7 +1662,7 @@
             <dl class="event-info">
               <div><dt>Competición</dt><dd>Copa del Rey · dieciseisavos de final, a partido único · 19:00, hora peninsular</dd></div>
               <div><dt>Estadio</dt><dd>Estadi Nacional, Andorra la Vella · TV: M+ LaLiga 4</dd></div>
-              <div><dt>Contexto</dt><dd>Al descanso, Andorra 1-0 Tenerife, según fuente consultada hacia las 20:02 del 17 dic 2026. El marcador puede haber cambiado.</dd></div>
+              <div><dt>Contexto</dt><dd>Partido finalizado según la hora estimada de fin (21:00). El último marcador conocido era Andorra 1-0 Tenerife al descanso, consultado hacia las 20:02 del 17 dic 2026; no se muestra como resultado final sin confirmación.</dd></div>
             </dl>
             <div class="team-fichas">
             <div class="team-ficha"><h4>Andorra</h4><span class="team-pos">16º en Segunda · 20 pts</span><dl>
@@ -1676,7 +1689,7 @@
         </div>
         </details>
 
-        <details class="event-card match-item" id="partido-granada-athletic" open data-home="Granada" data-kickoff="2026-12-17T21:00:00+01:00" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
+        <details class="event-card match-item" id="partido-granada-athletic" open data-home="Granada" data-kickoff="2026-12-17T21:00:00+01:00" data-estimated-end="2026-12-17T23:00:00+01:00" data-duration-minutes="120" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
           <summary class="match-row" aria-label="Ver detalle de Granada contra Athletic Club"><span class="mr-time mono">21:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Granada – Athletic Club</strong><small>Copa del Rey · Nuevo Los Cármenes · M+ LaLiga 2</small><span class="mr-surebet is-expired" data-surebet-badge>Surebet caducada al empezar el partido · era +9,49&nbsp;% teórico</span></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">7,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,25</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,40</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top">
@@ -1795,12 +1808,12 @@
         </div>
         </details>
 
-        <details class="event-card match-item" data-home="Real Ávila" data-kickoff="2026-12-17T21:00:00+01:00" data-away="Real Madrid" data-time="21:00" data-odds="46.00,26.00,1.03" data-houses="LeoVegas.es,Betway.es,888sport.es" data-amount="100" data-open="1">
+        <details class="event-card match-item" data-home="Real Ávila" data-kickoff="2026-12-17T21:00:00+01:00" data-estimated-end="2026-12-17T23:00:00+01:00" data-duration-minutes="120" data-away="Real Madrid" data-time="21:00" data-odds="46.00,26.00,1.03" data-houses="LeoVegas.es,Betway.es,888sport.es" data-amount="100" data-open="1">
           <summary class="match-row" aria-label="Ver detalle de Real Ávila contra Real Madrid"><span class="mr-time mono">21:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Real Ávila – Real Madrid</strong><small>Copa del Rey · Municipal Adolfo Suárez · Movistar Plus+</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">46,00</span></span><span><b>X</b><span class="mono" data-row-odds="1">26,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,03</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">21:00<small>hora peninsular</small></div>
-            <span class="event-state">Esta noche</span>
+            <span class="event-state live">En juego</span>
           </div>
           <h3>Real Ávila – Real Madrid</h3>
           <p class="event-meta">Municipal Adolfo Suárez, Ávila · Movistar Plus+ / M+ LaLiga</p>
@@ -1859,7 +1872,7 @@
       <div class="league-group" data-league="conference">
         <h4 class="league-head">Hoy · UEFA Conference League <span>Europa</span></h4>
         <div class="events-grid">
-        <details class="event-card match-item" data-home="Ajax" data-kickoff="2026-12-17T21:00:00+01:00" data-away="Getafe" data-time="21:00" data-odds="1.444,5.2,6.75" data-houses="888sport.es,Winamax.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Ajax" data-kickoff="2026-12-17T21:00:00+01:00" data-estimated-end="2026-12-17T23:00:00+01:00" data-duration-minutes="120" data-away="Getafe" data-time="21:00" data-odds="1.444,5.2,6.75" data-houses="888sport.es,Winamax.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Ajax contra Getafe"><span class="mr-time mono">21:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Ajax – Getafe</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,444</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,20</span></span><span><b>2</b><span class="mono" data-row-odds="2">6,75</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">21:00</div></div>
@@ -1887,7 +1900,7 @@
           <div class="event-calc"></div>
           </div>
         </details>
-        <details class="event-card match-item" data-home="Mónaco" data-kickoff="2026-12-17T21:00:00+01:00" data-away="Lincoln Red Imps" data-time="21:00" data-odds="1.03,29.0,46.0" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Mónaco" data-kickoff="2026-12-17T21:00:00+01:00" data-estimated-end="2026-12-17T23:00:00+01:00" data-duration-minutes="120" data-away="Lincoln Red Imps" data-time="21:00" data-odds="1.03,29.0,46.0" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Mónaco contra Lincoln Red Imps"><span class="mr-time mono">21:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Mónaco – Lincoln Red Imps</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,03</span></span><span><b>X</b><span class="mono" data-row-odds="1">29,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">46,00</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">21:00</div></div>
@@ -1915,7 +1928,7 @@
           <div class="event-calc"></div>
           </div>
         </details>
-        <details class="event-card match-item" data-home="Atalanta" data-kickoff="2026-12-17T21:00:00+01:00" data-away="Mjällby" data-time="21:00" data-odds="1.154,9.0,18.0" data-houses="Betway.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Atalanta" data-kickoff="2026-12-17T21:00:00+01:00" data-estimated-end="2026-12-17T23:00:00+01:00" data-duration-minutes="120" data-away="Mjällby" data-time="21:00" data-odds="1.154,9.0,18.0" data-houses="Betway.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Atalanta contra Mjällby"><span class="mr-time mono">21:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Atalanta – Mjällby</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,154</span></span><span><b>X</b><span class="mono" data-row-odds="1">9,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">18,00</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">21:00</div></div>
@@ -1949,7 +1962,7 @@
       <div class="league-group" data-league="bundesliga">
         <h4 class="league-head">Mañana 18 dic · Bundesliga <span>Alemania</span></h4>
         <div class="events-grid">
-        <details class="event-card match-item" data-home="Bayern" data-kickoff="2026-12-18T20:30:00+01:00" data-away="Werder Bremen" data-time="20:30" data-odds="1.375,5.8,7.5" data-houses="Betway.es,PAF.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Bayern" data-kickoff="2026-12-18T20:30:00+01:00" data-estimated-end="2026-12-18T22:30:00+01:00" data-duration-minutes="120" data-away="Werder Bremen" data-time="20:30" data-odds="1.375,5.8,7.5" data-houses="Betway.es,PAF.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Bayern contra Werder Bremen"><span class="mr-time mono">20:30<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Bayern – Werder Bremen</strong><small>Bundesliga</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,375</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,80</span></span><span><b>2</b><span class="mono" data-row-odds="2">7,50</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">20:30</div></div>
@@ -1983,7 +1996,7 @@
       <div class="league-group" data-league="serie-a">
         <h4 class="league-head">Mañana 18 dic · Serie A <span>Italia</span></h4>
         <div class="events-grid">
-        <details class="event-card match-item" data-home="Frosinone" data-kickoff="2026-12-18T18:30:00+01:00" data-away="Lazio" data-time="18:30" data-odds="3.2,4.0,2.14" data-houses="bet365.es,bet365.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Frosinone" data-kickoff="2026-12-18T18:30:00+01:00" data-estimated-end="2026-12-18T20:30:00+01:00" data-duration-minutes="120" data-away="Lazio" data-time="18:30" data-odds="3.2,4.0,2.14" data-houses="bet365.es,bet365.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Frosinone contra Lazio"><span class="mr-time mono">18:30<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Frosinone – Lazio</strong><small>Serie A</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">3,20</span></span><span><b>X</b><span class="mono" data-row-odds="1">4,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">2,14</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">18:30</div></div>
@@ -2011,7 +2024,7 @@
           <div class="event-calc"></div>
           </div>
         </details>
-        <details class="event-card match-item" data-home="Lecce" data-kickoff="2026-12-18T20:45:00+01:00" data-away="Inter" data-time="20:45" data-odds="9.5,6.0,1.286" data-houses="PAF.es,bet365.es,Betway.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Lecce" data-kickoff="2026-12-18T20:45:00+01:00" data-estimated-end="2026-12-18T22:45:00+01:00" data-duration-minutes="120" data-away="Inter" data-time="20:45" data-odds="9.5,6.0,1.286" data-houses="PAF.es,bet365.es,Betway.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Lecce contra Inter"><span class="mr-time mono">20:45<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Lecce – Inter</strong><small>Serie A</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">9,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">6,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,286</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">20:45</div></div>
@@ -2045,7 +2058,7 @@
       <div class="league-group" data-league="francia">
         <h4 class="league-head">Mañana 18 dic · Coupe de France <span>Francia</span></h4>
         <div class="events-grid">
-        <details class="event-card match-item" data-home="Niza" data-kickoff="2026-12-18T18:00:00+01:00" data-away="Toulouse" data-time="18:00" data-odds="2.15,3.8,3.2" data-houses="888sport.es,PAF.es,Codere.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Niza" data-kickoff="2026-12-18T18:00:00+01:00" data-estimated-end="2026-12-18T20:00:00+01:00" data-duration-minutes="120" data-away="Toulouse" data-time="18:00" data-odds="2.15,3.8,3.2" data-houses="888sport.es,PAF.es,Codere.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Niza contra Toulouse"><span class="mr-time mono">18:00<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Niza – Toulouse</strong><small>Coupe de France</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">2,15</span></span><span><b>X</b><span class="mono" data-row-odds="1">3,80</span></span><span><b>2</b><span class="mono" data-row-odds="2">3,20</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">18:00</div></div>
@@ -2079,7 +2092,7 @@
       <div class="league-group" data-league="paises-bajos">
         <h4 class="league-head">Mañana 18 dic · Eredivisie <span>Países Bajos</span></h4>
         <div class="events-grid">
-        <details class="event-card match-item" data-home="Telstar" data-kickoff="2026-12-18T20:00:00+01:00" data-away="Willem II" data-time="20:00" data-odds="1.75,4.0,4.5" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
+        <details class="event-card match-item" data-home="Telstar" data-kickoff="2026-12-18T20:00:00+01:00" data-estimated-end="2026-12-18T22:00:00+01:00" data-duration-minutes="120" data-away="Willem II" data-time="20:00" data-odds="1.75,4.0,4.5" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Telstar contra Willem II"><span class="mr-time mono">20:00<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Telstar – Willem II</strong><small>Eredivisie</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,75</span></span><span><b>X</b><span class="mono" data-row-odds="1">4,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">4,50</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top"><div class="event-time mono">20:00</div></div>
@@ -2199,7 +2212,7 @@
         <div>
           <h3 class="session-swap" id="fl-guest-title">Sin cuenta, Gratis incluye</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Semáforo y eventos con retraso</b>: partidos de hoy y mañana por ligas, con ficha por equipo e histórico en la Copa</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Partidos al minuto y semáforo con retraso</b>: partidos de hoy y mañana por ligas, con ficha por equipo e histórico en la Copa</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Surebet activa solo con evento y ROI</b>: sin patas, sin casas y sin importes. Actualizar la página no los desbloquea</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>: una vez caducada, la surebet se ve entera, con patas, casas y beneficio teórico</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Calculadora con tu importe</b>: con la cuenta gratis, junto a tus casas y saldos guardados</span></li>
@@ -2354,7 +2367,7 @@
         <h2>Hacerla realidad: de ver el descuadre a colocarlo</h2>
         <p class="mr-lede session-swap" id="mr-lede">
           <strong>Gratis ves que hubo dinero. Pro llegas a tiempo de cogerlo.</strong>
-          En Gratis el semáforo y los eventos van con retraso y una surebet activa solo se ve con su evento y su ROI:
+          En Gratis el estado de los partidos se refresca cada minuto, pero una surebet activa va con retraso y solo se ve con su evento y su ROI:
           actualizar la página no te da las patas. La cuenta gratis desbloquea la calculadora y tus saldos; Básico te
           enseña las patas en los escaneos de fin de semana; y Pro te avisa al momento con patas, casas e importes,
           antes de que la cuota se mueva. Por eso tiene sentido pagar 19,99&nbsp;€: no por mirar, sino por llegar a tiempo.
@@ -2401,7 +2414,7 @@
             <p class="tier-price mono">0&nbsp;€</p>
             <p class="tier-for">Para ver que hubo dinero, sin registrarte.</p>
             <ul>
-              <li><b>Semáforo y eventos con retraso</b>, por ligas y con su ficha</li>
+              <li><b>Partidos al minuto y semáforo con retraso</b>, por ligas y con su ficha</li>
               <li><b>Surebet activa solo con evento y ROI</b>: patas, casas e importes con candado</li>
               <li><b>Historial de caducadas completo</b>, con patas y beneficio teórico</li>
               <li>Sin calculadora, sin avisos y sin guardar saldos</li>
@@ -2619,20 +2632,20 @@
     <div class="wrap">
       <h2>Planes</h2>
       <p class="sec-lede session-swap" id="plans-lede">
-        Tres planes, sin letra pequeña. <strong>En Gratis</strong> el semáforo y los eventos van con retraso y una surebet activa solo se ve con su evento y su ROI.
+        Tres planes, sin letra pequeña. <strong>En Gratis</strong> el estado de los partidos se refresca cada minuto, pero una surebet activa va con retraso y solo se ve con su evento y su ROI.
         La <strong>cuenta gratis ya está disponible</strong> y desbloquea la calculadora y tus saldos. Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada.
       </p>
 
       <div class="compare" id="comparativa" aria-labelledby="compare-title">
         <h3 class="compare-title" id="compare-title">Gratis ves que hubo dinero. <span class="hl">Pro llegas a tiempo de cogerlo.</span></h3>
-        <p class="compare-lede">La diferencia no es un mensaje bonito: es <strong>qué ves y cuándo lo ves</strong>. En Gratis, actualizar la página solo refresca el semáforo con retraso; las patas de una activa no están. En Pro te avisamos al momento y las patas, casas e importes están ahí para colocarlas antes de que la cuota se mueva.</p>
+        <p class="compare-lede">La diferencia no es un mensaje bonito: es <strong>qué ves y cuándo lo ves</strong>. En Gratis, el estado se refresca cada minuto, pero actualizar la página no quita el retraso ni el candado de una activa: las patas no están. En Pro te avisamos al momento y las patas, casas e importes están ahí para colocarlas antes de que la cuota se mueva.</p>
         <div class="compare-grid">
           <article class="compare-card free">
             <span class="cc-tag">Gratis · 0&nbsp;€</span>
             <h3>Ves que hubo dinero</h3>
             <p class="cc-sub">Para mirar el escaparate y comprobar que el método existe, sin registrarte.</p>
             <ul>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Semáforo y eventos con retraso</b>, de la última consulta</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Partidos al minuto y semáforo con retraso</b>, de la última consulta</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Surebet activa: solo evento y ROI</b>. Sin patas, sin casas, sin importes</span></li>
               <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>: al caducar, se ve entera con su beneficio teórico</span></li>
               <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin aviso: te enteras cuando entras, si aún sigue viva</span></li>
@@ -2679,7 +2692,7 @@
           <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
           <p class="price-alt">&nbsp;</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Semáforo y eventos con retraso</b>: partidos de hoy y mañana, de la última consulta</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Partidos al minuto y semáforo con retraso</b>: partidos de hoy y mañana, de la última consulta</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Surebet activa solo con evento y ROI</b>: patas, casas e importes con candado. Actualizar no los desbloquea</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>, con patas, casas y beneficio teórico</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="plan-free-account-line"><b>Con cuenta gratis: calculadora con tu importe</b> y tus casas, saldos y operaciones guardados</span></li>
@@ -2738,7 +2751,7 @@
       </div>
 
       <p class="plans-note session-swap" id="plans-note">
-        Estado actual: <strong>Gratis ya funciona</strong> con semáforo y eventos con retraso, activa solo con evento y ROI e historial de caducadas completo.
+        Estado actual: <strong>Gratis ya funciona</strong> con partidos actualizados cada minuto, semáforo con retraso, activa solo con evento y ROI e historial de caducadas completo.
         La <strong>cuenta gratis ya está abierta</strong> y desbloquea la calculadora y tus saldos. Básico y Pro están <strong>próximamente</strong> y todavía no cobramos nada.
         Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada.
         Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
@@ -2971,8 +2984,9 @@
      Cada surebet lleva data-kickoff con la hora de inicio (ISO con zona).
      Al llegar esa hora: se marca caducada, se desactiva «Hacerla
      realidad»/«Guardar operación» y el semáforo pasa a rojo si no
-     queda ninguna activa. Se revisa al cargar, cada 30 s, al volver
-     a la pestaña y con un temporizador justo a la hora de inicio. */
+     queda ninguna activa. Se revisa al cargar, cada segundo (reloj),
+     con el refresco de datos cada 60 s, al volver a la pestaña y con
+     un temporizador justo a la hora de inicio y de fin estimado. */
   function surebetKickoff(box) {
     var value = box ? box.getAttribute("data-kickoff") : "";
     var time = value ? Date.parse(value) : NaN;
@@ -2994,6 +3008,8 @@
     } catch (e) { return ""; }
   }
   function expireSurebetBox(box) {
+    if (box.getAttribute("data-expiry-applied") === "1") return;
+    box.setAttribute("data-expiry-applied", "1");
     box.setAttribute("data-expired", "1");
     box.classList.add("is-expired");
     var title = box.querySelector(".sa-head h4");
@@ -3034,56 +3050,510 @@
           badge.textContent = "Surebet caducada al empezar el partido";
         }
       }
-      var rowStatus = card.querySelector(".mr-status");
-      if (rowStatus && rowStatus.textContent === "Por jugar") {
-        rowStatus.textContent = "En juego";
-        rowStatus.classList.add("live");
-      }
-      var eventState = card.querySelector(".event-state");
-      if (eventState && eventState.textContent === "Esta noche") {
-        eventState.textContent = "En juego";
-        eventState.classList.add("live");
-      }
+      /* El estado real (En juego/Descanso/Finalizado) lo pone
+         updateMatchStates justo después, por ESPN o por reloj. */
     }
   }
-  function applyMatchKickoffs() {
-    document.querySelectorAll(".match-item[data-kickoff]").forEach(function (card) {
-      var kickoff = Date.parse(card.getAttribute("data-kickoff"));
-      if (!isFinite(kickoff) || Date.now() < kickoff) return;
-      var rowStatus = card.querySelector(".mr-status");
-      if (rowStatus && rowStatus.textContent !== "En juego") {
-        rowStatus.textContent = "En juego";
-        rowStatus.classList.add("live");
+  /* ----- Estado de los partidos, refrescado cada minuto -----
+     Dos fuentes, en este orden:
+     1) Marcador público de ESPN (scoreboard por competición), emparejado
+        por nombres aproximados de los equipos.
+     2) Si ESPN no responde o no trae el partido, el reloj: hora de inicio
+        (data-kickoff) y hora estimada de fin (data-estimated-end, inicio
+        +120 min en fútbol). Pasada esa hora el partido es «Finalizado» y
+        un marcador viejo de descanso nunca se muestra como en directo:
+        queda como «último marcador conocido», sin confirmar el final.
+     El ciclo de datos corre cada 60 s; el reloj y la etiqueta
+     «Actualizado hace X s» se revisan cada segundo. */
+  var lastRefreshAt = 0;
+  var lastSourceNote = "";
+  var refreshInFlight = false;
+
+  function setText(el, text) {
+    if (el && el.textContent !== text) el.textContent = text;
+  }
+  function madridDateKey(ms) {
+    try {
+      return new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit"
+      }).format(new Date(ms));
+    } catch (e) { return ""; }
+  }
+  function timeLabelMs(ms) {
+    try {
+      return new Date(ms).toLocaleTimeString("es-ES", {
+        hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid"
+      });
+    } catch (e) { return ""; }
+  }
+  function matchTimes(card) {
+    var kickoff = Date.parse(card.getAttribute("data-kickoff") || "");
+    if (!isFinite(kickoff)) return null;
+    var end = Date.parse(card.getAttribute("data-estimated-end") || "");
+    if (!isFinite(end)) {
+      var mins = Number(card.getAttribute("data-duration-minutes")) || 120;
+      end = kickoff + mins * 60000;
+    }
+    return { kickoff: kickoff, end: end };
+  }
+  function scheduledLabel(kickoff, now) {
+    return madridDateKey(kickoff) > madridDateKey(now) ? "Mañana" : "Por jugar";
+  }
+  function clockPhase(card, times, now) {
+    if (now < times.kickoff) return "scheduled";
+    if (now >= times.end) return "finished";
+    var sportGroup = card.closest(".sport-group[data-sport]");
+    var isFootball = !sportGroup || sportGroup.getAttribute("data-sport") === "futbol";
+    var elapsedMin = (now - times.kickoff) / 60000;
+    if (isFootball && elapsedMin >= 45 && elapsedMin < 62) return "halftime";
+    return "live";
+  }
+  function validEspn(card, times, now) {
+    var espn = card.__espn;
+    if (!espn) return null;
+    if (espn.phase === "finished") return espn;
+    if (now - espn.fetchedAt > 180000) return null;
+    if (espn.phase === "scheduled" && now > times.kickoff + 150 * 60000) return null;
+    return espn;
+  }
+  function hideScoreEl(el) {
+    if (!el) return;
+    el.style.display = "none";
+    var next = el.nextSibling;
+    if (next && next.nodeType === 3 && /^\s*·/.test(next.nodeValue)) {
+      el.__sep = next.nodeValue;
+      next.nodeValue = next.nodeValue.replace(/^\s*·\s*/, "");
+    }
+  }
+  function showScoreEl(el) {
+    if (!el) return;
+    el.style.display = "";
+    var next = el.nextSibling;
+    if (el.__sep && next && next.nodeType === 3) {
+      next.nodeValue = el.__sep;
+      el.__sep = null;
+    }
+  }
+  function ensureMrScore(card) {
+    var el = card.querySelector(".mr-score");
+    if (el) return el;
+    var small = card.querySelector(".mr-teams small");
+    if (!small) return null;
+    el = document.createElement("span");
+    el.className = "mr-score";
+    small.insertBefore(document.createTextNode(" · "), small.firstChild);
+    small.insertBefore(el, small.firstChild);
+    return el;
+  }
+  function ensureEventScore(card) {
+    var el = card.querySelector(".event-score");
+    if (el) return el;
+    var detail = card.querySelector(".match-detail");
+    if (!detail) return null;
+    el = document.createElement("p");
+    el.className = "event-score";
+    var meta = detail.querySelector(".event-meta");
+    if (meta && meta.parentNode === detail) detail.insertBefore(el, meta);
+    else detail.insertBefore(el, detail.firstChild);
+    return el;
+  }
+  function updateCardState(card, now) {
+    var times = matchTimes(card);
+    if (!times) return;
+    var home = card.getAttribute("data-home") || "";
+    var away = card.getAttribute("data-away") || "";
+    var espn = validEspn(card, times, now);
+    var phase = espn ? espn.phase : clockPhase(card, times, now);
+    var minute = espn && phase === "live" ? (espn.minute || "") : "";
+    var score = espn && phase !== "scheduled" ? espn.score : null;
+    var known = card.getAttribute("data-last-known-score") || "";
+    var knownLabel = card.getAttribute("data-last-known-label") || "";
+    if (score) {
+      card.setAttribute("data-last-known-score", score);
+      card.setAttribute("data-last-known-label",
+        phase === "finished" ? "final" : phase === "halftime" ? "al descanso" : "en juego");
+      known = score;
+    }
+    var label = phase === "finished" ? "Finalizado"
+      : phase === "halftime" ? "Descanso"
+      : phase === "live" ? "En juego"
+      : scheduledLabel(times.kickoff, now);
+    card.setAttribute("data-phase", phase);
+
+    var rowStatus = card.querySelector(".mr-status");
+    if (rowStatus) {
+      setText(rowStatus, label);
+      rowStatus.classList.toggle("live", phase === "live" || phase === "halftime");
+      rowStatus.classList.toggle("finished", phase === "finished");
+    }
+    var eventState = card.querySelector(".event-state");
+    if (eventState) {
+      setText(eventState, label + (minute ? " · " + minute : ""));
+      eventState.classList.toggle("live", phase === "live" || phase === "halftime");
+      eventState.classList.toggle("finished", phase === "finished");
+    }
+
+    var mrScore = card.querySelector(".mr-score");
+    var evScore = card.querySelector(".event-score");
+    var todayScore = "";
+    if (score) {
+      var suffix = phase === "finished" ? " final"
+        : phase === "halftime" ? " al descanso"
+        : minute ? " · " + minute : "";
+      mrScore = ensureMrScore(card);
+      if (mrScore) {
+        showScoreEl(mrScore);
+        mrScore.classList.remove("stale");
+        setText(mrScore, score + suffix);
       }
-      var eventState = card.querySelector(".event-state");
-      if (eventState && eventState.textContent !== "En juego") {
-        eventState.textContent = "En juego";
-        eventState.classList.add("live");
+      evScore = ensureEventScore(card);
+      if (evScore) {
+        showScoreEl(evScore);
+        setText(evScore, (phase === "finished" ? "Final: "
+          : phase === "halftime" ? "Descanso: " : "En juego: ") +
+          home + " " + score + " " + away + (minute ? " · " + minute : ""));
       }
-      var detail = card.querySelector(".match-detail");
-      if (detail && !detail.querySelector("[data-kickoff-note]") &&
-          !detail.querySelector(".live-no-odds") && card.querySelector("[data-odds-val]")) {
-        var note = document.createElement("div");
-        note.className = "live-no-odds";
-        note.setAttribute("data-kickoff-note", "1");
-        var time = "";
-        try {
-          time = new Date(kickoff).toLocaleTimeString("es-ES", {
-            hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid"
-          });
-        } catch (e) { time = ""; }
-        note.innerHTML = "<strong>Partido en juego" + (time ? " desde las " + time : "") +
-          ": cuotas prepartido caducadas.</strong>" +
-          "<span>Las cuotas de abajo son de antes del inicio y ya no son válidas. " +
-          "Para calcular, mete las cuotas en directo que veas ahora en cada casa.</span>";
-        var oddsWrap = detail.querySelector(".odds-wrap");
-        if (oddsWrap && oddsWrap.parentNode) oddsWrap.parentNode.insertBefore(note, oddsWrap);
-        else detail.insertBefore(note, detail.firstChild);
+      todayScore = score + suffix;
+    } else if (phase === "finished") {
+      mrScore = ensureMrScore(card);
+      if (mrScore) {
+        showScoreEl(mrScore);
+        mrScore.classList.add("stale");
+        setText(mrScore, known
+          ? "Último conocido: " + known + (knownLabel ? " " + knownLabel : "")
+          : "Marcador final sin confirmar");
       }
+      evScore = ensureEventScore(card);
+      if (evScore) {
+        showScoreEl(evScore);
+        setText(evScore, "Finalizado según la hora estimada de fin (" +
+          timeLabelMs(times.end) + "). " + (known
+            ? "Último marcador conocido: " + home + " " + known + " " + away +
+              (knownLabel ? " " + knownLabel : "") +
+              "; resultado final sin confirmar en esta ficha."
+            : "Marcador final sin confirmar en esta ficha."));
+      }
+      todayScore = known
+        ? "último marcador conocido: " + known + (knownLabel ? " " + knownLabel : "")
+        : "marcador final sin confirmar";
+    } else if (phase === "live" || phase === "halftime") {
+      if (known && knownLabel !== "en juego") {
+        mrScore = ensureMrScore(card);
+        if (mrScore) {
+          showScoreEl(mrScore);
+          mrScore.classList.add("stale");
+          setText(mrScore, "Último conocido: " + known + (knownLabel ? " " + knownLabel : ""));
+        }
+        todayScore = "último conocido: " + known + (knownLabel ? " " + knownLabel : "");
+      } else if (mrScore) {
+        hideScoreEl(mrScore);
+      }
+      evScore = ensureEventScore(card);
+      if (evScore) {
+        showScoreEl(evScore);
+        setText(evScore, label + " según el reloj" + (known && knownLabel !== "en juego"
+          ? "; último marcador conocido: " + home + " " + known + " " + away +
+            (knownLabel ? " " + knownLabel : "") + ". No es el marcador en directo."
+          : "; marcador en directo sin confirmar."));
+      }
+    } else {
+      hideScoreEl(mrScore);
+      hideScoreEl(evScore);
+    }
+
+    var noOdds = card.querySelector(".mr-noodds");
+    if (noOdds) {
+      setText(noOdds, phase === "finished" ? "Partido finalizado" : "Sin cuotas en directo");
+    }
+
+    var detail = card.querySelector(".match-detail");
+    if (detail) {
+      var liveBox = detail.querySelector(".live-no-odds:not([data-kickoff-note])");
+      if (liveBox) {
+        var strong = liveBox.querySelector("strong");
+        var span = liveBox.querySelector("span");
+        if (phase === "finished") {
+          liveBox.style.display = "";
+          setText(strong, "Partido finalizado · cuotas en directo ya no aplican");
+          setText(span, "Este partido ya terminó: no coloques apuestas con el marcador antiguo. " +
+            "La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.");
+        } else if (phase === "live" || phase === "halftime") {
+          liveBox.style.display = "";
+          setText(strong, label + " · cuotas en directo no disponibles en el plan de datos gratuito");
+          setText(span, "Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual " +
+            "de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota " +
+            "en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
+        } else {
+          liveBox.style.display = "none";
+        }
+      }
+      var note = detail.querySelector("[data-kickoff-note]");
+      if (now >= times.kickoff && !liveBox && card.querySelector("[data-odds-val]")) {
+        if (!note) {
+          note = document.createElement("div");
+          note.className = "live-no-odds";
+          note.setAttribute("data-kickoff-note", "1");
+          note.innerHTML = "<strong></strong><span></span>";
+          var oddsWrap = detail.querySelector(".odds-wrap");
+          if (oddsWrap && oddsWrap.parentNode) oddsWrap.parentNode.insertBefore(note, oddsWrap);
+          else detail.insertBefore(note, detail.firstChild);
+        }
+        var nStrong = note.querySelector("strong");
+        var nSpan = note.querySelector("span");
+        if (phase === "finished") {
+          setText(nStrong, "Partido finalizado: cuotas prepartido caducadas.");
+          setText(nSpan, "Las cuotas de abajo son de antes del inicio y ya no son válidas. " +
+            "No coloques apuestas con estas cifras.");
+        } else {
+          setText(nStrong, label + " desde las " + timeLabelMs(times.kickoff) +
+            ": cuotas prepartido caducadas.");
+          setText(nSpan, "Las cuotas de abajo son de antes del inicio y ya no son válidas. " +
+            "Para calcular, mete las cuotas en directo que veas ahora en cada casa.");
+        }
+      } else if (note && now < times.kickoff) {
+        note.parentNode.removeChild(note);
+      }
+
+      var dts = detail.querySelectorAll(".event-info dt");
+      dts.forEach(function (dt) {
+        if (dt.textContent.trim() !== "Contexto") return;
+        var dd = dt.parentNode.querySelector("dd");
+        if (!dd) return;
+        if (!dd.getAttribute("data-context-original")) {
+          dd.setAttribute("data-context-original", dd.textContent);
+        }
+        var original = dd.getAttribute("data-context-original");
+        if (!known && !/descanso|en juego/i.test(original)) return;
+        if (phase === "finished" && score) {
+          setText(dd, "Resultado final: " + home + " " + score + " " + away +
+            " según ESPN, refrescado cada minuto.");
+        } else if (phase === "finished") {
+          setText(dd, "Partido finalizado según la hora estimada de fin (" +
+            timeLabelMs(times.end) + "). " + (known
+              ? "El último marcador conocido era " + home + " " + known + " " + away +
+                (knownLabel ? " " + knownLabel : "") +
+                "; no se muestra como resultado final sin confirmación."
+              : "Marcador final sin confirmar en esta ficha."));
+        } else if ((phase === "live" || phase === "halftime") && score) {
+          setText(dd, label + ": " + home + " " + score + " " + away +
+            (minute ? " · " + minute : "") + " según ESPN, refrescado cada minuto.");
+        } else if ((phase === "live" || phase === "halftime") && known) {
+          setText(dd, "Estado según el reloj; último marcador conocido: " +
+            home + " " + known + " " + away + (knownLabel ? " " + knownLabel : "") +
+            ". No se muestra como marcador en directo.");
+        }
+      });
+    }
+    card.__info = { phase: phase, label: label, scoreText: todayScore };
+  }
+  function syncTodayList() {
+    document.querySelectorAll(".today-list li[data-home]").forEach(function (li) {
+      var card = null;
+      document.querySelectorAll(".match-item[data-home]").forEach(function (c) {
+        if (c.getAttribute("data-home") === li.getAttribute("data-home") &&
+            c.getAttribute("data-away") === li.getAttribute("data-away")) card = c;
+      });
+      if (!card || !card.__info) return;
+      var small = li.querySelector("small");
+      if (!small) return;
+      var extra = li.getAttribute("data-detail") || "";
+      setText(small, card.__info.label +
+        (card.__info.scoreText ? " · " + card.__info.scoreText : "") +
+        (extra ? " · " + extra : ""));
     });
   }
+  function updateMatchStates() {
+    var now = Date.now();
+    document.querySelectorAll(".match-item[data-kickoff]").forEach(function (card) {
+      updateCardState(card, now);
+    });
+    syncTodayList();
+  }
+  function updateLiveRefreshLabels() {
+    var text;
+    if (!lastRefreshAt) {
+      text = "Actualizando estado… · se refresca cada minuto";
+    } else {
+      var secs = Math.max(0, Math.floor((Date.now() - lastRefreshAt) / 1000));
+      text = "Actualizado hace " + secs + " s · se refresca cada minuto" + lastSourceNote;
+    }
+    document.querySelectorAll("[data-live-refresh]").forEach(function (el) {
+      setText(el, text);
+    });
+  }
+
+  /* ESPN: emparejamiento por nombres aproximados */
+  var ESPN_LEAGUES = {
+    "espana": ["esp.copa_del_rey", "esp.1"],
+    "conference": ["uefa.europa.conf", "uefa.europa"],
+    "bundesliga": ["ger.1"],
+    "serie-a": ["ita.1"],
+    "francia": ["fra.1"],
+    "paises-bajos": ["ned.1"],
+    "premier": ["eng.1"],
+    "champions": ["uefa.champions"]
+  };
+  var TEAM_ALIASES = {
+    "niza": ["nice", "ogc nice"],
+    "bayern": ["bayern munich", "fc bayern munich"],
+    "inter": ["inter milan", "internazionale"],
+    "athletic club": ["athletic", "athletic bilbao"],
+    "sporting de gijon": ["sporting gijon", "sporting", "real sporting"],
+    "real avila": ["avila"],
+    "monaco": ["as monaco"],
+    "andorra": ["fc andorra"],
+    "tenerife": ["cd tenerife"],
+    "cadiz": ["cadiz cf"],
+    "granada": ["granada cf"],
+    "mjallby": ["mjallby aif"],
+    "lincoln red imps": ["lincoln red imps fc"]
+  };
+  function normName(value) {
+    var stop = { fc: 1, cf: 1, sc: 1, cd: 1, real: 1, club: 1, de: 1, la: 1, el: 1, the: 1 };
+    var clean = String(value || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+    return clean.split(" ").filter(function (t) { return t && !stop[t]; }).join(" ");
+  }
+  function nameScore(cardName, espnNames) {
+    var candidates = [cardName].concat(TEAM_ALIASES[String(cardName || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")] || []);
+    var best = 0;
+    candidates.forEach(function (cand) {
+      var a = normName(cand);
+      if (!a) return;
+      espnNames.forEach(function (raw) {
+        var b = normName(raw);
+        if (!b) return;
+        var score = 0;
+        if (a === b) score = 100;
+        else if (a.length >= 4 && b.indexOf(a) !== -1) score = 82;
+        else if (b.length >= 4 && a.indexOf(b) !== -1) score = 82;
+        else {
+          var at = a.split(" "), bt = b.split(" "), hits = 0;
+          at.forEach(function (t) { if (bt.indexOf(t) !== -1) hits += 1; });
+          if (hits) score = Math.round(70 * hits / Math.max(at.length, bt.length));
+        }
+        if (score > best) best = score;
+      });
+    });
+    return best;
+  }
+  function parseEspnEvent(ev) {
+    var comp = (ev && ev.competitions && ev.competitions[0]) || {};
+    var competitors = comp.competitors || [];
+    var home = null, away = null;
+    competitors.forEach(function (c) {
+      if (c.homeAway === "home") home = c;
+      else if (c.homeAway === "away") away = c;
+    });
+    if (!home) home = competitors[0];
+    if (!away) away = competitors[1];
+    if (!home || !away || !home.team || !away.team) return null;
+    var status = comp.status || ev.status || {};
+    var type = status.type || {};
+    var desc = [type.description, type.detail, type.shortDetail].join(" ");
+    var phase = (type.state === "post" || type.completed || /full time|final/i.test(desc))
+      ? "finished"
+      : type.state === "in"
+        ? (/half/i.test(desc) ? "halftime" : "live")
+        : "scheduled";
+    var minuteMatch = phase === "live"
+      ? String(type.shortDetail || status.displayClock || "").match(/\d+\+?\d*'/)
+      : null;
+    function names(team) {
+      return [team.displayName, team.shortDisplayName, team.name, team.location]
+        .filter(function (v) { return !!v; });
+    }
+    return {
+      phase: phase,
+      minute: minuteMatch ? minuteMatch[0] : "",
+      score: phase !== "scheduled" && home.score != null && away.score != null
+        ? String(home.score) + "-" + String(away.score) : null,
+      date: Date.parse(ev.date || comp.date || ""),
+      homeNames: names(home.team),
+      awayNames: names(away.team)
+    };
+  }
+  function applyEspnPayloads(payloads) {
+    var events = [];
+    payloads.forEach(function (data) {
+      ((data && data.events) || []).forEach(function (ev) {
+        var parsed = parseEspnEvent(ev);
+        if (parsed) events.push(parsed);
+      });
+    });
+    var matched = 0;
+    document.querySelectorAll(".match-item[data-kickoff]").forEach(function (card) {
+      var times = matchTimes(card);
+      if (!times) return;
+      var best = null, bestScore = 0;
+      events.forEach(function (ev) {
+        if (isFinite(ev.date) && Math.abs(ev.date - times.kickoff) > 8 * 3600000) return;
+        var hs = nameScore(card.getAttribute("data-home"), ev.homeNames);
+        var as = nameScore(card.getAttribute("data-away"), ev.awayNames);
+        if (hs < 55 || as < 55) return;
+        if (hs + as > bestScore) { bestScore = hs + as; best = ev; }
+      });
+      if (best) {
+        card.__espn = {
+          phase: best.phase, minute: best.minute, score: best.score,
+          fetchedAt: Date.now()
+        };
+        matched += 1;
+      }
+    });
+    return matched;
+  }
+  function neededEspnCodes(now) {
+    var codes = {};
+    document.querySelectorAll(".match-item[data-kickoff]").forEach(function (card) {
+      var times = matchTimes(card);
+      if (!times) return;
+      if (times.kickoff < now - 18 * 3600000 || times.kickoff > now + 3 * 3600000) return;
+      if (card.__espn && card.__espn.phase === "finished") return;
+      var group = card.closest(".league-group[data-league]");
+      var league = group ? group.getAttribute("data-league") : "";
+      (ESPN_LEAGUES[league] || []).forEach(function (code) { codes[code] = 1; });
+    });
+    return Object.keys(codes);
+  }
+  function fetchScoreboard(code) {
+    var url = "https://site.api.espn.com/apis/site/v2/sports/soccer/" + code + "/scoreboard";
+    var options = { cache: "no-store" };
+    var timer = null;
+    if (typeof AbortController !== "undefined") {
+      var controller = new AbortController();
+      options.signal = controller.signal;
+      timer = window.setTimeout(function () { controller.abort(); }, 8000);
+    }
+    return fetch(url, options).then(function (res) {
+      if (timer) window.clearTimeout(timer);
+      if (!res.ok) throw new Error("ESPN " + res.status);
+      return res.json();
+    }).catch(function () {
+      if (timer) window.clearTimeout(timer);
+      return null;
+    });
+  }
+  function finishRefresh(matched) {
+    lastRefreshAt = Date.now();
+    lastSourceNote = matched ? " · marcador ESPN" : " · estado por reloj";
+    refreshInFlight = false;
+    applySurebetExpiry();
+    updateLiveRefreshLabels();
+  }
+  function refreshLiveData() {
+    if (refreshInFlight) return;
+    var codes = typeof fetch === "function" ? neededEspnCodes(Date.now()) : [];
+    if (!codes.length) { finishRefresh(0); return; }
+    refreshInFlight = true;
+    Promise.all(codes.map(fetchScoreboard)).then(function (payloads) {
+      var ok = payloads.filter(function (p) { return !!p; });
+      finishRefresh(ok.length ? applyEspnPayloads(ok) : 0);
+    }).catch(function () { finishRefresh(0); });
+  }
   function applySurebetExpiry() {
-    applyMatchKickoffs();
     var boxes = document.querySelectorAll("[data-surebet-calc]");
     var active = 0;
     var lastExpired = null;
@@ -3095,6 +3565,7 @@
         active += 1;
       }
     });
+    updateMatchStates();
     var saveBtn = document.getElementById("mr-save-operation");
     if (saveBtn && boxes.length && active === 0) {
       saveBtn.disabled = true;
@@ -3122,14 +3593,6 @@
           (time ? " (" + time + ")" : "") + "."
         : " · con las cuotas consultadas hasta el momento, hoy no hay descuadre que aprovechar.");
     }
-    var updated = status.querySelector(".ts-updated");
-    if (updated) {
-      try {
-        updated.textContent = "Actualizado hoy · " + new Date().toLocaleTimeString("es-ES", {
-          hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid"
-        }) + " CET";
-      } catch (e) { /* se queda la hora anterior */ }
-    }
     var cta = status.querySelector(".ts-cta");
     if (cta) {
       cta.removeAttribute("data-open-match");
@@ -3138,22 +3601,36 @@
     }
     var note = status.querySelector(".ts-note");
     if (note) {
-      note.textContent = "Seguimos escaneando: en cuanto una casa se descuadre, " +
-        "el semáforo se pone en verde. Ningún beneficio está garantizado.";
+      note.textContent = "Seguimos escaneando y el estado se refresca cada minuto: " +
+        "en cuanto una casa se descuadre, el semáforo se pone en verde. " +
+        "Ningún beneficio está garantizado.";
     }
   }
   applySurebetExpiry();
-  window.setInterval(applySurebetExpiry, 30000);
+  updateLiveRefreshLabels();
+  refreshLiveData();
+  window.setInterval(refreshLiveData, 60000);
+  window.setInterval(function () {
+    updateLiveRefreshLabels();
+    applySurebetExpiry();
+  }, 1000);
   document.addEventListener("visibilitychange", function () {
-    if (!document.hidden) applySurebetExpiry();
+    if (document.hidden) return;
+    if (Date.now() - lastRefreshAt >= 60000) refreshLiveData();
+    else { updateLiveRefreshLabels(); applySurebetExpiry(); }
   });
   document.querySelectorAll("[data-surebet-calc], .match-item[data-kickoff]").forEach(function (box) {
+    var moments = [];
     var kickoff = surebetKickoff(box);
-    if (kickoff === null) return;
-    var delay = kickoff - Date.now();
-    if (delay > 0 && delay < 2147483647) {
-      window.setTimeout(applySurebetExpiry, delay + 250);
-    }
+    if (kickoff !== null) moments.push(kickoff);
+    var end = Date.parse(box.getAttribute("data-estimated-end") || "");
+    if (isFinite(end)) moments.push(end);
+    moments.forEach(function (moment) {
+      var delay = moment - Date.now();
+      if (delay > 0 && delay < 2147483647) {
+        window.setTimeout(refreshLiveData, delay + 250);
+      }
+    });
   });
 
   /* ----- Alerta surebet: «¿Cuánto quieres poner?» recalcula patas, cobro y beneficio ----- */

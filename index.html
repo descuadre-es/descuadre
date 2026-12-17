@@ -81,6 +81,24 @@
   .top nav a:hover{background:#eef3f6;color:var(--navy)}
   .top nav a.cta{background:var(--navy);color:#fff;margin-left:6px;padding:9px 16px}
   .top nav a.cta:hover{background:var(--navy-2)}
+  .nav-auth{display:inline-flex;align-items:center;gap:4px;margin-left:6px}
+  .nav-auth[hidden]{display:none!important}
+  .top nav .nav-auth a.cta{margin-left:0;white-space:nowrap}
+  .top nav button.nav-login,.top nav button.nav-logout{
+    appearance:none;font:inherit;cursor:pointer;white-space:nowrap;
+    min-height:42px;padding:9px 14px;border-radius:9px;font-size:.93rem;font-weight:650;
+  }
+  .top nav button.nav-login{background:#fff;color:var(--navy);border:1px solid #b9c9d4}
+  .top nav button.nav-login:hover{border-color:var(--navy-2);background:#eef3f6}
+  .top nav button.nav-logout{background:transparent;color:var(--ink-2);border:1px solid transparent}
+  .top nav button.nav-logout:hover{background:#eef3f6;color:var(--navy)}
+  .top nav button.nav-logout[disabled]{cursor:wait;opacity:.65}
+  .top nav a.cta.nav-account{flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.15;padding-top:6px;padding-bottom:6px}
+  .nav-email{
+    display:block;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:#bcd6c9;font-size:.72rem;font-weight:600;
+  }
+  .nav-email:empty{display:none}
   .age{
     flex:none;width:38px;height:38px;border-radius:50%;
     border:2.5px solid var(--red);color:var(--red);background:#fff;
@@ -89,12 +107,22 @@
   @media (max-width:700px){
     .top nav .hide-s{display:none}
     .brand small{display:none}
-    .top-in{gap:8px}
-    .brand{font-size:1.05rem;gap:8px}
-    .brand .mark{width:30px;height:30px}
-    .top nav a{padding:9px 8px;font-size:.9rem}
-    .top nav a.cta{padding:9px 10px;margin-left:2px;white-space:nowrap;font-size:.88rem}
-    .age{width:34px;height:34px;margin-left:4px}
+    .top-in{gap:5px;flex-wrap:wrap;padding-top:5px;padding-bottom:5px;min-height:56px}
+    .brand{font-size:.96rem;gap:6px}
+    .brand .mark{width:28px;height:28px}
+    .top nav{gap:2px}
+    .top nav a{padding:8px 6px;font-size:.84rem}
+    .top nav a.cta{padding:8px 9px;margin-left:2px;white-space:nowrap;font-size:.83rem}
+    .nav-auth{gap:3px;margin-left:2px}
+    .top nav button.nav-login,.top nav button.nav-logout{padding:8px 8px;font-size:.83rem;min-height:40px}
+    .nav-email{max-width:96px}
+    .age{width:32px;height:32px;margin-left:3px;font-size:.72rem}
+    /* el +18 sigue bien visible en el hero; en la cabecera móvil estorba */
+    header.top .age{display:none}
+  }
+  @media (max-width:400px){
+    .brand{font-size:.98rem}
+    .top nav a.cta,.top nav button.nav-login,.top nav button.nav-logout{padding:8px 8px;font-size:.83rem}
   }
 
   /* ---------- hero ---------- */
@@ -892,16 +920,36 @@
   details.scorers{padding-top:2px;padding-bottom:8px}
   details.scorers[open]{padding-bottom:24px}
 
-  /* grupos por competición y filtro por liga */
+  /* eventos por categoría deportiva y, dentro, por competición */
   .leagues-covered{color:var(--ink-2);margin:0 0 16px;font-size:.96rem}
-  .league-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
-  .league-filters button{
+  .filter-label{margin:18px 0 8px;font-weight:760;color:var(--navy);font-size:.95rem}
+  .filter-label span{color:var(--muted);font-weight:600}
+  .sport-filters,.league-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+  .league-filters{margin-bottom:18px}
+  .sport-filters button,.league-filters button{
     appearance:none;font:inherit;font-size:.92rem;font-weight:650;cursor:pointer;
     min-height:44px;padding:9px 16px;border-radius:999px;
     background:var(--surface);color:var(--navy);border:1px solid #c9d6df;
   }
-  .league-filters button:hover{border-color:var(--navy-2)}
+  .sport-filters button{font-weight:740}
+  .sport-filters button:hover,.league-filters button:hover{border-color:var(--navy-2)}
+  .sport-filters button[aria-pressed="true"]{background:var(--green);color:#fff;border-color:var(--green)}
   .league-filters button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .sport-group{margin-bottom:8px}
+  .sport-group[hidden]{display:none}
+  .sport-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;
+    margin:26px 0 14px;padding-bottom:10px;border-bottom:2px solid var(--navy);
+    font-size:1.45rem;line-height:1.2;color:var(--navy);letter-spacing:-.02em;
+  }
+  .sport-head span{color:var(--muted);font-size:.88rem;font-weight:650;letter-spacing:0}
+  .sport-empty{
+    background:var(--surface);border:1px dashed #b9c9d4;border-radius:16px;
+    padding:20px 22px;color:var(--ink-2);line-height:1.65;
+  }
+  .sport-empty strong{color:var(--navy)}
+  .sport-empty p{margin:0}
+  .sport-empty p + p{margin-top:8px}
   .league-group{margin-bottom:24px}
   .league-group[hidden]{display:none}
   .league-head{
@@ -1196,6 +1244,9 @@
     background:#fbfcfd;border:1px solid var(--line);border-radius:12px;color:var(--ink-2);font-size:.94rem;line-height:1.5;cursor:pointer;
   }
   .age-check input{width:21px;height:21px;flex:none;margin:1px 0 0;accent-color:var(--green)}
+  .remember-check{margin-top:2px}
+  .remember-check strong{color:var(--navy)}
+  .remember-check small{display:block;color:var(--muted);font-size:.86rem;line-height:1.5;margin-top:2px}
   .auth-submit{width:100%;border:0;cursor:pointer;font:inherit;font-weight:780}
   .auth-submit[disabled]{cursor:wait;opacity:.72}
   .auth-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}
@@ -1265,10 +1316,17 @@
       <span>Descuadre<small>Surebets entre casas .es</small></span>
     </a>
     <nav aria-label="Secciones">
-      <a href="#eventos-hoy">Eventos<span class="hide-s">&nbsp;de hoy</span></a>
+      <a class="hide-s" href="#eventos-hoy">Eventos de hoy</a>
       <a class="hide-s" href="#hacerla-realidad">Hacerla realidad</a>
       <a class="hide-s" href="#planes">Planes</a>
-      <a class="cta session-swap" id="nav-account" href="#cuenta">Crear cuenta</a>
+      <span class="nav-auth session-swap" id="nav-auth-guest">
+        <button type="button" class="nav-login" id="nav-login">Iniciar sesión</button>
+        <a class="cta" id="nav-signup" href="#cuenta">Crear cuenta</a>
+      </span>
+      <span class="nav-auth session-swap" id="nav-auth-user" hidden>
+        <a class="cta nav-account" id="nav-account" href="#cuenta"><span>Mi cuenta</span><small class="nav-email" id="nav-email"></small></a>
+        <button type="button" class="nav-logout" id="nav-signout">Cerrar sesión</button>
+      </span>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
     </nav>
   </div>
@@ -1468,13 +1526,27 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición, <strong>con retraso en Gratis</strong>. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta una surebet activa —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, en Gratis solo verás el <strong>evento y su ROI</strong>: patas, casas e importes van con candado hasta Básico o Pro. Una vez caducada, entra en el historial completo.</p>
-      <p class="leagues-covered"><strong>Ligas cubiertas:</strong> España (Copa del Rey), UEFA Conference League, Bundesliga, Serie A, Francia (Coupe de France), Países Bajos (Eredivisie) y el resto según el calendario.</p>
+      <p class="sec-lede">Eventos de hoy y mañana <strong>primero por deporte y dentro de cada deporte por competición</strong>, con retraso en Gratis. <strong>Toca un partido</strong> para ver su ficha y las cuotas .es de la última consulta; la <strong>calculadora con tu importe</strong> se desbloquea con la cuenta gratis. Si el escáner detecta una surebet activa —también en mercados amplios como hándicaps, ambos marcan o más/menos goles—, en Gratis solo verás el <strong>evento y su ROI</strong>: patas, casas e importes van con candado hasta Básico o Pro. Una vez caducada, entra en el historial completo.</p>
+      <p class="leagues-covered"><strong>Escáner mundial en casas .es:</strong> todos los deportes y competiciones del mundo donde el mercado sea de 2 o 3 resultados y se pueda cubrir entero. Ahora mismo hay partidos cargados en Fútbol (España, Conference League, Bundesliga, Serie A, Francia y Países Bajos); el resto de deportes entrará en los próximos escaneos, rotando por el cupo gratuito de cuotas. Fuera lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados.</p>
       <span class="updated">Con retraso en Gratis · cuotas de la última consulta, 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
-      <div class="league-filters" role="group" aria-label="Filtrar partidos por liga">
+      <p class="filter-label" id="sport-filter-label">1 · Deporte</p>
+      <div class="sport-filters" role="group" aria-labelledby="sport-filter-label">
+        <button type="button" data-sport-filter="futbol" aria-pressed="true">Fútbol</button>
+        <button type="button" data-sport-filter="baloncesto" aria-pressed="false">Baloncesto / NBA</button>
+        <button type="button" data-sport-filter="tenis" aria-pressed="false">Tenis</button>
+        <button type="button" data-sport-filter="boxeo" aria-pressed="false">Boxeo</button>
+        <button type="button" data-sport-filter="mma" aria-pressed="false">MMA</button>
+        <button type="button" data-sport-filter="esports" aria-pressed="false">Esports</button>
+        <button type="button" data-sport-filter="padel" aria-pressed="false">Pádel</button>
+        <button type="button" data-sport-filter="dardos" aria-pressed="false">Dardos</button>
+        <button type="button" data-sport-filter="mas-deportes" aria-pressed="false">Más deportes</button>
+      </div>
+
+      <p class="filter-label" id="league-filter-label">2 · Competición <span id="league-filter-sport">en Fútbol</span></p>
+      <div class="league-filters" id="league-filters" role="group" aria-labelledby="league-filter-label">
         <button type="button" data-filter="todas" aria-pressed="true">Todas</button>
-        <button type="button" data-filter="espana" aria-pressed="false">España</button>
+        <button type="button" data-filter="espana" aria-pressed="false">España · Copa del Rey</button>
         <button type="button" data-filter="conference" aria-pressed="false">Conference League</button>
         <button type="button" data-filter="bundesliga" aria-pressed="false">Bundesliga</button>
         <button type="button" data-filter="serie-a" aria-pressed="false">Serie A</button>
@@ -1483,7 +1555,7 @@
       </div>
 
       <details class="houses-row">
-        <summary>Casas .es disponibles <span>15 casas entre las que comparamos</span></summary>
+        <summary>Casas .es disponibles <span>15 casas en la calculadora y tu cuenta</span></summary>
         <p>Estas son las casas entre las que comparamos. En Granada–Athletic y Real Ávila–Real Madrid la mejor cuota de cada resultado ya sale en su fila y, con su casa, dentro del detalle; en la calculadora puedes cambiar la casa de cada pata en el desplegable.</p>
         <ul class="house-chips">
           <li>bet365.es</li>
@@ -1504,8 +1576,11 @@
         </ul>
       </details>
 
+      <div class="sport-group" data-sport="futbol">
+        <h3 class="sport-head">Fútbol <span>12 partidos · 6 competiciones · hoy y mañana</span></h3>
+
       <div class="league-group" data-league="espana">
-        <h3 class="league-head">Hoy · Copa del Rey <span>España</span></h3>
+        <h4 class="league-head">Hoy · Copa del Rey <span>España</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Cádiz" data-kickoff="2026-12-17T19:00:00+01:00" data-away="Sporting de Gijón" data-time="19:00" data-live="1" data-open="1">
           <summary class="match-row" aria-label="Ver detalle de Cádiz contra Sporting de Gijón"><span class="mr-time mono">19:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Cádiz – Sporting de Gijón</strong><small><span class="mr-score">1-0 al descanso</span> · Copa del Rey · Nuevo Mirandilla</small></span><span class="mr-noodds">Sin cuotas en directo</span><span class="mr-chev" aria-hidden="true">▾</span></summary>
@@ -1782,7 +1857,7 @@
       </div>
 
       <div class="league-group" data-league="conference">
-        <h3 class="league-head">Hoy · UEFA Conference League <span>Europa</span></h3>
+        <h4 class="league-head">Hoy · UEFA Conference League <span>Europa</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Ajax" data-kickoff="2026-12-17T21:00:00+01:00" data-away="Getafe" data-time="21:00" data-odds="1.444,5.2,6.75" data-houses="888sport.es,Winamax.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Ajax contra Getafe"><span class="mr-time mono">21:00<span class="mr-status live">En juego</span></span><span class="mr-teams"><strong>Ajax – Getafe</strong><small>UEFA Conference League</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,444</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,20</span></span><span><b>2</b><span class="mono" data-row-odds="2">6,75</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
@@ -1872,7 +1947,7 @@
       </div>
 
       <div class="league-group" data-league="bundesliga">
-        <h3 class="league-head">Mañana 18 dic · Bundesliga <span>Alemania</span></h3>
+        <h4 class="league-head">Mañana 18 dic · Bundesliga <span>Alemania</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Bayern" data-kickoff="2026-12-18T20:30:00+01:00" data-away="Werder Bremen" data-time="20:30" data-odds="1.375,5.8,7.5" data-houses="Betway.es,PAF.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Bayern contra Werder Bremen"><span class="mr-time mono">20:30<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Bayern – Werder Bremen</strong><small>Bundesliga</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,375</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,80</span></span><span><b>2</b><span class="mono" data-row-odds="2">7,50</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
@@ -1906,7 +1981,7 @@
       </div>
 
       <div class="league-group" data-league="serie-a">
-        <h3 class="league-head">Mañana 18 dic · Serie A <span>Italia</span></h3>
+        <h4 class="league-head">Mañana 18 dic · Serie A <span>Italia</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Frosinone" data-kickoff="2026-12-18T18:30:00+01:00" data-away="Lazio" data-time="18:30" data-odds="3.2,4.0,2.14" data-houses="bet365.es,bet365.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Frosinone contra Lazio"><span class="mr-time mono">18:30<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Frosinone – Lazio</strong><small>Serie A</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">3,20</span></span><span><b>X</b><span class="mono" data-row-odds="1">4,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">2,14</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
@@ -1968,7 +2043,7 @@
       </div>
 
       <div class="league-group" data-league="francia">
-        <h3 class="league-head">Mañana 18 dic · Coupe de France <span>Francia</span></h3>
+        <h4 class="league-head">Mañana 18 dic · Coupe de France <span>Francia</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Niza" data-kickoff="2026-12-18T18:00:00+01:00" data-away="Toulouse" data-time="18:00" data-odds="2.15,3.8,3.2" data-houses="888sport.es,PAF.es,Codere.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Niza contra Toulouse"><span class="mr-time mono">18:00<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Niza – Toulouse</strong><small>Coupe de France</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">2,15</span></span><span><b>X</b><span class="mono" data-row-odds="1">3,80</span></span><span><b>2</b><span class="mono" data-row-odds="2">3,20</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
@@ -2002,7 +2077,7 @@
       </div>
 
       <div class="league-group" data-league="paises-bajos">
-        <h3 class="league-head">Mañana 18 dic · Eredivisie <span>Países Bajos</span></h3>
+        <h4 class="league-head">Mañana 18 dic · Eredivisie <span>Países Bajos</span></h4>
         <div class="events-grid">
         <details class="event-card match-item" data-home="Telstar" data-kickoff="2026-12-18T20:00:00+01:00" data-away="Willem II" data-time="20:00" data-odds="1.75,4.0,4.5" data-houses="888sport.es,Betway.es,PAF.es" data-amount="100" data-open="1" data-odds-time="20:20">
           <summary class="match-row" aria-label="Ver detalle de Telstar contra Willem II"><span class="mr-time mono">20:00<span class="mr-status">Mañana</span></span><span class="mr-teams"><strong>Telstar – Willem II</strong><small>Eredivisie</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">1,75</span></span><span><b>X</b><span class="mono" data-row-odds="1">4,00</span></span><span><b>2</b><span class="mono" data-row-odds="2">4,50</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
@@ -2032,6 +2107,73 @@
           <div class="event-calc"></div>
           </div>
         </details>
+        </div>
+      </div>
+
+      </div><!-- /Fútbol -->
+
+      <div class="sport-group" data-sport="baloncesto" hidden>
+        <h3 class="sport-head">Baloncesto / NBA <span>competiciones de todo el mundo</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin partidos cargados todavía en Baloncesto.</strong> En los próximos escaneos entrarán NBA, Euroliga, Liga ACB y demás ligas del mundo que ofrezcan las casas .es, agrupadas por competición igual que Fútbol.</p>
+          <p>Mercado de 2 resultados (ganador del partido, hándicaps, totales): de los más limpios para surebets. No enseñamos cuotas inventadas mientras no haya escaneo.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="tenis" hidden>
+        <h3 class="sport-head">Tenis <span>ATP, WTA y Challenger en todo el mundo</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin partidos cargados todavía en Tenis.</strong> En los próximos escaneos entrarán torneos ATP, WTA y Challenger de cualquier país, agrupados por torneo.</p>
+          <p>Mercado de 2 resultados (ganador del partido): ideal para surebets entre casas .es.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="boxeo" hidden>
+        <h3 class="sport-head">Boxeo <span>veladas de todo el mundo</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin veladas cargadas todavía en Boxeo.</strong> En los próximos escaneos entrarán las veladas que ofrezcan las casas .es, agrupadas por evento.</p>
+          <p>Mercado de 2 resultados (ganador del combate, con el empate según la casa): revisa siempre cómo trata cada casa el empate antes de confirmar.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="mma" hidden>
+        <h3 class="sport-head">MMA <span>UFC y demás promotoras</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin eventos cargados todavía en MMA.</strong> En los próximos escaneos entrarán UFC y las demás promotoras que ofrezcan las casas .es, agrupados por evento.</p>
+          <p>Mercado de 2 resultados (ganador del combate): de los más limpios para surebets.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="esports" hidden>
+        <h3 class="sport-head">Esports <span>ligas y torneos de todo el mundo</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin partidos cargados todavía en Esports.</strong> En los próximos escaneos entrarán LoL, CS2, Valorant y demás títulos que ofrezcan las casas .es, agrupados por liga o torneo.</p>
+          <p>Mercado de 2 resultados (ganador del mapa o de la serie): apto para surebets.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="padel" hidden>
+        <h3 class="sport-head">Pádel <span>circuito mundial</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin partidos cargados todavía en Pádel.</strong> En los próximos escaneos entrarán los torneos del circuito mundial que ofrezcan las casas .es, agrupados por torneo.</p>
+          <p>Mercado de 2 resultados (pareja ganadora): apto para surebets.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="dardos" hidden>
+        <h3 class="sport-head">Dardos <span>PDC y circuito mundial</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin partidos cargados todavía en Dardos.</strong> En los próximos escaneos entrarán los torneos PDC y demás eventos que ofrezcan las casas .es, agrupados por torneo.</p>
+          <p>Mercado de 2 resultados (ganador del partido): apto para surebets.</p>
+        </div>
+      </div>
+
+      <div class="sport-group" data-sport="mas-deportes" hidden>
+        <h3 class="sport-head">Más deportes <span>todo lo que admita 2 o 3 resultados</span></h3>
+        <div class="sport-empty">
+          <p><strong>Sin eventos cargados todavía aquí.</strong> El escáner es mundial en casas .es: béisbol (MLB y ligas del mundo), NFL, hockey hielo (NHL y ligas europeas), balonmano, voleibol, rugby, snooker, tenis de mesa, críquet, fútbol sala, bádminton, squash, golf en duelos de 2 o 3 resultados, motor en duelos y cualquier competición del mundo donde el mercado sea de <strong>2 o 3 resultados</strong> y se pueda cubrir entero entre casas .es.</p>
+          <p><strong>No práctica:</strong> el ganador de una carrera de F1 tiene unos 20 resultados posibles; cubrirlos todos entre casas .es no es práctico y queda fuera. En motor solo entrarían mercados de 2 o 3 resultados, como duelos entre pilotos.</p>
+          <p>Con el cupo gratuito de cuotas los deportes y competiciones <strong>rotan por pasadas de escaneo</strong>: no entran todos a la vez. Cuando una categoría tenga partidos escaneados, aparecerán aquí por competición, igual que Fútbol.</p>
         </div>
       </div>
 
@@ -2110,6 +2252,10 @@
               <label class="age-check" id="auth-age-wrap">
                 <input type="checkbox" id="auth-age" />
                 <span>Confirmo que tengo <strong>18 años o más</strong> y que usaré Descuadre con responsabilidad.</span>
+              </label>
+              <label class="age-check remember-check" id="auth-remember-wrap" hidden>
+                <input type="checkbox" id="auth-remember" checked aria-label="Mantener sesión activa" />
+                <span><strong>Mantener sesión activa</strong><small>Seguirás dentro al recargar o volver a abrir la página. Desmárcalo en un dispositivo compartido: la sesión solo durará en esta pestaña.</small></span>
               </label>
               <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Crear cuenta gratis</button>
               <div class="auth-links">
@@ -2464,7 +2610,7 @@
         <li>Squash</li>
         <li>Y más <span>· donde haya mercado de 2 o 3 resultados en casas .es</span></li>
       </ul>
-      <p class="sports-note">No todos se escanean a la vez: <strong>rotamos los deportes según el cupo gratuito</strong> de consultas de cuotas, priorizando fútbol, tenis y baloncesto y turnando el resto —pádel, dardos, MMA, esports y los demás— para no quemar el cupo. Si un deporte tiene mercado de <strong>2 o 3 resultados</strong> en casas .es, puede entrar en la rotación.</p>
+      <p class="sports-note">El escáner es <strong>mundial en casas .es</strong>: competiciones de todo el mundo, no solo España o Europa. No todos se escanean a la vez: <strong>rotamos deportes y competiciones según el cupo gratuito</strong> de consultas de cuotas, priorizando fútbol, baloncesto/NBA y tenis y turnando el resto —boxeo, MMA, esports, pádel, dardos y los demás— para no quemar el cupo. Si un deporte tiene mercado de <strong>2 o 3 resultados</strong> en casas .es, puede entrar en la rotación; lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados, queda fuera.</p>
     </div>
   </section>
 
@@ -2688,20 +2834,89 @@
 
 
 
-  /* ----- Filtro por liga ----- */
-  var filterBtns = document.querySelectorAll(".league-filters button[data-filter]");
+  /* ----- Eventos: filtro en dos niveles, deporte → competición -----
+     Escáner mundial en casas .es: cualquier competición del mundo con
+     mercado de 2 o 3 resultados. Hoy solo Fútbol tiene partidos cargados;
+     el resto de categorías se llenará en próximos escaneos, rotando por
+     el cupo gratuito. */
+  var SPORT_COMPETITIONS = {
+    "futbol": [
+      ["todas", "Todas"], ["espana", "España · Copa del Rey"],
+      ["conference", "Conference League"], ["bundesliga", "Bundesliga"],
+      ["serie-a", "Serie A"], ["francia", "Francia"], ["paises-bajos", "Países Bajos"]
+    ],
+    "baloncesto": [["todas", "Todas"], ["nba", "NBA"], ["euroliga", "Euroliga"], ["acb", "Liga ACB"], ["otras-ligas", "Otras ligas del mundo"]],
+    "tenis": [["todas", "Todas"], ["atp", "ATP"], ["wta", "WTA"], ["challenger", "Challenger"]],
+    "boxeo": [["todas", "Todas"], ["veladas", "Veladas"]],
+    "mma": [["todas", "Todas"], ["ufc", "UFC"], ["otras-promotoras", "Otras promotoras"]],
+    "esports": [["todas", "Todas"], ["lol", "LoL"], ["cs2", "CS2"], ["valorant", "Valorant"], ["otros-titulos", "Otros títulos"]],
+    "padel": [["todas", "Todas"], ["premier-padel", "Premier Padel"], ["otros-torneos", "Otros torneos"]],
+    "dardos": [["todas", "Todas"], ["pdc", "PDC"], ["otros-torneos", "Otros torneos"]],
+    "mas-deportes": [
+      ["todas", "Todas"], ["beisbol", "Béisbol"], ["nfl", "NFL"],
+      ["hockey-hielo", "Hockey hielo"], ["balonmano", "Balonmano"],
+      ["voleibol", "Voleibol"], ["rugby", "Rugby"], ["snooker", "Snooker"],
+      ["tenis-de-mesa", "Tenis de mesa"], ["criquet", "Críquet"],
+      ["futbol-sala", "Fútbol sala"], ["badminton", "Bádminton"], ["squash", "Squash"]
+    ]
+  };
+  var sportFilterBtns = document.querySelectorAll(".sport-filters button[data-sport-filter]");
+  var sportGroups = document.querySelectorAll(".sport-group[data-sport]");
+  var leagueFiltersBox = document.getElementById("league-filters");
+  var leagueFilterSport = document.getElementById("league-filter-sport");
   var leagueGroups = document.querySelectorAll(".league-group[data-league]");
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var f = btn.getAttribute("data-filter");
-      filterBtns.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      leagueGroups.forEach(function (g) {
-        var show = f === "todas" || g.getAttribute("data-league") === f;
-        g.hidden = !show;
-        if (!show) g.querySelectorAll(".match-item[open]").forEach(function (m) { m.open = false; });
+  var currentSport = "futbol";
+  var currentCompetition = "todas";
+
+  function applyEventFilters() {
+    sportGroups.forEach(function (g) {
+      var show = g.getAttribute("data-sport") === currentSport;
+      g.hidden = !show;
+      if (!show) g.querySelectorAll(".match-item[open]").forEach(function (m) { m.open = false; });
+    });
+    leagueGroups.forEach(function (g) {
+      var show = currentCompetition === "todas" || g.getAttribute("data-league") === currentCompetition;
+      g.hidden = !show;
+      if (!show) g.querySelectorAll(".match-item[open]").forEach(function (m) { m.open = false; });
+    });
+  }
+  function renderCompetitionFilters() {
+    if (!leagueFiltersBox) return;
+    var competitions = SPORT_COMPETITIONS[currentSport] || [["todas", "Todas"]];
+    leagueFiltersBox.innerHTML = "";
+    competitions.forEach(function (competition) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("data-filter", competition[0]);
+      btn.setAttribute("aria-pressed", String(competition[0] === currentCompetition));
+      btn.textContent = competition[1];
+      btn.addEventListener("click", function () {
+        currentCompetition = competition[0];
+        leagueFiltersBox.querySelectorAll("button[data-filter]").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        applyEventFilters();
       });
+      leagueFiltersBox.appendChild(btn);
+    });
+  }
+  function setSportFilter(sport, sportLabel) {
+    currentSport = SPORT_COMPETITIONS[sport] ? sport : "futbol";
+    currentCompetition = "todas";
+    sportFilterBtns.forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-sport-filter") === currentSport));
+    });
+    if (leagueFilterSport) leagueFilterSport.textContent = "en " + (sportLabel || "Fútbol");
+    renderCompetitionFilters();
+    applyEventFilters();
+  }
+  sportFilterBtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setSportFilter(btn.getAttribute("data-sport-filter"), btn.textContent.trim());
     });
   });
+  renderCompetitionFilters();
+  applyEventFilters();
 
   /* ----- Semáforo de hoy: ir al partido y abrir su detalle ----- */
   document.querySelectorAll("a[data-open-match]").forEach(function (link) {
@@ -2709,13 +2924,11 @@
       var target = document.getElementById(link.getAttribute("data-open-match"));
       if (!target) return;
       event.preventDefault();
-      /* Si el filtro de ligas lo oculta, volver a «Todas» */
+      /* Si el filtro deporte/competición lo oculta, volver a Fútbol · Todas */
       var group = target.closest(".league-group[data-league]");
-      if (group && group.hidden) {
-        leagueGroups.forEach(function (g) { g.hidden = false; });
-        filterBtns.forEach(function (b) {
-          b.setAttribute("aria-pressed", String(b.getAttribute("data-filter") === "todas"));
-        });
+      var sportGroup = target.closest(".sport-group[data-sport]");
+      if ((group && group.hidden) || (sportGroup && sportGroup.hidden)) {
+        setSportFilter("futbol", "Fútbol");
       }
       target.open = true;
       var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3385,12 +3598,61 @@
   var SUPABASE_URL = "https://zlgrhvndnjxqrqilrjdn.supabase.co";
   var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xme61Jierslee0C54Q-gAQ_NTY8SBLN";
   var supabaseClient = null;
+  /* «Mantener sesión activa» (marcado por defecto): la sesión se guarda en
+     localStorage y sobrevive a recargar y reabrir. Si se desmarca al iniciar
+     sesión, va a sessionStorage y solo dura en esa pestaña. El adaptador
+     recuerda dónde vive el token para que el refresco automático lo siga
+     escribiendo en el mismo sitio y nunca lo mueva de uno a otro. */
+  var rememberSession = true;
+  var authStorageTarget = null;
+  function webStorage(kind) {
+    try { return kind === "session" ? window.sessionStorage : window.localStorage; }
+    catch (e) { return null; }
+  }
+  function isAuthTokenKey(key) { return String(key).indexOf("-auth-token") !== -1; }
+  var authStorage = {
+    getItem: function (key) {
+      var local = webStorage("local");
+      var session = webStorage("session");
+      try {
+        var fromLocal = local ? local.getItem(key) : null;
+        if (fromLocal !== null && fromLocal !== undefined) {
+          if (isAuthTokenKey(key)) authStorageTarget = "local";
+          return fromLocal;
+        }
+      } catch (e) {}
+      try {
+        var fromSession = session ? session.getItem(key) : null;
+        if (fromSession !== null && fromSession !== undefined) {
+          if (isAuthTokenKey(key)) authStorageTarget = "session";
+          return fromSession;
+        }
+      } catch (e) {}
+      return null;
+    },
+    setItem: function (key, value) {
+      var target = authStorageTarget || (rememberSession ? "local" : "session");
+      if (isAuthTokenKey(key)) authStorageTarget = target;
+      var primary = webStorage(target);
+      var other = webStorage(target === "local" ? "session" : "local");
+      try { if (other) other.removeItem(key); } catch (e) {}
+      try { if (primary) primary.setItem(key, value); } catch (e) {}
+    },
+    removeItem: function (key) {
+      if (isAuthTokenKey(key)) authStorageTarget = null;
+      var local = webStorage("local");
+      var session = webStorage("session");
+      try { if (local) local.removeItem(key); } catch (e) {}
+      try { if (session) session.removeItem(key); } catch (e) {}
+    }
+  };
   if (window.supabase && window.supabase.createClient) {
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
       auth: {
         persistSession: true,
         autoRefreshToken: true,
-        detectSessionInUrl: true
+        detectSessionInUrl: true,
+        storage: authStorage
       }
     });
   }
@@ -3404,7 +3666,13 @@
     "888sport.es": "https://www.888sport.es/"
   };
 
+  var navAuthGuest = document.getElementById("nav-auth-guest");
+  var navAuthUser = document.getElementById("nav-auth-user");
+  var navLoginBtn = document.getElementById("nav-login");
+  var navSignupLink = document.getElementById("nav-signup");
   var navAccount = document.getElementById("nav-account");
+  var navEmailEl = document.getElementById("nav-email");
+  var navSignOutBtn = document.getElementById("nav-signout");
   var authGuest = document.getElementById("auth-guest");
   var authUserBox = document.getElementById("auth-user");
   var authTitle = document.getElementById("auth-title");
@@ -3416,6 +3684,8 @@
   var authConfirmWrap = document.getElementById("auth-confirm-wrap");
   var authAgeWrap = document.getElementById("auth-age-wrap");
   var authAge = document.getElementById("auth-age");
+  var authRememberWrap = document.getElementById("auth-remember-wrap");
+  var authRemember = document.getElementById("auth-remember");
   var authSubmit = document.getElementById("auth-submit");
   var authSwitch = document.getElementById("auth-switch");
   var authForgot = document.getElementById("auth-forgot");
@@ -3499,6 +3769,7 @@
     if (authForgot) authForgot.hidden = isSignup;
     if (authConfirmWrap) authConfirmWrap.hidden = !isSignup;
     if (authAgeWrap) authAgeWrap.hidden = !isSignup;
+    if (authRememberWrap) authRememberWrap.hidden = isSignup;
     if (authPassword) {
       authPassword.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
       authPassword.placeholder = isSignup ? "Mínimo 6 caracteres" : "Tu contraseña";
@@ -3512,6 +3783,22 @@
     if (authEmail) authEmail.focus();
   });
   setAuthMode("signup");
+
+  function goToAuth(mode) {
+    setAuthMode(mode);
+    setFormMessage(authMessage, "");
+    var accountSection = document.getElementById("cuenta");
+    if (accountSection) {
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      accountSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    }
+    window.setTimeout(function () { if (authEmail) authEmail.focus({ preventScroll: true }); }, 450);
+  }
+  if (navLoginBtn) navLoginBtn.addEventListener("click", function () { goToAuth("login"); });
+  if (navSignupLink) navSignupLink.addEventListener("click", function (event) {
+    event.preventDefault();
+    goToAuth("signup");
+  });
 
   function updateBalancesTotal() {
     var total = 0;
@@ -3778,10 +4065,33 @@
     });
   }
 
+  function shortEmail(email) {
+    var value = String(email || "");
+    if (value.length <= 24) return value;
+    var at = value.indexOf("@");
+    if (at === -1) return value.slice(0, 23) + "…";
+    var local = value.slice(0, at);
+    var domain = value.slice(at + 1);
+    if (local.length > 12) local = local.slice(0, 11) + "…";
+    if (domain.length > 14) domain = domain.slice(0, 13) + "…";
+    return local + "@" + domain;
+  }
+
   function updateAuthUI() {
     var loggedIn = !!currentUser;
     updateCalcLocks(loggedIn);
-    if (navAccount) navAccount.textContent = loggedIn ? "Mi cuenta" : "Crear cuenta";
+    if (navAuthGuest) navAuthGuest.hidden = loggedIn;
+    if (navAuthUser) navAuthUser.hidden = !loggedIn;
+    if (navEmailEl) {
+      var email = loggedIn ? (currentUser.email || "") : "";
+      navEmailEl.textContent = shortEmail(email);
+      navEmailEl.title = email;
+    }
+    if (navAccount) {
+      navAccount.setAttribute("aria-label", loggedIn && currentUser.email
+        ? "Mi cuenta, sesión iniciada como " + currentUser.email
+        : "Mi cuenta");
+    }
     if (authGuest) authGuest.hidden = loggedIn;
     if (authUserBox) authUserBox.hidden = !loggedIn;
     if (userEmailEl) userEmailEl.textContent = loggedIn ? (currentUser.email || "") : "";
@@ -4157,6 +4467,8 @@
       }
       try {
         if (authMode === "signup") {
+          rememberSession = true;
+          authStorageTarget = "local";
           var signUpResult = await supabaseClient.auth.signUp({
             email: email,
             password: password,
@@ -4183,6 +4495,8 @@
             setFormMessage(authMessage, "Cuenta creada. Te hemos enviado un email de verificación: ábrelo y pulsa el enlace para confirmar tu cuenta. Después vuelve aquí e inicia sesión.", "success");
           }
         } else {
+          rememberSession = !authRemember || authRemember.checked;
+          authStorageTarget = rememberSession ? "local" : "session";
           var signInResult = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
           if (signInResult.error) throw signInResult.error;
           var signedInUser = signInResult.data ? signInResult.data.user : null;
@@ -4226,25 +4540,29 @@
     });
   }
 
-  if (signOutBtn) {
-    signOutBtn.addEventListener("click", async function () {
-      if (!supabaseClient) return;
-      signOutBtn.disabled = true;
-      try {
-        var result = await supabaseClient.auth.signOut();
-        if (result.error) throw result.error;
-        lastRegisteredSignature = "";
-        pendingBox = null;
-        await handleUser(null, false);
-        setAuthMode("login");
-        setFormMessage(authMessage, "Sesión cerrada. Tus saldos y operaciones siguen guardados en tu cuenta.", "success");
-      } catch (error) {
-        setFormMessage(sessionMessage, translateAuthError(error), "error");
-      } finally {
-        signOutBtn.disabled = false;
-      }
-    });
+  async function signOut() {
+    if (!supabaseClient) return;
+    if (signOutBtn) signOutBtn.disabled = true;
+    if (navSignOutBtn) navSignOutBtn.disabled = true;
+    try {
+      var result = await supabaseClient.auth.signOut();
+      if (result.error) throw result.error;
+      lastRegisteredSignature = "";
+      pendingBox = null;
+      rememberSession = true;
+      authStorageTarget = null;
+      await handleUser(null, false);
+      setAuthMode("login");
+      setFormMessage(authMessage, "Sesión cerrada. Tus saldos y operaciones siguen guardados en tu cuenta.", "success");
+    } catch (error) {
+      setFormMessage(sessionMessage, translateAuthError(error), "error");
+    } finally {
+      if (signOutBtn) signOutBtn.disabled = false;
+      if (navSignOutBtn) navSignOutBtn.disabled = false;
+    }
   }
+  if (signOutBtn) signOutBtn.addEventListener("click", signOut);
+  if (navSignOutBtn) navSignOutBtn.addEventListener("click", signOut);
 
   if (passwordForm) {
     passwordForm.addEventListener("submit", async function (event) {

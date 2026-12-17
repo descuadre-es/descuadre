@@ -676,6 +676,39 @@
     .mr-odds>span{padding:5px 7px;font-size:.85rem}
     .mr-odds b{margin-right:3px}
   }
+
+  /* alerta de surebet en mercados amplios (hándicap, goles, etc.) */
+  .mr-surebet{
+    display:inline-block;margin-top:6px;background:var(--green);color:#fff;
+    border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:750;line-height:1.35;
+  }
+  .surebet-alert{
+    margin-top:18px;border:2px solid var(--green);background:var(--green-soft);
+    border-radius:16px;padding:18px;
+  }
+  .surebet-alert .sa-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap;margin-bottom:6px}
+  .surebet-alert h4{margin:0;font-size:1.18rem;color:#14532d;letter-spacing:-.015em;line-height:1.3}
+  .surebet-alert .sa-roi{
+    flex:none;background:var(--green);color:#fff;border-radius:999px;
+    padding:5px 13px;font-weight:780;font-size:.95rem;line-height:1.35;white-space:nowrap;
+  }
+  .surebet-alert .sa-sub{margin:0 0 14px;color:#14532d;font-size:.92rem;line-height:1.55}
+  .surebet-alert ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .surebet-alert li{
+    display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;
+    background:rgba(255,255,255,.8);border-radius:11px;padding:11px 13px;
+    color:var(--ink-2);font-size:.95rem;line-height:1.55;
+  }
+  .surebet-alert li b{color:var(--navy)}
+  .surebet-alert li .get{color:var(--green);font-weight:760;white-space:nowrap}
+  .surebet-alert .sa-total{margin:13px 0 0;color:#14532d;font-size:.98rem;line-height:1.6}
+  .surebet-alert .sa-others{margin:10px 0 0;color:var(--ink-2);font-size:.92rem;line-height:1.6}
+  .surebet-alert .sa-others b{color:var(--navy)}
+  .surebet-alert .sa-warn{
+    margin:14px 0 0;border:1px solid #f0c9c9;background:#fff;
+    border-radius:12px;padding:13px 15px;color:#8c1d22;font-size:.94rem;line-height:1.6;
+  }
+  .surebet-alert .sa-warn strong{display:block;font-size:.98rem;margin-bottom:3px}
 </style>
 </head>
 <body>
@@ -760,7 +793,7 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Eventos de hoy</h2>
-      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición. <strong>Toca un partido</strong> para verlo todo: cuotas .es con su casa, cuánto pones y cuánto cobras y la calculadora ya rellenada; en la Copa, también plantilla, posición e histórico.</p>
+      <p class="sec-lede">Partidos de hoy y mañana agrupados por competición. <strong>Toca un partido</strong> para verlo todo: cuotas .es con su casa, cuánto pones y cuánto cobras y la calculadora ya rellenada; en la Copa, también plantilla, posición e histórico. El escáner ya mira también mercados amplios —hándicaps, ambos marcan, más/menos goles—, que es donde suelen aparecer los descuadres: si detecta uno, lo verás marcado en la fila del partido.</p>
       <p class="leagues-covered"><strong>Ligas cubiertas:</strong> España (Copa del Rey), UEFA Conference League, Bundesliga, Serie A, Francia (Coupe de France), Países Bajos (Eredivisie) y el resto según el calendario.</p>
       <span class="updated">Cuotas actualizadas 17 dic 2026 · Copa ~20:12 CET, resto de ligas ~20:20 CET · pueden cambiar: verifica en la casa antes de confirmar</span>
 
@@ -894,7 +927,7 @@
         </details>
 
         <details class="event-card match-item" data-home="Granada" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
-          <summary class="match-row" aria-label="Ver detalle de Granada contra Athletic Club"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Granada – Athletic Club</strong><small>Copa del Rey · Nuevo Los Cármenes · M+ LaLiga 2</small></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">7,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,25</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,40</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
+          <summary class="match-row" aria-label="Ver detalle de Granada contra Athletic Club"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Granada – Athletic Club</strong><small>Copa del Rey · Nuevo Los Cármenes · M+ LaLiga 2</small><span class="mr-surebet">Surebet detectada en hándicap · +9,49&nbsp;% teórico</span></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">7,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,25</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,40</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top">
             <div class="event-time mono">21:00<small>hora peninsular</small></div>
@@ -902,6 +935,20 @@
           </div>
           <h3>Granada – Athletic Club</h3>
           <p class="event-meta">Nuevo Los Cármenes, Granada · M+ LaLiga 2</p>
+          <div class="surebet-alert" role="note" aria-label="Surebet detectada en hándicap para Granada contra Athletic Club">
+            <div class="sa-head">
+              <h4>Surebet detectada en hándicap</h4>
+              <span class="sa-roi">ROI teórico +9,49&nbsp;%</span>
+            </div>
+            <p class="sa-sub">Escáner de mercados amplios · Hándicap asiático 1.0 · cuotas consultadas el 17 dic 2026, ~20:28 CET. En el 1X2 no hay surebet; el descuadre está en este mercado menos mirado.</p>
+            <ul>
+              <li><span>Pones <b>139,77&nbsp;€</b> al <b>Granada</b> · hándicap asiático 1.0 · cuota <b class="mono">2,35</b> en <b>Codere.es</b></span><span class="get">Cobras ≈ 328,47&nbsp;€</span></li>
+              <li><span>Pones <b>160,23&nbsp;€</b> al <b>Athletic Club</b> · hándicap asiático 1.0 · cuota <b class="mono">2,05</b> en <b>bet365.es</b></span><span class="get">Cobras ≈ 328,47&nbsp;€</span></li>
+            </ul>
+            <p class="sa-total">Con <b>300&nbsp;€</b> en total, el reparto de arriba cobra <b>≈&nbsp;328,47&nbsp;€</b> salga la pata que salga: <b>≈&nbsp;+28,47&nbsp;€</b> teóricos, siempre que ambas cuotas y la línea sigan tal cual al confirmar.</p>
+            <p class="sa-others"><strong>Otros descuadres detectados en este partido</strong> (misma consulta): hándicap europeo 2.0 <b>+5,50&nbsp;%</b> · hándicap asiático 2.0 <b>+5,31&nbsp;%</b> · hándicap asiático 1.25 <b>+4,14&nbsp;%</b>.</p>
+            <p class="sa-warn"><strong>Antes de confirmar, verifica en cada casa:</strong> el signo del hándicap (+/−) de cada pata, las reglas de devolución o anulación si el partido acaba justo en la línea, y que la cuota siga siendo la misma. La cuota puede cambiar o la casa puede limitar el importe aceptado; si una pata se mueve, el descuadre puede desaparecer. Ningún beneficio está garantizado.</p>
+          </div>
           <div class="odds-wrap">
             <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:12 CET</span></div>
             <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Granada contra Athletic Club">

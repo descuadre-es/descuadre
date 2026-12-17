@@ -3099,6 +3099,31 @@
   function scheduledLabel(kickoff, now) {
     return madridDateKey(kickoff) > madridDateKey(now) ? "Mañana" : "Por jugar";
   }
+  /* Fases en juego según ESPN: primera/segunda parte, descanso,
+     prórroga y penaltis son estados distintos; «live» es el genérico. */
+  function isInPlayPhase(phase) {
+    return phase === "live" || phase === "first-half" || phase === "second-half" ||
+      phase === "halftime" || phase === "extra-time" || phase === "shootout";
+  }
+  function phaseLabel(phase, kickoff, now) {
+    if (phase === "finished") return "Finalizado";
+    if (phase === "first-half") return "Primera parte";
+    if (phase === "second-half") return "Segunda parte";
+    if (phase === "halftime") return "Descanso";
+    if (phase === "extra-time") return "Prórroga";
+    if (phase === "shootout") return "Penaltis";
+    if (phase === "live") return "En juego";
+    return scheduledLabel(kickoff, now);
+  }
+  function knownScoreLabel(phase) {
+    if (phase === "finished") return "final";
+    if (phase === "halftime") return "al descanso";
+    if (phase === "first-half") return "en la primera parte";
+    if (phase === "second-half") return "en la segunda parte";
+    if (phase === "extra-time") return "en la prórroga";
+    if (phase === "shootout") return "en penaltis";
+    return "en juego";
+  }
   function clockPhase(card, times, now) {
     if (now < times.kickoff) return "scheduled";
     if (now >= times.end) return "finished";
@@ -3164,32 +3189,32 @@
     var away = card.getAttribute("data-away") || "";
     var espn = validEspn(card, times, now);
     var phase = espn ? espn.phase : clockPhase(card, times, now);
-    var minute = espn && phase === "live" ? (espn.minute || "") : "";
+    var inPlay = isInPlayPhase(phase);
+    /* El minuto (displayClock de ESPN) se muestra siempre que el
+       partido está en juego, también en primera parte y penaltis. */
+    var minute = espn && inPlay ? (espn.minute || "") : "";
     var score = espn && phase !== "scheduled" ? espn.score : null;
     var known = card.getAttribute("data-last-known-score") || "";
     var knownLabel = card.getAttribute("data-last-known-label") || "";
     if (score) {
       card.setAttribute("data-last-known-score", score);
-      card.setAttribute("data-last-known-label",
-        phase === "finished" ? "final" : phase === "halftime" ? "al descanso" : "en juego");
+      card.setAttribute("data-last-known-label", knownScoreLabel(phase));
       known = score;
     }
-    var label = phase === "finished" ? "Finalizado"
-      : phase === "halftime" ? "Descanso"
-      : phase === "live" ? "En juego"
-      : scheduledLabel(times.kickoff, now);
+    var label = phaseLabel(phase, times.kickoff, now);
+    var labelMinute = label + (minute ? " " + minute : "");
     card.setAttribute("data-phase", phase);
 
     var rowStatus = card.querySelector(".mr-status");
     if (rowStatus) {
-      setText(rowStatus, label);
-      rowStatus.classList.toggle("live", phase === "live" || phase === "halftime");
+      setText(rowStatus, labelMinute);
+      rowStatus.classList.toggle("live", inPlay);
       rowStatus.classList.toggle("finished", phase === "finished");
     }
     var eventState = card.querySelector(".event-state");
     if (eventState) {
-      setText(eventState, label + (minute ? " · " + minute : ""));
-      eventState.classList.toggle("live", phase === "live" || phase === "halftime");
+      setText(eventState, labelMinute);
+      eventState.classList.toggle("live", inPlay);
       eventState.classList.toggle("finished", phase === "finished");
     }
 
@@ -3197,9 +3222,10 @@
     var evScore = card.querySelector(".event-score");
     var todayScore = "";
     if (score) {
+      /* El minuto ya va en la etiqueta (labelMinute); aquí solo se
+         aclara si el marcador es el final o el del descanso. */
       var suffix = phase === "finished" ? " final"
-        : phase === "halftime" ? " al descanso"
-        : minute ? " · " + minute : "";
+        : phase === "halftime" ? " al descanso" : "";
       mrScore = ensureMrScore(card);
       if (mrScore) {
         showScoreEl(mrScore);
@@ -3209,9 +3235,8 @@
       evScore = ensureEventScore(card);
       if (evScore) {
         showScoreEl(evScore);
-        setText(evScore, (phase === "finished" ? "Final: "
-          : phase === "halftime" ? "Descanso: " : "En juego: ") +
-          home + " " + score + " " + away + (minute ? " · " + minute : ""));
+        setText(evScore, (phase === "finished" ? "Final: " : labelMinute + ": ") +
+          home + " " + score + " " + away);
       }
       todayScore = score + suffix;
     } else if (phase === "finished") {
@@ -3236,7 +3261,7 @@
       todayScore = known
         ? "último marcador conocido: " + known + (knownLabel ? " " + knownLabel : "")
         : "marcador final sin confirmar";
-    } else if (phase === "live" || phase === "halftime") {
+    } else if (inPlay) {
       if (known && knownLabel !== "en juego") {
         mrScore = ensureMrScore(card);
         if (mrScore) {
@@ -3251,7 +3276,7 @@
       evScore = ensureEventScore(card);
       if (evScore) {
         showScoreEl(evScore);
-        setText(evScore, label + " según el reloj" + (known && knownLabel !== "en juego"
+        setText(evScore, (espn ? labelMinute : label + " según el reloj") + (known && knownLabel !== "en juego"
           ? "; último marcador conocido: " + home + " " + known + " " + away +
             (knownLabel ? " " + knownLabel : "") + ". No es el marcador en directo."
           : "; marcador en directo sin confirmar."));
@@ -3277,9 +3302,9 @@
           setText(strong, "Partido finalizado · cuotas en directo ya no aplican");
           setText(span, "Este partido ya terminó: no coloques apuestas con el marcador antiguo. " +
             "La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.");
-        } else if (phase === "live" || phase === "halftime") {
+        } else if (inPlay) {
           liveBox.style.display = "";
-          setText(strong, label + " · cuotas en directo no disponibles en el plan de datos gratuito");
+          setText(strong, labelMinute + " · cuotas en directo no disponibles en el plan de datos gratuito");
           setText(span, "Por eso en este partido no ves cuotas precargadas. Abre la calculadora manual " +
             "de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota " +
             "en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
@@ -3305,7 +3330,7 @@
           setText(nSpan, "Las cuotas de abajo son de antes del inicio y ya no son válidas. " +
             "No coloques apuestas con estas cifras.");
         } else {
-          setText(nStrong, label + " desde las " + timeLabelMs(times.kickoff) +
+          setText(nStrong, labelMinute + " · empezó a las " + timeLabelMs(times.kickoff) +
             ": cuotas prepartido caducadas.");
           setText(nSpan, "Las cuotas de abajo son de antes del inicio y ya no son válidas. " +
             "Para calcular, mete las cuotas en directo que veas ahora en cada casa.");
@@ -3323,7 +3348,7 @@
           dd.setAttribute("data-context-original", dd.textContent);
         }
         var original = dd.getAttribute("data-context-original");
-        if (!known && !/descanso|en juego/i.test(original)) return;
+        if (!known && !/descanso|en juego|primera parte|segunda parte|prórroga|penaltis/i.test(original)) return;
         if (phase === "finished" && score) {
           setText(dd, "Resultado final: " + home + " " + score + " " + away +
             " según ESPN, refrescado cada minuto.");
@@ -3334,17 +3359,17 @@
                 (knownLabel ? " " + knownLabel : "") +
                 "; no se muestra como resultado final sin confirmación."
               : "Marcador final sin confirmar en esta ficha."));
-        } else if ((phase === "live" || phase === "halftime") && score) {
-          setText(dd, label + ": " + home + " " + score + " " + away +
-            (minute ? " · " + minute : "") + " según ESPN, refrescado cada minuto.");
-        } else if ((phase === "live" || phase === "halftime") && known) {
+        } else if (inPlay && score) {
+          setText(dd, labelMinute + ": " + home + " " + score + " " + away +
+            " según ESPN, refrescado cada minuto.");
+        } else if (inPlay && known) {
           setText(dd, "Estado según el reloj; último marcador conocido: " +
             home + " " + known + " " + away + (knownLabel ? " " + knownLabel : "") +
             ". No se muestra como marcador en directo.");
         }
       });
     }
-    card.__info = { phase: phase, label: label, scoreText: todayScore };
+    card.__info = { phase: phase, label: labelMinute, scoreText: todayScore };
   }
   function syncTodayList() {
     document.querySelectorAll(".today-list li[data-home]").forEach(function (li) {
@@ -3452,22 +3477,48 @@
     if (!home || !away || !home.team || !away.team) return null;
     var status = comp.status || ev.status || {};
     var type = status.type || {};
+    var name = String(type.name || "").toUpperCase();
     var desc = [type.description, type.detail, type.shortDetail].join(" ");
-    var phase = (type.state === "post" || type.completed || /full time|final/i.test(desc))
-      ? "finished"
-      : type.state === "in"
-        ? (/half/i.test(desc) ? "halftime" : "live")
-        : "scheduled";
-    var minuteMatch = phase === "live"
-      ? String(type.shortDetail || status.displayClock || "").match(/\d+\+?\d*'/)
-      : null;
+    /* Mapeo exacto de estados ESPN. OJO: «First Half» y «Second Half»
+       contienen «half» pero NO son descanso; solo «Halftime» lo es.
+       First Half → Primera parte · Halftime → Descanso ·
+       Second Half → Segunda parte · Extra Time → Prórroga ·
+       Shootout → Penaltis · Final/Full Time → Finalizado. */
+    var phase;
+    if (type.state === "post" || type.completed ||
+        /FULL_TIME|FINAL/.test(name) || /\bfull time\b|\bfinal\b/i.test(desc)) {
+      phase = "finished";
+    } else if (type.state !== "in") {
+      phase = "scheduled";
+    } else if (/SHOOTOUT|PENALT/.test(name) || /shootout|penalt/i.test(desc)) {
+      phase = "shootout";
+    } else if (/EXTRA_TIME|OVERTIME/.test(name) || /extra time|overtime/i.test(desc)) {
+      phase = "extra-time";
+    } else if (/FIRST_HALF/.test(name) || /\bfirst half\b/i.test(desc)) {
+      phase = "first-half";
+    } else if (/SECOND_HALF/.test(name) || /\bsecond half\b/i.test(desc)) {
+      phase = "second-half";
+    } else if (/HALFTIME|HALF_TIME/.test(name) || /\bhalftime\b|\bhalf time\b/i.test(desc)) {
+      phase = "halftime";
+    } else {
+      phase = "live";
+    }
+    /* Minuto siempre de displayClock (41', 45'+2'…), en cualquier fase
+       en juego: primera/segunda parte, descanso, prórroga y penaltis. */
+    var minuteMatch = String(status.displayClock || "").trim()
+      .match(/\d+'?(?:\+\d+)?'?/);
+    if (!minuteMatch && isInPlayPhase(phase)) {
+      minuteMatch = String(type.shortDetail || "").match(/\d+'(?:\+\d+)?'?/);
+    }
+    var minute = isInPlayPhase(phase) && minuteMatch
+      ? minuteMatch[0].replace(/'?$/, "'") : "";
     function names(team) {
       return [team.displayName, team.shortDisplayName, team.name, team.location]
         .filter(function (v) { return !!v; });
     }
     return {
       phase: phase,
-      minute: minuteMatch ? minuteMatch[0] : "",
+      minute: minute,
       score: phase !== "scheduled" && home.score != null && away.score != null
         ? String(home.score) + "-" + String(away.score) : null,
       date: Date.parse(ev.date || comp.date || ""),

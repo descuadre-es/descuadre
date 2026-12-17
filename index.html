@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: Gratis te deja probarlo de verdad — eventos y marcadores cada minuto, información completa de los partidos, calculadora con tu importe, cuenta con saldos y operaciones, historial de caducadas y tu primera surebet activa gratis con patas al reclamarla con tu cuenta; las siguientes, en Pro, que te avisa antes de que caduque con todas las activas al momento. Aún no cobramos. +18." />
+<meta name="description" content="¿Qué es una surebet? Dos casas .es no se ponen de acuerdo, cubres todos los resultados y el beneficio teórico sale salga lo que salga. Descuadre lo detecta y te dice cuánto poner en cada casa: tu primera surebet activa gratis con patas, las siguientes en Pro, que te avisa antes de que caduque. Lo bueno y lo malo, sin humo ni beneficio garantizado. +18." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
@@ -1580,6 +1580,131 @@
     .rs-head{flex-wrap:nowrap;align-items:center}
     .rs-title{font-size:1.06rem}
   }
+
+  /* enlace del banner a la explicación de qué es una surebet */
+  .ffb-explain{margin:12px 0 0;font-size:.96rem}
+  .ffb-explain a{color:var(--green);font-weight:760;text-decoration:underline;text-underline-offset:3px}
+  .ffb-explain a:hover{color:#096a3a}
+
+  /* ---------- qué es una surebet, al principio ---------- */
+  .surebet-intro{
+    margin-top:14px;background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:28px;box-shadow:var(--shadow);scroll-margin-top:76px;
+  }
+  .si-head{display:grid;gap:24px}
+  @media (min-width:920px){
+    .si-head{grid-template-columns:1.08fr .92fr;gap:36px;align-items:center}
+  }
+  .si-pill{
+    display:inline-block;background:var(--green-soft);color:#14532d;
+    border:1px solid #c9e6d5;border-radius:999px;padding:5px 13px;
+    font-size:.86rem;font-weight:740;line-height:1.35;
+  }
+  .si-title{
+    margin:14px 0 12px;font-size:clamp(1.7rem,4.2vw,2.45rem);line-height:1.14;
+    letter-spacing:-.028em;font-weight:820;color:var(--navy);text-wrap:balance;
+  }
+  .si-title .hl{color:var(--green)}
+  .si-lede{margin:0;color:var(--ink-2);font-size:1.04rem;line-height:1.62;max-width:56ch}
+  .si-lede strong{color:var(--ink)}
+  .si-lede .si-money{color:var(--green);font-weight:790;white-space:nowrap}
+  .si-pitch{margin:14px 0 0;color:var(--ink);font-weight:650;line-height:1.6;max-width:56ch}
+  .si-pitch strong{color:var(--green)}
+
+  .si-example{
+    background:linear-gradient(135deg,var(--navy) 0%,#081e36 70%,#0a2e22 145%);
+    color:#eaf3fa;border-radius:18px;padding:22px;border-bottom:4px solid var(--green-bright);
+  }
+  .si-ex-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 14px;flex-wrap:wrap}
+  .si-ex-title{margin:0;font-size:1.12rem;font-weight:780;letter-spacing:-.015em;color:#fff;line-height:1.3}
+  .si-ex-title small{display:block;margin-top:3px;font-size:.86rem;font-weight:600;color:#bcd6c9}
+  .si-ex-tag{
+    flex:none;background:rgba(255,255,255,.12);color:#ffd9a8;border:1px solid rgba(255,217,168,.45);
+    border-radius:999px;padding:4px 11px;font-size:.8rem;font-weight:740;line-height:1.35;white-space:nowrap;
+  }
+  .si-legs{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:9px}
+  .si-legs li{
+    display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:11px 14px;line-height:1.45;
+  }
+  .si-legs .si-put{font-weight:780;color:#fff;font-size:1.05rem;white-space:nowrap}
+  .si-legs .si-what{color:#d8e6f2;font-size:.92rem}
+  .si-legs .si-what b{color:#fff}
+  .si-result{
+    margin-top:12px;background:var(--green-bright);color:var(--navy);border-radius:12px;
+    padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;
+  }
+  .si-result .si-r-lbl{font-weight:700;font-size:.94rem;line-height:1.4}
+  .si-result .si-r-val{font-size:1.55rem;font-weight:830;letter-spacing:-.025em;line-height:1.15;white-space:nowrap}
+  .si-result .si-r-val small{display:block;font-size:.78rem;font-weight:740;letter-spacing:0;text-align:right}
+  .si-ex-fine{margin:12px 0 0;color:#c7d5e2;font-size:.86rem;line-height:1.55}
+  .si-ex-fine strong{color:#fff}
+
+  .si-steps{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:18px}
+  @media (min-width:860px){.si-steps{grid-template-columns:repeat(3,1fr);gap:28px}}
+  .si-steps li{display:flex;gap:13px;min-width:0}
+  .si-steps .n{
+    flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:760;font-size:.95rem;margin-top:1px;
+  }
+  .si-steps li:last-child .n{background:var(--green)}
+  .si-steps h3{margin:0 0 4px;font-size:1.02rem;color:var(--navy);letter-spacing:-.01em;line-height:1.35}
+  .si-steps p{margin:0;color:var(--ink-2);font-size:.94rem;line-height:1.55}
+  .si-steps p strong{color:var(--ink)}
+
+  .si-needs{
+    margin-top:22px;background:#f6f9fb;border:1px solid var(--line);border-radius:16px;
+    padding:18px 20px;display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;
+  }
+  .si-needs h3{margin:0;font-size:1rem;color:var(--navy);letter-spacing:-.01em;flex:none}
+  .si-needs ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .si-needs li{display:flex;gap:8px;align-items:flex-start;color:var(--ink-2);font-size:.94rem;line-height:1.5}
+  .si-needs li svg{flex:none;margin-top:3px;color:var(--green)}
+  .si-needs li b{color:var(--ink)}
+  .si-needs .si-needs-note{flex:1 1 100%;margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
+
+  .si-goodbad{display:grid;gap:14px;margin-top:14px}
+  @media (min-width:860px){.si-goodbad{grid-template-columns:1fr 1fr}}
+  .si-gb{border-radius:16px;padding:20px 22px}
+  .si-gb.good{background:var(--green-soft);border:1px solid #a9d8bc}
+  .si-gb.bad{background:var(--amber-soft);border:1px solid #f0dcb2}
+  .si-gb h3{margin:0 0 12px;font-size:1.08rem;letter-spacing:-.015em}
+  .si-gb.good h3{color:#14532d}
+  .si-gb.bad h3{color:#5c4208}
+  .si-gb ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .si-gb li{display:flex;gap:10px;font-size:.95rem;line-height:1.55;color:var(--ink-2)}
+  .si-gb.good li{color:#1d4630}
+  .si-gb.bad li{color:#5c4a1e}
+  .si-gb li svg{flex:none;margin-top:3px}
+  .si-gb.good li svg{color:var(--green)}
+  .si-gb.bad li svg{color:#b07d10}
+  .si-gb li b{color:var(--ink)}
+  .si-gb.bad li b{color:#4a3708}
+
+  .si-cta{
+    margin-top:14px;background:var(--navy);border-radius:16px;padding:20px 22px;
+    display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;
+  }
+  .si-cta-main{flex:1 1 340px;min-width:0}
+  .si-cta-title{margin:0;font-size:1.22rem;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.3;text-wrap:balance}
+  .si-cta-title .hl{color:var(--green-bright)}
+  .si-cta-note{margin:7px 0 0;color:#c7d5e2;font-size:.92rem;line-height:1.55}
+  .si-cta-btn{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;
+    min-height:54px;padding:13px 24px;border-radius:13px;background:var(--green-bright);
+    color:var(--navy);font-size:1.02rem;font-weight:800;text-decoration:none;
+    transition:background .15s ease;
+  }
+  .si-cta-btn:hover{background:#4ad18a}
+  @media (max-width:640px){
+    .surebet-intro{padding:20px 18px;border-radius:18px}
+    .si-example{padding:18px 16px}
+    .si-result .si-r-val{font-size:1.38rem}
+    .si-result .si-r-val small{text-align:left}
+    .si-needs,.si-gb,.si-cta{padding:17px 16px}
+    .si-cta-btn{flex:1 1 100%}
+  }
 </style>
 </head>
 <body>
@@ -1626,6 +1751,7 @@
           <li><span class="n" aria-hidden="true">3</span><span>Las siguientes, en Pro</span></li>
         </ol>
         <p class="ffb-note" id="ffb-note"><strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.</p>
+        <p class="ffb-explain"><a href="#que-es">¿Qué es una surebet? Te lo explicamos en 30 segundos, con lo bueno y lo malo ↓</a></p>
       </div>
       <div class="ffb-action">
         <a class="ffb-cta" id="ffb-cta" href="#cuenta">Crear cuenta gratis</a>
@@ -1762,6 +1888,100 @@
         </div>
       </template>
     </div>
+
+    <!-- ============ QUÉ ES UNA SUREBET, AL PRINCIPIO ============
+         Explicación para quien entra sin saber qué es: definición,
+         ejemplo real de hoy, cómo funciona, qué necesitas y lo
+         bueno y lo malo, sin humo ni beneficio garantizado. -->
+    <section class="surebet-intro" id="que-es" aria-labelledby="si-title">
+      <div class="si-head">
+        <div>
+          <span class="si-pill">En 30 segundos, sin humo</span>
+          <h2 class="si-title" id="si-title">Dos casas no se ponen de acuerdo. Tú cubres todo y <span class="hl">cobras salga lo que salga</span>.</h2>
+          <p class="si-lede">Eso es una <strong>surebet</strong>. Cuando dos casas .es ponen cuotas que no encajan entre sí, apuestas a <strong>todos los resultados</strong> repartiendo tu dinero entre ellas: gane quien gane, la pata que acierta paga más de lo que pusiste en total. No adivinas el partido: <strong>haces cuentas contra el descuadre</strong>.</p>
+          <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina cogerlas todas, a tiempo, semana tras semana. Por eso <strong>la primera te la damos gratis</strong>: para que lo compruebes con tus propios ojos.</p>
+        </div>
+        <div class="si-example" aria-label="Ejemplo real de hoy: Granada contra Athletic Club">
+          <div class="si-ex-head">
+            <p class="si-ex-title">Ejemplo real de hoy<small>Granada – Athletic Club · hándicap asiático 1.0 · 17 dic 2026, 20:28</small></p>
+            <span class="si-ex-tag">Caducó a las 21:00</span>
+          </div>
+          <ul class="si-legs">
+            <li><span class="si-put">139,77&nbsp;€</span><span class="si-what">en <b>Codere.es</b> · Granada +1 · cuota 2,35</span></li>
+            <li><span class="si-put">160,23&nbsp;€</span><span class="si-what">en <b>bet365.es</b> · Athletic −1 · cuota 2,05</span></li>
+          </ul>
+          <div class="si-result">
+            <span class="si-r-lbl">Pones 300&nbsp;€ en total<br>y cobras 328,47&nbsp;€</span>
+            <span class="si-r-val">+28,47&nbsp;€<small>teórico · ROI +9,49&nbsp;%</small></span>
+          </div>
+          <p class="si-ex-fine">Si el Athletic ganaba por exactamente 1, <strong>te devolvían los 300&nbsp;€</strong> y el beneficio era 0&nbsp;€. Beneficio teórico, nunca garantizado.</p>
+        </div>
+      </div>
+
+      <ol class="si-steps" aria-label="Cómo funciona">
+        <li>
+          <span class="n" aria-hidden="true">1</span>
+          <div>
+            <h3>Detectamos el descuadre</h3>
+            <p>Escaneamos las casas legales <strong>.es</strong> buscando cuotas que no encajan entre sí, mercado a mercado.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">2</span>
+          <div>
+            <h3>Te decimos cuánto en cada casa</h3>
+            <p>Patas, casas e <strong>importes calculados con tu cifra</strong>. Tú solo copias las cantidades, sin hacer cuentas.</p>
+          </div>
+        </li>
+        <li>
+          <span class="n" aria-hidden="true">3</span>
+          <div>
+            <h3>Confirmas tú, en tus cuentas</h3>
+            <p>Cada apuesta se confirma a mano en su casa. <strong>Tu dinero nunca pasa por Descuadre.</strong></p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="si-needs">
+        <h3>Qué necesitas para hacerlo</h3>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuenta gratis</b> en Descuadre</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuentas en casas .es</b> (+18)</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Saldo repartido</b> entre ellas</span></li>
+        </ul>
+        <p class="si-needs-note">Sin saldo en la casa de una pata no puedes colocarla: por eso en Descuadre guardas tus casas y tus saldos. Nunca te pediremos las claves de las casas.</p>
+      </div>
+
+      <div class="si-goodbad">
+        <div class="si-gb good">
+          <h3>Lo bueno</h3>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Beneficio teórico salga lo que salga:</b> no dependes de acertar el resultado.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Sin adivinar ni corazonadas:</b> es aritmética contra el descuadre, no suerte.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Casas legales .es</b> y tu dinero siempre en tus cuentas.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>La primera entera gratis,</b> con patas, casas e importes, para probarlo de verdad.</span></li>
+          </ul>
+        </div>
+        <div class="si-gb bad">
+          <h3>Lo malo, dicho claro</h3>
+          <ul>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Duran poco:</b> la cuota se mueve y el descuadre caduca. Llegar tarde es perderla.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Márgenes pequeños:</b> se gana sumando operaciones, no con un pelotazo.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Las casas pueden limitarte</b> el importe o la cuenta si detectan el patrón.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>En hándicaps enteros,</b> si el resultado cae justo en la línea te devuelven todo y el beneficio es 0&nbsp;€.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Impuestos:</b> las ganancias tributan y toca declararlas.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="si-cta">
+        <div class="si-cta-main">
+          <p class="si-cta-title">La primera, entera y <span class="hl">gratis</span>. Las siguientes, en Pro.</p>
+          <p class="si-cta-note">Gratis la primera, después lo otro: Pro te avisa en el momento y desbloquea todas las activas antes de que caduquen. Sin tarjeta para empezar. Beneficio teórico, nunca garantizado. +18.</p>
+        </div>
+        <a class="si-cta-btn session-swap" id="intro-cta" href="#cuenta">Crear cuenta gratis</a>
+      </div>
+    </section>
 
   </div>
 
@@ -5191,6 +5411,7 @@
     swapById("hero-status",
       '<span class="dot" aria-hidden="true"></span> Ya tienes cuenta · sesión iniciada');
     swapById("hero-account-cta", "Ir a mi cuenta");
+    swapById("intro-cta", "Ir a mi cuenta");
     swapById("hero-note",
       "Ya tienes cuenta (<strong>" + email + "</strong>): tu <strong>calculadora está desbloqueada</strong> y tus saldos se guardan en <a href=\"#cuenta\">tu cuenta</a>. " +
       "Y tu primera surebet activa irá con patas visibles al reclamarla. Sin custodiar tu dinero.");

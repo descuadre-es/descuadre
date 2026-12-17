@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="light" />
 <meta name="description" content="Descuadre caza surebets entre casas de apuestas legales españolas (.es), calcula las patas según tu saldo y guarda el historial de escaneos. Próximamente. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
@@ -11,445 +11,296 @@
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
 <meta property="og:description" content="Escaneos de surebets entre casas legales españolas, patas según tu saldo e historial. Próximamente · aún no cobramos. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23000866'/%3E%3Cpath d='M18 20h18a12 12 0 0 1 0 24H18z' fill='none' stroke='%23a3e635' stroke-width='6'/%3E%3C/svg%3E" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a47'/%3E%3Cpath d='M20 18h15a14 14 0 0 1 0 28H20z' fill='none' stroke='%232fbf71' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Descuadre — Surebets entre casas .es, calculadas</title>
 <style>
   :root{
-    --navy:#000033;
-    --blue:#0000cc;
-    --electric:#0066ff;
-    --cyan:#00e5ff;
-    --lime:#a3e635;
-    --lime-bright:#ccff00;
-    --silver:#c0c0c0;
-    --silver-hi:#f4f4f4;
-    --silver-lo:#808080;
-    --ink:#101018;
-    --paper:#e8f4ff;
-    --paper-2:#bcd7ff;
-    --amber:#ffcc00;
-    --red:#cc0000;
+    --bg:#f5f7f8;
+    --surface:#ffffff;
+    --ink:#122334;
+    --ink-2:#3d5266;
+    --muted:#6b7f8f;
+    --line:#dde5ea;
+    --navy:#0e2a47;
+    --navy-2:#123a63;
+    --green:#0b7a43;
+    --green-soft:#e7f4ec;
+    --green-bright:#2fbf71;
+    --amber-soft:#fdf3e0;
+    --amber-ink:#7a5410;
+    --red:#c0272d;
+    --red-soft:#fdf0f0;
+    --radius:16px;
     --max:1120px;
-    --chrome:linear-gradient(180deg,#ffffff 0%,#dbeafe 28%,#7dd3fc 45%,#1d4ed8 52%,#93c5fd 62%,#ffffff 82%,#94a3b8 100%);
-    --metal:linear-gradient(180deg,#ffffff 0%,#e5e7eb 18%,#9ca3af 48%,#e5e7eb 55%,#6b7280 100%);
+    --shadow:0 1px 2px rgba(14,42,71,.05),0 12px 32px -16px rgba(14,42,71,.18);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     *{transition:none!important;animation:none!important}
-    .marquee-track{transform:none!important;flex-wrap:wrap}
   }
   body{
-    margin:0;
-    color:var(--paper);
-    font-family:Verdana,Tahoma,Geneva,system-ui,sans-serif;
-    font-size:16px;
-    line-height:1.55;
-    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
-    background-color:#000044;
-    background-image:
-      radial-gradient(circle,rgba(255,255,255,.95) 1px,transparent 1.6px),
-      radial-gradient(circle,rgba(0,229,255,.8) 1px,transparent 1.6px),
-      linear-gradient(rgba(0,102,255,.28) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(0,102,255,.28) 1px,transparent 1px),
-      linear-gradient(180deg,#000066 0%,#000033 45%,#001a4d 100%);
-    background-size:137px 137px,211px 211px,34px 34px,34px 34px,100% 100%;
-    background-position:12px 22px,74px 96px,0 0,0 0,0 0;
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:16.5px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
-  a{color:#7dd3fc}
-  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px dotted var(--lime-bright);outline-offset:3px}
-  .mono{font-family:"Courier New",ui-monospace,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
-  ::selection{background:var(--lime-bright);color:#000}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  a{color:var(--navy-2)}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(47,191,113,.55);outline-offset:2px;border-radius:6px}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+  ::selection{background:#cdeeda}
 
-  /* ---------- barra superior metálica ---------- */
+  /* ---------- cabecera ---------- */
   header.top{
     position:sticky;top:0;z-index:30;
-    background:var(--metal);
-    border-bottom:3px ridge #e5e7eb;
-    box-shadow:0 3px 0 rgba(0,0,0,.55);
+    background:rgba(255,255,255,.9);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
   }
-  .top-in{display:flex;align-items:center;gap:12px;min-height:62px;padding-top:6px;padding-bottom:6px}
-  .brand{
-    display:flex;align-items:center;gap:10px;color:#000080;text-decoration:none;
-    font-family:"Arial Black",Arial,sans-serif;font-style:italic;font-weight:900;
-    font-size:1.28rem;letter-spacing:-.03em;text-transform:uppercase;
-    text-shadow:1px 1px 0 #fff,2px 2px 0 rgba(0,102,255,.45);
-    padding:6px 0;white-space:nowrap;
-  }
+  .top-in{display:flex;align-items:center;gap:14px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--navy);text-decoration:none;font-weight:750;font-size:1.18rem;letter-spacing:-.02em}
   .brand .mark{
-    width:36px;height:36px;flex:none;display:grid;place-items:center;
-    background:linear-gradient(180deg,#ecfccb,#a3e635 55%,#4d7c0f);
-    border:3px outset #d9f99d;color:#102a00;
-    font-family:"Courier New",monospace;font-weight:900;font-style:normal;
-    box-shadow:2px 2px 0 rgba(0,0,0,.45);
+    width:34px;height:34px;flex:none;display:grid;place-items:center;
+    background:var(--navy);color:var(--green-bright);border-radius:9px;
+    font-weight:800;font-size:1.05rem;
   }
-  .top nav{margin-left:auto;display:flex;align-items:center;gap:7px}
+  .brand small{display:block;font-size:.72rem;font-weight:600;color:var(--muted);letter-spacing:.02em;line-height:1.1}
+  .top nav{margin-left:auto;display:flex;align-items:center;gap:4px}
   .top nav a{
-    color:#000080;text-decoration:none;font-size:.86rem;font-weight:700;
-    padding:8px 11px;min-height:40px;display:inline-flex;align-items:center;
-    background:linear-gradient(180deg,#fff,#c0c0c0 55%,#9ca3af);
-    border:2px outset #f4f4f4;box-shadow:1px 1px 0 rgba(0,0,0,.4);
+    color:var(--ink-2);text-decoration:none;font-size:.93rem;font-weight:600;
+    padding:9px 12px;border-radius:9px;min-height:42px;display:inline-flex;align-items:center;
   }
-  .top nav a:hover{color:#0000cc;text-decoration:underline}
-  .top nav a:active{border-style:inset;box-shadow:none}
+  .top nav a:hover{background:#eef3f6;color:var(--navy)}
+  .top nav a.cta{background:var(--navy);color:#fff;margin-left:6px;padding:9px 16px}
+  .top nav a.cta:hover{background:var(--navy-2)}
   .age{
     flex:none;width:38px;height:38px;border-radius:50%;
-    border:3px solid #fff;outline:2px solid var(--red);
-    color:#fff;background:radial-gradient(circle at 35% 30%,#ff6666,#cc0000 65%,#7f0000);
-    display:grid;place-items:center;font-weight:900;font-size:.8rem;
-    box-shadow:2px 2px 0 rgba(0,0,0,.45);
+    border:2.5px solid var(--red);color:var(--red);background:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:.78rem;margin-left:8px;
   }
-  @media (max-width:680px){ .top nav a.hide-s{display:none} .brand{font-size:1.05rem} }
-
-  /* ---------- marquesina LED ---------- */
-  .marquee{
-    overflow:hidden;background:#000;border-top:2px solid #333;border-bottom:3px ridge var(--silver);
-    box-shadow:inset 0 0 18px rgba(163,230,53,.25);
-  }
-  .marquee-track{
-    display:flex;width:max-content;max-width:none;
-    animation:marquee 26s linear infinite;
-  }
-  .marquee span{
-    padding:7px 0;white-space:nowrap;
-    font-family:"Courier New",monospace;font-weight:700;font-size:.92rem;letter-spacing:.12em;
-    color:var(--lime-bright);text-shadow:0 0 6px rgba(204,255,0,.8);
-  }
-  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (max-width:700px){ .top nav a.hide-s{display:none} .brand small{display:none} }
 
   /* ---------- hero ---------- */
-  .hero{padding-top:38px;padding-bottom:34px;position:relative}
-  .hero-grid{display:grid;gap:26px}
+  .hero{padding:56px 0 44px}
+  .hero-grid{display:grid;gap:36px}
   @media (min-width:920px){
-    .hero{padding-top:52px;padding-bottom:44px}
-    .hero-grid{grid-template-columns:1.04fr .96fr;align-items:stretch}
+    .hero{padding:76px 0 60px}
+    .hero-grid{grid-template-columns:1.05fr .95fr;align-items:center;gap:52px}
   }
-  .hero-copy{
-    position:relative;overflow:hidden;
-    background:linear-gradient(180deg,rgba(0,0,102,.92),rgba(0,0,51,.94));
-    border:3px ridge #93c5fd;
-    box-shadow:6px 6px 0 rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,229,255,.18);
-    padding:26px 24px 24px;
-  }
-  .hero-copy::before{
-    content:"DESCUADRE.EXE — VERSIÓN 2000";
-    display:block;margin:-26px -24px 20px;padding:8px 12px;
-    background:linear-gradient(90deg,#000080,#0066ff 65%,#00bfff);
-    color:#fff;font-family:"Courier New",monospace;font-weight:700;font-size:.8rem;letter-spacing:.08em;
-    border-bottom:2px ridge #bfdbfe;text-shadow:1px 1px 0 #000;
-  }
-  .sparkle{
-    position:absolute;width:22px;height:22px;pointer-events:none;
-    background:linear-gradient(180deg,#fff,var(--amber));
-    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
-    animation:twinkle 1.6s steps(2,end) infinite;
-  }
-  .sparkle.s1{top:58px;right:22px}
-  .sparkle.s2{top:150px;right:64px;width:14px;height:14px;animation-delay:.5s}
-  .sparkle.s3{bottom:96px;right:18px;width:16px;height:16px;animation-delay:.9s}
-  @keyframes twinkle{0%,100%{opacity:1;transform:scale(1) rotate(0deg)}50%{opacity:.25;transform:scale(.65) rotate(45deg)}}
   .status{
-    display:inline-flex;align-items:center;gap:9px;
-    background:#000;color:var(--amber);
-    border:2px inset var(--silver);
-    padding:6px 12px;font-family:"Courier New",monospace;font-weight:700;font-size:.88rem;
-    text-transform:uppercase;letter-spacing:.04em;
-    box-shadow:inset 0 0 12px rgba(255,204,0,.18);
+    display:inline-flex;align-items:center;gap:8px;
+    background:var(--amber-soft);color:var(--amber-ink);
+    border:1px solid #f0dcb2;border-radius:999px;
+    padding:6px 13px;font-size:.85rem;font-weight:650;
   }
-  .status .dot{width:10px;height:10px;background:var(--amber);flex:none;box-shadow:0 0 8px var(--amber);animation:blink 1.1s steps(2,end) infinite}
-  @keyframes blink{50%{opacity:.2}}
+  .status .dot{width:8px;height:8px;border-radius:50%;background:#d99a16;flex:none}
   h1{
-    font-family:"Arial Black",Arial,sans-serif;
-    font-size:clamp(2rem,6vw,3.55rem);
-    line-height:1.08;letter-spacing:-.02em;text-transform:uppercase;
-    margin:20px 0 16px;max-width:16ch;font-weight:900;color:#e0f2fe;
-    text-shadow:2px 2px 0 #0000cc,4px 4px 0 rgba(0,0,0,.65);
+    font-size:clamp(2.15rem,5.4vw,3.4rem);line-height:1.12;letter-spacing:-.03em;
+    font-weight:780;color:var(--navy);margin:22px 0 18px;max-width:17ch;text-wrap:balance;
   }
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    h1{
-      background:var(--chrome);
-      -webkit-background-clip:text;background-clip:text;
-      color:transparent;
-      filter:drop-shadow(3px 3px 0 rgba(0,0,80,.9));
-      text-shadow:none;
-    }
-    h1 .hl{
-      background:linear-gradient(180deg,#fef9c3,#ccff00 45%,#65a30d 58%,#d9f99d);
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-    }
-  }
-  .lede{font-size:clamp(1rem,2.5vw,1.16rem);color:var(--paper-2);max-width:56ch;margin:0 0 26px}
-  .lede strong{color:#fff}
+  h1 .hl{color:var(--green)}
+  .lede{font-size:clamp(1.02rem,2.4vw,1.16rem);color:var(--ink-2);max-width:54ch;margin:0 0 30px}
+  .lede strong{color:var(--ink);font-weight:680}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
   .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    min-height:50px;padding:11px 20px;
-    font-family:Tahoma,Verdana,sans-serif;font-weight:700;font-size:.98rem;
-    text-decoration:none;border:3px outset #f4f4f4;
-    box-shadow:3px 3px 0 rgba(0,0,0,.55);
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:50px;padding:12px 22px;border-radius:12px;
+    font-weight:680;font-size:.98rem;text-decoration:none;
+    transition:background .15s ease,border-color .15s ease;
   }
-  .btn:active{border-style:inset;box-shadow:1px 1px 0 rgba(0,0,0,.55);transform:translate(2px,2px)}
-  .btn-primary{background:linear-gradient(180deg,#ecfccb,#a3e635 52%,#65a30d);color:#102a00;border-color:#d9f99d}
-  .btn-primary:hover{color:#000;text-decoration:underline}
-  .btn-ghost{background:linear-gradient(180deg,#fff,#c0c0c0 55%,#8a8a8a);color:#000080}
-  .btn-ghost:hover{color:#0000cc;text-decoration:underline}
-  .hero-note{color:#93c5fd;font-size:.88rem;margin:16px 0 0}
-  .counter{
-    display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;
-    font-family:"Courier New",monospace;font-size:.8rem;color:#93c5fd;text-transform:uppercase;letter-spacing:.06em;
-  }
-  .counter .digits{
-    background:#000;color:var(--lime-bright);border:2px inset var(--silver);
-    padding:3px 9px;font-size:1.05rem;font-weight:700;letter-spacing:.35em;
-    text-shadow:0 0 7px rgba(204,255,0,.85);
-  }
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:#096a3a}
+  .btn-ghost{background:var(--surface);color:var(--navy);border:1px solid #c9d6df}
+  .btn-ghost:hover{border-color:var(--navy-2)}
+  .hero-note{color:var(--muted);font-size:.9rem;margin:18px 0 0;max-width:48ch}
 
-  /* ---------- ventana del ejemplo ---------- */
+  /* ejemplo */
   .ticket{
-    background:linear-gradient(180deg,#e5e7eb,#c0c0c0);
-    color:var(--ink);
-    border:3px outset #f4f4f4;
-    box-shadow:7px 7px 0 rgba(0,0,0,.55);
-    padding:0 20px 20px;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:26px;
   }
-  .ticket-head{
-    display:flex;justify-content:space-between;align-items:center;gap:10px;
-    margin:0 -20px 16px;padding:8px 10px 8px 12px;
-    background:linear-gradient(90deg,#000080,#0066ff 68%,#00bfff);
-    color:#fff;border-bottom:2px ridge #bfdbfe;
-  }
-  .ticket-head .t{font-family:"Courier New",monospace;font-weight:700;font-size:.92rem;letter-spacing:.03em;text-shadow:1px 1px 0 #000}
-  .win-btns{display:flex;gap:4px;flex:none}
-  .win-btns i{
-    width:24px;height:22px;display:grid;place-items:center;font-style:normal;
-    background:linear-gradient(180deg,#fff,#c0c0c0 60%,#8a8a8a);color:#000;
-    border:2px outset #f4f4f4;font-family:Tahoma,sans-serif;font-size:.75rem;font-weight:700;line-height:1;
-  }
+  .ticket-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:6px}
+  .ticket-head .t{font-weight:720;color:var(--navy);font-size:1.05rem;letter-spacing:-.01em}
   .tag{
-    display:inline-block;font-family:"Courier New",monospace;font-size:.74rem;font-weight:700;
-    letter-spacing:.1em;text-transform:uppercase;color:#7c2d00;background:var(--amber);
-    border:2px outset #fde68a;padding:3px 9px;white-space:nowrap;margin-bottom:10px;
+    flex:none;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--amber-ink);background:var(--amber-soft);border:1px solid #f0dcb2;
+    border-radius:999px;padding:4px 10px;
   }
-  .ticket p.sub{color:#333;font-size:.9rem;margin:0 0 14px}
+  .ticket p.sub{color:var(--muted);font-size:.92rem;margin:0 0 18px}
   .leg{
-    display:grid;grid-template-columns:1fr auto;gap:4px 14px;
-    background:#fff;border:2px inset var(--silver);
-    padding:13px 14px;margin-bottom:10px;
+    display:grid;grid-template-columns:1fr auto;gap:3px 16px;
+    border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin-bottom:11px;
+    background:#fbfcfd;
   }
-  .leg .who{font-weight:700;color:#000080}
-  .leg .who small{display:block;color:#555;font-weight:400;font-size:.84rem}
-  .leg .odds{font-size:1.4rem;font-weight:700;color:#0000cc;text-align:right;text-shadow:1px 1px 0 #bfdbfe}
-  .leg .stake{grid-column:1/-1;color:#333;font-size:.95rem}
-  .leg .stake b{color:#166534}
+  .leg .who{font-weight:680;color:var(--ink)}
+  .leg .who small{display:block;color:var(--muted);font-weight:450;font-size:.85rem}
+  .leg .odds{font-size:1.45rem;font-weight:720;color:var(--navy);text-align:right;letter-spacing:-.02em}
+  .leg .stake{grid-column:1/-1;color:var(--ink-2);font-size:.95rem;border-top:1px dashed var(--line);padding-top:9px;margin-top:6px}
+  .leg .stake b{color:var(--green)}
   .ticket-total{
-    background:#000;border:2px inset var(--silver);
-    padding:13px 14px;margin-top:2px;
-    display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
-    box-shadow:inset 0 0 16px rgba(163,230,53,.22);
+    background:var(--green-soft);border:1px solid #c9e6d5;border-radius:14px;
+    padding:15px 17px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
   }
-  .ticket-total .lbl{color:#d9f99d;font-family:"Courier New",monospace;font-size:.85rem;max-width:32ch}
-  .ticket-total .val{font-size:1.55rem;font-weight:700;color:var(--lime-bright);text-shadow:0 0 9px rgba(204,255,0,.8)}
-  .slider-row{margin-top:16px;background:#d4d4d4;border:2px groove #f4f4f4;padding:12px 14px}
-  .slider-row label{display:flex;justify-content:space-between;gap:12px;font-size:.9rem;color:#222;margin-bottom:6px;font-weight:700}
-  .slider-row label b{color:#0000cc}
-  input[type=range]{width:100%;height:40px;accent-color:#65a30d;margin:0;cursor:pointer}
-  .ticket .fine{color:#444;font-size:.83rem;margin:12px 0 0}
-  .ticket .fine strong{color:#7f0000}
+  .ticket-total .lbl{color:#14532d;font-size:.9rem;max-width:30ch;line-height:1.45}
+  .ticket-total .val{font-size:1.6rem;font-weight:760;color:var(--green);letter-spacing:-.02em}
+  .slider-row{margin-top:20px}
+  .slider-row label{display:flex;justify-content:space-between;gap:12px;font-size:.92rem;color:var(--ink-2);margin-bottom:2px;font-weight:600}
+  .slider-row label b{color:var(--navy)}
+  input[type=range]{width:100%;height:40px;accent-color:var(--green);margin:0;cursor:pointer}
+  .ticket .fine{color:var(--muted);font-size:.85rem;margin:10px 0 0;line-height:1.55}
+  .ticket .fine strong{color:var(--ink-2)}
 
-  /* ---------- secciones ventana ---------- */
-  section{padding:30px 0}
-  section > .wrap{
-    background:linear-gradient(180deg,rgba(0,0,102,.93),rgba(0,0,51,.95));
-    border:3px ridge #93c5fd;
-    box-shadow:6px 6px 0 rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,229,255,.14);
-    padding:26px 24px 30px;
+  /* franja de confianza */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+  .trust-in{display:grid;gap:0;padding-top:6px;padding-bottom:6px}
+  @media (min-width:860px){ .trust-in{grid-template-columns:repeat(4,1fr)} }
+  .trust-item{display:flex;gap:11px;align-items:flex-start;padding:16px 18px 16px 0}
+  @media (min-width:860px){
+    .trust-item{padding:18px 20px}
+    .trust-item:first-child{padding-left:0}
+    .trust-item + .trust-item{border-left:1px solid var(--line)}
   }
-  .path{
-    display:block;margin:-26px -24px 22px;padding:8px 12px;
-    background:linear-gradient(90deg,#000080,#0066ff 65%,#00bfff);
-    color:#fff;font-family:"Courier New",monospace;font-weight:700;font-size:.8rem;letter-spacing:.08em;
-    border-bottom:2px ridge #bfdbfe;text-shadow:1px 1px 0 #000;
-    overflow-wrap:anywhere;
-  }
+  @media (max-width:859px){ .trust-item + .trust-item{border-top:1px solid var(--line)} }
+  .trust-item svg{flex:none;margin-top:3px;color:var(--green)}
+  .trust-item p{margin:0;font-size:.9rem;color:var(--ink-2);line-height:1.5}
+  .trust-item b{color:var(--ink);display:block;font-size:.93rem}
+
+  /* ---------- secciones ---------- */
+  section{padding:64px 0}
+  section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   h2{
-    font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase;
-    font-size:clamp(1.55rem,4vw,2.25rem);letter-spacing:-.01em;line-height:1.12;
-    margin:0 0 12px;font-weight:900;color:#e0f2fe;
-    text-shadow:2px 2px 0 #0000cc,3px 3px 0 rgba(0,0,0,.6);
+    font-size:clamp(1.6rem,3.8vw,2.2rem);letter-spacing:-.025em;line-height:1.18;
+    font-weight:760;color:var(--navy);margin:0 0 14px;max-width:24ch;text-wrap:balance;
   }
-  h2::before{content:"▸ ";color:var(--lime-bright)}
-  @supports ((-webkit-background-clip:text) or (background-clip:text)){
-    h2{
-      background:var(--chrome);
-      -webkit-background-clip:text;background-clip:text;color:transparent;
-      filter:drop-shadow(2px 2px 0 rgba(0,0,80,.9));text-shadow:none;
-    }
-  }
-  .sec-lede{color:var(--paper-2);max-width:64ch;margin:0 0 28px;font-size:1.02rem}
-  .sec-lede strong{color:#fff}
+  .sec-lede{color:var(--ink-2);max-width:64ch;margin:0 0 40px;font-size:1.03rem}
+  .sec-lede strong{color:var(--ink)}
 
-  .steps{display:grid;gap:16px}
-  @media (min-width:820px){ .steps{grid-template-columns:repeat(3,1fr)} }
-  .step,.feature,.honest .card{
-    background:linear-gradient(180deg,#f8fafc,#cbd5e1 70%,#94a3b8);
-    color:var(--ink);border:3px outset #f4f4f4;
-    box-shadow:4px 4px 0 rgba(0,0,0,.5);
-    padding:22px;
+  .steps{display:grid;gap:28px}
+  @media (min-width:860px){
+    .steps{grid-template-columns:repeat(3,1fr);gap:36px}
+    .step{border-top:2px solid var(--navy);padding-top:22px}
+  }
+  @media (max-width:859px){
+    .step{display:grid;grid-template-columns:44px 1fr;gap:16px}
   }
   .step .n{
-    width:42px;height:42px;display:grid;place-items:center;
-    background:linear-gradient(180deg,#93c5fd,#0066ff 60%,#000080);color:#fff;
-    border:3px outset #bfdbfe;
-    font-family:"Courier New",monospace;font-weight:700;font-size:1.15rem;margin-bottom:14px;
-    text-shadow:1px 1px 0 #000;box-shadow:2px 2px 0 rgba(0,0,0,.4);
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:720;font-size:.95rem;margin-bottom:16px;
   }
-  .step h3,.feature h3,.honest h3{margin:0 0 8px;font-size:1.08rem;color:#000080}
-  .step p,.feature p,.honest p{margin:0;color:#26262e}
-  .honest p{margin-bottom:10px}
-  .honest p:last-child{margin-bottom:0}
-  .honest strong{color:#7f0000}
+  @media (max-width:859px){ .step .n{margin-bottom:0} }
+  .step h3{margin:0 0 8px;font-size:1.08rem;color:var(--navy);letter-spacing:-.01em}
+  .step p{margin:0;color:var(--ink-2)}
 
-  .features{display:grid;gap:16px}
-  @media (min-width:820px){ .features{grid-template-columns:1fr 1fr} }
-  .feature{display:flex;gap:16px}
+  .features{display:grid;gap:0}
+  @media (min-width:860px){ .features{grid-template-columns:1fr 1fr;column-gap:56px} }
+  .feature{display:flex;gap:16px;padding:24px 0;border-top:1px solid var(--line)}
   .feature .ic{
-    flex:none;width:46px;height:46px;display:grid;place-items:center;
-    background:linear-gradient(180deg,#ecfccb,#a3e635 60%,#4d7c0f);color:#102a00;
-    border:3px outset #d9f99d;box-shadow:2px 2px 0 rgba(0,0,0,.4);
+    flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;
+    background:var(--green-soft);color:var(--green);
   }
-  .feature h3{margin-top:2px}
-  .feature .plan-chip{
-    display:inline-block;margin-top:11px;font-family:"Courier New",monospace;
-    font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-    color:#000;background:var(--amber);border:2px outset #fde68a;padding:3px 9px;
+  .feature h3{margin:2px 0 6px;font-size:1.04rem;color:var(--navy);letter-spacing:-.01em}
+  .feature p{margin:0;color:var(--ink-2);font-size:.97rem}
+  .plan-chip{
+    display:inline-block;margin-top:10px;font-size:.74rem;font-weight:700;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--navy-2);
+    background:#e8eff5;border-radius:999px;padding:3px 10px;
   }
-  .sports-title{margin:36px 0 16px;font-size:1.12rem;color:#fff;text-transform:uppercase;letter-spacing:.03em}
-  .sports-title::before{content:"★ ";color:var(--amber)}
-  .sports{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .sports-title{margin:44px 0 16px;font-size:1.05rem;color:var(--navy)}
+  .sports{display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0;list-style:none}
   .sports li{
-    border:2px outset #f4f4f4;background:linear-gradient(180deg,#fff,#c0c0c0 60%,#8a8a8a);
-    color:#000080;padding:9px 16px;font-weight:700;font-size:.92rem;
-    box-shadow:2px 2px 0 rgba(0,0,0,.45);
+    border:1px solid #c9d6df;background:var(--surface);color:var(--ink);
+    border-radius:999px;padding:8px 16px;font-weight:600;font-size:.92rem;
   }
-  .sports li span{color:#444;font-weight:400}
+  .sports li span{color:var(--muted);font-weight:450}
 
   /* ---------- planes ---------- */
   .toggle{
-    display:inline-flex;flex-wrap:wrap;background:#000;border:2px inset var(--silver);
-    padding:5px;gap:5px;margin-bottom:10px;
+    display:inline-flex;flex-wrap:wrap;background:#e9eff3;border-radius:999px;padding:4px;gap:2px;margin-bottom:12px;
   }
   .toggle button{
-    appearance:none;font:inherit;font-weight:700;font-size:.92rem;
-    padding:10px 18px;min-height:46px;cursor:pointer;color:#000080;
-    background:linear-gradient(180deg,#fff,#c0c0c0 60%,#8a8a8a);
-    border:3px outset #f4f4f4;
+    appearance:none;border:0;background:transparent;font:inherit;font-weight:650;font-size:.93rem;
+    padding:10px 20px;min-height:46px;border-radius:999px;cursor:pointer;color:var(--ink-2);
   }
-  .toggle button[aria-pressed="true"]{
-    background:linear-gradient(180deg,#65a30d,#a3e635 55%,#ecfccb);
-    color:#102a00;border-style:inset;
-  }
-  .toggle-note{color:#93c5fd;font-family:"Courier New",monospace;font-size:.88rem;margin:0 0 30px}
+  .toggle button[aria-pressed="true"]{background:var(--surface);color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.14)}
+  .toggle-note{color:var(--muted);font-size:.9rem;margin:0 0 34px}
   .plans{display:grid;gap:20px;align-items:stretch}
   @media (min-width:920px){ .plans{grid-template-columns:repeat(3,1fr)} }
   .plan{
-    background:linear-gradient(180deg,#f8fafc,#cbd5e1 72%,#94a3b8);
-    color:var(--ink);border:3px outset #f4f4f4;
-    box-shadow:5px 5px 0 rgba(0,0,0,.5);
-    padding:26px 22px 22px;display:flex;flex-direction:column;position:relative;
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:30px 28px 28px;display:flex;flex-direction:column;position:relative;
   }
-  .plan::before{
-    content:"PLAN";display:block;margin:-26px -22px 18px;padding:7px 12px;
-    background:linear-gradient(90deg,#334155,#64748b);color:#fff;
-    font-family:"Courier New",monospace;font-weight:700;font-size:.76rem;letter-spacing:.14em;
-    border-bottom:2px ridge #e2e8f0;text-shadow:1px 1px 0 #000;
-  }
-  .plan.featured{border-color:#d9f99d;outline:3px solid var(--lime);outline-offset:2px}
-  .plan.featured::before{background:linear-gradient(90deg,#000080,#0066ff 65%,#00bfff)}
+  .plan.featured{border:2px solid var(--green);box-shadow:var(--shadow)}
   .plan .badge{
-    position:absolute;top:34px;right:14px;transform:rotate(6deg);
-    background:var(--amber);color:#000;border:2px outset #fde68a;
-    font-family:"Courier New",monospace;font-size:.72rem;font-weight:700;
-    letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;
-    box-shadow:2px 2px 0 rgba(0,0,0,.4);
+    position:absolute;top:-14px;left:28px;background:var(--green);color:#fff;
+    font-size:.76rem;font-weight:700;letter-spacing:.04em;
+    border-radius:999px;padding:5px 13px;
   }
-  .plan h3{
-    margin:0;font-family:"Arial Black",Arial,sans-serif;text-transform:uppercase;
-    font-size:1.3rem;color:#000080;text-shadow:1px 1px 0 #fff;
-  }
-  .plan .for{color:#444;font-size:.92rem;margin:5px 0 18px}
-  .price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-  .price .amount{
-    font-size:2.45rem;font-weight:700;letter-spacing:-.02em;line-height:1;color:#0000cc;
-    text-shadow:2px 2px 0 #bfdbfe;
-  }
-  .price .per{color:#333;font-weight:700}
-  .price-alt{color:#166534;font-weight:700;font-size:.92rem;min-height:1.45em;margin:8px 0 0}
+  .plan h3{margin:0;font-size:1.22rem;color:var(--navy);letter-spacing:-.015em}
+  .plan .for{color:var(--muted);font-size:.93rem;margin:5px 0 22px}
+  .price{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .price .amount{font-size:2.5rem;font-weight:780;letter-spacing:-.03em;line-height:1;color:var(--navy)}
+  .price .per{color:var(--muted);font-weight:600}
+  .price-alt{color:var(--green);font-weight:650;font-size:.92rem;min-height:1.5em;margin:9px 0 0}
   .trial{
-    margin:16px 0 0;padding:11px 13px;background:#fef9c3;color:#713f12;
-    border:2px dashed #ca8a04;font-weight:700;font-size:.94rem;
+    margin:16px 0 0;padding:12px 14px;background:var(--green-soft);color:#14532d;
+    border-radius:12px;font-weight:650;font-size:.93rem;
   }
-  .plan ul{list-style:none;margin:20px 0 24px;padding:14px;background:#fff;border:2px inset var(--silver);display:grid;gap:11px}
-  .plan li{display:flex;gap:10px;color:#26262e;font-size:.94rem}
-  .plan li svg{flex:none;margin-top:4px;color:#15803d}
-  .plan li b{color:#000080}
-  .plan li.off{color:#666}
-  .plan li.off svg{color:#b91c1c}
+  .plan ul{list-style:none;margin:24px 0 28px;padding:0;display:grid;gap:12px}
+  .plan li{display:flex;gap:10px;color:var(--ink-2);font-size:.95rem;line-height:1.5}
+  .plan li svg{flex:none;margin-top:4px;color:var(--green)}
+  .plan li b{color:var(--ink)}
+  .plan li.off{color:var(--muted)}
+  .plan li.off svg{color:#b6c3cd}
   .plan .spacer{flex:1}
   .plan .soon{
-    display:flex;align-items:center;justify-content:center;min-height:52px;text-align:center;
-    padding:10px 14px;color:#000;font-weight:700;font-size:.94rem;
-    border:3px outset #fde68a;
-    background:repeating-linear-gradient(45deg,#facc15 0 16px,#fde68a 16px 32px);
-    text-shadow:1px 1px 0 rgba(255,255,255,.75);
-    box-shadow:3px 3px 0 rgba(0,0,0,.4);
+    display:flex;align-items:center;justify-content:center;min-height:50px;text-align:center;
+    padding:11px 16px;border-radius:12px;font-weight:680;font-size:.95rem;
+    background:#eef3f6;color:var(--ink-2);border:1px dashed #b9c9d4;
   }
-  .plans-note{color:var(--paper-2);font-size:.93rem;margin:24px 0 0;max-width:72ch}
-  .plans-note strong{color:var(--amber)}
+  .plan.featured .soon{background:var(--green-soft);color:#14532d;border-color:#a9d8bc}
+  .plans-note{color:var(--ink-2);font-size:.94rem;margin:28px 0 0;max-width:72ch}
+  .plans-note strong{color:var(--navy)}
 
   /* ---------- honestidad / juego responsable ---------- */
-  .honest{display:grid;gap:16px}
-  @media (min-width:820px){ .honest{grid-template-columns:1fr 1fr} }
+  .honest{display:grid;gap:36px}
+  @media (min-width:860px){ .honest{grid-template-columns:1fr 1fr;gap:52px} }
+  .honest h3{margin:0 0 10px;font-size:1.12rem;color:var(--navy);letter-spacing:-.01em}
+  .honest p{margin:0 0 12px;color:var(--ink-2)}
+  .honest p:last-child{margin-bottom:0}
+  .honest strong{color:var(--ink)}
   .rg{
-    margin-top:18px;padding:24px;display:flex;gap:18px;flex-wrap:wrap;
-    background:linear-gradient(180deg,#fff7ed,#fecaca);
-    color:var(--ink);border:4px ridge #ef4444;
-    box-shadow:5px 5px 0 rgba(0,0,0,.5);
+    margin-top:44px;padding:28px;display:flex;gap:20px;flex-wrap:wrap;
+    background:var(--red-soft);border:1px solid #f0c9c9;border-radius:20px;
   }
-  .rg .age{width:56px;height:56px;font-size:1.05rem}
+  .rg .age{width:56px;height:56px;font-size:1.02rem;margin-left:0;background:#fff}
   .rg .body{flex:1;min-width:min(100%,300px)}
-  .rg h3{margin:0 0 8px;font-size:1.2rem;color:#7f0000;text-transform:uppercase}
-  .rg p{margin:0 0 10px;color:#331111}
+  .rg h3{margin:0 0 8px;font-size:1.15rem;color:#8c1d22}
+  .rg p{margin:0 0 10px;color:#5c2b2e;font-size:.97rem}
   .rg p:last-child{margin-bottom:0}
-  .rg strong{color:#7f0000}
+  .rg strong{color:#8c1d22}
 
-  footer{padding:28px 0 46px}
-  footer .wrap{
-    background:var(--metal);color:#222;border:3px outset #f4f4f4;
-    box-shadow:5px 5px 0 rgba(0,0,0,.5);
-    padding:20px 22px 24px;font-size:.92rem;
-  }
-  .foot-in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-  .foot-brand{display:flex;align-items:center;gap:11px;color:#000080;font-weight:900;text-transform:uppercase}
-  .foot-status{font-family:"Courier New",monospace;font-weight:700;color:#7c2d00}
-  footer p{margin:14px 0 0;max-width:80ch;color:#333}
+  /* ---------- pie ---------- */
+  footer{background:var(--navy);color:#c7d5e2;padding:44px 0 50px}
+  .foot-in{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+  .foot-brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:750;font-size:1.08rem}
+  .foot-brand .mark{width:32px;height:32px;border-radius:8px;background:rgba(255,255,255,.1);color:var(--green-bright);display:grid;place-items:center;font-weight:800}
+  .foot-brand .age{margin-left:4px;background:transparent;color:#ffb4b4;border-color:#e06565}
+  .foot-status{font-size:.9rem;color:#9db4c8}
+  footer p{margin:20px 0 0;max-width:82ch;font-size:.88rem;line-height:1.65;color:#9db4c8}
+  footer a{color:#cdeeda}
 
   @media (max-width:560px){
-    .wrap{padding:0 12px}
-    section > .wrap,.hero-copy{padding:22px 16px 24px}
-    .path{margin:-22px -16px 20px}
-    .hero-copy::before{margin:-22px -16px 18px}
-    .ticket{padding:0 14px 16px}
-    .ticket-head{margin:0 -14px 14px}
-    .feature{padding:18px 16px}
-    .plan{padding:24px 16px 18px}
-    .plan::before{margin:-24px -16px 16px}
-    .plan .badge{top:32px;right:10px}
+    .wrap{padding:0 18px}
+    .hero{padding:40px 0 36px}
+    section{padding:48px 0}
+    .ticket{padding:22px 18px}
+    .plan{padding:28px 22px 24px}
     .toggle{display:flex}
     .toggle button{flex:1 1 140px;padding:10px 8px}
     .cta-row .btn{flex:1 1 150px}
-    .sparkle.s2{display:none}
+    .rg{padding:24px 20px}
   }
 </style>
 </head>
@@ -458,37 +309,28 @@
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#inicio" aria-label="Descuadre, ir al inicio">
-      <span class="mark" aria-hidden="true">D</span> Descuadre
+      <span class="mark" aria-hidden="true">D</span>
+      <span>Descuadre<small>Surebets entre casas .es</small></span>
     </a>
     <nav aria-label="Secciones">
       <a class="hide-s" href="#como-funciona">Cómo funciona</a>
       <a class="hide-s" href="#que-hace">Qué hace</a>
-      <a href="#planes">Planes</a>
+      <a class="cta" href="#planes">Planes</a>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
     </nav>
   </div>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track">
-    <span>★ PRÓXIMAMENTE ★ AÚN NO COBRAMOS ★ CASAS LEGALES ESPAÑOLAS (.ES) ★ +18 · JUEGA CON RESPONSABILIDAD ★ NINGÚN BENEFICIO ESTÁ GARANTIZADO&nbsp;</span>
-    <span>★ PRÓXIMAMENTE ★ AÚN NO COBRAMOS ★ CASAS LEGALES ESPAÑOLAS (.ES) ★ +18 · JUEGA CON RESPONSABILIDAD ★ NINGÚN BENEFICIO ESTÁ GARANTIZADO&nbsp;</span>
-  </div>
-</div>
 
 <main id="inicio">
 
   <!-- ============ HERO ============ -->
   <div class="wrap hero">
     <div class="hero-grid">
-      <div class="hero-copy">
-        <span class="sparkle s1" aria-hidden="true"></span>
-        <span class="sparkle s2" aria-hidden="true"></span>
-        <span class="sparkle s3" aria-hidden="true"></span>
+      <div>
         <span class="status"><span class="dot" aria-hidden="true"></span> Próximamente · aún no cobramos</span>
         <h1>El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h1>
         <p class="lede">
-          Descuadre caza <strong>surebets entre casas de apuestas legales españolas (.es)</strong>:
+          Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>:
           cuando dos casas valoran el mismo partido de forma distinta, te dice cuánto poner en cada
           pata <strong>según el saldo que tengas en cada casa</strong>. Tú apuestas en tus cuentas,
           con tu dinero. Nosotros solo hacemos las cuentas.
@@ -497,20 +339,14 @@
           <a class="btn btn-primary" href="#planes">Ver los planes</a>
           <a class="btn btn-ghost" href="#como-funciona">Cómo funciona</a>
         </div>
-        <p class="hero-note">Sin registro y sin tarjeta: esta página es solo informativa mientras preparamos la apertura.</p>
-        <p class="counter" aria-hidden="true">
-          <span>Contador de visitas</span>
-          <span class="digits">002000</span>
-          <span>(decorativo)</span>
-        </p>
+        <p class="hero-note">Estamos preparando la apertura poco a poco. De momento esta página es solo informativa: sin registro y sin tarjeta.</p>
       </div>
 
       <div class="ticket" aria-label="Ejemplo ilustrativo de cálculo de una surebet">
         <div class="ticket-head">
           <span class="t">Así se ve un descuadre</span>
-          <span class="win-btns" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+          <span class="tag">Ejemplo</span>
         </div>
-        <span class="tag">Ejemplo</span>
         <p class="sub">Partido a dos resultados. Dos casas .es, dos precios distintos para el mismo evento.</p>
 
         <div class="leg">
@@ -542,10 +378,31 @@
     </div>
   </div>
 
+  <!-- ============ CONFIANZA ============ -->
+  <div class="trust">
+    <div class="wrap trust-in">
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p><b>Solo casas .es</b>Operadores con licencia en España, supervisados por la DGOJ.</p>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+        <p><b>Tu dinero, tus cuentas</b>No custodiamos fondos ni apostamos por ti.</p>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+        <p><b>Sin humo</b>Ningún beneficio está garantizado, y lo decimos claro.</p>
+      </div>
+      <div class="trust-item">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg>
+        <p><b>+18 · Juego responsable</b>Solo para mayores de edad, con límites y cabeza.</p>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ CÓMO FUNCIONA ============ -->
   <section id="como-funciona">
     <div class="wrap">
-      <span class="path" aria-hidden="true">C:\DESCUADRE\COMO_FUNCIONA.EXE</span>
       <h2>Cómo funciona</h2>
       <p class="sec-lede">
         Una <em>surebet</em> aparece cuando la suma de probabilidades que implican las cuotas de
@@ -555,34 +412,39 @@
       <div class="steps">
         <div class="step">
           <div class="n" aria-hidden="true">1</div>
-          <h3>Escaneamos las casas .es</h3>
-          <p>Comparamos cuotas de casas legales españolas en busca de descuadres entre ellas, mercado a mercado.</p>
+          <div>
+            <h3>Escaneamos las casas .es</h3>
+            <p>Comparamos cuotas de casas legales españolas en busca de descuadres entre ellas, mercado a mercado.</p>
+          </div>
         </div>
         <div class="step">
           <div class="n" aria-hidden="true">2</div>
-          <h3>Calculamos las patas</h3>
-          <p>Repartimos el importe entre casas teniendo en cuenta el saldo que tienes en cada una, para que ninguna pata te deje tirado.</p>
+          <div>
+            <h3>Calculamos las patas</h3>
+            <p>Repartimos el importe entre casas teniendo en cuenta el saldo que tienes en cada una, para que ninguna pata te deje tirado.</p>
+          </div>
         </div>
         <div class="step">
           <div class="n" aria-hidden="true">3</div>
-          <h3>Tú apuestas, en tus cuentas</h3>
-          <p>Colocas cada pata tú mismo en tu cuenta de cada casa. Descuadre no custodia tu dinero ni apuesta por ti.</p>
+          <div>
+            <h3>Tú apuestas, en tus cuentas</h3>
+            <p>Colocas cada pata tú mismo en tu cuenta de cada casa. Descuadre no custodia tu dinero ni apuesta por ti.</p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ============ QUÉ HACE ============ -->
-  <section id="que-hace">
+  <section id="que-hace" class="alt">
     <div class="wrap">
-      <span class="path" aria-hidden="true">C:\DESCUADRE\QUE_HACE.EXE</span>
       <h2>Qué hace Descuadre</h2>
-      <p class="sec-lede">Herramientas pensadas para el <em>surebetter</em> español: casas .es, saldos repartidos y papeles en regla.</p>
+      <p class="sec-lede">Herramientas pensadas para quien hace surebets en España: casas .es, saldos repartidos y los papeles en regla.</p>
 
       <div class="features">
         <div class="feature">
           <div class="ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
           </div>
           <div>
             <h3>Escaneos de surebets</h3>
@@ -592,7 +454,7 @@
 
         <div class="feature">
           <div class="ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5M3 13l2-5 2 5a3.5 3.5 0 0 1-4 0Zm14 0 2-5 2 5a3.5 3.5 0 0 1-4 0Z"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 8l7-5 7 5M3 13l2-5 2 5a3.5 3.5 0 0 1-4 0Zm14 0 2-5 2 5a3.5 3.5 0 0 1-4 0Z"/></svg>
           </div>
           <div>
             <h3>Patas según tu saldo</h3>
@@ -602,7 +464,7 @@
 
         <div class="feature">
           <div class="ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
           </div>
           <div>
             <h3>Alertas y filtros</h3>
@@ -613,7 +475,7 @@
 
         <div class="feature">
           <div class="ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
           </div>
           <div>
             <h3>Aviso de riesgo de limitación</h3>
@@ -624,7 +486,7 @@
 
         <div class="feature">
           <div class="ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
           </div>
           <div>
             <h3>Informe anual para Hacienda</h3>
@@ -635,7 +497,7 @@
 
         <div class="feature">
           <div class="ic" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg>
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5M4 15c3-2 5 2 8 0s5 2 8 0V5c-3 2-5-2-8 0S7 3 4 5"/></svg>
           </div>
           <div>
             <h3>Historial de escaneos</h3>
@@ -659,7 +521,6 @@
   <!-- ============ PLANES ============ -->
   <section id="planes">
     <div class="wrap">
-      <span class="path" aria-hidden="true">C:\DESCUADRE\PLANES.EXE</span>
       <h2>Planes</h2>
       <p class="sec-lede">
         Tres planes, sin letra pequeña. <strong>Todavía no cobramos nada</strong>:
@@ -743,21 +604,20 @@
   </section>
 
   <!-- ============ HONESTIDAD ============ -->
-  <section id="honestidad">
+  <section id="honestidad" class="alt">
     <div class="wrap">
-      <span class="path" aria-hidden="true">C:\DESCUADRE\LETRA_PEQUENA.TXT</span>
       <h2>Lo que Descuadre no es</h2>
       <p class="sec-lede">Sin letra pequeña: esto es lo que conviene saber antes de que abras la app.</p>
       <div class="honest">
-        <div class="card">
+        <div>
           <h3>Tu dinero, tus cuentas</h3>
           <p><strong>No custodiamos dinero ni apostamos por ti.</strong> Tus saldos viven en tus cuentas de cada casa .es, a tu nombre, y cada apuesta la colocas tú.</p>
           <p>Descuadre es una calculadora con escáner: encuentra el descuadre y reparte las patas. Nada más, y nada menos.</p>
         </div>
-        <div class="card">
+        <div>
           <h3>Ningún beneficio garantizado</h3>
           <p>Una surebet bien ejecutada cubre todos los resultados, pero <strong>la ejecución real tiene riesgos</strong>: la cuota puede moverse entre pata y pata, una casa puede limitar tu cuenta o anular una apuesta por error manifiesto, y un descuadre puede desaparecer antes de que llegues.</p>
-          <p>Quien te prometa beneficio garantizado te está vendiendo humo. Nosotros preferimos que lo sepas antes.</p>
+          <p>Quien te prometa beneficio garantizado te está vendiendo humo. Preferimos que lo sepas antes.</p>
         </div>
       </div>
 
@@ -785,14 +645,16 @@
 <footer>
   <div class="wrap">
     <div class="foot-in">
-      <span class="foot-brand"><span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span> Descuadre</span>
-      <span class="foot-status">Próximamente · aún no cobramos</span>
+      <span class="foot-brand"><span class="mark" aria-hidden="true">D</span> Descuadre
+        <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
+      </span>
+      <span class="foot-status">Próximamente · aún no cobramos · Juega con responsabilidad</span>
     </div>
     <p>
-      Descuadre es una herramienta de cálculo y escaneo de cuotas entre casas de apuestas legales españolas.
-      No es una casa de apuestas, no custodia fondos y no garantiza beneficio alguno. Las cuotas cambian
-      constantemente y las casas pueden limitar cuentas o anular apuestas según sus condiciones.
-      Juega con responsabilidad. Solo mayores de 18 años.
+      Descuadre es una herramienta de cálculo y escaneo de cuotas entre casas de apuestas legales españolas
+      (operadores .es con licencia, supervisados por la DGOJ). No es una casa de apuestas, no custodia
+      fondos y no garantiza beneficio alguno. Las cuotas cambian constantemente y las casas pueden limitar
+      cuentas o anular apuestas según sus condiciones. Solo mayores de 18 años.
     </p>
   </div>
 </footer>

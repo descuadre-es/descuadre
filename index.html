@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="Descuadre: cuotas de casas .es y calculadora gratuita de surebets en cada partido de hoy. Escribe la cifra que quieras poner y mira cuánto pones en cada pata, cuánto cobras y cuánto ganas. Cuenta gratis, Básico y Pro próximamente. +18. Juega con responsabilidad." />
+<meta name="description" content="Descuadre: cuotas de casas .es y calculadora gratuita de surebets en cada partido de hoy. Escribe la cifra que quieras poner y mira cuánto pones en cada pata, cuánto cobras y cuánto ganas. Cuenta gratis ya disponible para guardar tus casas, saldos y operaciones; Básico y Pro próximamente. +18. Juega con responsabilidad." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
-<meta property="og:description" content="Calculadora gratuita de surebets junto a cada partido, entre casas legales españolas, sin registro. Escaneos automáticos próximamente. +18." />
+<meta property="og:description" content="Calculadora gratuita de surebets junto a cada partido, entre casas legales españolas. Cuenta gratis para guardar saldos y operaciones. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e2a47'/%3E%3Crect x='9' y='13' width='30' height='21' rx='6' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Crect x='25' y='30' width='30' height='21' rx='6' fill='%232fbf71'/%3E%3Cpath d='M18 42h13M27 37l5 5-5 5' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 <title>Descuadre — Surebets entre casas .es, calculadas</title>
@@ -87,7 +87,7 @@
     .brand{font-size:1.05rem;gap:8px}
     .brand .mark{width:30px;height:30px}
     .top nav a{padding:9px 8px;font-size:.9rem}
-    .top nav a.cta{padding:9px 12px;margin-left:2px}
+    .top nav a.cta{padding:9px 10px;margin-left:2px;white-space:nowrap;font-size:.88rem}
     .age{width:34px;height:34px;margin-left:4px}
   }
 
@@ -904,6 +904,161 @@
     .amount-input-wrap{flex:1 1 150px}
     .make-real-mini .btn{flex:1 1 100%}
   }
+
+  /* ---------- tarjeta surebet simple: cifras primero ---------- */
+  .simple-surebet{padding:20px}
+  .simple-surebet .sa-head{margin-bottom:2px}
+  .simple-match{margin:0 0 14px;color:#14532d;font-weight:720;font-size:1.02rem}
+  .simple-amount{align-items:center;margin:0 0 14px}
+  .simple-amount .ah-text{flex:0 0 auto}
+  .simple-amount label{font-size:1.28rem}
+  .simple-amount .amount-input-wrap{flex:1 1 170px;max-width:230px}
+  .simple-amount .ah-total{font-size:1.28rem;font-weight:790;letter-spacing:-.015em}
+  .surebet-alert ul.simple-legs{display:grid;gap:10px;margin:0 0 16px}
+  .surebet-alert ul.simple-legs li{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:nowrap;
+    background:#fff;border:1px solid #c9e6d5;border-radius:14px;padding:14px 16px;
+  }
+  .simple-leg-main{min-width:0}
+  .simple-leg-main strong{display:block;color:var(--navy);font-size:1.16rem;line-height:1.35;letter-spacing:-.01em}
+  .simple-leg-main span{display:block;color:var(--ink-2);font-size:.95rem;line-height:1.45;margin-top:2px}
+  .house-open{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+    padding:11px 18px;border-radius:12px;background:var(--navy);color:#fff;text-decoration:none;
+    font-weight:760;font-size:.97rem;white-space:nowrap;transition:background .15s ease;
+  }
+  .house-open:hover{background:var(--navy-2)}
+  .simple-scenarios-title{margin:0 0 9px;color:#14532d;font-weight:780;font-size:1.02rem}
+  .surebet-alert ul.simple-scenarios{display:grid;gap:8px;margin:0}
+  .surebet-alert ul.simple-scenarios li{
+    display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;
+    background:rgba(255,255,255,.82);border-radius:11px;padding:11px 14px;color:var(--ink);font-size:1rem;
+  }
+  .surebet-alert ul.simple-scenarios li.refund{background:#fff;border:1px dashed #a9d8bc}
+  .simple-scenarios .sc-result{font-weight:680}
+  .simple-scenarios .sc-money{color:var(--green);font-weight:800;white-space:nowrap}
+  .simple-scenarios li.refund .sc-money{color:var(--ink-2)}
+  .simple-scenarios .sc-money small{font-size:.92em;font-weight:720}
+  .make-real-btn{
+    width:100%;appearance:none;border:0;cursor:pointer;font:inherit;margin-top:16px;
+    min-height:56px;padding:14px 20px;border-radius:13px;background:var(--green);color:#fff;
+    font-size:1.05rem;font-weight:800;letter-spacing:-.01em;transition:background .15s ease;
+  }
+  .make-real-btn:hover{background:#096a3a}
+  .make-real-btn[disabled]{cursor:wait;opacity:.72}
+  .operation-status{margin:11px 0 0;color:#14532d;font-size:.93rem;line-height:1.55}
+  .operation-status.error{color:#8c1d22;font-weight:680}
+  .operation-status.success{font-weight:760}
+  .balance-check{margin:7px 0 0;color:var(--ink-2);font-size:.9rem;line-height:1.55}
+  .balance-check.warn{color:var(--amber-ink);font-weight:680}
+  .full-info{margin-top:14px;border:1px solid var(--line);border-radius:14px;background:#fbfcfd;overflow:hidden}
+  .full-info>summary{
+    cursor:pointer;list-style:none;min-height:54px;display:flex;align-items:center;gap:10px;
+    padding:13px 17px;color:var(--navy-2);font-weight:760;font-size:1rem;
+  }
+  .full-info>summary::-webkit-details-marker{display:none}
+  .full-info>summary::after{content:"▾";margin-left:auto;color:var(--muted);transition:transform .18s ease}
+  .full-info[open]>summary::after{transform:rotate(180deg)}
+  .full-info>summary:hover{background:#eef3f6;color:var(--green)}
+  .full-info-body{padding:2px 18px 20px;border-top:1px solid var(--line)}
+  .full-info-body h4{margin:18px 0 8px;color:var(--navy);font-size:1.08rem;letter-spacing:-.01em}
+  .full-info-body p{color:var(--ink-2);line-height:1.65}
+  .full-info-body .full-warn{
+    border:1px solid #f0c9c9;background:#fff;border-radius:12px;padding:13px 15px;color:#8c1d22;
+  }
+  @media (max-width:560px){
+    .simple-surebet{padding:16px}
+    .simple-amount{gap:8px;padding:13px 12px;flex-wrap:nowrap}
+    .simple-amount label,.simple-amount .ah-total{font-size:1.05rem}
+    .simple-amount .amount-input-wrap{flex:1 1 92px;min-width:88px}
+    .simple-amount .ah-total{white-space:nowrap}
+    .simple-amount .amount-input-wrap input{min-height:54px;font-size:1.35rem;padding-left:12px}
+    .surebet-alert ul.simple-legs li{align-items:stretch;flex-direction:column;gap:11px;padding:14px}
+    .house-open{width:100%}
+    .simple-scenarios .sc-money{white-space:normal}
+    .full-info-body{padding-left:14px;padding-right:14px}
+  }
+
+  /* ---------- cuenta real, saldos y operaciones ---------- */
+  .account-grid{display:grid;gap:20px;align-items:start}
+  @media (min-width:920px){.account-grid{grid-template-columns:.92fr 1.08fr}}
+  .account-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:26px;
+  }
+  .account-card h3{margin:0 0 8px;color:var(--navy);font-size:1.22rem;letter-spacing:-.015em}
+  .account-card>p{margin:0 0 18px;color:var(--ink-2);line-height:1.6}
+  .auth-tabs{display:flex;background:#e9eff3;border-radius:999px;padding:4px;gap:2px;margin-bottom:20px}
+  .auth-tabs button{
+    flex:1 1 140px;appearance:none;border:0;background:transparent;font:inherit;font-weight:700;
+    min-height:48px;padding:10px 14px;border-radius:999px;cursor:pointer;color:var(--ink-2);
+  }
+  .auth-tabs button[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(14,42,71,.14)}
+  .account-card .field input{min-height:52px}
+  .field-hint{margin:6px 0 0;color:var(--muted);font-size:.86rem;line-height:1.5}
+  .age-check{
+    display:flex;gap:11px;align-items:flex-start;margin:4px 0 16px;padding:13px 14px;
+    background:#fbfcfd;border:1px solid var(--line);border-radius:12px;color:var(--ink-2);font-size:.94rem;line-height:1.5;cursor:pointer;
+  }
+  .age-check input{width:21px;height:21px;flex:none;margin:1px 0 0;accent-color:var(--green)}
+  .auth-submit{width:100%;border:0;cursor:pointer;font:inherit;font-weight:780}
+  .auth-submit[disabled]{cursor:wait;opacity:.72}
+  .auth-links{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:14px}
+  .text-button{
+    appearance:none;border:0;background:transparent;font:inherit;color:var(--navy-2);
+    font-weight:700;cursor:pointer;padding:6px 0;text-decoration:underline;text-underline-offset:3px;
+  }
+  .text-button:hover{color:var(--green)}
+  .form-message{display:none;margin:16px 0 0;padding:13px 15px;border-radius:12px;font-size:.94rem;line-height:1.55}
+  .form-message.show{display:block}
+  .form-message.info{background:#e8eff5;color:var(--navy)}
+  .form-message.success{background:var(--green-soft);color:#14532d;font-weight:650}
+  .form-message.error{background:var(--red-soft);color:#8c1d22;font-weight:650}
+  .session-box{background:var(--green-soft);border:1px solid #c9e6d5;border-radius:14px;padding:16px;margin-bottom:18px}
+  .session-box p{margin:0;color:#14532d;line-height:1.55}
+  .session-box strong{overflow-wrap:anywhere}
+  .plan-pill{
+    display:inline-block;margin-top:9px;background:var(--green);color:#fff;border-radius:999px;
+    padding:4px 11px;font-size:.8rem;font-weight:760;
+  }
+  .account-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:16px}
+  .account-actions .btn{border:0;cursor:pointer;font:inherit}
+  .password-change{margin-top:20px;border-top:1px dashed var(--line);padding-top:18px}
+  .password-change h4{margin:0 0 10px;color:var(--navy);font-size:1rem}
+  .balances-grid{display:grid;gap:13px}
+  @media (min-width:560px){.balances-grid{grid-template-columns:1fr 1fr}}
+  .balance-field{margin-bottom:0}
+  .balance-label-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .balance-label-row label{margin-bottom:0}
+  .balance-open{font-size:.86rem;font-weight:730;color:var(--green);text-decoration:none;white-space:nowrap}
+  .balance-open:hover{text-decoration:underline;text-underline-offset:3px}
+  .balance-input-wrap{position:relative}
+  .balance-input-wrap input{padding-right:42px;text-align:right;font-variant-numeric:tabular-nums}
+  .balance-input-wrap span{
+    position:absolute;right:15px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-weight:760;pointer-events:none;
+  }
+  .balances-total{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:18px;
+    background:#eef3f6;border-radius:13px;padding:14px 16px;color:var(--ink-2);
+  }
+  .balances-total strong{color:var(--navy);font-size:1.12rem}
+  .account-note{margin:15px 0 0;color:var(--ink-2);font-size:.91rem;line-height:1.6}
+  .account-note strong{color:var(--ink)}
+  .operations-box{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+  .operations-box h4{margin:0 0 10px;color:var(--navy);font-size:1.05rem}
+  .operations-empty{margin:0;color:var(--muted);font-size:.94rem;line-height:1.6}
+  .operations-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .operations-list li{
+    display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;
+    background:#fbfcfd;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink-2);font-size:.93rem;line-height:1.5;
+  }
+  .operations-list b{color:var(--navy)}
+  .operations-list .op-money{color:var(--green);font-weight:760;white-space:nowrap}
+  @media (max-width:560px){
+    .account-card{padding:22px 18px}
+    .auth-tabs button{padding:10px 8px}
+  }
 </style>
 </head>
 <body>
@@ -917,8 +1072,8 @@
     <nav aria-label="Secciones">
       <a href="#eventos-hoy">Eventos<span class="hide-s">&nbsp;de hoy</span></a>
       <a class="hide-s" href="#hacerla-realidad">Hacerla realidad</a>
-      <a class="hide-s" href="#como-funciona">Cómo funciona</a>
-      <a class="cta" href="#planes">Planes</a>
+      <a class="hide-s" href="#planes">Planes</a>
+      <a class="cta" id="nav-account" href="#cuenta">Crear cuenta</a>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
     </nav>
   </div>
@@ -986,7 +1141,7 @@
 
     <div class="hero-grid">
       <div>
-        <span class="status"><span class="dot" aria-hidden="true"></span> Plan Gratis ya funciona · aún no cobramos</span>
+        <span class="status"><span class="dot" aria-hidden="true"></span> Cuenta gratis ya abierta · aún no cobramos</span>
         <h2 class="hero-headline">El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h2>
         <p class="lede">
           Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>:
@@ -995,10 +1150,10 @@
           con tu dinero. Nosotros solo hacemos las cuentas.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#eventos-hoy">Calcular surebet en un partido</a>
-          <a class="btn btn-ghost" href="#planes">Ver planes</a>
+          <a class="btn btn-primary" href="#cuenta">Crear cuenta gratis</a>
+          <a class="btn btn-ghost" href="#eventos-hoy">Ver partidos y calcular</a>
         </div>
-        <p class="hero-note">El plan Gratis ya funciona en esta misma página: cada partido de hoy lleva su calculadora integrada y <strong>escribes la cifra que quieras poner</strong>. Sin registro y sin tarjeta. La cuenta gratis guardará tus casas y saldos; Básico escaneará cada finde y Pro te avisará al momento. <a href="#hacerla-realidad">Así se hace realidad</a>.</p>
+        <p class="hero-note">Sin cuenta ya puedes mirar y calcular con <strong>la cifra que quieras poner</strong>. Con la <strong>cuenta gratis</strong> guardas tus casas y saldos y registras cada operación antes de confirmar tú en cada casa. Sin tarjeta y sin custodiar tu dinero. <a href="#hacerla-realidad">Así se hace realidad</a>.</p>
       </div>
 
       <div class="today-card" aria-label="Programación de hoy, Copa del Rey">
@@ -1177,7 +1332,7 @@
         </div>
         </details>
 
-        <details class="event-card match-item" id="partido-granada-athletic" data-home="Granada" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
+        <details class="event-card match-item" id="partido-granada-athletic" open data-home="Granada" data-away="Athletic Club" data-time="21:00" data-odds="7.50,5.25,1.40" data-houses="bet365.es,Betway.es,LeoVegas.es" data-amount="100" data-open="1">
           <summary class="match-row" aria-label="Ver detalle de Granada contra Athletic Club"><span class="mr-time mono">21:00<span class="mr-status">Por jugar</span></span><span class="mr-teams"><strong>Granada – Athletic Club</strong><small>Copa del Rey · Nuevo Los Cármenes · M+ LaLiga 2</small><span class="mr-surebet">Surebet detectada en hándicap · +9,49&nbsp;% teórico</span></span><span class="mr-odds" aria-label="Cuotas 1 X 2"><span><b>1</b><span class="mono" data-row-odds="0">7,50</span></span><span><b>X</b><span class="mono" data-row-odds="1">5,25</span></span><span><b>2</b><span class="mono" data-row-odds="2">1,40</span></span></span><span class="mr-chev" aria-hidden="true">▾</span></summary>
           <div class="match-detail">
           <div class="event-top">
@@ -1186,50 +1341,63 @@
           </div>
           <h3>Granada – Athletic Club</h3>
           <p class="event-meta">Nuevo Los Cármenes, Granada · M+ LaLiga 2</p>
-          <div class="surebet-alert" data-surebet-calc data-odds="2.35,2.05" role="note" aria-label="Surebet detectada en hándicap para Granada contra Athletic Club">
+          <div class="surebet-alert simple-surebet" data-surebet-calc data-odds="2.35,2.05" data-event="Granada – Athletic Club" data-market="Hándicap asiático 1.0" role="note" aria-label="Surebet activa en hándicap para Granada contra Athletic Club">
             <div class="sa-head">
-              <h4>Surebet detectada en hándicap</h4>
-              <span class="sa-roi">ROI teórico +9,49&nbsp;%</span>
+              <h4>Surebet activa</h4>
+              <span class="sa-roi">+9,49&nbsp;% teórico</span>
             </div>
-            <p class="sa-sub">Escáner de mercados amplios · Hándicap asiático 1.0 · cuotas consultadas el 17 dic 2026, ~20:28 CET. En el 1X2 no hay surebet; el descuadre está en este mercado menos mirado. Los escenarios de abajo suponen <b>Granada&nbsp;+1</b> en Codere.es y <b>Athletic Club&nbsp;−1</b> en bet365.es: verifica el signo en cada casa antes de confirmar, porque si fuera al revés la jugada no sería esta.</p>
-            <div class="amount-hero">
+            <p class="simple-match">Granada – Athletic Club · hándicap</p>
+
+            <div class="amount-hero simple-amount">
               <div class="ah-text">
-                <label for="sa-granada-amount">¿Cuánto quieres poner en esta surebet?</label>
-                <span class="ah-hint">Escribe tu cifra: el reparto y lo que cobras en cada escenario se recalculan al momento.</span>
+                <label for="sa-granada-amount">Pones</label>
               </div>
               <div class="amount-input-wrap">
-                <input type="text" id="sa-granada-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-describedby="sa-granada-total" />
+                <input type="text" id="sa-granada-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
                 <span class="ah-eur" aria-hidden="true">€</span>
               </div>
-              <div class="amount-chips" role="group" aria-label="Importes rápidos para esta surebet">
-                <button type="button" data-amount-chip="50" aria-pressed="false">50&nbsp;€</button>
-                <button type="button" data-amount-chip="100" aria-pressed="false">100&nbsp;€</button>
-                <button type="button" data-amount-chip="300" aria-pressed="true">300&nbsp;€</button>
-                <button type="button" data-amount-chip="500" aria-pressed="false">500&nbsp;€</button>
-                <button type="button" data-amount-chip="1000" aria-pressed="false">1.000&nbsp;€</button>
-              </div>
+              <span class="ah-total">en total</span>
             </div>
-            <ul>
-              <li><span>Pones <b data-sa-put="0">139,77&nbsp;€</b> al <b>Granada&nbsp;+1</b> · hándicap asiático · cuota <b class="mono">2,35</b> en <b>Codere.es</b></span><span class="get">Si cobra esta pata: ≈ <span data-sa-get="0">328,46&nbsp;€</span></span></li>
-              <li><span>Pones <b data-sa-put="1">160,23&nbsp;€</b> al <b>Athletic Club&nbsp;−1</b> · hándicap asiático · cuota <b class="mono">2,05</b> en <b>bet365.es</b></span><span class="get">Si cobra esta pata: ≈ <span data-sa-get="1">328,47&nbsp;€</span></span></li>
+
+            <ul class="simple-legs">
+              <li data-leg data-house="Codere.es" data-selection="Granada +1" data-odds="2.35" data-url="https://www.codere.es/">
+                <div class="simple-leg-main">
+                  <strong><span data-sa-put="0">139,77&nbsp;€</span> en Codere.es</strong>
+                  <span>Granada +1 · cuota 2,35</span>
+                </div>
+                <a class="house-open" data-open-house href="https://www.codere.es/" target="_blank" rel="noopener noreferrer">Abrir Codere</a>
+              </li>
+              <li data-leg data-house="bet365.es" data-selection="Athletic Club −1" data-odds="2.05" data-url="https://www.bet365.es/">
+                <div class="simple-leg-main">
+                  <strong><span data-sa-put="1">160,23&nbsp;€</span> en bet365.es</strong>
+                  <span>Athletic −1 · cuota 2,05</span>
+                </div>
+                <a class="house-open" data-open-house href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365</a>
+              </li>
             </ul>
-            <div id="sa-granada-total" aria-live="polite">
-              <p class="sa-total">Con <b data-sa-total>300,00&nbsp;€</b> en total <strong>no cobras lo mismo en todos los casos</strong>: en un hándicap asiático 1.0 hay tres escenarios. Suponiendo Granada&nbsp;+1 y Athletic&nbsp;−1 (a verificar en cada casa), pasa esto:</p>
-              <ul class="sa-scenarios">
-                <li><span class="sc-what"><b>Si el Granada gana o empata</b> — el empate cuenta aquí, porque con el +1 el Granada queda por delante — cobra la pata de Codere.es y la de bet365.es se pierde.</span><span class="get">Cobras ≈ <span data-sa-get="0">328,46&nbsp;€</span><br />ganas <span data-sa-profit>≈&nbsp;+28,46&nbsp;€</span></span></li>
-                <li><span class="sc-what"><b>Si el Athletic gana por 2 o más goles</b>, cobra la pata de bet365.es y la de Codere.es se pierde.</span><span class="get">Cobras ≈ <span data-sa-get="1">328,47&nbsp;€</span><br />ganas <span data-sa-profit>≈&nbsp;+28,46&nbsp;€</span></span></li>
-                <li class="refund"><span class="sc-what"><b>Si el Athletic gana por exactamente 1 gol</b>, el hándicap deja el partido empatado: <strong>ambas patas se devuelven</strong>, ni ganas ni pierdes.</span><span class="get">Recuperas <span data-sa-total>300,00&nbsp;€</span><br />beneficio 0&nbsp;€</span></li>
+
+            <div aria-live="polite">
+              <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+              <ul class="simple-scenarios">
+                <li><span class="sc-result">Empate o gana Granada → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">328,46&nbsp;€</span> <small>(<span data-sa-profit-for="0">+28,46&nbsp;€</span>)</small></span></li>
+                <li><span class="sc-result">Athletic gana por 2 o más → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">328,47&nbsp;€</span> <small>(<span data-sa-profit-for="1">+28,47&nbsp;€</span>)</small></span></li>
+                <li class="refund"><span class="sc-result">Athletic gana por 1 → te devuelven todo</span><span class="sc-money">Recuperas <span data-sa-total>300,00&nbsp;€</span> <small>(0&nbsp;€)</small></span></li>
               </ul>
-              <p class="sa-total">El ROI teórico de <b data-sa-roi>+9,49&nbsp;%</b> es solo para los dos primeros escenarios; en el tercero es 0&nbsp;%. Todo ello siempre que ambas cuotas, la línea y el signo sigan tal cual al confirmar.</p>
             </div>
-            <p class="sa-others"><strong>Otros descuadres detectados en este partido</strong> (misma consulta): hándicap europeo 2.0 <b>+5,50&nbsp;%</b> · hándicap asiático 2.0 <b>+5,31&nbsp;%</b> · hándicap asiático 1.25 <b>+4,14&nbsp;%</b>.</p>
-            <p class="sa-warn"><strong>Antes de confirmar, verifica en cada casa:</strong> el signo del hándicap (+/−) de cada pata, las reglas de devolución o anulación si el partido acaba justo en la línea, y que la cuota siga siendo la misma. La cuota puede cambiar o la casa puede limitar el importe aceptado; si una pata se mueve, el descuadre puede desaparecer. Ningún beneficio está garantizado.</p>
-            <div class="sa-real">
-              <h5>El siguiente paso: hacerla realidad</h5>
-              <p><strong>1.</strong> Crea tu cuenta gratis (próximamente) y guarda en qué casas tienes saldo. <strong>2.</strong> Te repartimos tu importe entre las patas según ese saldo y te avisamos según tu plan. <strong>3.</strong> Confirmas tú, manualmente, cada pata en tu cuenta de Codere.es y bet365.es: <strong>no custodiamos tu dinero ni apostamos por ti</strong>.</p>
-              <a class="btn btn-primary" href="#hacerla-realidad">Crear cuenta gratis · próximamente</a>
-            </div>
+
+            <button type="button" class="make-real-btn" data-make-real>Hacerla realidad · guardar operación</button>
+            <p class="operation-status" data-operation-status aria-live="polite">Con tu cuenta gratis guardamos esta operación. Después confirmas tú cada pata en Codere.es y bet365.es: no custodiamos tu dinero. Verifica Granada +1 y Athletic −1 en cada casa antes de confirmar.</p>
+            <p class="balance-check" data-balance-check aria-live="polite"></p>
           </div>
+
+          <details class="full-info">
+            <summary>Quiero la información completa</summary>
+            <div class="full-info-body">
+              <h4>Información completa de esta surebet</h4>
+              <p>Escáner de mercados amplios · <strong>Hándicap asiático 1.0</strong> · cuotas consultadas el 17 dic 2026, ~20:28 CET. En el 1X2 no hay surebet; el descuadre está en este mercado menos mirado.</p>
+              <p>Los escenarios suponen <strong>Granada +1</strong> en Codere.es a cuota <strong>2,35</strong> y <strong>Athletic Club −1</strong> en bet365.es a cuota <strong>2,05</strong>. El ROI teórico de <strong data-sa-roi>+9,49&nbsp;%</strong> corresponde a los escenarios en los que cobras una pata; si el Athletic gana por exactamente 1, ambas patas se devuelven y el beneficio es 0&nbsp;%.</p>
+              <p><strong>Otros descuadres detectados en este partido</strong> en la misma consulta: hándicap europeo 2.0 <strong>+5,50&nbsp;%</strong> · hándicap asiático 2.0 <strong>+5,31&nbsp;%</strong> · hándicap asiático 1.25 <strong>+4,14&nbsp;%</strong>.</p>
+              <p class="full-warn"><strong>Antes de confirmar, verifica en cada casa:</strong> el signo del hándicap (+/−) de cada pata, las reglas de devolución o anulación si el partido acaba justo en la línea, y que la cuota siga siendo la misma. La cuota puede cambiar o la casa puede limitar el importe aceptado; si una pata se mueve, el descuadre puede desaparecer. Ningún beneficio está garantizado.</p>
           <div class="odds-wrap">
             <div class="odds-head"><strong>Cuotas reales .es · 1X2</strong><span>Mejores cuotas · 17 dic 2026, ~20:12 CET</span></div>
             <div class="odds-board" aria-label="Mejores cuotas 1X2 de casas españolas para Granada contra Athletic Club">
@@ -1277,6 +1445,8 @@
             </button>
           </div>
           <div class="event-calc"></div>
+            </div>
+          </details>
         </div>
         </details>
 
@@ -1626,11 +1796,136 @@
         <div>
           <h3>Lo que necesita cuenta o plan</h3>
           <ul>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Guardar tus casas y saldos</b> y aviso básico cuando haya surebet · cuenta gratis, próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Guardar tus casas, saldos y operaciones</b> · cuenta gratis ya disponible; aviso básico en preparación</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Escaneos de fin de semana e historial</b> de escaneos · plan Básico, próximamente</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Alertas inmediatas</b>, mercados amplios y hándicaps en tiempo real cuando haya feed, y <b>combinadas</b> · plan Pro, próximamente</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span><b>Reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · plan Pro, próximamente</span></li>
           </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CUENTA REAL ============ -->
+  <section id="cuenta">
+    <div class="wrap">
+      <h2>Tu cuenta Descuadre</h2>
+      <p class="sec-lede">Crea tu <strong>cuenta gratis</strong> con email y contraseña. Guardaremos tu perfil, tus saldos por casa y las operaciones que prepares. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
+
+      <div class="account-grid">
+        <div class="account-card" aria-label="Crear cuenta o iniciar sesión">
+          <div id="auth-guest">
+            <h3 id="auth-title">Crear cuenta gratis</h3>
+            <p id="auth-intro">Tarda menos de un minuto. Si te pedimos verificar el email, te llegará un enlace para confirmar la cuenta.</p>
+
+            <div class="auth-tabs" role="group" aria-label="Crear cuenta o iniciar sesión">
+              <button type="button" id="auth-tab-signup" aria-pressed="true">Crear cuenta</button>
+              <button type="button" id="auth-tab-login" aria-pressed="false">Iniciar sesión</button>
+            </div>
+
+            <form id="auth-form" novalidate>
+              <div class="field">
+                <label for="auth-email">Email</label>
+                <input type="email" id="auth-email" name="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required />
+              </div>
+              <div class="field">
+                <label for="auth-password">Contraseña</label>
+                <input type="password" id="auth-password" name="password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required />
+                <p class="field-hint" id="auth-password-hint">Usa una contraseña solo para Descuadre, distinta de las de tus casas de apuestas.</p>
+              </div>
+              <div class="field" id="auth-confirm-wrap">
+                <label for="auth-password-confirm">Repite la contraseña</label>
+                <input type="password" id="auth-password-confirm" name="password-confirm" autocomplete="new-password" placeholder="La misma contraseña otra vez" />
+              </div>
+              <label class="age-check" id="auth-age-wrap">
+                <input type="checkbox" id="auth-age" />
+                <span>Confirmo que tengo <strong>18 años o más</strong> y que usaré Descuadre con responsabilidad.</span>
+              </label>
+              <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Crear cuenta gratis</button>
+              <div class="auth-links">
+                <button type="button" class="text-button" id="auth-switch">Ya tengo cuenta · iniciar sesión</button>
+                <button type="button" class="text-button" id="auth-forgot" hidden>He olvidado mi contraseña</button>
+              </div>
+              <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+
+          <div id="auth-user" hidden>
+            <h3>Ya estás dentro</h3>
+            <div class="session-box">
+              <p>Sesión iniciada como<br /><strong id="user-email"></strong></p>
+              <span class="plan-pill">Cuenta gratis</span>
+            </div>
+            <p>Guarda tus saldos a la derecha y, cuando veas una surebet, pulsa <strong>«Hacerla realidad»</strong>: la operación quedará registrada en tu cuenta y confirmarás tú en cada casa.</p>
+            <div class="account-actions">
+              <a class="btn btn-primary" href="#eventos-hoy">Ver surebets de hoy</a>
+              <button type="button" class="btn btn-ghost" id="auth-signout">Cerrar sesión</button>
+            </div>
+            <p class="form-message" id="session-message" role="status" aria-live="polite"></p>
+
+            <form class="password-change" id="password-form" novalidate>
+              <h4>Cambiar contraseña</h4>
+              <div class="field">
+                <label for="new-password">Nueva contraseña</label>
+                <input type="password" id="new-password" autocomplete="new-password" placeholder="Mínimo 6 caracteres" />
+              </div>
+              <button type="submit" class="btn btn-ghost" id="password-submit">Guardar nueva contraseña</button>
+              <p class="form-message" id="password-message" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+
+        <div class="account-card" aria-label="Tus saldos por casa y operaciones guardadas">
+          <h3>Tus casas y saldos</h3>
+          <p id="balances-intro">Crea tu cuenta o inicia sesión para guardar cuánto tienes en cada casa. Así sabrás si una pata te cabe antes de abrir la casa.</p>
+
+          <form id="balances-form" novalidate>
+            <div class="balances-grid">
+              <div class="field balance-field">
+                <div class="balance-label-row"><label for="balance-bet365">bet365.es</label><a class="balance-open" href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365.es ↗</a></div>
+                <div class="balance-input-wrap"><input type="text" id="balance-bet365" data-balance-house="bet365.es" inputmode="decimal" autocomplete="off" placeholder="0,00" disabled /><span aria-hidden="true">€</span></div>
+              </div>
+              <div class="field balance-field">
+                <div class="balance-label-row"><label for="balance-winamax">Winamax.es</label><a class="balance-open" href="https://www.winamax.es/" target="_blank" rel="noopener noreferrer">Abrir Winamax.es ↗</a></div>
+                <div class="balance-input-wrap"><input type="text" id="balance-winamax" data-balance-house="Winamax.es" inputmode="decimal" autocomplete="off" placeholder="0,00" disabled /><span aria-hidden="true">€</span></div>
+              </div>
+              <div class="field balance-field">
+                <div class="balance-label-row"><label for="balance-codere">Codere.es</label><a class="balance-open" href="https://www.codere.es/" target="_blank" rel="noopener noreferrer">Abrir Codere.es ↗</a></div>
+                <div class="balance-input-wrap"><input type="text" id="balance-codere" data-balance-house="Codere.es" inputmode="decimal" autocomplete="off" placeholder="0,00" disabled /><span aria-hidden="true">€</span></div>
+              </div>
+              <div class="field balance-field">
+                <div class="balance-label-row"><label for="balance-betfair">Betfair.es</label><a class="balance-open" href="https://www.betfair.es/" target="_blank" rel="noopener noreferrer">Abrir Betfair.es ↗</a></div>
+                <div class="balance-input-wrap"><input type="text" id="balance-betfair" data-balance-house="Betfair.es" inputmode="decimal" autocomplete="off" placeholder="0,00" disabled /><span aria-hidden="true">€</span></div>
+              </div>
+              <div class="field balance-field">
+                <div class="balance-label-row"><label for="balance-bwin">Bwin.es</label><a class="balance-open" href="https://sports.bwin.es/" target="_blank" rel="noopener noreferrer">Abrir Bwin.es ↗</a></div>
+                <div class="balance-input-wrap"><input type="text" id="balance-bwin" data-balance-house="Bwin.es" inputmode="decimal" autocomplete="off" placeholder="0,00" disabled /><span aria-hidden="true">€</span></div>
+              </div>
+              <div class="field balance-field">
+                <div class="balance-label-row"><label for="balance-888sport">888sport.es</label><a class="balance-open" href="https://www.888sport.es/" target="_blank" rel="noopener noreferrer">Abrir 888sport.es ↗</a></div>
+                <div class="balance-input-wrap"><input type="text" id="balance-888sport" data-balance-house="888sport.es" inputmode="decimal" autocomplete="off" placeholder="0,00" disabled /><span aria-hidden="true">€</span></div>
+              </div>
+            </div>
+
+            <div class="balances-total">
+              <span>Total guardado en tus casas</span>
+              <strong class="mono" id="balances-total">0,00&nbsp;€</strong>
+            </div>
+
+            <div class="account-actions">
+              <button type="submit" class="btn btn-primary" id="balances-save" disabled>Guardar saldos</button>
+              <span class="copy-feedback" id="balances-feedback" role="status" aria-live="polite"></span>
+            </div>
+            <p class="form-message" id="balances-message" role="status" aria-live="polite"></p>
+          </form>
+
+          <p class="account-note">Esto es solo tu apunte en Descuadre. <strong>Tu dinero sigue en cada casa</strong>; no lo movemos ni lo custodiamos. Actualiza estos saldos cuando deposites, retires o apuestes.</p>
+
+          <div class="operations-box">
+            <h4>Tus operaciones guardadas</h4>
+            <p class="operations-empty" id="operations-empty">Inicia sesión para ver aquí las operaciones que guardes con «Hacerla realidad».</p>
+            <ul class="operations-list" id="operations-list"></ul>
+          </div>
         </div>
       </div>
     </div>
@@ -1654,7 +1949,7 @@
             <span class="n" aria-hidden="true">1</span>
             <div>
               <h3>Crea tu cuenta gratis</h3>
-              <p>Próximamente. Nos dices <strong>en qué casas .es tienes cuenta y cuánto saldo</strong> tienes en cada una. Nunca tus claves de las casas ni tu dinero.</p>
+              <p>Ya puedes crearla arriba con email y contraseña. Guardas <strong>en qué casas .es tienes saldo y cuánto</strong> tienes en cada una. Nunca tus claves de las casas ni tu dinero.</p>
             </div>
           </li>
           <li>
@@ -1688,14 +1983,14 @@
           </article>
 
           <article class="tier">
-            <span class="tier-tag">Próximamente</span>
+            <span class="tier-tag">Ya disponible</span>
             <h3>Cuenta gratis</h3>
             <p class="tier-price mono">0&nbsp;€</p>
             <p class="tier-for">Tu perfil, para no empezar de cero cada vez.</p>
             <ul>
               <li>Todo lo de sin cuenta</li>
-              <li><b>Guarda tus casas y saldos</b></li>
-              <li><b>Aviso básico</b> cuando el semáforo se ponga en verde</li>
+              <li><b>Guarda tus casas, saldos y operaciones</b></li>
+              <li><b>Aviso básico</b> cuando el semáforo se ponga en verde · en preparación</li>
               <li>Sin escaneos de fin de semana ni alertas inmediatas</li>
             </ul>
           </article>
@@ -1730,15 +2025,15 @@
         </div>
 
         <div class="mr-cta">
-          <button type="button" class="btn" disabled aria-describedby="mr-cta-note">Crear cuenta gratis</button>
-          <span class="soon-pill">Próximamente</span>
+          <a class="btn btn-primary" href="#cuenta" aria-describedby="mr-cta-note">Crear cuenta gratis</a>
+          <span class="soon-pill">Cuenta gratis ya abierta</span>
           <a class="btn btn-ghost" href="#planes">Ver planes y precios</a>
         </div>
         <p class="mr-note" id="mr-cta-note">
-          El registro <strong>aún no está abierto</strong>: todavía no pedimos datos ni pagos, y en esta página no se
-          recoge nada de lo que escribes. Cuando abra, la cuenta gratis será gratis y Pro tendrá 7 días de prueba
-          sin tarjeta. Y siempre igual: <strong>apostar se confirma manualmente en cada casa, con tu dinero en tus
-          cuentas; nosotros no lo custodiamos</strong> y ningún beneficio está garantizado. +18.
+          La <strong>cuenta gratis ya está abierta</strong>: solo pedimos email y contraseña para guardar tu perfil,
+          tus saldos y tus operaciones. Básico y Pro siguen en preparación y todavía no cobramos nada; cuando abra
+          Pro tendrá 7 días de prueba sin tarjeta. Y siempre igual: <strong>apostar se confirma manualmente en cada
+          casa, con tu dinero en tus cuentas; nosotros no lo custodiamos</strong> y ningún beneficio está garantizado. +18.
         </p>
       </div>
     </div>
@@ -1804,7 +2099,7 @@
           <div>
             <h3>Patas según tu saldo</h3>
             <p>Con tu cuenta guardas tus casas y saldos, y en Pro el reparto se calcula con lo que tienes en cada casa, no con un importe ideal que luego no puedes cubrir.</p>
-            <span class="plan-chip">Cuenta gratis + Pro · próximamente</span>
+            <span class="plan-chip">Cuenta gratis ya disponible · reparto por saldo en Pro</span>
           </div>
         </div>
 
@@ -1881,7 +2176,7 @@
       <h2>Planes</h2>
       <p class="sec-lede">
         Tres planes, sin letra pequeña. <strong>El Gratis ya funciona</strong> en esta página, sin registro: partidos, cuotas con retraso y calculadora con tu importe.
-        La cuenta gratis, Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada. <a href="#hacerla-realidad">Qué incluye cada nivel y por qué pagar</a>.
+        La <strong>cuenta gratis ya está disponible</strong> para guardar casas, saldos y operaciones. Básico y Pro están en preparación: estos son sus precios previstos y todavía no cobramos nada. <a href="#hacerla-realidad">Qué incluye cada nivel y por qué pagar</a>.
       </p>
 
       <div class="toggle" role="group" aria-label="Periodo de facturación">
@@ -1901,7 +2196,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> en cada partido: escribes la cifra que quieras poner y ves pones, cobras y beneficio</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuotas .es con retraso y limitadas</b>, de la última consulta, con su casa en cada resultado</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos de hoy</b> con programación e información, y resumen copiable</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador. <b>Cuenta gratis próximamente</b>: guardará tus casas y saldos, con aviso básico</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Sin registro: se calcula en tu navegador. <b>Cuenta gratis ya disponible</b>: guarda tus casas, saldos y operaciones</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin escaneos de fin de semana, historial ni alertas inmediatas</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Sin hándicaps en tiempo real, combinadas, reparto por saldo ni informe Hacienda · solo en Pro</span></li>
           </ul>
@@ -1958,8 +2253,8 @@
 
       <p class="plans-note">
         Estado actual: <strong>el plan Gratis ya funciona</strong> en cada partido de hoy, sin registro y con tu importe libre.
-        La cuenta gratis, Básico y Pro están <strong>próximamente</strong>: no hay registro ni pagos todavía y no recogemos datos en esta página.
-        Cuando abramos, la prueba Pro de 7 días será sin tarjeta: si no te convence, no pagas nada.
+        La <strong>cuenta gratis ya está abierta</strong> con email y contraseña. Básico y Pro están <strong>próximamente</strong> y todavía no cobramos nada.
+        Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada.
         Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
       </p>
     </div>
@@ -2021,6 +2316,7 @@
   </div>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4/dist/umd/supabase.min.js"></script>
 <script>
 (function () {
   "use strict";
@@ -2128,6 +2424,7 @@
     var totalEls = box.querySelectorAll("[data-sa-total]");
     var payoutEls = box.querySelectorAll("[data-sa-payout]");
     var profitEls = box.querySelectorAll("[data-sa-profit]");
+    var profitForEls = box.querySelectorAll("[data-sa-profit-for]");
     var roiEls = box.querySelectorAll("[data-sa-roi]");
     var chips = box.querySelectorAll("[data-amount-chip]");
     function syncChips() {
@@ -2144,6 +2441,7 @@
         totalEls.forEach(function (el) { el.textContent = "—"; });
         payoutEls.forEach(function (el) { el.textContent = "—"; });
         profitEls.forEach(function (el) { el.textContent = "—"; });
+        profitForEls.forEach(function (el) { el.textContent = "—"; });
         roiEls.forEach(function (el) { el.textContent = "—"; });
         syncChips();
         return;
@@ -2164,6 +2462,9 @@
       totalEls.forEach(function (el) { el.textContent = eur(total); });
       payoutEls.forEach(function (el) { el.textContent = "≈\u00A0" + eur(minPayout); });
       profitEls.forEach(function (el) { el.textContent = "≈\u00A0" + signedEur(profit); });
+      profitForEls.forEach(function (el) {
+        el.textContent = signedEur(payouts[Number(el.getAttribute("data-sa-profit-for"))] - total);
+      });
       roiEls.forEach(function (el) { el.textContent = signedPct(profit / total * 100); });
       syncChips();
     }
@@ -2251,8 +2552,8 @@
       '<span class="copy-feedback" role="status"></span></div>';
     html += '<div class="make-real-mini"><div class="mrm-text">' +
       "<strong>El siguiente paso: hacerla realidad</strong>" +
-      "<p>Con cuenta gratis (próximamente) guardarás tus casas y saldos y recibirás un aviso básico. Básico escanea cada finde; Pro avisa al momento, con hándicaps, combinadas y reparto según tu saldo. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>" +
-      '<a class="btn" href="#hacerla-realidad">Crear cuenta gratis · próximamente</a></div>';
+      "<p>Con tu cuenta gratis guardas tus casas, saldos y operaciones. Básico escaneará cada finde; Pro avisará al momento, con hándicaps, combinadas y reparto según tu saldo. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>" +
+      '<a class="btn" href="#cuenta">Crear cuenta gratis</a></div>';
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + home + " – " + away + '"></textarea>';
     html += '<p class="calc-note">' + (isLive
       ? "Partido en juego: las cuotas en directo se mueven muy rápido y el mercado puede cerrarse. "
@@ -2550,6 +2851,841 @@
 
     compute();
   });
+  /* ----- Cuenta real con Supabase: perfil, saldos y operaciones ----- */
+  var SUPABASE_URL = "https://zlgrhvndnjxqrqilrjdn.supabase.co";
+  var SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xme61Jierslee0C54Q-gAQ_NTY8SBLN";
+  var supabaseClient = null;
+  if (window.supabase && window.supabase.createClient) {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true
+      }
+    });
+  }
+
+  var HOUSE_URLS = {
+    "bet365.es": "https://www.bet365.es/",
+    "Winamax.es": "https://www.winamax.es/",
+    "Codere.es": "https://www.codere.es/",
+    "Betfair.es": "https://www.betfair.es/",
+    "Bwin.es": "https://sports.bwin.es/",
+    "888sport.es": "https://www.888sport.es/"
+  };
+
+  var navAccount = document.getElementById("nav-account");
+  var authGuest = document.getElementById("auth-guest");
+  var authUserBox = document.getElementById("auth-user");
+  var authTitle = document.getElementById("auth-title");
+  var authIntro = document.getElementById("auth-intro");
+  var authForm = document.getElementById("auth-form");
+  var authEmail = document.getElementById("auth-email");
+  var authPassword = document.getElementById("auth-password");
+  var authPasswordConfirm = document.getElementById("auth-password-confirm");
+  var authConfirmWrap = document.getElementById("auth-confirm-wrap");
+  var authAgeWrap = document.getElementById("auth-age-wrap");
+  var authAge = document.getElementById("auth-age");
+  var authSubmit = document.getElementById("auth-submit");
+  var authSwitch = document.getElementById("auth-switch");
+  var authForgot = document.getElementById("auth-forgot");
+  var authMessage = document.getElementById("auth-message");
+  var authTabSignup = document.getElementById("auth-tab-signup");
+  var authTabLogin = document.getElementById("auth-tab-login");
+  var userEmailEl = document.getElementById("user-email");
+  var signOutBtn = document.getElementById("auth-signout");
+  var sessionMessage = document.getElementById("session-message");
+  var passwordForm = document.getElementById("password-form");
+  var newPasswordInput = document.getElementById("new-password");
+  var passwordSubmit = document.getElementById("password-submit");
+  var passwordMessage = document.getElementById("password-message");
+  var balancesForm = document.getElementById("balances-form");
+  var balancesIntro = document.getElementById("balances-intro");
+  var balanceInputs = document.querySelectorAll("[data-balance-house]");
+  var balancesTotalEl = document.getElementById("balances-total");
+  var balancesSaveBtn = document.getElementById("balances-save");
+  var balancesFeedback = document.getElementById("balances-feedback");
+  var balancesMessage = document.getElementById("balances-message");
+  var operationsEmpty = document.getElementById("operations-empty");
+  var operationsList = document.getElementById("operations-list");
+
+  var currentUser = null;
+  var authMode = "signup";
+  var loadedUserId = null;
+  var savedBalances = {};
+  var pendingBox = null;
+  var lastRegisteredSignature = "";
+  var registeringOperation = false;
+
+  function setFormMessage(el, text, type) {
+    if (!el) return;
+    el.textContent = text || "";
+    el.className = "form-message" + (text ? " show " + (type || "info") : "");
+  }
+  function authRedirectUrl() {
+    return "https://descuadre.dpdns.org/";
+  }
+  function translateAuthError(error) {
+    var msg = error && error.message ? error.message : "";
+    var lower = msg.toLowerCase();
+    if (lower.indexOf("invalid login credentials") !== -1) {
+      return "Email o contraseña incorrectos. Revisa los datos o pulsa «He olvidado mi contraseña».";
+    }
+    if (lower.indexOf("email not confirmed") !== -1 || lower.indexOf("not confirmed") !== -1) {
+      return "Tu email aún no está confirmado. Abre el enlace de verificación que te enviamos y después inicia sesión.";
+    }
+    if (lower.indexOf("already registered") !== -1 || lower.indexOf("already exists") !== -1) {
+      return "Ese email ya tiene cuenta en Descuadre. Inicia sesión con tu contraseña.";
+    }
+    if (lower.indexOf("password should be at least") !== -1 || lower.indexOf("weak password") !== -1) {
+      return "La contraseña es demasiado corta o débil. Usa al menos 6 caracteres, mejor con letras y números.";
+    }
+    if (lower.indexOf("invalid email") !== -1 || lower.indexOf("unable to validate email") !== -1) {
+      return "Ese email no parece válido. Revisa que esté bien escrito.";
+    }
+    if (lower.indexOf("rate limit") !== -1 || lower.indexOf("too many requests") !== -1) {
+      return "Has hecho demasiados intentos seguidos. Espera unos minutos y vuelve a probar.";
+    }
+    if (lower.indexOf("failed to fetch") !== -1 || lower.indexOf("network") !== -1) {
+      return "No hemos podido conectar con el servicio de cuentas. Revisa tu conexión y vuelve a intentarlo.";
+    }
+    return msg ? "No se ha podido completar: " + msg : "No se ha podido completar. Vuelve a intentarlo.";
+  }
+  function setAuthMode(mode) {
+    authMode = mode === "login" ? "login" : "signup";
+    var isSignup = authMode === "signup";
+    if (authTabSignup) authTabSignup.setAttribute("aria-pressed", String(isSignup));
+    if (authTabLogin) authTabLogin.setAttribute("aria-pressed", String(!isSignup));
+    if (authTitle) authTitle.textContent = isSignup ? "Crear cuenta gratis" : "Iniciar sesión";
+    if (authIntro) {
+      authIntro.textContent = isSignup
+        ? "Tarda menos de un minuto. Si te pedimos verificar el email, te llegará un enlace para confirmar la cuenta."
+        : "Entra con tu email y contraseña para ver tus saldos y operaciones guardadas.";
+    }
+    if (authSubmit) authSubmit.textContent = isSignup ? "Crear cuenta gratis" : "Iniciar sesión";
+    if (authSwitch) authSwitch.textContent = isSignup ? "Ya tengo cuenta · iniciar sesión" : "No tengo cuenta · crear cuenta gratis";
+    if (authForgot) authForgot.hidden = isSignup;
+    if (authConfirmWrap) authConfirmWrap.hidden = !isSignup;
+    if (authAgeWrap) authAgeWrap.hidden = !isSignup;
+    if (authPassword) {
+      authPassword.setAttribute("autocomplete", isSignup ? "new-password" : "current-password");
+      authPassword.placeholder = isSignup ? "Mínimo 6 caracteres" : "Tu contraseña";
+    }
+  }
+  if (authTabSignup) authTabSignup.addEventListener("click", function () { setAuthMode("signup"); setFormMessage(authMessage, ""); });
+  if (authTabLogin) authTabLogin.addEventListener("click", function () { setAuthMode("login"); setFormMessage(authMessage, ""); });
+  if (authSwitch) authSwitch.addEventListener("click", function () {
+    setAuthMode(authMode === "signup" ? "login" : "signup");
+    setFormMessage(authMessage, "");
+    if (authEmail) authEmail.focus();
+  });
+  setAuthMode("signup");
+
+  function updateBalancesTotal() {
+    var total = 0;
+    balanceInputs.forEach(function (input) {
+      var value = parseNum(input.value);
+      if (isFinite(value) && value > 0) total += value;
+    });
+    if (balancesTotalEl) balancesTotalEl.textContent = eur(total);
+    return total;
+  }
+  balanceInputs.forEach(function (input) {
+    input.addEventListener("input", function () {
+      updateBalancesTotal();
+      if (balancesFeedback) balancesFeedback.textContent = "";
+      setFormMessage(balancesMessage, "");
+    });
+  });
+  updateBalancesTotal();
+
+  function buildOperation(box) {
+    if (!box) return null;
+    var amountInput = box.querySelector("[data-amount-input]");
+    var total = amountInput ? parseNum(amountInput.value) : NaN;
+    var legEls = box.querySelectorAll("[data-leg]");
+    if (!isFinite(total) || total <= 0 || legEls.length < 2) return null;
+    var legs = [];
+    var inv = [];
+    legEls.forEach(function (legEl) {
+      var house = legEl.getAttribute("data-house") || "";
+      var odds = Number(legEl.getAttribute("data-odds"));
+      legs.push({
+        bookmaker: house,
+        selection: legEl.getAttribute("data-selection") || "",
+        odds: odds,
+        url: legEl.getAttribute("data-url") || HOUSE_URLS[house] || ""
+      });
+      inv.push(1 / odds);
+    });
+    if (legs.some(function (leg) { return !isFinite(leg.odds) || leg.odds <= 1; })) return null;
+    var sumInv = inv.reduce(function (a, b) { return a + b; }, 0);
+    var stakes = inv.map(function (value) { return Math.round(total * value / sumInv * 100) / 100; });
+    var diff = Math.round((total - stakes.reduce(function (a, b) { return a + b; }, 0)) * 100) / 100;
+    if (diff !== 0) {
+      var biggest = stakes.indexOf(Math.max.apply(null, stakes));
+      stakes[biggest] = Math.round((stakes[biggest] + diff) * 100) / 100;
+    }
+    legs.forEach(function (leg, i) {
+      leg.stake = stakes[i];
+      leg.payout = Math.round(stakes[i] * leg.odds * 100) / 100;
+    });
+    var expectedPayout = Math.min.apply(null, legs.map(function (leg) { return leg.payout; }));
+    var expectedProfit = Math.round((expectedPayout - total) * 100) / 100;
+    var operation = {
+      event: box.getAttribute("data-event") || "Surebet",
+      market: box.getAttribute("data-market") || "",
+      total_amount: total,
+      expected_payout: expectedPayout,
+      expected_profit: expectedProfit,
+      roi: Math.round(expectedProfit / total * 10000) / 100,
+      legs: legs,
+      status: "preparada"
+    };
+    operation.signature = JSON.stringify([
+      currentUser ? currentUser.id : "",
+      operation.event,
+      operation.market,
+      operation.total_amount,
+      legs.map(function (leg) { return [leg.bookmaker, leg.selection, leg.odds, leg.stake]; })
+    ]);
+    return operation;
+  }
+
+  function updateBalanceChecks() {
+    document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
+      var checkEl = box.querySelector("[data-balance-check]");
+      if (!checkEl) return;
+      var operation = buildOperation(box);
+      checkEl.className = "balance-check";
+      if (!operation) {
+        checkEl.textContent = "";
+        return;
+      }
+      if (!currentUser) {
+        checkEl.textContent = "Crea tu cuenta gratis para guardar tus saldos y esta operación.";
+        return;
+      }
+      var hasAnyBalance = Object.keys(savedBalances).length > 0;
+      if (!hasAnyBalance) {
+        checkEl.textContent = "Aún no has guardado saldos. Puedes hacerlo en «Tu cuenta Descuadre» para saber si cada pata te cabe.";
+        return;
+      }
+      var missing = [];
+      operation.legs.forEach(function (leg) {
+        var balance = savedBalances[leg.bookmaker];
+        if (!isFinite(balance) || balance < leg.stake) {
+          missing.push(leg.bookmaker + ": tienes guardados " + eur(isFinite(balance) ? balance : 0) +
+            " y esta pata necesita " + eur(leg.stake));
+        }
+      });
+      if (missing.length) {
+        checkEl.className = "balance-check warn";
+        checkEl.textContent = "Ojo con tu saldo guardado: " + missing.join(" · ") +
+          ". Puedes guardar la operación igual, pero necesitarás saldo suficiente en cada casa antes de confirmar.";
+      } else {
+        checkEl.textContent = "Tu saldo guardado alcanza para las dos patas: " +
+          operation.legs.map(function (leg) { return leg.bookmaker + " " + eur(savedBalances[leg.bookmaker]); }).join(" · ") + ".";
+      }
+    });
+  }
+
+  function updateAuthUI() {
+    var loggedIn = !!currentUser;
+    if (navAccount) navAccount.textContent = loggedIn ? "Mi cuenta" : "Crear cuenta";
+    if (authGuest) authGuest.hidden = loggedIn;
+    if (authUserBox) authUserBox.hidden = !loggedIn;
+    if (userEmailEl) userEmailEl.textContent = loggedIn ? (currentUser.email || "") : "";
+    balanceInputs.forEach(function (input) { input.disabled = !loggedIn; });
+    if (balancesSaveBtn) balancesSaveBtn.disabled = !loggedIn;
+    if (balancesIntro) {
+      balancesIntro.textContent = loggedIn
+        ? "Escribe cuánto tienes ahora en cada casa y pulsa «Guardar saldos». Lo usaremos para avisarte si una pata no te cabe."
+        : "Crea tu cuenta o inicia sesión para guardar cuánto tienes en cada casa. Así sabrás si una pata te cabe antes de abrir la casa.";
+    }
+    if (!loggedIn) {
+      if (operationsList) operationsList.innerHTML = "";
+      if (operationsEmpty) {
+        operationsEmpty.hidden = false;
+        operationsEmpty.textContent = "Inicia sesión para ver aquí las operaciones que guardes con «Hacerla realidad».";
+      }
+    }
+    updateBalanceChecks();
+  }
+
+  async function ensureProfile(user) {
+    if (!supabaseClient || !user) return;
+    var now = new Date().toISOString();
+    var payloads = [
+      { id: user.id, email: user.email || null, plan: "free", updated_at: now },
+      { id: user.id, email: user.email || null, plan: "free" },
+      { id: user.id, email: user.email || null },
+      { id: user.id }
+    ];
+    for (var i = 0; i < payloads.length; i++) {
+      var result = await supabaseClient.from("profiles").upsert(payloads[i], { onConflict: "id" });
+      if (!result.error) return;
+    }
+  }
+
+  async function loadBalances(user) {
+    if (!supabaseClient || !user) return;
+    var result = await supabaseClient.from("balances").select("*").eq("user_id", user.id);
+    if (result.error) {
+      setFormMessage(balancesMessage, "Estás dentro, pero no hemos podido cargar tus saldos guardados. Puedes escribirlos y guardarlos de nuevo.", "error");
+      return;
+    }
+    savedBalances = {};
+    (result.data || []).forEach(function (row) {
+      var house = row.bookmaker || row.house || row.house_name || row.name || "";
+      var amount = row.amount;
+      if (amount === undefined || amount === null) amount = row.balance;
+      if (amount === undefined || amount === null) amount = row.saldo;
+      if (amount === undefined || amount === null) amount = row.value;
+      amount = Number(amount);
+      if (house && isFinite(amount)) savedBalances[house] = amount;
+    });
+    balanceInputs.forEach(function (input) {
+      var house = input.getAttribute("data-balance-house");
+      var amount = savedBalances[house];
+      input.value = isFinite(amount)
+        ? amount.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+        : "";
+    });
+    updateBalancesTotal();
+    updateBalanceChecks();
+  }
+
+  function renderOperations(rows) {
+    if (!operationsList || !operationsEmpty) return;
+    operationsList.innerHTML = "";
+    if (!rows || !rows.length) {
+      operationsEmpty.hidden = false;
+      operationsEmpty.textContent = "Todavía no has guardado ninguna operación. Cuando pulses «Hacerla realidad» en una surebet, aparecerá aquí.";
+      return;
+    }
+    operationsEmpty.hidden = true;
+    rows.forEach(function (row) {
+      var li = document.createElement("li");
+      var left = document.createElement("span");
+      var title = document.createElement("b");
+      title.textContent = row.event || row.title || row.name || "Operación guardada";
+      left.appendChild(title);
+      var details = [];
+      if (row.market) details.push(row.market);
+      var dateValue = row.created_at || row.inserted_at || row.createdAt;
+      if (dateValue) {
+        var date = new Date(dateValue);
+        if (!isNaN(date.getTime())) {
+          details.push(date.toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" }));
+        }
+      }
+      if (row.status) details.push(row.status === "preparada" ? "preparada, pendiente de confirmar en las casas" : row.status);
+      if (details.length) left.appendChild(document.createTextNode(" · " + details.join(" · ")));
+      var right = document.createElement("span");
+      right.className = "op-money";
+      var total = row.total_amount;
+      if (total === undefined || total === null) total = row.amount;
+      if (total === undefined || total === null) total = row.total;
+      var profit = row.expected_profit;
+      if (profit === undefined || profit === null) profit = row.profit;
+      if (profit === undefined || profit === null) profit = row.benefit;
+      var money = [];
+      if (isFinite(Number(total))) money.push("Pones " + eur(Number(total)));
+      if (isFinite(Number(profit))) money.push("beneficio teórico " + signedEur(Number(profit)));
+      right.textContent = money.join(" · ");
+      li.appendChild(left);
+      if (right.textContent) li.appendChild(right);
+      operationsList.appendChild(li);
+    });
+  }
+
+  async function loadOperations(user) {
+    if (!supabaseClient || !user) return;
+    var result = await supabaseClient
+      .from("operations")
+      .select("*")
+      .eq("user_id", user.id)
+      .order("created_at", { ascending: false })
+      .limit(5);
+    if (result.error) {
+      result = await supabaseClient.from("operations").select("*").eq("user_id", user.id).limit(5);
+    }
+    if (result.error) {
+      if (operationsEmpty) {
+        operationsEmpty.hidden = false;
+        operationsEmpty.textContent = "Estás dentro, pero no hemos podido cargar tus operaciones guardadas ahora mismo.";
+      }
+      return;
+    }
+    renderOperations(result.data || []);
+  }
+
+  async function handleUser(user, fromAuth) {
+    currentUser = user || null;
+    updateAuthUI();
+    if (!currentUser) {
+      loadedUserId = null;
+      savedBalances = {};
+      balanceInputs.forEach(function (input) { input.value = ""; });
+      updateBalancesTotal();
+      updateAuthUI();
+      return;
+    }
+    if (loadedUserId !== currentUser.id) {
+      loadedUserId = currentUser.id;
+      await ensureProfile(currentUser);
+      await loadBalances(currentUser);
+      await loadOperations(currentUser);
+      updateAuthUI();
+    }
+    if (fromAuth && pendingBox) {
+      var box = pendingBox;
+      pendingBox = null;
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      box.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      await registerOperationFromBox(box, true);
+    }
+  }
+
+  async function insertOperation(operation) {
+    var base = {
+      user_id: currentUser.id,
+      event: operation.event,
+      market: operation.market,
+      total_amount: operation.total_amount,
+      expected_payout: operation.expected_payout,
+      expected_profit: operation.expected_profit,
+      roi: operation.roi,
+      legs: operation.legs,
+      status: operation.status
+    };
+    var payloads = [
+      base,
+      { user_id: currentUser.id, event: operation.event, market: operation.market, total_amount: operation.total_amount, expected_payout: operation.expected_payout, expected_profit: operation.expected_profit, roi: operation.roi, legs: operation.legs },
+      { user_id: currentUser.id, event: operation.event, market: operation.market, total_amount: operation.total_amount, expected_profit: operation.expected_profit, legs: operation.legs, status: operation.status },
+      { user_id: currentUser.id, event: operation.event, total_amount: operation.total_amount, expected_profit: operation.expected_profit, legs: operation.legs },
+      { user_id: currentUser.id, title: operation.event, total_amount: operation.total_amount, expected_profit: operation.expected_profit, details: operation.legs, status: operation.status },
+      { user_id: currentUser.id, event: operation.event, amount: operation.total_amount, profit: operation.expected_profit, legs: operation.legs },
+      { user_id: currentUser.id, event: operation.event, total: operation.total_amount, profit: operation.expected_profit, data: operation },
+      { user_id: currentUser.id, details: operation }
+    ];
+    var lastError = null;
+    for (var i = 0; i < payloads.length; i++) {
+      var result = await supabaseClient.from("operations").insert(payloads[i]);
+      if (!result.error) return null;
+      lastError = result.error;
+    }
+    return lastError;
+  }
+
+  async function registerOperationFromBox(box, fromPending) {
+    var statusEl = box ? box.querySelector("[data-operation-status]") : null;
+    var button = box ? box.querySelector("[data-make-real]") : null;
+    var operation = buildOperation(box);
+    if (!operation) {
+      if (statusEl) {
+        statusEl.className = "operation-status error";
+        statusEl.textContent = "Escribe primero una cifra válida en «Pones … en total».";
+      }
+      return false;
+    }
+    if (!currentUser) {
+      pendingBox = box;
+      if (statusEl) {
+        statusEl.className = "operation-status error";
+        statusEl.textContent = "Primero crea tu cuenta gratis o inicia sesión. Al entrar guardaremos esta operación y volverás aquí para abrir Codere y bet365.";
+      }
+      setAuthMode("signup");
+      setFormMessage(authMessage, "Crea tu cuenta gratis o inicia sesión y guardaremos la operación de Granada – Athletic Club que acabas de preparar.", "info");
+      var accountSection = document.getElementById("cuenta");
+      if (accountSection) {
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        accountSection.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+      window.setTimeout(function () { if (authEmail) authEmail.focus(); }, 450);
+      return false;
+    }
+    if (!supabaseClient) {
+      if (statusEl) {
+        statusEl.className = "operation-status error";
+        statusEl.textContent = "No hemos podido conectar con el servicio de cuentas. Revisa tu conexión y vuelve a intentarlo.";
+      }
+      return false;
+    }
+    if (operation.signature === lastRegisteredSignature) {
+      if (statusEl) {
+        statusEl.className = "operation-status success";
+        statusEl.textContent = "Esta operación ya está guardada en tu cuenta. Abre cada casa y confirma su pata con estas cifras.";
+      }
+      return true;
+    }
+    if (registeringOperation) return false;
+    registeringOperation = true;
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Guardando operación…";
+    }
+    if (statusEl) {
+      statusEl.className = "operation-status";
+      statusEl.textContent = "Guardando la operación en tu cuenta…";
+    }
+    try {
+      var error = await insertOperation(operation);
+      if (error) throw error;
+      lastRegisteredSignature = operation.signature;
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Operación guardada";
+      }
+      if (statusEl) {
+        statusEl.className = "operation-status success";
+        statusEl.textContent = "Operación guardada en tu cuenta. Ahora abre " +
+          operation.legs.map(function (leg) { return leg.bookmaker; }).join(" y ") +
+          " y confirma cada pata con estas cifras. Verifica el signo del hándicap antes de confirmar.";
+      }
+      await loadOperations(currentUser);
+      updateBalanceChecks();
+      return true;
+    } catch (error) {
+      if (button) {
+        button.disabled = false;
+        button.textContent = "Hacerla realidad · guardar operación";
+      }
+      if (statusEl) {
+        statusEl.className = "operation-status error";
+        statusEl.textContent = "No hemos podido guardar la operación en tu cuenta. Puedes abrir las casas igualmente, pero revisa tu conexión y vuelve a pulsar «Hacerla realidad» para registrarla.";
+      }
+      return false;
+    } finally {
+      registeringOperation = false;
+    }
+  }
+
+  document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
+    var button = box.querySelector("[data-make-real]");
+    var statusEl = box.querySelector("[data-operation-status]");
+    var amountInput = box.querySelector("[data-amount-input]");
+    if (button) {
+      button.addEventListener("click", function () { registerOperationFromBox(box, false); });
+    }
+    box.querySelectorAll("[data-open-house]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (currentUser) registerOperationFromBox(box, false);
+      });
+    });
+    if (amountInput) {
+      amountInput.addEventListener("input", function () {
+        var operation = buildOperation(box);
+        if (!operation || operation.signature !== lastRegisteredSignature) {
+          if (button) {
+            button.disabled = false;
+            button.textContent = "Hacerla realidad · guardar operación";
+          }
+          if (statusEl && statusEl.className.indexOf("success") !== -1) {
+            statusEl.className = "operation-status";
+            statusEl.textContent = "Has cambiado la cifra. Pulsa «Hacerla realidad» para guardar esta nueva operación.";
+          }
+        }
+        updateBalanceChecks();
+      });
+    }
+  });
+
+  if (authForm) {
+    authForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      setFormMessage(authMessage, "");
+      if (!supabaseClient) {
+        setFormMessage(authMessage, "No hemos podido conectar con el servicio de cuentas. Revisa tu conexión y recarga la página.", "error");
+        return;
+      }
+      var email = authEmail ? authEmail.value.trim() : "";
+      var password = authPassword ? authPassword.value : "";
+      if (!email || email.indexOf("@") === -1) {
+        setFormMessage(authMessage, "Escribe un email válido.", "error");
+        if (authEmail) authEmail.focus();
+        return;
+      }
+      if (!password || password.length < 6) {
+        setFormMessage(authMessage, "La contraseña debe tener al menos 6 caracteres.", "error");
+        if (authPassword) authPassword.focus();
+        return;
+      }
+      if (authMode === "signup") {
+        if (!authPasswordConfirm || authPasswordConfirm.value !== password) {
+          setFormMessage(authMessage, "Las dos contraseñas no coinciden. Escríbelas igual en los dos campos.", "error");
+          if (authPasswordConfirm) authPasswordConfirm.focus();
+          return;
+        }
+        if (!authAge || !authAge.checked) {
+          setFormMessage(authMessage, "Para crear la cuenta tienes que confirmar que tienes 18 años o más.", "error");
+          if (authAge) authAge.focus();
+          return;
+        }
+      }
+      if (authSubmit) {
+        authSubmit.disabled = true;
+        authSubmit.textContent = authMode === "signup" ? "Creando cuenta…" : "Iniciando sesión…";
+      }
+      try {
+        if (authMode === "signup") {
+          var signUpResult = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+              emailRedirectTo: authRedirectUrl(),
+              data: { plan: "free" }
+            }
+          });
+          if (signUpResult.error) throw signUpResult.error;
+          var signedUpUser = signUpResult.data ? signUpResult.data.user : null;
+          var session = signUpResult.data ? signUpResult.data.session : null;
+          if (signedUpUser && signedUpUser.identities && signedUpUser.identities.length === 0) {
+            setAuthMode("login");
+            setFormMessage(authMessage, "Ese email ya tiene cuenta en Descuadre. Inicia sesión con tu contraseña.", "info");
+            return;
+          }
+          if (session && signedUpUser) {
+            setFormMessage(authMessage, "Cuenta creada. Ya estás dentro.", "success");
+            await handleUser(signedUpUser, true);
+          } else {
+            setAuthMode("login");
+            if (authPassword) authPassword.value = "";
+            if (authPasswordConfirm) authPasswordConfirm.value = "";
+            setFormMessage(authMessage, "Cuenta creada. Te hemos enviado un email de verificación: ábrelo y pulsa el enlace para confirmar tu cuenta. Después vuelve aquí e inicia sesión.", "success");
+          }
+        } else {
+          var signInResult = await supabaseClient.auth.signInWithPassword({ email: email, password: password });
+          if (signInResult.error) throw signInResult.error;
+          var signedInUser = signInResult.data ? signInResult.data.user : null;
+          setFormMessage(authMessage, "Sesión iniciada. Ya estás dentro.", "success");
+          await handleUser(signedInUser, true);
+        }
+      } catch (error) {
+        setFormMessage(authMessage, translateAuthError(error), "error");
+      } finally {
+        if (authSubmit) {
+          authSubmit.disabled = false;
+          authSubmit.textContent = authMode === "signup" ? "Crear cuenta gratis" : "Iniciar sesión";
+        }
+      }
+    });
+  }
+
+  if (authForgot) {
+    authForgot.addEventListener("click", async function () {
+      setFormMessage(authMessage, "");
+      if (!supabaseClient) {
+        setFormMessage(authMessage, "No hemos podido conectar con el servicio de cuentas. Revisa tu conexión y recarga la página.", "error");
+        return;
+      }
+      var email = authEmail ? authEmail.value.trim() : "";
+      if (!email || email.indexOf("@") === -1) {
+        setFormMessage(authMessage, "Escribe primero tu email y después pulsa «He olvidado mi contraseña».", "error");
+        if (authEmail) authEmail.focus();
+        return;
+      }
+      authForgot.disabled = true;
+      try {
+        var result = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: authRedirectUrl() });
+        if (result.error) throw result.error;
+        setFormMessage(authMessage, "Si ese email tiene cuenta, te llegará un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.", "success");
+      } catch (error) {
+        setFormMessage(authMessage, translateAuthError(error), "error");
+      } finally {
+        authForgot.disabled = false;
+      }
+    });
+  }
+
+  if (signOutBtn) {
+    signOutBtn.addEventListener("click", async function () {
+      if (!supabaseClient) return;
+      signOutBtn.disabled = true;
+      try {
+        var result = await supabaseClient.auth.signOut();
+        if (result.error) throw result.error;
+        lastRegisteredSignature = "";
+        pendingBox = null;
+        await handleUser(null, false);
+        setAuthMode("login");
+        setFormMessage(authMessage, "Sesión cerrada. Tus saldos y operaciones siguen guardados en tu cuenta.", "success");
+      } catch (error) {
+        setFormMessage(sessionMessage, translateAuthError(error), "error");
+      } finally {
+        signOutBtn.disabled = false;
+      }
+    });
+  }
+
+  if (passwordForm) {
+    passwordForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      setFormMessage(passwordMessage, "");
+      if (!supabaseClient || !currentUser) {
+        setFormMessage(passwordMessage, "Inicia sesión primero para cambiar tu contraseña.", "error");
+        return;
+      }
+      var password = newPasswordInput ? newPasswordInput.value : "";
+      if (!password || password.length < 6) {
+        setFormMessage(passwordMessage, "La nueva contraseña debe tener al menos 6 caracteres.", "error");
+        if (newPasswordInput) newPasswordInput.focus();
+        return;
+      }
+      if (passwordSubmit) {
+        passwordSubmit.disabled = true;
+        passwordSubmit.textContent = "Guardando…";
+      }
+      try {
+        var result = await supabaseClient.auth.updateUser({ password: password });
+        if (result.error) throw result.error;
+        if (newPasswordInput) newPasswordInput.value = "";
+        setFormMessage(passwordMessage, "Contraseña actualizada.", "success");
+      } catch (error) {
+        setFormMessage(passwordMessage, translateAuthError(error), "error");
+      } finally {
+        if (passwordSubmit) {
+          passwordSubmit.disabled = false;
+          passwordSubmit.textContent = "Guardar nueva contraseña";
+        }
+      }
+    });
+  }
+
+  async function saveBalances(rowsBase) {
+    var now = new Date().toISOString();
+    function makeRows(houseKey, amountKey, withUpdated) {
+      return rowsBase.map(function (row) {
+        var payload = { user_id: currentUser.id };
+        payload[houseKey] = row.house;
+        payload[amountKey] = row.amount;
+        if (withUpdated) payload.updated_at = now;
+        return payload;
+      });
+    }
+    var variants = [
+      { rows: makeRows("bookmaker", "amount", true), conflict: "user_id,bookmaker" },
+      { rows: makeRows("bookmaker", "balance", true), conflict: "user_id,bookmaker" },
+      { rows: makeRows("house", "amount", true), conflict: "user_id,house" },
+      { rows: makeRows("house_name", "balance", true), conflict: "user_id,house_name" },
+      { rows: makeRows("bookmaker", "amount", false), conflict: "user_id,bookmaker" },
+      { rows: makeRows("bookmaker", "balance", false), conflict: "user_id,bookmaker" }
+    ];
+    var lastError = null;
+    for (var i = 0; i < variants.length; i++) {
+      var result = await supabaseClient.from("balances").upsert(variants[i].rows, { onConflict: variants[i].conflict });
+      if (!result.error) return null;
+      lastError = result.error;
+    }
+    for (var j = 0; j < rowsBase.length; j++) {
+      var row = rowsBase[j];
+      var updateResult = await supabaseClient
+        .from("balances")
+        .update({ amount: row.amount, updated_at: now })
+        .eq("user_id", currentUser.id)
+        .eq("bookmaker", row.house)
+        .select();
+      if (updateResult.error) return updateResult.error;
+      if (!updateResult.data || !updateResult.data.length) {
+        var insertResult = await supabaseClient.from("balances").insert({
+          user_id: currentUser.id,
+          bookmaker: row.house,
+          amount: row.amount,
+          updated_at: now
+        });
+        if (insertResult.error) return insertResult.error;
+      }
+    }
+    return lastError && rowsBase.length ? null : lastError;
+  }
+
+  if (balancesForm) {
+    balancesForm.addEventListener("submit", async function (event) {
+      event.preventDefault();
+      setFormMessage(balancesMessage, "");
+      if (balancesFeedback) balancesFeedback.textContent = "";
+      if (!supabaseClient) {
+        setFormMessage(balancesMessage, "No hemos podido conectar con el servicio de cuentas. Revisa tu conexión y recarga la página.", "error");
+        return;
+      }
+      if (!currentUser) {
+        setFormMessage(balancesMessage, "Crea tu cuenta o inicia sesión para guardar tus saldos.", "error");
+        var accountSection = document.getElementById("cuenta");
+        if (accountSection) accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        return;
+      }
+      var rows = [];
+      var invalidHouse = "";
+      balanceInputs.forEach(function (input) {
+        var house = input.getAttribute("data-balance-house");
+        var raw = input.value.trim();
+        var amount = raw === "" ? 0 : parseNum(raw);
+        if (!isFinite(amount) || amount < 0) {
+          invalidHouse = house;
+          return;
+        }
+        rows.push({ house: house, amount: Math.round(amount * 100) / 100 });
+      });
+      if (invalidHouse) {
+        setFormMessage(balancesMessage, "El saldo de " + invalidHouse + " debe ser una cifra igual o mayor que 0 €.", "error");
+        return;
+      }
+      if (balancesSaveBtn) {
+        balancesSaveBtn.disabled = true;
+        balancesSaveBtn.textContent = "Guardando saldos…";
+      }
+      try {
+        var error = await saveBalances(rows);
+        if (error) throw error;
+        savedBalances = {};
+        rows.forEach(function (row) { savedBalances[row.house] = row.amount; });
+        updateBalancesTotal();
+        updateBalanceChecks();
+        if (balancesFeedback) balancesFeedback.textContent = "Saldos guardados.";
+        setFormMessage(balancesMessage, "Saldos guardados en tu cuenta. Tu dinero sigue en cada casa; esto es solo tu apunte en Descuadre.", "success");
+      } catch (error) {
+        setFormMessage(balancesMessage, "No hemos podido guardar tus saldos. Revisa tu conexión y vuelve a intentarlo.", "error");
+      } finally {
+        if (balancesSaveBtn) {
+          balancesSaveBtn.disabled = !currentUser;
+          balancesSaveBtn.textContent = "Guardar saldos";
+        }
+      }
+    });
+  }
+
+  updateAuthUI();
+  if (supabaseClient) {
+    var initialHash = window.location.hash || "";
+    var isRecovery = initialHash.indexOf("type=recovery") !== -1;
+    var isEmailConfirmation = initialHash.indexOf("type=signup") !== -1 || initialHash.indexOf("type=email") !== -1;
+    supabaseClient.auth.onAuthStateChange(function (event, session) {
+      var user = session ? session.user : null;
+      window.setTimeout(function () {
+        handleUser(user, event === "SIGNED_IN" || event === "PASSWORD_RECOVERY");
+        if (event === "PASSWORD_RECOVERY" || isRecovery) {
+          setFormMessage(sessionMessage, "Enlace correcto. Escribe abajo tu nueva contraseña y pulsa «Guardar nueva contraseña».", "info");
+          var accountSection = document.getElementById("cuenta");
+          if (accountSection) accountSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else if (isEmailConfirmation && user) {
+          setFormMessage(sessionMessage, "Email confirmado. Ya estás dentro de tu cuenta gratis.", "success");
+        }
+        if (initialHash.indexOf("access_token=") !== -1 && window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", window.location.pathname + window.location.search + "#cuenta");
+        }
+      }, 0);
+    });
+    supabaseClient.auth.getSession().then(function (result) {
+      var session = result && result.data ? result.data.session : null;
+      handleUser(session ? session.user : null, false);
+    }).catch(function () {
+      handleUser(null, false);
+    });
+  } else {
+    setFormMessage(authMessage, "El servicio de cuentas no se ha cargado. Revisa tu conexión y recarga la página para crear tu cuenta.", "error");
+  }
+
 })();
 </script>
 </body>

@@ -1675,6 +1675,20 @@
   .si-result .si-r-val small{display:block;font-size:.78rem;font-weight:740;letter-spacing:0;text-align:right}
   .si-ex-fine{margin:12px 0 0;color:#c7d5e2;font-size:.86rem;line-height:1.55}
   .si-ex-fine strong{color:#fff}
+  .si-outcomes{margin-top:14px}
+  .si-outcomes-title{margin:0 0 8px;color:#fff;font-size:.98rem;font-weight:800;letter-spacing:-.01em;line-height:1.35}
+  .si-outcomes-title span{color:var(--green-bright)}
+  .si-outcomes ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+  .si-outcomes li{
+    display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    border-radius:11px;padding:9px 13px;line-height:1.45;color:#d8e6f2;font-size:.92rem;
+  }
+  .si-outcomes li b{color:#fff}
+  .si-outcomes .si-out-money{flex:none;color:#fff;font-weight:820;white-space:nowrap}
+  .si-outcomes .si-out-money small{display:block;text-align:right;color:#bcd6c9;font-size:.76rem;font-weight:700}
+  .si-outcomes li.is-draw{border-color:rgba(47,191,113,.65);background:rgba(47,191,113,.16)}
+  .si-outcomes li.is-refund .si-out-money{color:#ffd9a8}
 
   .si-steps{list-style:none;margin:26px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;gap:18px}
   @media (min-width:860px){.si-steps{grid-template-columns:repeat(3,1fr);gap:28px}}
@@ -3411,7 +3425,15 @@
             <span class="si-r-lbl">Pones 300&nbsp;€ en total<br>y cobras 328,47&nbsp;€</span>
             <span class="si-r-val">+28,47&nbsp;€<small>teórico · ROI +9,49&nbsp;%</small></span>
           </div>
-          <p class="si-ex-fine">Si el Athletic ganaba por exactamente 1, <strong>te devolvían los 300&nbsp;€</strong> y el beneficio era 0&nbsp;€. Beneficio teórico, nunca garantizado.</p>
+          <div class="si-outcomes" aria-label="Qué pasaba con cada resultado">
+            <p class="si-outcomes-title">¿Y si empataban? <span>También cobrabas.</span></p>
+            <ul>
+              <li class="is-draw"><span><b>Empate</b> o gana el Granada<br><small>Gana la pata 1 · Granada +1</small></span><span class="si-out-money">Cobras 328,46&nbsp;€<small>+28,46&nbsp;€ teóricos</small></span></li>
+              <li><span><b>El Athletic gana por 2 o más</b><br><small>Gana la pata 2 · Athletic −1</small></span><span class="si-out-money">Cobras 328,47&nbsp;€<small>+28,47&nbsp;€ teóricos</small></span></li>
+              <li class="is-refund"><span><b>El Athletic gana por exactamente 1</b><br><small>Se devuelven las dos patas</small></span><span class="si-out-money">Te devuelven 300&nbsp;€<small>beneficio 0&nbsp;€</small></span></li>
+            </ul>
+          </div>
+          <p class="si-ex-fine">Beneficio teórico, nunca garantizado.</p>
         </div>
       </div>
 

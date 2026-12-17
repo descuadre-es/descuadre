@@ -783,6 +783,15 @@
   .surebet-alert li b{color:var(--navy)}
   .surebet-alert li .get{color:var(--green);font-weight:760;white-space:nowrap}
   .surebet-alert .sa-total{margin:13px 0 0;color:#14532d;font-size:.98rem;line-height:1.6}
+  .surebet-alert .sa-scenarios{margin-top:11px}
+  .surebet-alert .sa-scenarios li{align-items:flex-start}
+  .surebet-alert .sa-scenarios .sc-what{flex:1 1 260px;min-width:0}
+  .surebet-alert .sa-scenarios .sc-what b{color:#14532d}
+  .surebet-alert .sa-scenarios .get{flex:none;text-align:right}
+  .surebet-alert .sa-scenarios li.refund{background:#fff;border:1px dashed #a9d8bc}
+  .surebet-alert .sa-scenarios li.refund .get{color:var(--ink-2)}
+  .surebet-alert .sa-scenarios li.refund .sc-what b{color:var(--navy)}
+  @media (max-width:560px){.surebet-alert .sa-scenarios .get{text-align:left}}
   .surebet-alert .sa-others{margin:10px 0 0;color:var(--ink-2);font-size:.92rem;line-height:1.6}
   .surebet-alert .sa-others b{color:var(--navy)}
   .surebet-alert .sa-warn{
@@ -1182,11 +1191,11 @@
               <h4>Surebet detectada en hándicap</h4>
               <span class="sa-roi">ROI teórico +9,49&nbsp;%</span>
             </div>
-            <p class="sa-sub">Escáner de mercados amplios · Hándicap asiático 1.0 · cuotas consultadas el 17 dic 2026, ~20:28 CET. En el 1X2 no hay surebet; el descuadre está en este mercado menos mirado.</p>
+            <p class="sa-sub">Escáner de mercados amplios · Hándicap asiático 1.0 · cuotas consultadas el 17 dic 2026, ~20:28 CET. En el 1X2 no hay surebet; el descuadre está en este mercado menos mirado. Los escenarios de abajo suponen <b>Granada&nbsp;+1</b> en Codere.es y <b>Athletic Club&nbsp;−1</b> en bet365.es: verifica el signo en cada casa antes de confirmar, porque si fuera al revés la jugada no sería esta.</p>
             <div class="amount-hero">
               <div class="ah-text">
                 <label for="sa-granada-amount">¿Cuánto quieres poner en esta surebet?</label>
-                <span class="ah-hint">Escribe tu cifra: el reparto, lo que cobras y lo que ganas se recalculan al momento.</span>
+                <span class="ah-hint">Escribe tu cifra: el reparto y lo que cobras en cada escenario se recalculan al momento.</span>
               </div>
               <div class="amount-input-wrap">
                 <input type="text" id="sa-granada-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-describedby="sa-granada-total" />
@@ -1201,10 +1210,18 @@
               </div>
             </div>
             <ul>
-              <li><span>Pones <b data-sa-put="0">139,77&nbsp;€</b> al <b>Granada</b> · hándicap asiático 1.0 · cuota <b class="mono">2,35</b> en <b>Codere.es</b></span><span class="get">Cobras ≈ <span data-sa-get="0">328,46&nbsp;€</span></span></li>
-              <li><span>Pones <b data-sa-put="1">160,23&nbsp;€</b> al <b>Athletic Club</b> · hándicap asiático 1.0 · cuota <b class="mono">2,05</b> en <b>bet365.es</b></span><span class="get">Cobras ≈ <span data-sa-get="1">328,47&nbsp;€</span></span></li>
+              <li><span>Pones <b data-sa-put="0">139,77&nbsp;€</b> al <b>Granada&nbsp;+1</b> · hándicap asiático · cuota <b class="mono">2,35</b> en <b>Codere.es</b></span><span class="get">Si cobra esta pata: ≈ <span data-sa-get="0">328,46&nbsp;€</span></span></li>
+              <li><span>Pones <b data-sa-put="1">160,23&nbsp;€</b> al <b>Athletic Club&nbsp;−1</b> · hándicap asiático · cuota <b class="mono">2,05</b> en <b>bet365.es</b></span><span class="get">Si cobra esta pata: ≈ <span data-sa-get="1">328,47&nbsp;€</span></span></li>
             </ul>
-            <p class="sa-total" id="sa-granada-total" aria-live="polite">Con <b data-sa-total>300,00&nbsp;€</b> en total, el reparto de arriba cobra <b data-sa-payout>≈&nbsp;328,46&nbsp;€</b> salga la pata que salga: ganas <b data-sa-profit>≈&nbsp;+28,46&nbsp;€</b> teóricos (ROI <b data-sa-roi>+9,49&nbsp;%</b>), siempre que ambas cuotas y la línea sigan tal cual al confirmar.</p>
+            <div id="sa-granada-total" aria-live="polite">
+              <p class="sa-total">Con <b data-sa-total>300,00&nbsp;€</b> en total <strong>no cobras lo mismo en todos los casos</strong>: en un hándicap asiático 1.0 hay tres escenarios. Suponiendo Granada&nbsp;+1 y Athletic&nbsp;−1 (a verificar en cada casa), pasa esto:</p>
+              <ul class="sa-scenarios">
+                <li><span class="sc-what"><b>Si el Granada gana o empata</b> — el empate cuenta aquí, porque con el +1 el Granada queda por delante — cobra la pata de Codere.es y la de bet365.es se pierde.</span><span class="get">Cobras ≈ <span data-sa-get="0">328,46&nbsp;€</span><br />ganas <span data-sa-profit>≈&nbsp;+28,46&nbsp;€</span></span></li>
+                <li><span class="sc-what"><b>Si el Athletic gana por 2 o más goles</b>, cobra la pata de bet365.es y la de Codere.es se pierde.</span><span class="get">Cobras ≈ <span data-sa-get="1">328,47&nbsp;€</span><br />ganas <span data-sa-profit>≈&nbsp;+28,46&nbsp;€</span></span></li>
+                <li class="refund"><span class="sc-what"><b>Si el Athletic gana por exactamente 1 gol</b>, el hándicap deja el partido empatado: <strong>ambas patas se devuelven</strong>, ni ganas ni pierdes.</span><span class="get">Recuperas <span data-sa-total>300,00&nbsp;€</span><br />beneficio 0&nbsp;€</span></li>
+              </ul>
+              <p class="sa-total">El ROI teórico de <b data-sa-roi>+9,49&nbsp;%</b> es solo para los dos primeros escenarios; en el tercero es 0&nbsp;%. Todo ello siempre que ambas cuotas, la línea y el signo sigan tal cual al confirmar.</p>
+            </div>
             <p class="sa-others"><strong>Otros descuadres detectados en este partido</strong> (misma consulta): hándicap europeo 2.0 <b>+5,50&nbsp;%</b> · hándicap asiático 2.0 <b>+5,31&nbsp;%</b> · hándicap asiático 1.25 <b>+4,14&nbsp;%</b>.</p>
             <p class="sa-warn"><strong>Antes de confirmar, verifica en cada casa:</strong> el signo del hándicap (+/−) de cada pata, las reglas de devolución o anulación si el partido acaba justo en la línea, y que la cuota siga siendo la misma. La cuota puede cambiar o la casa puede limitar el importe aceptado; si una pata se mueve, el descuadre puede desaparecer. Ningún beneficio está garantizado.</p>
             <div class="sa-real">
@@ -2108,10 +2125,10 @@
     if (!input || odds.length < 2) return;
     var putEls = box.querySelectorAll("[data-sa-put]");
     var getEls = box.querySelectorAll("[data-sa-get]");
-    var totalEl = box.querySelector("[data-sa-total]");
-    var payoutEl = box.querySelector("[data-sa-payout]");
-    var profitEl = box.querySelector("[data-sa-profit]");
-    var roiEl = box.querySelector("[data-sa-roi]");
+    var totalEls = box.querySelectorAll("[data-sa-total]");
+    var payoutEls = box.querySelectorAll("[data-sa-payout]");
+    var profitEls = box.querySelectorAll("[data-sa-profit]");
+    var roiEls = box.querySelectorAll("[data-sa-roi]");
     var chips = box.querySelectorAll("[data-amount-chip]");
     function syncChips() {
       var v = parseNum(input.value);
@@ -2124,10 +2141,10 @@
       if (!isFinite(total) || total <= 0) {
         putEls.forEach(function (el) { el.textContent = "—"; });
         getEls.forEach(function (el) { el.textContent = "—"; });
-        if (totalEl) totalEl.textContent = "—";
-        if (payoutEl) payoutEl.textContent = "—";
-        if (profitEl) profitEl.textContent = "—";
-        if (roiEl) roiEl.textContent = "—";
+        totalEls.forEach(function (el) { el.textContent = "—"; });
+        payoutEls.forEach(function (el) { el.textContent = "—"; });
+        profitEls.forEach(function (el) { el.textContent = "—"; });
+        roiEls.forEach(function (el) { el.textContent = "—"; });
         syncChips();
         return;
       }
@@ -2144,10 +2161,10 @@
       var profit = minPayout - total;
       putEls.forEach(function (el) { el.textContent = eur(stakes[Number(el.getAttribute("data-sa-put"))]); });
       getEls.forEach(function (el) { el.textContent = eur(payouts[Number(el.getAttribute("data-sa-get"))]); });
-      if (totalEl) totalEl.textContent = eur(total);
-      if (payoutEl) payoutEl.textContent = "≈\u00A0" + eur(minPayout);
-      if (profitEl) profitEl.textContent = "≈\u00A0" + signedEur(profit);
-      if (roiEl) roiEl.textContent = signedPct(profit / total * 100);
+      totalEls.forEach(function (el) { el.textContent = eur(total); });
+      payoutEls.forEach(function (el) { el.textContent = "≈\u00A0" + eur(minPayout); });
+      profitEls.forEach(function (el) { el.textContent = "≈\u00A0" + signedEur(profit); });
+      roiEls.forEach(function (el) { el.textContent = signedPct(profit / total * 100); });
       syncChips();
     }
     input.addEventListener("input", computeSa);

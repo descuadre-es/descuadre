@@ -2881,6 +2881,95 @@
     .top nav a.cta{padding:6px 8px}
   }
 
+  /* ============================================================
+     PORTADA CON AMPLITUD — la primera pantalla respira.
+     La portada va más ancha que el resto de la página, con el
+     logo y el eslogan grandes y el semáforo con aire. En móvil
+     y tablet deja de ir en dos columnas estrechas: marca a todo
+     el ancho y semáforo debajo, también a todo el ancho.
+     Solo presentación de la portada: contenido intacto.
+     ============================================================ */
+  .wrap.hero{max-width:1300px;padding-top:26px}
+  .hero{gap:16px}
+  .brand-hero{
+    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+    gap:26px 56px;padding:60px 64px;border-radius:32px;
+  }
+  .logo-lockup{gap:26px}
+  .logo-mark{width:128px}
+  .wordmark{font-size:clamp(3.2rem,4.6vw,4.5rem)}
+  .slogan{margin-top:30px;font-size:clamp(1.9rem,3vw,2.35rem);line-height:1.18;max-width:19ch}
+  .brand-sub{margin-top:18px;font-size:1.04rem;line-height:1.6;max-width:44ch}
+  .brand-sub .age-inline{width:32px;height:32px;font-size:.72rem}
+  .today-status{padding:30px;gap:22px;border-radius:24px}
+  .traffic{width:52px;gap:13px;padding:20px 0}
+  .traffic .lamp{width:24px;height:24px}
+  .ts-label{font-size:.86rem}
+  .ts-title{font-size:clamp(1.9rem,2.8vw,2.3rem);margin:6px 0 10px}
+  .ts-detail{font-size:1.06rem;line-height:1.55}
+  .ts-updated{margin-top:11px;font-size:.92rem}
+  .ts-cta{margin-top:18px;min-height:52px;padding:12px 24px;font-size:1.02rem}
+  .ts-note{margin-top:15px;font-size:.92rem;line-height:1.55}
+  .recent-surebets{padding:24px 28px;border-radius:24px}
+  .rs-title{font-size:1.35rem}
+  .rs-sub{font-size:.97rem}
+  .rs-item{padding:14px 18px}
+
+  /* tablet y móvil: una sola columna ancha, nada apretado */
+  @media (max-width:919px){
+    .wrap.hero{padding-left:14px;padding-right:14px;padding-top:16px}
+    .brand-hero{
+      grid-template-columns:minmax(0,1fr);
+      gap:26px;padding:34px 30px;border-radius:28px;
+    }
+    .logo-lockup{gap:20px}
+    .logo-mark{width:clamp(72px,17vw,104px)}
+    .wordmark{font-size:clamp(2.5rem,9vw,3.6rem)}
+    .slogan{margin-top:24px;font-size:clamp(1.65rem,5.6vw,2.1rem);max-width:20ch}
+    .brand-sub{margin-top:15px;font-size:1rem;max-width:52ch}
+    .today-status{flex-direction:row;align-items:stretch;padding:24px;gap:19px;border-radius:22px}
+    .traffic{flex-direction:column;width:48px;align-self:stretch;gap:12px;padding:18px 0}
+    .traffic .lamp{width:21px;height:21px}
+    .ts-label{font-size:.82rem}
+    .ts-title{font-size:clamp(1.65rem,6vw,2rem);margin:5px 0 8px}
+    .ts-detail{font-size:1.01rem;line-height:1.55}
+    .ts-updated{margin-top:9px;font-size:.9rem}
+    .ts-cta{margin-top:16px;min-height:52px;padding:12px 22px;font-size:1rem}
+    .ts-note{display:block;margin-top:14px;font-size:.9rem}
+    .recent-surebets{padding:20px;border-radius:22px}
+    .rs-title{font-size:1.2rem}
+    .rs-sub{display:block;font-size:.94rem}
+    .rs-fine{display:block}
+    .rs-item{padding:13px 16px}
+    .rs-market{font-size:.98rem}
+    .rs-market small{font-size:.85rem}
+  }
+  @media (max-width:480px){
+    .wrap.hero{padding-left:10px;padding-right:10px;padding-top:12px}
+    .brand-hero{gap:24px;padding:28px 22px;border-radius:26px}
+    .logo-lockup{gap:15px}
+    .logo-mark{width:clamp(60px,18vw,76px)}
+    .wordmark{font-size:clamp(2.05rem,10.5vw,2.7rem)}
+    .slogan{margin-top:20px;font-size:1.58rem}
+    .brand-sub{font-size:.97rem}
+    .today-status{padding:20px 18px;gap:15px}
+    .traffic{width:42px;gap:10px;padding:15px 0}
+    .traffic .lamp{width:18px;height:18px}
+    .ts-title{font-size:1.55rem}
+    .ts-detail{font-size:.98rem}
+    .ts-cta{align-self:stretch;justify-content:center}
+    .recent-surebets{padding:18px 16px}
+  }
+  @media (max-width:380px){
+    .brand-hero{padding:24px 18px}
+    .logo-lockup{gap:12px}
+    .logo-mark{width:56px}
+    .wordmark{font-size:1.95rem}
+    .slogan{font-size:1.42rem}
+    .ts-title{font-size:1.42rem}
+    .ts-detail{font-size:.94rem}
+  }
+
 </style>
 </head>
 <body>

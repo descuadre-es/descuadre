@@ -3196,16 +3196,23 @@
   .rs-cards .is-expired .rs-card-note{color:#8c1d22}
 
   /* ============================================================
-     APARTADO «SUREBETS ACTIVAS DE HOY» — toda la información de
-     las activas (la de hoy + últimas detectadas, con patas,
-     casas, importes y escenarios) vive dentro de este
-     desplegable cerrado: en la portada solo se ve el semáforo
-     con el resumen y esta barra; al tocarla aparecen todas.
-     Los enlaces a #activa-hoy lo abren solos (openCategoryFor
-     despliega los <details> que contienen el destino).
+     APARTADOS DESPLEGABLES — «SUREBETS ACTIVAS DE HOY» y
+     «PARTIDOS EN PAPEL»: toda la información larga (activas y
+     últimas detectadas; operaciones del modo papel, con patas,
+     casas, importes y escenarios) vive dentro de estos
+     desplegables cerrados: en la portada solo se ven el
+     semáforo y el resumen del modo papel con sus barras; al
+     tocarlas aparece todo, sin escrolearlo de entrada.
+     Los enlaces a #activa-hoy y #modo-papel los abren solos
+     (openCategoryFor despliega los <details> del destino).
      ============================================================ */
   .brand-hero>.actives-panel{grid-column:1/-1;min-width:0;scroll-margin-top:84px}
-  .actives-panel>summary{
+  /* con los partidos plegados la tarjeta ya no es la alta de la
+     fila: que no se estire vacía junto a la de invitar */
+  .paper-card{align-self:start}
+  .paper-panel{margin-top:2px;min-width:0}
+  .paper-body{margin-top:16px;min-width:0}
+  .actives-panel>summary,.paper-panel>summary{
     list-style:none;cursor:pointer;
     display:flex;align-items:center;gap:16px;
     background:linear-gradient(180deg,#ffffff,#f2faf5);
@@ -3214,9 +3221,9 @@
     box-shadow:0 24px 48px -30px rgba(0,0,0,.8);
     transition:background .15s ease;
   }
-  .actives-panel>summary::-webkit-details-marker{display:none}
-  .actives-panel>summary:hover{background:linear-gradient(180deg,#f4fbf7,#e7f4ec)}
-  .actives-panel>summary:focus-visible{outline:3px solid rgba(47,191,113,.65);outline-offset:3px}
+  .actives-panel>summary::-webkit-details-marker,.paper-panel>summary::-webkit-details-marker{display:none}
+  .actives-panel>summary:hover,.paper-panel>summary:hover{background:linear-gradient(180deg,#f4fbf7,#e7f4ec)}
+  .actives-panel>summary:focus-visible,.paper-panel>summary:focus-visible{outline:3px solid rgba(47,191,113,.65);outline-offset:3px}
   .ap-ic{
     flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
     background:linear-gradient(145deg,#12a35c,#075c31);color:#fff;
@@ -3233,17 +3240,17 @@
   }
   .ap-sub{display:block;margin-top:4px;color:var(--ink-2);font-size:.97rem;line-height:1.5}
   .ap-sub .ap-close-hint{display:none}
-  .actives-panel[open] .ap-sub .ap-open-hint{display:none}
-  .actives-panel[open] .ap-sub .ap-close-hint{display:inline}
+  .actives-panel[open] .ap-sub .ap-open-hint,.paper-panel[open] .ap-sub .ap-open-hint{display:none}
+  .actives-panel[open] .ap-sub .ap-close-hint,.paper-panel[open] .ap-sub .ap-close-hint{display:inline}
   .ap-chev{
     flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
     background:var(--green);color:#fff;transition:transform .18s ease;
   }
-  .actives-panel[open] .ap-chev{transform:rotate(180deg)}
+  .actives-panel[open] .ap-chev,.paper-panel[open] .ap-chev{transform:rotate(180deg)}
   .actives-body{display:grid;gap:18px;margin-top:18px;min-width:0}
   .actives-body>.surebet-alert{margin-top:0;scroll-margin-top:84px}
   @media (max-width:560px){
-    .actives-panel>summary{gap:13px;padding:16px 17px;border-radius:19px;min-height:80px}
+    .actives-panel>summary,.paper-panel>summary{gap:13px;padding:16px 17px;border-radius:19px;min-height:80px}
     .ap-ic{width:44px;height:44px;border-radius:13px}
     .ap-title{font-size:1.16rem}
     .ap-sub{font-size:.9rem}
@@ -3767,6 +3774,20 @@
           </div>
         </div>
 
+        <!-- Apartado desplegable: todos los partidos del modo papel
+             van dentro, cerrado en la portada para no tener que
+             escrolearlos todos; al tocar la barra aparecen. -->
+        <details class="paper-panel" id="partidos-en-papel" aria-labelledby="paper-panel-title">
+          <summary>
+            <span class="ap-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
+            <span class="ap-txt">
+              <span class="ap-title" id="paper-panel-title">Partidos en papel <span class="ap-badge">6 operaciones</span></span>
+              <span class="ap-sub"><span class="ap-open-hint">Toca para verlos todos</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: 5 pendientes y 1 cerrada, con patas, casas, importes y escenarios de cada operación simulada con 300&nbsp;€.</span>
+            </span>
+            <span class="ap-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
+          </summary>
+          <div class="paper-body">
+
         <article class="paper-op" aria-labelledby="paper-op-oberlauterbach-title">
           <div class="paper-op-head">
             <h3 id="paper-op-oberlauterbach-title">US Oberlauterbach – Strasbourg Alsace<small>Ambos equipos marcan · Copa de Francia · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido hoy 18 dic a las 20:45, hora peninsular</small></h3>
@@ -3929,6 +3950,9 @@
           <h3>Próximo escaneo: el fin de semana</h3>
           <p>Hoy ya escaneamos <strong>195 partidos a las 09:24</strong> y salieron <strong>5 surebets</strong>, con cobertura parcial porque la segunda tanda topó con el límite 429 en varias casas. El <strong>sábado y el domingo sobre las 12:00</strong> seguimos con fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un día no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
         </div>
+
+          </div>
+        </details>
 
         <p class="paper-fine"><strong>Sin prometer nada:</strong> el total de arriba es teórico y depende del resultado; en la práctica las cuotas se mueven, una casa puede limitar el importe o anular una apuesta, y lo simulado en papel no garantiza operaciones futuras. Por eso lo enseñamos entero, también cuando salga a 0&nbsp;€.</p>
 
@@ -5749,6 +5773,11 @@
       cats().forEach(function (other) { if (other !== cat && other.open) other.open = false; });
       if (!cat.open) cat.open = true;
     }
+    if (el.tagName === "DETAILS" && !el.open) el.open = true;
+    /* destino = la sección entera (p. ej. #modo-papel): abrir su
+       apartado para que al llegar se vean los partidos */
+    var panel = (el.id === "modo-papel" && el.querySelector) ? el.querySelector("details.paper-panel") : null;
+    if (panel && !panel.open) panel.open = true;
     var node = el.parentElement;
     while (node) {
       if (node.tagName === "DETAILS" && !node.open) node.open = true;

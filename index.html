@@ -3145,6 +3145,16 @@
     .brand-hero>.today-status .ts-cta{align-self:stretch}
   }
 
+  /* últimas detectadas: una tarjeta editable por evento distinto,
+     dentro del panel oscuro del hero */
+  .rs-badge.is-green{background:rgba(47,191,113,.2);color:#4ad18a;border-color:rgba(47,191,113,.55)}
+  .rs-cards{display:grid;gap:16px;margin-top:18px}
+  @media (min-width:920px){.rs-cards{grid-template-columns:1fr 1fr}}
+  .rs-cards .surebet-alert{margin-top:0;min-width:0}
+  .rs-cards .sa-head h4{font-size:1.14rem;overflow-wrap:anywhere}
+  .rs-card-note{margin:12px 0 0;color:#14532d;font-size:.9rem;line-height:1.55}
+  .rs-cards .is-expired .rs-card-note{color:#8c1d22}
+
 </style>
 </head>
 <body>
@@ -3209,11 +3219,14 @@
         <p class="brand-sub"><span class="age-inline" role="img" aria-label="Solo para mayores de 18 años">+18</span>Surebets entre casas legales españolas (.es)<span class="brand-sub-more">, calculadas antes de apostar. Tú juegas en tus cuentas.</span></p>
       </div>
 
-      <!-- Semáforo de hoy · estado VERDE: escaneo masivo del 18 dic
-           2026, 06:44 CET (196 partidos, 7 surebets detectadas).
-           La activa de hoy caduca a las 12:00, al empezar el
-           Hapoel–Maccabi; el JS pone el semáforo en rojo a esa hora. -->
-      <div class="today-status today-status--green" id="today-status" data-active-until="2026-12-18T12:00:00+01:00" role="status" aria-label="Estado de hoy: hoy en verde, 7 surebets detectadas en 196 partidos escaneados. La activa de hoy es Hapoel Ironi Karmiel contra Maccabi Kiryat Ata-Bialik, hoy a las 12:00, más 2,02 por ciento teórico">
+      <!-- Semáforo de hoy · estado VERDE: escaneo masivo del viernes
+           18 dic 2026, 09:24 Europe/Madrid (195 partidos, 5 surebets
+           detectadas; foto de cuotas de esa hora, no en directo;
+           segunda tanda con límite 429 en varias casas, cobertura
+           parcial). La activa de hoy caduca a las
+           20:45, al empezar el Oberlauterbach–Strasbourg; el JS pone
+           el semáforo en rojo a esa hora. -->
+      <div class="today-status today-status--green" id="today-status" data-active-until="2026-12-18T20:45:00+01:00" role="status" aria-label="Estado de hoy: hoy en verde, 5 surebets detectadas en 195 partidos escaneados a las 09:24, con cobertura parcial. La activa de hoy es US Oberlauterbach contra Strasbourg Alsace, hoy a las 20:45, ambos equipos marcan, más 0,80 por ciento teórico">
         <div class="traffic" aria-hidden="true">
           <span class="lamp red"></span>
           <span class="lamp amber"></span>
@@ -3222,8 +3235,8 @@
         <div class="ts-body">
           <p class="ts-label">Semáforo de hoy</p>
           <p class="ts-title">Hoy en verde</p>
-          <p class="ts-detail"><strong>7 surebets detectadas</strong> en <strong>196 partidos</strong> escaneados · la de hoy, 12:00: Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik · <span class="ts-roi">+2,02&nbsp;% teórico</span></p>
-          <p class="ts-updated">Escaneo de hoy, 18 dic 2026 · 06:44 CET</p>
+          <p class="ts-detail"><strong>5 surebets detectadas</strong> en <strong>195 partidos</strong> escaneados · la de hoy, 20:45: US Oberlauterbach – Strasbourg Alsace · Ambos equipos marcan · <span class="ts-roi">+0,80&nbsp;% teórico</span></p>
+          <p class="ts-updated">Escaneo de hoy, viernes 18 dic 2026 · 09:24 Europe/Madrid · foto de cuotas de esa hora, no en directo · cobertura parcial: la segunda tanda topó con el límite 429 en varias casas</p>
           <a class="ts-cta" href="#activa-hoy">Ver la activa de hoy <span aria-hidden="true">↓</span></a>
           <p class="ts-note"><strong>Modo papel, sin dinero real.</strong> Verifica cuota y reglas en cada casa antes de confirmar: beneficio teórico, no garantizado. +18</p>
         </div>
@@ -3231,76 +3244,309 @@
 
       <!-- Activa de hoy, con patas visibles y total editable (300 €):
            es la operación pública del modo papel de hoy. -->
-      <div class="surebet-alert simple-surebet" id="activa-hoy" data-surebet-calc data-public-paper="1" data-kickoff="2026-12-18T12:00:00+01:00" data-odds="1.44,3.50" data-event="Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik" data-market="Empate no válido" role="note" aria-label="Surebet activa de hoy en modo papel, Hapoel Ironi Karmiel contra Maccabi Kiryat Ata-Bialik, empate no válido">
+      <div class="surebet-alert simple-surebet" id="activa-hoy" data-surebet-calc data-public-paper="1" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet activa de hoy en modo papel, US Oberlauterbach contra Strasbourg Alsace, ambos equipos marcan">
         <div class="sa-head">
           <h4>La activa de hoy · modo papel</h4>
-          <span class="sa-roi">+2,02&nbsp;% teórico</span>
+          <span class="sa-roi">+0,80&nbsp;% teórico</span>
         </div>
-        <p class="simple-match">Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik · Israel, Liga Alef · hoy 12:00, hora peninsular · Empate no válido</p>
+        <p class="simple-match">US Oberlauterbach – Strasbourg Alsace · Copa de Francia · hoy 20:45, hora peninsular · Ambos equipos marcan</p>
         <div class="amount-hero simple-amount">
           <div class="ah-text">
-            <label for="sa-hapoel-amount">Pones</label>
+            <label for="sa-oberlauterbach-hoy-amount">Pones</label>
           </div>
           <div class="amount-input-wrap">
-            <input type="text" id="sa-hapoel-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <input type="text" id="sa-oberlauterbach-hoy-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
             <span class="ah-eur" aria-hidden="true">€</span>
           </div>
           <span class="ah-total">en total</span>
         </div>
         <ul class="simple-legs">
-          <li data-leg data-house="bet365.es" data-selection="Gana Hapoel Ironi Karmiel" data-odds="1.44" data-url="https://www.bet365.es/">
+          <li data-leg data-house="Betway.es" data-selection="Ambos equipos marcan: Sí" data-odds="3.60" data-url="">
             <div class="simple-leg-main">
-              <strong>Pata 1 · <span data-sa-put="0">212,55&nbsp;€</span> en bet365.es</strong>
-              <span>Gana el Hapoel · cuota 1,44</span>
+              <strong>Pata 1 · <span data-sa-put="0">84,00&nbsp;€</span> en Betway.es</strong>
+              <span>Sí marcan los dos · cuota 3,60</span>
+            </div>
+          </li>
+          <li data-leg data-house="bet365.es" data-selection="Ambos equipos marcan: No" data-odds="1.40" data-url="https://www.bet365.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">216,00&nbsp;€</span> en bet365.es</strong>
+              <span>No marcan los dos · cuota 1,40</span>
             </div>
             <a class="house-open" data-open-house href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365</a>
-          </li>
-          <li data-leg data-house="Betway.es" data-selection="Gana Maccabi Kiryat Ata-Bialik" data-odds="3.50" data-url="">
-            <div class="simple-leg-main">
-              <strong>Pata 2 · <span data-sa-put="1">87,45&nbsp;€</span> en Betway.es</strong>
-              <span>Gana el Maccabi · cuota 3,50</span>
-            </div>
           </li>
         </ul>
         <div aria-live="polite">
           <p class="simple-scenarios-title">Qué pasa según el resultado</p>
           <ul class="simple-scenarios">
-            <li><span class="sc-result">Gana el Hapoel → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">306,07&nbsp;€</span> <small>(<span data-sa-profit-for="0">+6,07&nbsp;€</span>)</small></span></li>
-            <li><span class="sc-result">Gana el Maccabi → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">306,08&nbsp;€</span> <small>(<span data-sa-profit-for="1">+6,08&nbsp;€</span>)</small></span></li>
-            <li class="refund"><span class="sc-result">Empatan → te devuelven todo</span><span class="sc-money">Recuperas <span data-sa-total>300,00&nbsp;€</span> <small>(0&nbsp;€)</small></span></li>
+            <li><span class="sc-result">Marcan los dos equipos → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">302,40&nbsp;€</span> <small>(<span data-sa-profit-for="0">+2,40&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">No marcan los dos (marca uno o ninguno, incluido 0-0) → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">302,40&nbsp;€</span> <small>(<span data-sa-profit-for="1">+2,40&nbsp;€</span>)</small></span></li>
           </ul>
         </div>
         <button type="button" class="make-real-btn session-swap" data-make-real>Crear cuenta y reclamar mi primera gratis</button>
-        <p class="operation-status session-swap" data-operation-status aria-live="polite"><strong>Modo papel, sin dinero real:</strong> con 300&nbsp;€ cobras 306,07&nbsp;€ si gana el Hapoel y 306,08&nbsp;€ si gana el Maccabi, y si empatan te devuelven los 300&nbsp;€. Verifica en bet365.es y Betway.es que la cuota y las reglas del «Empate no válido» siguen igual antes de confirmar nada. Beneficio teórico, no garantizado. +18</p>
+        <p class="operation-status session-swap" data-operation-status aria-live="polite"><strong>Modo papel, sin dinero real:</strong> con 300&nbsp;€ cobras 302,40&nbsp;€ (+2,40&nbsp;€) marquen los dos o no marquen los dos. El empate no es un resultado aparte: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Cuotas de la foto de las 09:24, no en directo: verifica en Betway.es y bet365.es que la cuota y las reglas de «Ambos equipos marcan» siguen igual antes de confirmar nada. Beneficio teórico, no garantizado. +18</p>
         <p class="balance-check" data-balance-check aria-live="polite"></p>
       </div>
 
-      <!-- Últimas surebets detectadas: un evento distinto por fila,
-           máximo 10 eventos. Escaneo masivo del 18 dic 2026, 06:44 CET:
-           196 partidos, 7 detectadas; aquí, las publicadas con patas
-           en modo papel (Hapoel hoy y Chambly mañana) y la caducada
-           del Granada–Athletic. -->
+      <!-- Últimas surebets detectadas: un evento distinto por tarjeta,
+           con importe editable (300 € por defecto) y todos los
+           escenarios. Escaneo masivo del viernes 18 dic 2026,
+           09:24 Europe/Madrid: 195 partidos, 5 detectadas (foto de
+           cuotas de esa hora, no en directo; segunda tanda con
+           límite 429 en varias casas, cobertura parcial), más la
+           del día 1 ya cerrada (Granada–Athletic).
+           Tarjetas públicas del modo papel: data-recent-calc, para
+           que el semáforo siga marcando solo la activa de hoy. -->
       <div class="recent-surebets" aria-labelledby="rs-title">
         <div class="rs-head">
           <h2 class="rs-title" id="rs-title">Últimas surebets detectadas</h2>
-          <span class="rs-badge">7 detectadas hoy</span>
+          <span class="rs-badge is-green">5 detectadas hoy</span>
         </div>
-        <p class="rs-sub">Escaneo de hoy, 18 dic 2026 a las 06:44 CET: <strong>196 partidos</strong> y <strong>7 surebets detectadas</strong>. Con <strong>300&nbsp;€ en total</strong>, en modo papel:</p>
-        <ol class="rs-list">
-          <li class="rs-item">
-            <span class="rs-market">Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik<small>Empate no válido · hoy 12:00 · 212,55&nbsp;€ en bet365.es a 1,44 · 87,45&nbsp;€ en Betway.es a 3,50 · cobras 306,07–306,08&nbsp;€; si empatan, devolución de los 300&nbsp;€</small></span>
-            <span class="rs-figures"><span class="rs-roi">ROI +2,02&nbsp;%</span><span class="rs-profit">+6,07&nbsp;€<small>con 300&nbsp;€</small></span></span>
+        <p class="rs-sub">Escaneo de hoy, viernes 18 dic 2026 a las <strong>09:24 Europe/Madrid</strong>: <strong>195 partidos</strong> escaneados y <strong>5 surebets detectadas</strong>. Es una <strong>foto de cuotas de esa hora, no en directo</strong>, y la segunda tanda topó con el <strong>límite 429 en varias casas</strong>, así que la cobertura es <strong>parcial</strong>. Una tarjeta por evento distinto, con el importe editable —<strong>300&nbsp;€ en total</strong> por defecto— en modo papel, y al final la del día&nbsp;1 ya cerrada:</p>
+        <div class="rs-cards">
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-19T15:30:00+01:00" data-odds="2.05,2.00" data-event="FC Chambly Oise – Epinal" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, FC Chambly Oise – Epinal, Más/Menos de 2,5 goles">
+          <div class="sa-head">
+            <h4>FC Chambly Oise – Epinal</h4>
+            <span class="sa-roi">ROI +1,23&nbsp;% teórico</span>
+          </div>
+          <p class="simple-match">Copa de Francia · mañana 19 dic, 15:30, hora peninsular · Más/Menos de 2,5 goles</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-chambly-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-chambly-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+          <ul class="simple-legs">
+          <li data-leg data-house="bet365.es" data-selection="Más de 2,5 goles" data-odds="2.05" data-url="https://www.bet365.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 1 · <span data-sa-put="0">148,15&nbsp;€</span> en bet365.es</strong>
+              <span>Más de 2,5 goles · cuota 2,05</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365</a>
           </li>
-          <li class="rs-item">
-            <span class="rs-market">FC Chambly Oise – Epinal<small>Más/Menos 2,5 goles · mañana 19 dic, 15:30 · 148,15&nbsp;€ en bet365.es, Más a 2,05 · 151,85&nbsp;€ en 888sport.es, Menos a 2,00 · cobras 303,70&nbsp;€</small></span>
-            <span class="rs-figures"><span class="rs-roi">ROI +1,23&nbsp;%</span><span class="rs-profit">+3,70&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          <li data-leg data-house="888sport.es" data-selection="Menos de 2,5 goles" data-odds="2.00" data-url="https://www.888sport.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">151,85&nbsp;€</span> en 888sport.es</strong>
+              <span>Menos de 2,5 goles · cuota 2,00</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.888sport.es/" target="_blank" rel="noopener noreferrer">Abrir 888sport</a>
           </li>
-          <li class="rs-item">
-            <span class="rs-market">Granada – Athletic Club<small>Hándicap asiático 1.0 · Codere · bet365 · 17 dic 2026, 20:28 CET · caducó a las 21:00</small></span>
-            <span class="rs-figures"><span class="rs-roi">ROI +9,49&nbsp;%</span><span class="rs-profit">+28,47&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </ul>
+          <div aria-live="polite">
+            <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+            <ul class="simple-scenarios">
+            <li><span class="sc-result">Hay 3 goles o más → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">303,71&nbsp;€</span> <small>(<span data-sa-profit-for="0">+3,71&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">Hay 0, 1 o 2 goles (incluido empate 0-0 o 1-1) → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">303,70&nbsp;€</span> <small>(<span data-sa-profit-for="1">+3,70&nbsp;€</span>)</small></span></li>
+            </ul>
+          </div>
+          <p class="rs-card-note">El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
+        </div>
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="2.14,1.909" data-event="CD Teruel – FC Cartagena" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, CD Teruel – FC Cartagena, Más/Menos de 2,5 goles">
+          <div class="sa-head">
+            <h4>CD Teruel – FC Cartagena</h4>
+            <span class="sa-roi">ROI +0,90&nbsp;% teórico</span>
+          </div>
+          <p class="simple-match">Primera Federación · 20 dic, 12:00, hora peninsular · Más/Menos de 2,5 goles</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-teruel-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-teruel-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+          <ul class="simple-legs">
+          <li data-leg data-house="LeoVegas.es" data-selection="Más de 2,5 goles" data-odds="2.14" data-url="">
+            <div class="simple-leg-main">
+              <strong>Pata 1 · <span data-sa-put="0">141,44&nbsp;€</span> en LeoVegas.es</strong>
+              <span>Más de 2,5 goles · cuota 2,14</span>
+            </div>
           </li>
-        </ol>
-        <p class="rs-fine">Beneficio teórico, nunca garantizado. Verifica cuota y reglas en cada casa antes de confirmar; en modo papel no se apuesta dinero real. +18</p>
+          <li data-leg data-house="888sport.es" data-selection="Menos de 2,5 goles" data-odds="1.909" data-url="https://www.888sport.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">158,56&nbsp;€</span> en 888sport.es</strong>
+              <span>Menos de 2,5 goles · cuota 1,909</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.888sport.es/" target="_blank" rel="noopener noreferrer">Abrir 888sport</a>
+          </li>
+          </ul>
+          <div aria-live="polite">
+            <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+            <ul class="simple-scenarios">
+            <li><span class="sc-result">Hay 3 goles o más → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">302,68&nbsp;€</span> <small>(<span data-sa-profit-for="0">+2,68&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">Hay 0, 1 o 2 goles (incluido empate 0-0 o 1-1) → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">302,69&nbsp;€</span> <small>(<span data-sa-profit-for="1">+2,69&nbsp;€</span>)</small></span></li>
+            </ul>
+          </div>
+          <p class="rs-card-note">El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
+        </div>
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet detectada en modo papel, US Oberlauterbach – Strasbourg Alsace, Ambos equipos marcan">
+          <div class="sa-head">
+            <h4>US Oberlauterbach – Strasbourg Alsace</h4>
+            <span class="sa-roi">ROI +0,80&nbsp;% teórico</span>
+          </div>
+          <p class="simple-match">Copa de Francia · hoy 18 dic, 20:45, hora peninsular · Ambos equipos marcan · la activa de hoy</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-oberlauterbach-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-oberlauterbach-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+          <ul class="simple-legs">
+          <li data-leg data-house="Betway.es" data-selection="Ambos equipos marcan: Sí" data-odds="3.60" data-url="">
+            <div class="simple-leg-main">
+              <strong>Pata 1 · <span data-sa-put="0">84,00&nbsp;€</span> en Betway.es</strong>
+              <span>Sí marcan los dos · cuota 3,60</span>
+            </div>
+          </li>
+          <li data-leg data-house="bet365.es" data-selection="Ambos equipos marcan: No" data-odds="1.40" data-url="https://www.bet365.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">216,00&nbsp;€</span> en bet365.es</strong>
+              <span>No marcan los dos · cuota 1,40</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365</a>
+          </li>
+          </ul>
+          <div aria-live="polite">
+            <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+            <ul class="simple-scenarios">
+            <li><span class="sc-result">Marcan los dos equipos → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">302,40&nbsp;€</span> <small>(<span data-sa-profit-for="0">+2,40&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">No marcan los dos (marca uno o ninguno, incluido 0-0) → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">302,40&nbsp;€</span> <small>(<span data-sa-profit-for="1">+2,40&nbsp;€</span>)</small></span></li>
+            </ul>
+          </div>
+          <p class="rs-card-note">El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
+        </div>
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="1.44,3.35" data-event="CD Tenerife B – CA Antoniano" data-market="Empate no válido (Draw No Bet)" role="note" aria-label="Surebet detectada en modo papel, CD Tenerife B – CA Antoniano, Empate no válido (Draw No Bet)">
+          <div class="sa-head">
+            <h4>CD Tenerife B – CA Antoniano</h4>
+            <span class="sa-roi">ROI +0,71&nbsp;% teórico</span>
+          </div>
+          <p class="simple-match">Segunda Federación · 20 dic, 12:00, hora peninsular · Empate no válido (Draw No Bet)</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-tenerife-b-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-tenerife-b-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+          <ul class="simple-legs">
+          <li data-leg data-house="bet365.es" data-selection="Gana el CD Tenerife B" data-odds="1.44" data-url="https://www.bet365.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 1 · <span data-sa-put="0">209,81&nbsp;€</span> en bet365.es</strong>
+              <span>Gana el CD Tenerife B · cuota 1,44</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365</a>
+          </li>
+          <li data-leg data-house="LeoVegas.es" data-selection="Gana el CA Antoniano" data-odds="3.35" data-url="">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">90,19&nbsp;€</span> en LeoVegas.es</strong>
+              <span>Gana el CA Antoniano · cuota 3,35</span>
+            </div>
+          </li>
+          </ul>
+          <div aria-live="polite">
+            <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+            <ul class="simple-scenarios">
+            <li><span class="sc-result">Gana el CD Tenerife B → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">302,13&nbsp;€</span> <small>(<span data-sa-profit-for="0">+2,13&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">Gana el CA Antoniano → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">302,14&nbsp;€</span> <small>(<span data-sa-profit-for="1">+2,14&nbsp;€</span>)</small></span></li>
+            <li class="refund"><span class="sc-result">Empatan → te devuelven lo puesto, según las reglas de cada casa</span><span class="sc-money">Recuperas <span data-sa-total>300,00&nbsp;€</span> <small>(0&nbsp;€)</small></span></li>
+            </ul>
+          </div>
+          <p class="rs-card-note">En «Empate no válido» el empate no gana ni pierde: se devuelve lo puesto en cada casa, según sus reglas. Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
+        </div>
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="1.62,2.625" data-event="Rayo Cantabria – Bergantinos FC" data-market="Ambos equipos marcan" role="note" aria-label="Surebet detectada en modo papel, Rayo Cantabria – Bergantinos FC, Ambos equipos marcan">
+          <div class="sa-head">
+            <h4>Rayo Cantabria – Bergantinos FC</h4>
+            <span class="sa-roi">ROI +0,18&nbsp;% teórico</span>
+          </div>
+          <p class="simple-match">Segunda Federación · 20 dic, 12:00, hora peninsular · Ambos equipos marcan</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-rayo-cantabria-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-rayo-cantabria-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+          <ul class="simple-legs">
+          <li data-leg data-house="LeoVegas.es" data-selection="Ambos equipos marcan: Sí" data-odds="1.62" data-url="">
+            <div class="simple-leg-main">
+              <strong>Pata 1 · <span data-sa-put="0">185,51&nbsp;€</span> en LeoVegas.es</strong>
+              <span>Sí marcan los dos · cuota 1,62</span>
+            </div>
+          </li>
+          <li data-leg data-house="888sport.es" data-selection="Ambos equipos marcan: No" data-odds="2.625" data-url="https://www.888sport.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">114,49&nbsp;€</span> en 888sport.es</strong>
+              <span>No marcan los dos · cuota 2,625</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.888sport.es/" target="_blank" rel="noopener noreferrer">Abrir 888sport</a>
+          </li>
+          </ul>
+          <div aria-live="polite">
+            <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+            <ul class="simple-scenarios">
+            <li><span class="sc-result">Marcan los dos equipos → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">300,53&nbsp;€</span> <small>(<span data-sa-profit-for="0">+0,53&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">No marcan los dos (marca uno o ninguno, incluido 0-0) → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">300,54&nbsp;€</span> <small>(<span data-sa-profit-for="1">+0,54&nbsp;€</span>)</small></span></li>
+            </ul>
+          </div>
+          <p class="rs-card-note">El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
+        </div>
+        <div class="surebet-alert simple-surebet is-expired" data-recent-calc data-expired="1" data-kickoff="2026-12-17T21:00:00+01:00" data-odds="2.35,2.05" data-event="Granada – Athletic Club" data-market="Hándicap asiático 1.0" role="note" aria-label="Surebet del día 1 ya cerrada en modo papel, Granada 0 a 6 Athletic Club, hándicap asiático 1.0">
+          <div class="sa-head">
+            <h4>Granada – Athletic Club · día 1, cerrada</h4>
+            <span class="sa-roi">ROI +9,49&nbsp;% teórico</span>
+          </div>
+          <p class="simple-match">Granada 0–6 Athletic Club · hándicap asiático 1.0 · 17 dic 2026, 20:28 CET · caducó a las 21:00 y quedó cerrada en modo papel</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-granada-reciente-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-granada-reciente-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" disabled aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+          <ul class="simple-legs">
+            <li data-leg data-house="Codere.es" data-selection="Granada +1" data-odds="2.35" data-url="https://www.codere.es/">
+              <div class="simple-leg-main">
+                <strong>Pata 1 · <span data-sa-put="0">139,77&nbsp;€</span> en Codere.es</strong>
+                <span>Granada +1 · cuota 2,35</span>
+              </div>
+            </li>
+            <li data-leg data-house="bet365.es" data-selection="Athletic Club −1" data-odds="2.05" data-url="https://www.bet365.es/">
+              <div class="simple-leg-main">
+                <strong>Pata 2 · <span data-sa-put="1">160,23&nbsp;€</span> en bet365.es</strong>
+                <span>Athletic Club −1 · cuota 2,05</span>
+              </div>
+            </li>
+          </ul>
+          <div aria-live="polite">
+            <p class="simple-scenarios-title">Qué pasaba según el resultado</p>
+            <ul class="simple-scenarios">
+              <li><span class="sc-result">Empate o gana el Granada → ganabas</span><span class="sc-money">Cobrabas <span data-sa-get="0">328,46&nbsp;€</span> <small>(<span data-sa-profit-for="0">+28,46&nbsp;€</span>)</small></span></li>
+              <li><span class="sc-result">El Athletic gana por 2 o más → ganabas (fue 0–6)</span><span class="sc-money">Cobrabas <span data-sa-get="1">328,47&nbsp;€</span> <small>(<span data-sa-profit-for="1">+28,47&nbsp;€</span>)</small></span></li>
+              <li class="refund"><span class="sc-result">El Athletic gana por exactamente 1 → devolución</span><span class="sc-money">Recuperabas <span data-sa-total>300,00&nbsp;€</span> <small>(0&nbsp;€)</small></span></li>
+            </ul>
+          </div>
+          <p class="rs-card-note"><strong>Cerrada:</strong> acabó 0–6, ganó la pata Athletic −1 y los 300&nbsp;€ simulados habrían cobrado 328,47&nbsp;€. Cuotas ya no válidas: es el registro del día 1, no una oportunidad para apostar ahora.</p>
+        </div>
+        </div>
+        <p class="rs-fine">Beneficio teórico, nunca garantizado: las cuotas pueden haber cambiado desde las 09:24. Verifica cuota y reglas en cada casa antes de confirmar; en modo papel no se apuesta dinero real. +18</p>
         <p class="rs-paper-link"><a href="#modo-papel">Verlas en el modo papel público, con escenarios&nbsp;↓</a><a href="#invitar">Invitar por WhatsApp</a></p>
       </div>
 
@@ -3379,8 +3625,9 @@
     <!-- ============ MODO PAPEL PÚBLICO + INVITAR ============
          Prueba sin dinero real: cada surebet detectada se simula
          con 300 € y se cierra tras el evento. Primera operación:
-         Granada–Athletic (caducada). Las del escaneo del fin de semana
-         entran aquí. Invitar: WhatsApp con mensaje ya escrito;
+         Granada–Athletic (cerrada). Las 5 del escaneo del viernes
+         18 dic 2026, 09:24, quedan pendientes hasta que se jueguen.
+         Invitar: WhatsApp con mensaje ya escrito;
          la primera gratis es una por persona, invite o no. -->
     <section class="paper-invite" id="modo-papel" aria-labelledby="paper-title">
       <div class="paper-card">
@@ -3391,8 +3638,8 @@
         <div class="paper-stats" aria-label="Resumen del modo papel">
           <div class="paper-stat">
             <span class="ps-lbl">Operaciones en papel</span>
-            <span class="ps-val">3</span>
-            <span class="ps-sub">1 cerrada · 2 en curso</span>
+            <span class="ps-val">6</span>
+            <span class="ps-sub">1 cerrada · 5 pendientes</span>
           </div>
           <div class="paper-stat">
             <span class="ps-lbl">Simulado por operación</span>
@@ -3406,57 +3653,135 @@
           </div>
         </div>
 
-        <article class="paper-op" aria-labelledby="paper-op-hapoel-title">
+        <article class="paper-op" aria-labelledby="paper-op-oberlauterbach-title">
           <div class="paper-op-head">
-            <h3 id="paper-op-hapoel-title">Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik<small>Empate no válido · Israel, Liga Alef · detectada hoy 18 dic 2026, 06:44 CET · partido hoy a las 12:00, hora peninsular</small></h3>
+            <h3 id="paper-op-oberlauterbach-title">US Oberlauterbach – Strasbourg Alsace<small>Ambos equipos marcan · Copa de Francia · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido hoy 18 dic a las 20:45, hora peninsular</small></h3>
             <span class="paper-badges">
-              <span class="paper-badge open">En curso · hoy 12:00</span>
-              <span class="paper-badge roi">ROI teórico +2,02&nbsp;%</span>
+              <span class="paper-badge open">Pendiente · hoy 20:45</span>
+              <span class="paper-badge roi">ROI teórico +0,80&nbsp;%</span>
             </span>
           </div>
           <ul class="paper-legs">
             <li>
-              <span class="pl-put">Pata 1 · 212,55&nbsp;€</span>
-              <span class="pl-what">en <b>bet365.es</b> · gana el Hapoel · cuota 1,44</span>
+              <span class="pl-put">Pata 1 · 84,00&nbsp;€</span>
+              <span class="pl-what">en <b>Betway.es</b> · sí marcan los dos · cuota 3,60</span>
             </li>
             <li>
-              <span class="pl-put">Pata 2 · 87,45&nbsp;€</span>
-              <span class="pl-what">en <b>Betway.es</b> · gana el Maccabi · cuota 3,50</span>
+              <span class="pl-put">Pata 2 · 216,00&nbsp;€</span>
+              <span class="pl-what">en <b>bet365.es</b> · no marcan los dos · cuota 1,40</span>
             </li>
           </ul>
           <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
           <ul class="paper-scenarios">
-            <li><span>Gana el Hapoel</span><span class="sc-money">Cobras 306,07&nbsp;€ <small>(+6,07&nbsp;€)</small></span></li>
-            <li><span>Gana el Maccabi</span><span class="sc-money">Cobras 306,08&nbsp;€ <small>(+6,08&nbsp;€)</small></span></li>
-            <li class="refund"><span>Empatan</span><span class="sc-money">Devolución: 300&nbsp;€ <small>(0&nbsp;€)</small></span></li>
+            <li><span>Marcan los dos equipos</span><span class="sc-money">Cobras 302,40&nbsp;€ <small>(+2,40&nbsp;€)</small></span></li>
+            <li><span>No marcan los dos (marca uno o ninguno, incluido 0-0)</span><span class="sc-money">Cobras 302,40&nbsp;€ <small>(+2,40&nbsp;€)</small></span></li>
           </ul>
-          <p class="paper-op-note"><strong>Estado: en curso.</strong> Salió del escaneo de hoy (196 partidos, 7 surebets detectadas) y se cerrará tras el partido con el resultado real. Cuotas del escaneo de las 06:44: verifica cuota y reglas del «Empate no válido» en cada casa antes de confirmar nada. Sin dinero real.</p>
+          <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
         </article>
 
         <article class="paper-op" aria-labelledby="paper-op-chambly-title">
           <div class="paper-op-head">
-            <h3 id="paper-op-chambly-title">FC Chambly Oise – Epinal<small>Más/Menos 2,5 goles · detectada hoy 18 dic 2026, 06:44 CET · partido mañana 19 dic a las 15:30, hora peninsular</small></h3>
+            <h3 id="paper-op-chambly-title">FC Chambly Oise – Epinal<small>Más/Menos de 2,5 goles · Copa de Francia · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido mañana 19 dic a las 15:30, hora peninsular</small></h3>
             <span class="paper-badges">
-              <span class="paper-badge open">En curso · mañana 15:30</span>
+              <span class="paper-badge open">Pendiente · mañana 15:30</span>
               <span class="paper-badge roi">ROI teórico +1,23&nbsp;%</span>
             </span>
           </div>
           <ul class="paper-legs">
             <li>
               <span class="pl-put">Pata 1 · 148,15&nbsp;€</span>
-              <span class="pl-what">en <b>bet365.es</b> · Más de 2,5 goles · cuota 2,05</span>
+              <span class="pl-what">en <b>bet365.es</b> · más de 2,5 goles · cuota 2,05</span>
             </li>
             <li>
               <span class="pl-put">Pata 2 · 151,85&nbsp;€</span>
-              <span class="pl-what">en <b>888sport.es</b> · Menos de 2,5 goles · cuota 2,00</span>
+              <span class="pl-what">en <b>888sport.es</b> · menos de 2,5 goles · cuota 2,00</span>
             </li>
           </ul>
           <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
           <ul class="paper-scenarios">
-            <li><span>3 goles o más</span><span class="sc-money">Cobras 303,71&nbsp;€ <small>(+3,71&nbsp;€)</small></span></li>
-            <li><span>2 goles o menos</span><span class="sc-money">Cobras 303,70&nbsp;€ <small>(+3,70&nbsp;€)</small></span></li>
+            <li><span>Hay 3 goles o más</span><span class="sc-money">Cobras 303,71&nbsp;€ <small>(+3,71&nbsp;€)</small></span></li>
+            <li><span>Hay 0, 1 o 2 goles (incluido empate 0-0 o 1-1)</span><span class="sc-money">Cobras 303,70&nbsp;€ <small>(+3,70&nbsp;€)</small></span></li>
           </ul>
-          <p class="paper-op-note"><strong>Estado: en curso.</strong> También del escaneo de hoy; se cerrará tras el partido de mañana con el resultado real. Verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+          <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+        </article>
+
+        <article class="paper-op" aria-labelledby="paper-op-teruel-title">
+          <div class="paper-op-head">
+            <h3 id="paper-op-teruel-title">CD Teruel – FC Cartagena<small>Más/Menos de 2,5 goles · Primera Federación · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
+            <span class="paper-badges">
+              <span class="paper-badge open">Pendiente · 20 dic 12:00</span>
+              <span class="paper-badge roi">ROI teórico +0,90&nbsp;%</span>
+            </span>
+          </div>
+          <ul class="paper-legs">
+            <li>
+              <span class="pl-put">Pata 1 · 141,44&nbsp;€</span>
+              <span class="pl-what">en <b>LeoVegas.es</b> · más de 2,5 goles · cuota 2,14</span>
+            </li>
+            <li>
+              <span class="pl-put">Pata 2 · 158,56&nbsp;€</span>
+              <span class="pl-what">en <b>888sport.es</b> · menos de 2,5 goles · cuota 1,909</span>
+            </li>
+          </ul>
+          <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
+          <ul class="paper-scenarios">
+            <li><span>Hay 3 goles o más</span><span class="sc-money">Cobras 302,68&nbsp;€ <small>(+2,68&nbsp;€)</small></span></li>
+            <li><span>Hay 0, 1 o 2 goles (incluido empate 0-0 o 1-1)</span><span class="sc-money">Cobras 302,69&nbsp;€ <small>(+2,69&nbsp;€)</small></span></li>
+          </ul>
+          <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+        </article>
+
+        <article class="paper-op" aria-labelledby="paper-op-tenerife-b-title">
+          <div class="paper-op-head">
+            <h3 id="paper-op-tenerife-b-title">CD Tenerife B – CA Antoniano<small>Empate no válido (Draw No Bet) · Segunda Federación · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
+            <span class="paper-badges">
+              <span class="paper-badge open">Pendiente · 20 dic 12:00</span>
+              <span class="paper-badge roi">ROI teórico +0,71&nbsp;%</span>
+            </span>
+          </div>
+          <ul class="paper-legs">
+            <li>
+              <span class="pl-put">Pata 1 · 209,81&nbsp;€</span>
+              <span class="pl-what">en <b>bet365.es</b> · gana el CD Tenerife B · cuota 1,44</span>
+            </li>
+            <li>
+              <span class="pl-put">Pata 2 · 90,19&nbsp;€</span>
+              <span class="pl-what">en <b>LeoVegas.es</b> · gana el CA Antoniano · cuota 3,35</span>
+            </li>
+          </ul>
+          <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
+          <ul class="paper-scenarios">
+            <li><span>Gana el CD Tenerife B</span><span class="sc-money">Cobras 302,13&nbsp;€ <small>(+2,13&nbsp;€)</small></span></li>
+            <li><span>Gana el CA Antoniano</span><span class="sc-money">Cobras 302,14&nbsp;€ <small>(+2,14&nbsp;€)</small></span></li>
+            <li class="refund"><span>Empatan → te devuelven lo puesto, según las reglas de cada casa</span><span class="sc-money">Devolución: 300&nbsp;€ <small>(0&nbsp;€)</small></span></li>
+          </ul>
+          <p class="paper-op-note"><strong>Estado: pendiente.</strong> En «Empate no válido» el empate no gana ni pierde: se devuelve lo puesto en cada casa, según sus reglas. Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+        </article>
+
+        <article class="paper-op" aria-labelledby="paper-op-rayo-cantabria-title">
+          <div class="paper-op-head">
+            <h3 id="paper-op-rayo-cantabria-title">Rayo Cantabria – Bergantinos FC<small>Ambos equipos marcan · Segunda Federación · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
+            <span class="paper-badges">
+              <span class="paper-badge open">Pendiente · 20 dic 12:00</span>
+              <span class="paper-badge roi">ROI teórico +0,18&nbsp;%</span>
+            </span>
+          </div>
+          <ul class="paper-legs">
+            <li>
+              <span class="pl-put">Pata 1 · 185,51&nbsp;€</span>
+              <span class="pl-what">en <b>LeoVegas.es</b> · sí marcan los dos · cuota 1,62</span>
+            </li>
+            <li>
+              <span class="pl-put">Pata 2 · 114,49&nbsp;€</span>
+              <span class="pl-what">en <b>888sport.es</b> · no marcan los dos · cuota 2,625</span>
+            </li>
+          </ul>
+          <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
+          <ul class="paper-scenarios">
+            <li><span>Marcan los dos equipos</span><span class="sc-money">Cobras 300,53&nbsp;€ <small>(+0,53&nbsp;€)</small></span></li>
+            <li><span>No marcan los dos (marca uno o ninguno, incluido 0-0)</span><span class="sc-money">Cobras 300,54&nbsp;€ <small>(+0,54&nbsp;€)</small></span></li>
+          </ul>
+          <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
         </article>
 
         <article class="paper-op" aria-labelledby="paper-op-title">
@@ -3488,7 +3813,7 @@
 
         <div class="paper-next">
           <h3>Próximo escaneo: el fin de semana</h3>
-          <p>Hoy ya escaneamos <strong>196 partidos a las 06:44</strong> y salieron <strong>7 surebets</strong>. El <strong>sábado y el domingo sobre las 12:00</strong> seguimos con fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un día no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
+          <p>Hoy ya escaneamos <strong>195 partidos a las 09:24</strong> y salieron <strong>5 surebets</strong>, con cobertura parcial porque la segunda tanda topó con el límite 429 en varias casas. El <strong>sábado y el domingo sobre las 12:00</strong> seguimos con fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un día no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
         </div>
 
         <p class="paper-fine"><strong>Sin prometer nada:</strong> el total de arriba es teórico y depende del resultado; en la práctica las cuotas se mueven, una casa puede limitar el importe o anular una apuesta, y lo simulado en papel no garantiza operaciones futuras. Por eso lo enseñamos entero, también cuando salga a 0&nbsp;€.</p>
@@ -3558,7 +3883,7 @@
           <div class="day1-counter">
             <span class="dc-lbl">Surebets cerradas</span>
             <span class="dc-val" id="day1-ops">1</span>
-            <span class="dc-sub">y 2 en curso en modo papel</span>
+            <span class="dc-sub">y 5 pendientes en modo papel</span>
           </div>
           <div class="day1-counter">
             <span class="dc-lbl">Rumbo al primer mes</span>
@@ -3660,10 +3985,13 @@
             <p class="dp-sub">Todas las surebets detectadas desde la fundación, en orden. Este registro es el que alimenta los saldos de arriba.</p>
             <ol class="day1-ledger">
               <li><b>Día 1 · 17 dic 2026 — Granada 0–6 Athletic Club.</b> Hándicap asiático 1.0 (Codere.es 2,35 · bet365.es 2,05). Ganó la pata <b>Athletic −1</b>. <span class="dl-roi">ROI +9,49&nbsp;%</span> · cerrada.</li>
-              <li><b>Día 2 · 18 dic 2026 — Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik.</b> Empate no válido (bet365.es 1,44 · Betway.es 3,50). <span class="dl-roi">ROI +2,02&nbsp;%</span> · en curso, hoy 12:00.</li>
-              <li><b>Día 2 · 18 dic 2026 — FC Chambly Oise – Epinal.</b> Más/Menos 2,5 goles (bet365.es 2,05 · 888sport.es 2,00). <span class="dl-roi">ROI +1,23&nbsp;%</span> · en curso, mañana 19 dic 15:30.</li>
+              <li><b>Día 2 · 18 dic 2026 — US Oberlauterbach – Strasbourg Alsace.</b> Ambos equipos marcan (Betway.es 3,60 · bet365.es 1,40). <span class="dl-roi">ROI +0,80&nbsp;%</span> · pendiente, hoy 20:45.</li>
+              <li><b>Día 2 · 18 dic 2026 — FC Chambly Oise – Epinal.</b> Más/Menos de 2,5 goles (bet365.es 2,05 · 888sport.es 2,00). <span class="dl-roi">ROI +1,23&nbsp;%</span> · pendiente, mañana 19 dic 15:30.</li>
+              <li><b>Día 2 · 18 dic 2026 — CD Teruel – FC Cartagena.</b> Más/Menos de 2,5 goles (LeoVegas.es 2,14 · 888sport.es 1,909). <span class="dl-roi">ROI +0,90&nbsp;%</span> · pendiente, 20 dic 12:00.</li>
+              <li><b>Día 2 · 18 dic 2026 — CD Tenerife B – CA Antoniano.</b> Empate no válido (bet365.es 1,44 · LeoVegas.es 3,35). <span class="dl-roi">ROI +0,71&nbsp;%</span> · pendiente, 20 dic 12:00.</li>
+              <li><b>Día 2 · 18 dic 2026 — Rayo Cantabria – Bergantinos FC.</b> Ambos equipos marcan (LeoVegas.es 1,62 · 888sport.es 2,625). <span class="dl-roi">ROI +0,18&nbsp;%</span> · pendiente, 20 dic 12:00.</li>
             </ol>
-            <p class="dp-sub" style="margin:14px 0 0">Las dos en curso salieron del escaneo de hoy (196 partidos, 7 detectadas). Cuando cierren, los cinco saldos se recalcularán con ellas; hasta entonces no suman. Si un día no hay ninguna, no se inventa ninguna.</p>
+            <p class="dp-sub" style="margin:14px 0 0">Las cinco pendientes salieron del escaneo de hoy, 18 dic a las 09:24 (195 partidos, 5 detectadas, cobertura parcial). <strong>Sin operaciones cerradas nuevas hoy</strong>: los saldos de arriba siguen siendo los de tras el día&nbsp;1. Cuando se jueguen y cierren, los cinco saldos se recalcularán con ellas; hasta entonces no suman. Si un día no hay ninguna, no se inventa ninguna.</p>
           </div>
         </div>
 
@@ -4650,12 +4978,12 @@
       <summary>
         <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
         <span class="cat-txt"><strong>Surebets</strong><small>Activas, caducadas y cómo colocarlas paso a paso</small></span>
-        <span class="cat-meta ">0 activas</span>
+        <span class="cat-meta live">5 detectadas hoy</span>
         <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="cat-body">
         <div class="surebets-extra">
-        <p class="rs-warn"><strong>Aún no hay 10 eventos distintos:</strong> esta lista se irá llenando con cada escaneo, un evento por fila. Los demás mercados detectados en este mismo partido están en su información completa, no cuentan como eventos distintos. Y ten en cuenta: si el Athletic ganaba por exactamente 1, te devolvían todo lo puesto (beneficio 0 en ese escenario). Beneficio teórico, nunca garantizado.</p>
+        <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de hoy, 18 dic a las 09:24 (195 partidos, cobertura parcial por el límite 429 en varias casas; foto de cuotas, no en directo), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
         <div class="rs-pro">
           <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> En Gratis tienes los partidos y marcadores cada minuto, la información completa, la calculadora con tu importe, tu cuenta con saldos y operaciones, este historial de caducadas y <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla con tu cuenta para probarla entera; las siguientes, en Pro. Pro es para no perderte ninguna: aviso inmediato y todas las activas con patas al momento.</p>
           <a href="#comparativa">Ver la diferencia Gratis vs Pro</a>
@@ -6650,14 +6978,18 @@
     };
   }
   function applySurebetExpiry() {
-    var boxes = document.querySelectorAll("[data-surebet-calc]");
+    /* Las tarjetas de «Últimas detectadas» (data-recent-calc) también
+       caducan a su hora, pero no cuentan para el semáforo: este
+       marca solo la activa de hoy. */
+    var boxes = document.querySelectorAll("[data-surebet-calc], [data-recent-calc]");
     var active = 0;
     var lastExpired = null;
     boxes.forEach(function (box) {
+      var isRecent = box.hasAttribute("data-recent-calc");
       if (isSurebetExpired(box)) {
         expireSurebetBox(box);
-        lastExpired = box;
-      } else {
+        if (!isRecent) lastExpired = box;
+      } else if (!isRecent) {
         active += 1;
       }
     });
@@ -6715,7 +7047,7 @@
     if (Date.now() - lastRefreshAt >= 60000) refreshLiveData();
     else { updateLiveRefreshLabels(); applySurebetExpiry(); }
   });
-  document.querySelectorAll("[data-surebet-calc], .match-item[data-kickoff]").forEach(function (box) {
+  document.querySelectorAll("[data-surebet-calc], [data-recent-calc], .match-item[data-kickoff]").forEach(function (box) {
     var moments = [];
     var kickoff = surebetKickoff(box);
     if (kickoff !== null) moments.push(kickoff);
@@ -6730,7 +7062,7 @@
   });
 
   /* ----- Alerta surebet: «¿Cuánto quieres poner?» recalcula patas, cobro y beneficio ----- */
-  document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
+  document.querySelectorAll("[data-surebet-calc], [data-recent-calc]").forEach(function (box) {
     var odds = (box.getAttribute("data-odds") || "").split(",").map(function (v) { return Number(v); })
       .filter(function (v) { return isFinite(v) && v > 1; });
     var input = box.querySelector("[data-amount-input]");

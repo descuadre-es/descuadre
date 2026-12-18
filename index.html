@@ -484,7 +484,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       las 20:45, al empezar el Oberlauterbach–Strasbourg; el JS
       pone el semáforo en rojo a esa hora. Al publicar un
       escaneo nuevo, actualizar data-scan-at y los textos. -->
-   <div class="today-status today-status--amber" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-18T20:45:00+01:00" role="status" aria-label="Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 18:57 a 19:11, 5 partidos y 5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región de hoy. Las detectadas a las 09:24 quedan sin confirmar">
+   <div class="today-status today-status--amber" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T14:00:00+01:00" role="status" aria-label="Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 22:57 a 23:04, 3 partidos de mañana y 5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región de hoy. Las detectadas a las 09:24 quedan sin confirmar">
     <div class="traffic" aria-hidden="true">
      <span class="lamp red"></span>
      <span class="lamp amber"></span>
@@ -493,8 +493,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <div class="ts-body">
      <p class="ts-label">Semáforo de hoy</p>
      <p class="ts-title" data-ts-title>Hoy en ámbar</p>
-     <p class="ts-detail" data-ts-detail>Revisión de las 18:57–19:11: ninguna surebet confirmada en lo mirado. Las 5 de las 09:24 quedan abajo sin confirmar.</p>
-     <p class="ts-updated" data-ts-updated>Última revisión hoy 18:57–19:11 · foto de cuotas, no en directo · escaneo de las 09:24 (<span class="ts-age" data-scan-age>hace más de 9 horas</span>) sin confirmar</p>
+     <p class="ts-detail" data-ts-detail>Revisión de las 22:57–23:04: ninguna surebet confirmada en los 3 partidos de mañana mirados. Las 5 de las 09:24 quedan abajo sin confirmar.</p>
+     <p class="ts-updated" data-ts-updated>Última revisión hoy 22:57–23:04 · foto de cuotas, no en directo · escaneo de las 09:24 (<span class="ts-age" data-scan-age>hace más de 9 horas</span>) sin confirmar</p>
      <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las 5 de las 09:24</a>
      <p class="ts-note" data-ts-note>Modo papel, sin dinero real. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18</p>
     </div>
@@ -4869,8 +4869,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    banner.innerHTML = info.stale
     ? "<strong>Cuotas sin confirmar ahora.</strong> Todo lo de este apartado es la foto del escaneo de hoy a las <strong>" +
      info.timeLabel + "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), no cuotas en directo. " +
-     "Pueden haber cambiado o desaparecido: en la revisión pública de las 18:57–19:11 no salió " +
-     "ninguna surebet confirmada en los 5 partidos mirados. Verifica cuota y reglas en cada casa " +
+     "Pueden haber cambiado o desaparecido: en la revisión pública de las 22:57–23:04 no salió " +
+     "ninguna surebet confirmada en los 3 partidos de mañana mirados. Verifica cuota y reglas en cada casa " +
      "antes de confirmar nada."
     : "<strong>Escaneo reciente.</strong> Cuotas de hoy a las <strong>" + info.timeLabel +
      "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), foto de ese momento y no en directo: " +
@@ -4916,7 +4916,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     : "La activa de hoy · modo papel");
   }
   if (status && !expired) {
-   /* Revisión pública 18:57-19:11 sin surebet confirmada y con
+   /* Revisión pública 22:57-23:04 sin surebet confirmada y con
      cobertura parcial: ámbar honesto, nunca verde por la foto
      anterior de las 09:24. */
    status.classList.add("today-status--amber");
@@ -4928,15 +4928,16 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    var note = status.querySelector("[data-ts-note]");
    if (title) setText(title, "Hoy en ámbar");
    if (detail) {
-    detail.innerHTML = "<strong>Revisión de las 18:57–19:11:</strong> miramos cuotas públicas de " +
-     "<strong>5 partidos de hoy, mañana y el domingo</strong> en <strong>5 casas accesibles</strong> " +
+    detail.innerHTML = "<strong>Revisión de las 22:57–23:04:</strong> miramos cuotas públicas de " +
+     "<strong>3 partidos de mañana sábado</strong> (Sevilla–Racing 14:00, Osasuna–Villarreal 18:30 y " +
+     "Barça–Real Sociedad 21:00) en <strong>5 casas accesibles</strong> " +
      "(Winamax, 888sport, Betway, PokerStars y Paf) y <strong>no salió ninguna surebet confirmada</strong> " +
-     "en resultado 1X2, ambos equipos marcan ni más/menos de 2,5 goles. La de las 09:24, " +
-     "US Oberlauterbach – Strasbourg Alsace (hoy 20:45), <strong>sigue sin cuadrar</strong>: " +
-     "el mejor «sí marcan los dos» visto fue 3,10 en Paf y el mejor «no» 1,35 en Winamax.";
+     "en resultado 1X2, ambos equipos marcan ni más/menos de 2,5 goles. Lo más cercano fue el " +
+     "1X2 del Barça–Real Sociedad (1 a 1,13 en Betway, X a 11,00 en Winamax y Paf, 2 a 19,00 en Paf), " +
+     "que <strong>no cuadra</strong>: la suma de inversas da 1,0285, por encima de 1.";
    }
    if (updated) {
-    updated.innerHTML = "Última revisión: hoy, viernes 18 dic 2026 · 18:57–19:11 Europe/Madrid · " +
+    updated.innerHTML = "Última revisión: hoy, viernes 18 dic 2026 · 22:57–23:04 Europe/Madrid · " +
      "foto de cuotas públicas de esa hora, no en directo · cobertura parcial: saltadas todo el día " +
      "bet365, Codere, Betfair, Bwin y LeoVegas, que ya bloquearon o no estaban disponibles hoy · " +
      "escaneo anterior de las " + info.timeLabel + " (<span class=\"ts-age\" data-scan-age>" +
@@ -4953,7 +4954,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      "confirmar nada. Beneficio teórico, no garantizado. +18";
    }
    status.setAttribute("aria-label",
-    "Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 18:57 a 19:11, 5 partidos y " +
+    "Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 22:57 a 23:04, 3 partidos de mañana y " +
     "5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región de hoy. " +
     "Las detectadas a las " + info.timeLabel + " quedan sin confirmar");
   }
@@ -4988,7 +4989,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
   if (!status || active > 0) return;
   var until = status.getAttribute("data-active-until");
   var untilPassed = until && Date.now() >= Date.parse(until);
-  if (!untilPassed && !lastExpired) return;
+  if (!untilPassed) return;
   if (status.classList.contains("today-status--red")) return;
   status.classList.remove("today-status--green");
   status.classList.remove("today-status--amber");

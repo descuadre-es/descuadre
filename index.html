@@ -2998,6 +2998,94 @@
     .traffic .lamp{width:17px;height:17px}
   }
 
+  /* ============================================================
+     PORTADA EN HORIZONTAL DE VERDAD — marca a la izquierda y
+     semáforo a la derecha en la MISMA fila, también en móvil.
+     La «amplitud» anterior apilaba marca y semáforo en una sola
+     columna por debajo de 920px y en el móvil se veía igual que
+     antes; este bloque va el último y manda: dos columnas
+     siempre, compactas y legibles, con las tres luces del
+     semáforo en fila horizontal. La activa de hoy y las últimas
+     detectadas siguen a todo el ancho, debajo. Solo
+     presentación: contenido y funciones intactos.
+     ============================================================ */
+  .brand-hero{
+    grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+    align-items:stretch;
+  }
+  .brand-hero>div:first-child{min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .brand-hero>.surebet-alert,.brand-hero>.recent-surebets{grid-column:1/-1}
+  .today-status{flex-direction:column;align-items:stretch}
+  .traffic{flex-direction:row;width:auto;align-self:flex-start}
+
+  /* tablet: las dos columnas, con aire */
+  @media (max-width:919px){
+    .wrap.hero{padding-left:14px;padding-right:14px;padding-top:14px}
+    .brand-hero{
+      grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);
+      gap:20px 26px;padding:30px 32px;border-radius:28px;
+    }
+    .logo-lockup{flex-direction:row;align-items:center;gap:16px}
+    .logo-mark{width:84px}
+    .wordmark{font-size:clamp(1.9rem,4.6vw,2.3rem);white-space:nowrap}
+    .slogan{margin-top:18px;font-size:1.5rem;line-height:1.22;max-width:20ch}
+    .brand-sub{margin-top:12px;font-size:.92rem;line-height:1.5}
+    .brand-sub .brand-sub-more{display:inline}
+    .today-status{padding:22px;gap:14px;border-radius:22px}
+    .traffic{gap:10px;padding:10px 14px}
+    .traffic .lamp{width:19px;height:19px}
+    .ts-label{font-size:.78rem}
+    .ts-title{font-size:1.7rem;margin:5px 0 8px}
+    .ts-detail{font-size:.98rem;line-height:1.5}
+    .ts-updated{margin-top:9px;font-size:.86rem}
+    .ts-cta{margin-top:15px;min-height:50px;padding:11px 20px;font-size:.97rem;align-self:flex-start}
+    .ts-note{display:block;margin-top:13px;font-size:.85rem;line-height:1.5}
+  }
+
+  /* móvil: marca izquierda, semáforo derecha, en la misma fila */
+  @media (max-width:700px){
+    .wrap.hero{padding-left:10px;padding-right:10px;padding-top:10px}
+    .brand-hero{
+      grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+      gap:14px 12px;padding:16px 14px;border-radius:24px;
+    }
+    .logo-lockup{flex-direction:column;align-items:flex-start;gap:8px}
+    .logo-mark{width:62px}
+    .wordmark{font-size:1.38rem;white-space:nowrap}
+    .slogan{margin-top:12px;font-size:1.06rem;line-height:1.24;max-width:none}
+    .brand-sub{margin-top:10px;font-size:.78rem;line-height:1.45}
+    .brand-sub .brand-sub-more{display:none}
+    .brand-sub .age-inline{width:24px;height:24px;font-size:.58rem;margin-right:6px;vertical-align:-6px}
+    .today-status{padding:14px 13px;gap:10px;border-radius:18px}
+    .traffic{gap:8px;padding:8px 11px}
+    .traffic .lamp{width:15px;height:15px}
+    .ts-label{font-size:.66rem;letter-spacing:.05em}
+    .ts-title{font-size:1.28rem;line-height:1.14;margin:4px 0 6px}
+    .ts-detail{font-size:.85rem;line-height:1.45}
+    .ts-detail .ts-roi{font-size:1.12em}
+    .ts-updated{margin-top:7px;font-size:.73rem;line-height:1.4}
+    .ts-cta{
+      margin-top:11px;min-height:44px;padding:9px 10px;border-radius:11px;
+      font-size:.86rem;align-self:stretch;justify-content:center;text-align:center;
+    }
+    /* el aviso de modo papel va entero en la activa, justo debajo */
+    .ts-note{display:none}
+    .recent-surebets{padding:16px;border-radius:20px}
+  }
+  @media (max-width:380px){
+    .brand-hero{gap:12px 10px;padding:14px 12px}
+    .logo-mark{width:54px}
+    .wordmark{font-size:1.22rem}
+    .slogan{font-size:.98rem}
+    .brand-sub{font-size:.74rem}
+    .today-status{padding:12px 11px}
+    .traffic{gap:7px;padding:7px 10px}
+    .traffic .lamp{width:14px;height:14px}
+    .ts-title{font-size:1.18rem}
+    .ts-detail{font-size:.81rem}
+    .ts-cta{font-size:.82rem}
+  }
+
 </style>
 </head>
 <body>

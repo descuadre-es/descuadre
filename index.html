@@ -210,6 +210,7 @@
     grid-column:1/-1;background:var(--surface);color:var(--ink);
     border-radius:20px;padding:26px;
   }
+  .brand-hero>.surebet-alert{grid-column:1/-1;margin-top:0;scroll-margin-top:84px}
   .rs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 18px;flex-wrap:wrap}
   .rs-title{margin:0;font-size:1.42rem;line-height:1.22;font-weight:790;letter-spacing:-.02em;color:var(--navy)}
   .rs-badge{
@@ -2233,6 +2234,7 @@
   .paper-stat.good .ps-val{color:var(--green)}
   .paper-stat .ps-sub{display:block;margin-top:4px;font-size:.86rem;color:var(--ink-2);line-height:1.45}
   .paper-op{border:1.5px solid #c9d6df;border-radius:22px;padding:22px;background:#fff}
+  .paper-op+.paper-op{margin-top:16px}
   .paper-op-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 16px;flex-wrap:wrap}
   .paper-op-head h3{margin:0;font-size:1.28rem;letter-spacing:-.02em;color:var(--navy);line-height:1.3}
   .paper-op-head h3 small{display:block;margin-top:3px;font-size:.9rem;font-weight:600;color:var(--muted);letter-spacing:0}
@@ -2240,6 +2242,7 @@
   .paper-badge{border-radius:999px;padding:5px 13px;font-size:.84rem;font-weight:800;line-height:1.35;white-space:nowrap}
   .paper-badge.expired{background:var(--red-soft);color:#8c1d22;border:1px solid #f0c9c9}
   .paper-badge.roi{background:var(--green-soft);color:#0b5c34;border:1px solid #a9d8bc}
+  .paper-badge.open{background:var(--green);color:#fff;border:1px solid var(--green)}
   .paper-legs{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
   @media (min-width:640px){.paper-legs{grid-template-columns:1fr 1fr}}
   .paper-legs li{border:1px solid var(--line);border-radius:16px;background:#fbfcfd;padding:15px 17px;min-width:0}
@@ -2938,12 +2941,11 @@
         <p class="brand-sub"><span class="age-inline" role="img" aria-label="Solo para mayores de 18 años">+18</span>Surebets entre casas legales españolas (.es)<span class="brand-sub-more">, calculadas antes de apostar. Tú juegas en tus cuentas.</span></p>
       </div>
 
-      <!-- Semáforo de hoy · estado ROJO: la surebet prepartido del
-           Granada–Athletic caducó al empezar el partido (21:00).
-           Para una futura surebet activa: estado VERDE aquí y
-           data-kickoff con la hora de inicio en su tarjeta; el JS la
-           caduca solo al llegar esa hora y pone el semáforo en rojo. -->
-      <div class="today-status today-status--red" id="today-status" data-active-until="2026-12-17T21:00:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas. La del Granada contra Athletic Club caducó al empezar el partido a las 21:00">
+      <!-- Semáforo de hoy · estado VERDE: escaneo masivo del 18 dic
+           2026, 06:44 CET (196 partidos, 7 surebets detectadas).
+           La activa de hoy caduca a las 12:00, al empezar el
+           Hapoel–Maccabi; el JS pone el semáforo en rojo a esa hora. -->
+      <div class="today-status today-status--green" id="today-status" data-active-until="2026-12-18T12:00:00+01:00" role="status" aria-label="Estado de hoy: hoy en verde, 7 surebets detectadas en 196 partidos escaneados. La activa de hoy es Hapoel Ironi Karmiel contra Maccabi Kiryat Ata-Bialik, hoy a las 12:00, más 2,02 por ciento teórico">
         <div class="traffic" aria-hidden="true">
           <span class="lamp red"></span>
           <span class="lamp amber"></span>
@@ -2951,33 +2953,87 @@
         </div>
         <div class="ts-body">
           <p class="ts-label">Semáforo de hoy</p>
-          <p class="ts-title">Hoy en rojo</p>
-          <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó a las 21:00.</p>
-          <p class="ts-updated" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</p>
-          <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-          <p class="ts-note"><strong>En Gratis ya es útil:</strong> eventos cada minuto, información completa, historial y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Ningún beneficio está garantizado.</p>
+          <p class="ts-title">Hoy en verde</p>
+          <p class="ts-detail"><strong>7 surebets detectadas</strong> en <strong>196 partidos</strong> escaneados · la de hoy, 12:00: Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik · <span class="ts-roi">+2,02&nbsp;% teórico</span></p>
+          <p class="ts-updated">Escaneo de hoy, 18 dic 2026 · 06:44 CET</p>
+          <a class="ts-cta" href="#activa-hoy">Ver la activa de hoy <span aria-hidden="true">↓</span></a>
+          <p class="ts-note"><strong>Modo papel, sin dinero real.</strong> Verifica cuota y reglas en cada casa antes de confirmar: beneficio teórico, no garantizado. +18</p>
         </div>
       </div>
 
+      <!-- Activa de hoy, con patas visibles y total editable (300 €):
+           es la operación pública del modo papel de hoy. -->
+      <div class="surebet-alert simple-surebet" id="activa-hoy" data-surebet-calc data-public-paper="1" data-kickoff="2026-12-18T12:00:00+01:00" data-odds="1.44,3.50" data-event="Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik" data-market="Empate no válido" role="note" aria-label="Surebet activa de hoy en modo papel, Hapoel Ironi Karmiel contra Maccabi Kiryat Ata-Bialik, empate no válido">
+        <div class="sa-head">
+          <h4>La activa de hoy · modo papel</h4>
+          <span class="sa-roi">+2,02&nbsp;% teórico</span>
+        </div>
+        <p class="simple-match">Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik · Israel, Liga Alef · hoy 12:00, hora peninsular · Empate no válido</p>
+        <div class="amount-hero simple-amount">
+          <div class="ah-text">
+            <label for="sa-hapoel-amount">Pones</label>
+          </div>
+          <div class="amount-input-wrap">
+            <input type="text" id="sa-hapoel-amount" data-amount-input inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" />
+            <span class="ah-eur" aria-hidden="true">€</span>
+          </div>
+          <span class="ah-total">en total</span>
+        </div>
+        <ul class="simple-legs">
+          <li data-leg data-house="bet365.es" data-selection="Gana Hapoel Ironi Karmiel" data-odds="1.44" data-url="https://www.bet365.es/">
+            <div class="simple-leg-main">
+              <strong>Pata 1 · <span data-sa-put="0">212,55&nbsp;€</span> en bet365.es</strong>
+              <span>Gana el Hapoel · cuota 1,44</span>
+            </div>
+            <a class="house-open" data-open-house href="https://www.bet365.es/" target="_blank" rel="noopener noreferrer">Abrir bet365</a>
+          </li>
+          <li data-leg data-house="Betway.es" data-selection="Gana Maccabi Kiryat Ata-Bialik" data-odds="3.50" data-url="">
+            <div class="simple-leg-main">
+              <strong>Pata 2 · <span data-sa-put="1">87,45&nbsp;€</span> en Betway.es</strong>
+              <span>Gana el Maccabi · cuota 3,50</span>
+            </div>
+          </li>
+        </ul>
+        <div aria-live="polite">
+          <p class="simple-scenarios-title">Qué pasa según el resultado</p>
+          <ul class="simple-scenarios">
+            <li><span class="sc-result">Gana el Hapoel → ganas</span><span class="sc-money">Cobras <span data-sa-get="0">306,07&nbsp;€</span> <small>(<span data-sa-profit-for="0">+6,07&nbsp;€</span>)</small></span></li>
+            <li><span class="sc-result">Gana el Maccabi → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">306,08&nbsp;€</span> <small>(<span data-sa-profit-for="1">+6,08&nbsp;€</span>)</small></span></li>
+            <li class="refund"><span class="sc-result">Empatan → te devuelven todo</span><span class="sc-money">Recuperas <span data-sa-total>300,00&nbsp;€</span> <small>(0&nbsp;€)</small></span></li>
+          </ul>
+        </div>
+        <button type="button" class="make-real-btn session-swap" data-make-real>Crear cuenta y reclamar mi primera gratis</button>
+        <p class="operation-status session-swap" data-operation-status aria-live="polite"><strong>Modo papel, sin dinero real:</strong> con 300&nbsp;€ cobras 306,07&nbsp;€ si gana el Hapoel y 306,08&nbsp;€ si gana el Maccabi, y si empatan te devuelven los 300&nbsp;€. Verifica en bet365.es y Betway.es que la cuota y las reglas del «Empate no válido» siguen igual antes de confirmar nada. Beneficio teórico, no garantizado. +18</p>
+        <p class="balance-check" data-balance-check aria-live="polite"></p>
+      </div>
+
       <!-- Últimas surebets detectadas: un evento distinto por fila,
-           máximo 10 eventos. Hoy solo hay 1 evento real detectado
-           (Granada–Athletic, 17 dic 2026 20:28 CET, caducada a las
-           21:00). Los demás mercados de ese mismo partido NO van aquí:
-           quedan en la información completa del partido. -->
+           máximo 10 eventos. Escaneo masivo del 18 dic 2026, 06:44 CET:
+           196 partidos, 7 detectadas; aquí, las publicadas con patas
+           en modo papel (Hapoel hoy y Chambly mañana) y la caducada
+           del Granada–Athletic. -->
       <div class="recent-surebets" aria-labelledby="rs-title">
         <div class="rs-head">
           <h2 class="rs-title" id="rs-title">Últimas surebets detectadas</h2>
-          <span class="rs-badge">Caducada</span>
+          <span class="rs-badge">7 detectadas hoy</span>
         </div>
-        <p class="rs-sub">Un <strong>evento distinto por fila</strong>, hasta 10. Historial completo en Gratis, con patas y casas. Ejemplo con <strong>300&nbsp;€ en total</strong>:</p>
+        <p class="rs-sub">Escaneo de hoy, 18 dic 2026 a las 06:44 CET: <strong>196 partidos</strong> y <strong>7 surebets detectadas</strong>. Con <strong>300&nbsp;€ en total</strong>, en modo papel:</p>
         <ol class="rs-list">
+          <li class="rs-item">
+            <span class="rs-market">Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik<small>Empate no válido · hoy 12:00 · 212,55&nbsp;€ en bet365.es a 1,44 · 87,45&nbsp;€ en Betway.es a 3,50 · cobras 306,07–306,08&nbsp;€; si empatan, devolución de los 300&nbsp;€</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +2,02&nbsp;%</span><span class="rs-profit">+6,07&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
+          <li class="rs-item">
+            <span class="rs-market">FC Chambly Oise – Epinal<small>Más/Menos 2,5 goles · mañana 19 dic, 15:30 · 148,15&nbsp;€ en bet365.es, Más a 2,05 · 151,85&nbsp;€ en 888sport.es, Menos a 2,00 · cobras 303,70&nbsp;€</small></span>
+            <span class="rs-figures"><span class="rs-roi">ROI +1,23&nbsp;%</span><span class="rs-profit">+3,70&nbsp;€<small>con 300&nbsp;€</small></span></span>
+          </li>
           <li class="rs-item">
             <span class="rs-market">Granada – Athletic Club<small>Hándicap asiático 1.0 · Codere · bet365 · 17 dic 2026, 20:28 CET · caducó a las 21:00</small></span>
             <span class="rs-figures"><span class="rs-roi">ROI +9,49&nbsp;%</span><span class="rs-profit">+28,47&nbsp;€<small>con 300&nbsp;€</small></span></span>
           </li>
         </ol>
-        <p class="rs-fine">Beneficio teórico, nunca garantizado: si el Athletic ganaba por exactamente 1, devolución total y beneficio 0&nbsp;€.</p>
-        <p class="rs-paper-link"><a href="#modo-papel">Verla en el modo papel público, con escenarios&nbsp;↓</a><a href="#invitar">Invitar por WhatsApp</a></p>
+        <p class="rs-fine">Beneficio teórico, nunca garantizado. Verifica cuota y reglas en cada casa antes de confirmar; en modo papel no se apuesta dinero real. +18</p>
+        <p class="rs-paper-link"><a href="#modo-papel">Verlas en el modo papel público, con escenarios&nbsp;↓</a><a href="#invitar">Invitar por WhatsApp</a></p>
       </div>
 
 
@@ -3067,8 +3123,8 @@
         <div class="paper-stats" aria-label="Resumen del modo papel">
           <div class="paper-stat">
             <span class="ps-lbl">Operaciones en papel</span>
-            <span class="ps-val">1</span>
-            <span class="ps-sub">detectada, caducada y cerrada</span>
+            <span class="ps-val">3</span>
+            <span class="ps-sub">1 cerrada · 2 en curso</span>
           </div>
           <div class="paper-stat">
             <span class="ps-lbl">Simulado por operación</span>
@@ -3081,6 +3137,59 @@
             <span class="ps-sub">con 300&nbsp;€ simulados · teórico, nunca prometido</span>
           </div>
         </div>
+
+        <article class="paper-op" aria-labelledby="paper-op-hapoel-title">
+          <div class="paper-op-head">
+            <h3 id="paper-op-hapoel-title">Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik<small>Empate no válido · Israel, Liga Alef · detectada hoy 18 dic 2026, 06:44 CET · partido hoy a las 12:00, hora peninsular</small></h3>
+            <span class="paper-badges">
+              <span class="paper-badge open">En curso · hoy 12:00</span>
+              <span class="paper-badge roi">ROI teórico +2,02&nbsp;%</span>
+            </span>
+          </div>
+          <ul class="paper-legs">
+            <li>
+              <span class="pl-put">Pata 1 · 212,55&nbsp;€</span>
+              <span class="pl-what">en <b>bet365.es</b> · gana el Hapoel · cuota 1,44</span>
+            </li>
+            <li>
+              <span class="pl-put">Pata 2 · 87,45&nbsp;€</span>
+              <span class="pl-what">en <b>Betway.es</b> · gana el Maccabi · cuota 3,50</span>
+            </li>
+          </ul>
+          <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
+          <ul class="paper-scenarios">
+            <li><span>Gana el Hapoel</span><span class="sc-money">Cobras 306,07&nbsp;€ <small>(+6,07&nbsp;€)</small></span></li>
+            <li><span>Gana el Maccabi</span><span class="sc-money">Cobras 306,08&nbsp;€ <small>(+6,08&nbsp;€)</small></span></li>
+            <li class="refund"><span>Empatan</span><span class="sc-money">Devolución: 300&nbsp;€ <small>(0&nbsp;€)</small></span></li>
+          </ul>
+          <p class="paper-op-note"><strong>Estado: en curso.</strong> Salió del escaneo de hoy (196 partidos, 7 surebets detectadas) y se cerrará tras el partido con el resultado real. Cuotas del escaneo de las 06:44: verifica cuota y reglas del «Empate no válido» en cada casa antes de confirmar nada. Sin dinero real.</p>
+        </article>
+
+        <article class="paper-op" aria-labelledby="paper-op-chambly-title">
+          <div class="paper-op-head">
+            <h3 id="paper-op-chambly-title">FC Chambly Oise – Epinal<small>Más/Menos 2,5 goles · detectada hoy 18 dic 2026, 06:44 CET · partido mañana 19 dic a las 15:30, hora peninsular</small></h3>
+            <span class="paper-badges">
+              <span class="paper-badge open">En curso · mañana 15:30</span>
+              <span class="paper-badge roi">ROI teórico +1,23&nbsp;%</span>
+            </span>
+          </div>
+          <ul class="paper-legs">
+            <li>
+              <span class="pl-put">Pata 1 · 148,15&nbsp;€</span>
+              <span class="pl-what">en <b>bet365.es</b> · Más de 2,5 goles · cuota 2,05</span>
+            </li>
+            <li>
+              <span class="pl-put">Pata 2 · 151,85&nbsp;€</span>
+              <span class="pl-what">en <b>888sport.es</b> · Menos de 2,5 goles · cuota 2,00</span>
+            </li>
+          </ul>
+          <p class="paper-scenarios-title">Qué pasaría con los 300&nbsp;€ simulados, según el resultado</p>
+          <ul class="paper-scenarios">
+            <li><span>3 goles o más</span><span class="sc-money">Cobras 303,71&nbsp;€ <small>(+3,71&nbsp;€)</small></span></li>
+            <li><span>2 goles o menos</span><span class="sc-money">Cobras 303,70&nbsp;€ <small>(+3,70&nbsp;€)</small></span></li>
+          </ul>
+          <p class="paper-op-note"><strong>Estado: en curso.</strong> También del escaneo de hoy; se cerrará tras el partido de mañana con el resultado real. Verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+        </article>
 
         <article class="paper-op" aria-labelledby="paper-op-title">
           <div class="paper-op-head">
@@ -3110,8 +3219,8 @@
         </article>
 
         <div class="paper-next">
-          <h3>Próximas operaciones: el escaneo del fin de semana</h3>
-          <p>El <strong>sábado y el domingo sobre las 12:00</strong> escaneamos fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un fin de semana no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
+          <h3>Próximo escaneo: el fin de semana</h3>
+          <p>Hoy ya escaneamos <strong>196 partidos a las 06:44</strong> y salieron <strong>7 surebets</strong>. El <strong>sábado y el domingo sobre las 12:00</strong> seguimos con fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un día no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
         </div>
 
         <p class="paper-fine"><strong>Sin prometer nada:</strong> el total de arriba es teórico y depende del resultado; en la práctica las cuotas se mueven, una casa puede limitar el importe o anular una apuesta, y lo simulado en papel no garantiza operaciones futuras. Por eso lo enseñamos entero, también cuando salga a 0&nbsp;€.</p>
@@ -3172,9 +3281,9 @@
             <span class="dc-sub" id="day1-days-sub">17 dic 2026 · primer día registrado</span>
           </div>
           <div class="day1-counter">
-            <span class="dc-lbl">Surebets registradas</span>
+            <span class="dc-lbl">Surebets cerradas</span>
             <span class="dc-val" id="day1-ops">1</span>
-            <span class="dc-sub">1 cerrada · 0 en curso</span>
+            <span class="dc-sub">y 2 en curso en modo papel</span>
           </div>
           <div class="day1-counter">
             <span class="dc-lbl">Rumbo al primer mes</span>
@@ -3276,8 +3385,10 @@
             <p class="dp-sub">Todas las surebets detectadas desde la fundación, en orden. Este registro es el que alimenta los saldos de arriba.</p>
             <ol class="day1-ledger">
               <li><b>Día 1 · 17 dic 2026 — Granada 0–6 Athletic Club.</b> Hándicap asiático 1.0 (Codere.es 2,35 · bet365.es 2,05). Ganó la pata <b>Athletic −1</b>. <span class="dl-roi">ROI +9,49&nbsp;%</span> · cerrada.</li>
+              <li><b>Día 2 · 18 dic 2026 — Hapoel Ironi Karmiel – Maccabi Kiryat Ata-Bialik.</b> Empate no válido (bet365.es 1,44 · Betway.es 3,50). <span class="dl-roi">ROI +2,02&nbsp;%</span> · en curso, hoy 12:00.</li>
+              <li><b>Día 2 · 18 dic 2026 — FC Chambly Oise – Epinal.</b> Más/Menos 2,5 goles (bet365.es 2,05 · 888sport.es 2,00). <span class="dl-roi">ROI +1,23&nbsp;%</span> · en curso, mañana 19 dic 15:30.</li>
             </ol>
-            <p class="dp-sub" style="margin:14px 0 0">La siguiente surebet que detectemos y cerremos entrará aquí como día 2, 3… y los cinco saldos se recalcularán con ella. Si un día no hay ninguna, no se inventa ninguna.</p>
+            <p class="dp-sub" style="margin:14px 0 0">Las dos en curso salieron del escaneo de hoy (196 partidos, 7 detectadas). Cuando cierren, los cinco saldos se recalcularán con ellas; hasta entonces no suman. Si un día no hay ninguna, no se inventa ninguna.</p>
           </div>
         </div>
 
@@ -6393,7 +6504,7 @@
       payoutEls.forEach(function (el) { el.textContent = "≈\u00A0" + eur(minPayout); });
       profitEls.forEach(function (el) { el.textContent = "≈\u00A0" + signedEur(profit); });
       profitForEls.forEach(function (el) {
-        el.textContent = signedEur(payouts[Number(el.getAttribute("data-sa-profit-for"))] - total);
+        el.textContent = signedEur(Math.round(payouts[Number(el.getAttribute("data-sa-profit-for"))] * 100) / 100 - total);
       });
       roiEls.forEach(function (el) { el.textContent = signedPct(profit / total * 100); });
       syncChips();
@@ -7128,6 +7239,9 @@
     return "checking";
   }
   function canSeeLegsForBox(box) {
+    /* La activa publicada como operación pública del modo papel
+       se enseña entera, con patas, a todo el mundo. */
+    if (box && box.getAttribute("data-public-paper") === "1") return true;
     var state = freeClaimState();
     if (state === "pro" || state === "free-available") return true;
     return boxAlreadyClaimed(box);
@@ -7357,8 +7471,8 @@
       if (canSee) {
         box.classList.remove("is-plan-locked");
         lock.hidden = true;
-        banner.hidden = false;
-        banner.innerHTML = freeClaimBannerHtml(state, claimed);
+        banner.hidden = box.getAttribute("data-public-paper") === "1";
+        if (!banner.hidden) banner.innerHTML = freeClaimBannerHtml(state, claimed);
       } else {
         box.classList.add("is-plan-locked");
         banner.hidden = true;

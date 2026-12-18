@@ -3361,6 +3361,46 @@
     .origin-flag{width:19px;height:12px}
   }
 
+  /* ---------- frescura del escaneo: ámbar si la foto es vieja ----------
+     Verde solo la primera hora tras escanear. Pasada esa hora las
+     cuotas ya no están confirmadas: semáforo en ámbar, edad del
+     escaneo bien visible y nada se presenta como vivo. Al empezar
+     el partido, el JS lo pasa a rojo y caduca cada tarjeta. */
+  .today-status--amber{border-color:rgba(245,176,65,.7)}
+  .today-status--amber .traffic .lamp.amber{
+    background:#f5b041;
+    box-shadow:0 0 0 7px rgba(245,176,65,.25),0 0 34px rgba(245,176,65,.9);
+  }
+  .today-status--amber .traffic .lamp.green{background:#274035}
+  .today-status--amber .ts-title{color:#ffc95c}
+  .today-status--amber .ts-detail .ts-roi{color:#ffc95c}
+  .today-status--amber .ts-cta{
+    background:linear-gradient(135deg,#ffc95c,#e8930c);color:#2a1a00;
+    box-shadow:0 18px 34px -16px rgba(245,176,65,.9);
+  }
+  .today-status--amber .ts-cta:hover{background:linear-gradient(135deg,#ffd27a,#f09d16)}
+  .ts-age{font-weight:800;color:#ffc95c;white-space:nowrap}
+  .today-status--green .ts-age{color:#4ad18a}
+  .ap-badge.is-stale{background:var(--amber-soft);color:var(--amber-ink);border-color:#f0dcb2}
+  .rs-badge.is-stale{background:rgba(245,176,65,.18);color:#ffc95c;border-color:rgba(245,176,65,.55)}
+  .actives-body>*{min-width:0;max-width:100%}
+  .scan-freshness{
+    margin:0;min-width:0;max-width:100%;overflow-wrap:break-word;
+    border:1px solid #f0dcb2;background:var(--amber-soft);
+    border-radius:16px;padding:16px 19px;color:var(--amber-ink);
+    font-size:.98rem;line-height:1.6;
+  }
+  .scan-freshness strong{color:#5c4208}
+  .scan-freshness.is-fresh{border-color:#a9d8bc;background:var(--green-soft);color:#14532d}
+  .scan-freshness.is-fresh strong{color:var(--green)}
+  .scan-age{
+    display:inline-block;margin:0 0 14px;border:1px solid #f0dcb2;
+    background:var(--amber-soft);color:var(--amber-ink);border-radius:999px;
+    padding:5px 13px;font-size:.86rem;font-weight:720;line-height:1.4;
+  }
+  .scan-age.is-fresh{border-color:#a9d8bc;background:var(--green-soft);color:#14532d}
+  .is-expired .scan-age{display:none}
+
 </style>
 </head>
 <body>
@@ -3443,14 +3483,18 @@
         <p class="brand-sub"><span class="age-inline" role="img" aria-label="Solo para mayores de 18 años">+18</span>Surebets entre casas legales españolas (.es)<span class="brand-sub-more">, calculadas antes de apostar. Tú juegas en tus cuentas.</span></p>
       </div>
 
-      <!-- Semáforo de hoy · estado VERDE: escaneo masivo del viernes
-           18 dic 2026, 09:24 Europe/Madrid (195 partidos, 5 surebets
-           detectadas; foto de cuotas de esa hora, no en directo;
-           segunda tanda con límite 429 en varias casas, cobertura
-           parcial). La activa de hoy caduca a las
-           20:45, al empezar el Oberlauterbach–Strasbourg; el JS pone
-           el semáforo en rojo a esa hora. -->
-      <div class="today-status today-status--green" id="today-status" data-active-until="2026-12-18T20:45:00+01:00" role="status" aria-label="Estado de hoy: hoy en verde, 5 surebets detectadas en 195 partidos escaneados a las 09:24, con cobertura parcial. La activa de hoy es US Oberlauterbach contra Strasbourg Alsace, hoy a las 20:45, ambos equipos marcan, más 0,80 por ciento teórico">
+      <!-- Semáforo de hoy · escaneo masivo del viernes 18 dic 2026,
+           09:24 Europe/Madrid (195 partidos, 5 surebets detectadas;
+           foto de cuotas de esa hora, no en directo; segunda tanda
+           con límite 429 en varias casas, cobertura parcial).
+           Frescura: verde solo la primera hora tras escanear
+           (data-scan-at); pasada esa hora el JS lo pone en ámbar con
+           la edad exacta del escaneo, porque las cuotas ya no están
+           confirmadas y no deben parecer vivas. La de hoy caduca a
+           las 20:45, al empezar el Oberlauterbach–Strasbourg; el JS
+           pone el semáforo en rojo a esa hora. Al publicar un
+           escaneo nuevo, actualizar data-scan-at y los textos. -->
+      <div class="today-status today-status--amber" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-18T20:45:00+01:00" role="status" aria-label="Estado de hoy: hoy en ámbar, cuotas sin confirmar. 5 surebets detectadas en 195 partidos escaneados hoy a las 09:24, hace más de 5 horas, con cobertura parcial. La de hoy es US Oberlauterbach contra Strasbourg Alsace, hoy a las 20:45, ambos equipos marcan, más 0,80 por ciento teórico en aquella foto">
         <div class="traffic" aria-hidden="true">
           <span class="lamp red"></span>
           <span class="lamp amber"></span>
@@ -3458,11 +3502,11 @@
         </div>
         <div class="ts-body">
           <p class="ts-label">Semáforo de hoy</p>
-          <p class="ts-title">Hoy en verde</p>
-          <p class="ts-detail"><strong>5 surebets detectadas</strong> en <strong>195 partidos</strong> escaneados · la de hoy, 20:45: US Oberlauterbach – Strasbourg Alsace · Ambos equipos marcan · <span class="ts-roi">+0,80&nbsp;% teórico</span></p>
-          <p class="ts-updated">Escaneo de hoy, viernes 18 dic 2026 · 09:24 Europe/Madrid · foto de cuotas de esa hora, no en directo · cobertura parcial: la segunda tanda topó con el límite 429 en varias casas</p>
-          <a class="ts-cta" href="#activa-hoy">Ver las surebets activas de hoy <span aria-hidden="true">↓</span></a>
-          <p class="ts-note"><strong>Modo papel, sin dinero real.</strong> Verifica cuota y reglas en cada casa antes de confirmar: beneficio teórico, no garantizado. +18</p>
+          <p class="ts-title" data-ts-title>Hoy en ámbar</p>
+          <p class="ts-detail" data-ts-detail><strong>Sin confirmar ahora:</strong> <strong>5 surebets detectadas a las 09:24</strong> en <strong>195 partidos</strong> escaneados · la de hoy, 20:45: US Oberlauterbach – Strasbourg Alsace · Ambos equipos marcan · <span class="ts-roi">+0,80&nbsp;% teórico</span> en aquella foto. Las cuotas pueden haber cambiado o desaparecido desde entonces.</p>
+          <p class="ts-updated" data-ts-updated>Último escaneo: hoy, viernes 18 dic 2026 · 09:24 Europe/Madrid · <span class="ts-age" data-scan-age>hace más de 5 horas</span> · foto de cuotas de esa hora, no en directo · cobertura parcial: la segunda tanda topó con el límite 429 en varias casas</p>
+          <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las detectadas a las 09:24 <span aria-hidden="true">↓</span></a>
+          <p class="ts-note" data-ts-note><strong>Modo papel, sin dinero real.</strong> Hasta el próximo escaneo no podemos confirmar que sigan vivas: verifica cuota y reglas en cada casa antes de confirmar nada, y si la cuota ya no es esa, la surebet puede haber desaparecido. Beneficio teórico, no garantizado. +18</p>
         </div>
       </div>
 
@@ -3474,18 +3518,19 @@
         <summary>
           <span class="ap-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span>
           <span class="ap-txt">
-            <span class="ap-title" id="actives-title">Surebets activas de hoy <span class="ap-badge">5 detectadas hoy</span></span>
-            <span class="ap-sub"><span class="ap-open-hint">Toca para verlas todas</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: la activa de hoy y las últimas detectadas, con patas, casas, importes y escenarios.</span>
+            <span class="ap-title" id="actives-title"><span data-actives-title-text>Surebets detectadas hoy · sin confirmar</span> <span class="ap-badge is-stale" data-scan-badge>5 detectadas a las 09:24</span></span>
+            <span class="ap-sub"><span class="ap-open-hint">Toca para verlas todas</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: la de hoy y las últimas detectadas, con patas, casas, importes y escenarios. <strong data-scan-freshness-line>Cuotas de las 09:24, hace más de 5 horas: sin confirmar ahora.</strong></span>
           </span>
           <span class="ap-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
         </summary>
         <div class="actives-body">
+      <p class="scan-freshness" data-scan-freshness role="note"><strong>Cuotas sin confirmar ahora.</strong> Todo lo de este apartado es la foto del escaneo de hoy a las <strong>09:24</strong> (<span data-scan-age>hace más de 5 horas</span>), no cuotas en directo. Pueden haber cambiado o desaparecido: verifica cuota y reglas en cada casa antes de confirmar nada.</p>
 
       <!-- Activa de hoy, con patas visibles y total editable (300 €):
            es la operación pública del modo papel de hoy. -->
-      <div class="surebet-alert simple-surebet" id="activa-hoy" data-surebet-calc data-public-paper="1" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet activa de hoy en modo papel, US Oberlauterbach contra Strasbourg Alsace, ambos equipos marcan">
+      <div class="surebet-alert simple-surebet" id="activa-hoy" data-surebet-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet activa de hoy en modo papel, US Oberlauterbach contra Strasbourg Alsace, ambos equipos marcan">
         <div class="sa-head">
-          <h4>La activa de hoy · modo papel</h4>
+          <h4 data-active-title>La de hoy · detectada a las 09:24 · modo papel</h4>
           <span class="sa-roi">+0,80&nbsp;% teórico</span>
         </div>
         <p class="simple-match">US Oberlauterbach – Strasbourg Alsace · Copa de Francia · hoy 20:45, hora peninsular · Ambos equipos marcan</p>
@@ -3538,11 +3583,11 @@
       <div class="recent-surebets" aria-labelledby="rs-title">
         <div class="rs-head">
           <h2 class="rs-title" id="rs-title">Últimas surebets detectadas</h2>
-          <span class="rs-badge is-green">5 detectadas hoy</span>
+          <span class="rs-badge is-stale" data-scan-badge-rs>5 detectadas a las 09:24 · sin confirmar</span>
         </div>
-        <p class="rs-sub">Escaneo de hoy, viernes 18 dic 2026 a las <strong>09:24 Europe/Madrid</strong>: <strong>195 partidos</strong> escaneados y <strong>5 surebets detectadas</strong>. Es una <strong>foto de cuotas de esa hora, no en directo</strong>, y la segunda tanda topó con el <strong>límite 429 en varias casas</strong>, así que la cobertura es <strong>parcial</strong>. Una tarjeta por evento distinto, con el importe editable —<strong>300&nbsp;€ en total</strong> por defecto— en modo papel, y al final la del día&nbsp;1 ya cerrada:</p>
+        <p class="rs-sub">Último escaneo: hoy, viernes 18 dic 2026 a las <strong>09:24 Europe/Madrid</strong> (<strong data-scan-age>hace más de 5 horas</strong>): <strong>195 partidos</strong> escaneados y <strong>5 surebets detectadas</strong>. Es una <strong>foto de cuotas de esa hora, no en directo</strong>, así que <strong>ahora no están confirmadas</strong> y pueden haber cambiado o desaparecido; además, la segunda tanda topó con el <strong>límite 429 en varias casas</strong> y la cobertura es <strong>parcial</strong>. Una tarjeta por evento distinto, con el importe editable —<strong>300&nbsp;€ en total</strong> por defecto— en modo papel, y al final la del día&nbsp;1 ya cerrada:</p>
         <div class="rs-cards">
-        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-19T15:30:00+01:00" data-odds="2.05,2.00" data-event="FC Chambly Oise – Epinal" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, FC Chambly Oise – Epinal, Más/Menos de 2,5 goles">
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-19T15:30:00+01:00" data-odds="2.05,2.00" data-event="FC Chambly Oise – Epinal" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, FC Chambly Oise – Epinal, Más/Menos de 2,5 goles">
           <div class="sa-head">
             <h4>FC Chambly Oise – Epinal</h4>
             <span class="sa-roi">ROI +1,23&nbsp;% teórico</span>
@@ -3583,7 +3628,7 @@
           </div>
           <p class="rs-card-note">El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
         </div>
-        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="2.14,1.909" data-event="CD Teruel – FC Cartagena" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, CD Teruel – FC Cartagena, Más/Menos de 2,5 goles">
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="2.14,1.909" data-event="CD Teruel – FC Cartagena" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, CD Teruel – FC Cartagena, Más/Menos de 2,5 goles">
           <div class="sa-head">
             <h4>CD Teruel – FC Cartagena</h4>
             <span class="sa-roi">ROI +0,90&nbsp;% teórico</span>
@@ -3623,7 +3668,7 @@
           </div>
           <p class="rs-card-note">El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
         </div>
-        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet detectada en modo papel, US Oberlauterbach – Strasbourg Alsace, Ambos equipos marcan">
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet detectada en modo papel, US Oberlauterbach – Strasbourg Alsace, Ambos equipos marcan">
           <div class="sa-head">
             <h4>US Oberlauterbach – Strasbourg Alsace</h4>
             <span class="sa-roi">ROI +0,80&nbsp;% teórico</span>
@@ -3663,7 +3708,7 @@
           </div>
           <p class="rs-card-note">El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
         </div>
-        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="1.44,3.35" data-event="CD Tenerife B – CA Antoniano" data-market="Empate no válido (Draw No Bet)" role="note" aria-label="Surebet detectada en modo papel, CD Tenerife B – CA Antoniano, Empate no válido (Draw No Bet)">
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="1.44,3.35" data-event="CD Tenerife B – CA Antoniano" data-market="Empate no válido (Draw No Bet)" role="note" aria-label="Surebet detectada en modo papel, CD Tenerife B – CA Antoniano, Empate no válido (Draw No Bet)">
           <div class="sa-head">
             <h4>CD Tenerife B – CA Antoniano</h4>
             <span class="sa-roi">ROI +0,71&nbsp;% teórico</span>
@@ -3704,7 +3749,7 @@
           </div>
           <p class="rs-card-note">En «Empate no válido» el empate no gana ni pierde: se devuelve lo puesto en cada casa, según sus reglas. Cuotas de la foto de las 09:24: verifica cuota y reglas en cada casa antes de confirmar nada. Beneficio teórico, no garantizado.</p>
         </div>
-        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="1.62,2.625" data-event="Rayo Cantabria – Bergantinos FC" data-market="Ambos equipos marcan" role="note" aria-label="Surebet detectada en modo papel, Rayo Cantabria – Bergantinos FC, Ambos equipos marcan">
+        <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-20T12:00:00+01:00" data-odds="1.62,2.625" data-event="Rayo Cantabria – Bergantinos FC" data-market="Ambos equipos marcan" role="note" aria-label="Surebet detectada en modo papel, Rayo Cantabria – Bergantinos FC, Ambos equipos marcan">
           <div class="sa-head">
             <h4>Rayo Cantabria – Bergantinos FC</h4>
             <span class="sa-roi">ROI +0,18&nbsp;% teórico</span>
@@ -5244,12 +5289,12 @@
       <summary>
         <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
         <span class="cat-txt"><strong>Surebets</strong><small>Activas, caducadas y cómo colocarlas paso a paso</small></span>
-        <span class="cat-meta live">5 detectadas hoy</span>
+        <span class="cat-meta live" data-scan-catmeta>5 detectadas a las 09:24 · sin confirmar</span>
         <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="cat-body">
         <div class="surebets-extra">
-        <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de hoy, 18 dic a las 09:24 (195 partidos, cobertura parcial por el límite 429 en varias casas; foto de cuotas, no en directo), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
+        <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de hoy, 18 dic a las 09:24 (<span data-scan-age>hace más de 5 horas</span>; 195 partidos, cobertura parcial por el límite 429 en varias casas; foto de cuotas, no en directo y sin confirmar ahora), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
         <div class="rs-pro">
           <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> En Gratis tienes los partidos y marcadores cada minuto, la información completa, la calculadora con tu importe, tu cuenta con saldos y operaciones, este historial de caducadas y <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla con tu cuenta para probarla entera; las siguientes, en Pro. Pro es para no perderte ninguna: aviso inmediato y todas las activas con patas al momento.</p>
           <a href="#comparativa">Ver la diferencia Gratis vs Pro</a>
@@ -7255,6 +7300,173 @@
       venue: (comp.venue && comp.venue.fullName) || ""
     };
   }
+  /* ----- Frescura del escaneo de surebets -----
+     Las cuotas publicadas son una foto del último escaneo
+     (data-scan-at en el semáforo y en cada tarjeta de ese escaneo),
+     no un directo. Verde solo la primera hora; pasada esa hora el
+     semáforo pasa a ámbar, se muestra la edad exacta del escaneo
+     («hace 5 h 42 min», actualizada cada minuto) y nada se presenta
+     como vivo ni confirmado. Al empezar el partido manda la
+     caducidad de abajo: rojo y tarjetas caducadas. */
+  var SCAN_FRESH_MS = 60 * 60000;
+  function scanAtMs() {
+    var status = document.getElementById("today-status");
+    var value = status ? status.getAttribute("data-scan-at") : "";
+    var time = value ? Date.parse(value) : NaN;
+    return isFinite(time) ? time : null;
+  }
+  function scanAgeLabel(ageMs) {
+    var mins = Math.max(0, Math.floor(ageMs / 60000));
+    if (mins < 1) return "hace menos de 1 min";
+    if (mins < 60) return "hace " + mins + " min";
+    var hours = Math.floor(mins / 60);
+    var rest = mins % 60;
+    if (hours < 24) {
+      return "hace " + hours + " h" + (rest ? " " + rest + " min" : "");
+    }
+    var days = Math.floor(hours / 24);
+    var restHours = hours % 24;
+    return "hace " + days + (days === 1 ? " día" : " días") +
+      (restHours ? " " + restHours + " h" : "");
+  }
+  function scanFreshness() {
+    var scanAt = scanAtMs();
+    if (scanAt === null) return null;
+    var ageMs = Date.now() - scanAt;
+    return {
+      scanAt: scanAt,
+      ageMs: ageMs,
+      ageLabel: scanAgeLabel(ageMs),
+      stale: ageMs > SCAN_FRESH_MS,
+      timeLabel: timeLabelMs(scanAt)
+    };
+  }
+  var lastScanFreshnessSig = "";
+  function updateScanFreshness(notifyBanner) {
+    var info = scanFreshness();
+    if (!info) return;
+    var status = document.getElementById("today-status");
+    var expired = !!(status && status.classList.contains("today-status--red"));
+    var sig = (expired ? "red" : info.stale ? "stale" : "fresh") + "|" + info.ageLabel;
+    if (sig === lastScanFreshnessSig) return;
+    lastScanFreshnessSig = sig;
+    document.querySelectorAll("[data-scan-age]").forEach(function (el) {
+      setText(el, info.ageLabel);
+    });
+    /* Píldora de edad en cada tarjeta del escaneo (no en caducadas). */
+    document.querySelectorAll("[data-scan-at].surebet-alert").forEach(function (box) {
+      var pill = box.querySelector(":scope > .scan-age");
+      if (!pill) {
+        pill = document.createElement("p");
+        pill.className = "scan-age";
+        var match = box.querySelector(".simple-match");
+        if (match && match.parentNode === box) match.insertAdjacentElement("afterend", pill);
+        else box.insertBefore(pill, box.firstChild);
+      }
+      pill.classList.toggle("is-fresh", !info.stale);
+      setText(pill, info.stale
+        ? "Foto de las " + info.timeLabel + " · " + info.ageLabel + " · sin confirmar ahora"
+        : "Foto de las " + info.timeLabel + " · " + info.ageLabel);
+    });
+    var banner = document.querySelector("[data-scan-freshness]");
+    if (banner) {
+      banner.classList.toggle("is-fresh", !info.stale);
+      banner.innerHTML = info.stale
+        ? "<strong>Cuotas sin confirmar ahora.</strong> Todo lo de este apartado es la foto del escaneo de hoy a las <strong>" +
+          info.timeLabel + "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), no cuotas en directo. " +
+          "Pueden haber cambiado o desaparecido: verifica cuota y reglas en cada casa antes de confirmar nada."
+        : "<strong>Escaneo reciente.</strong> Cuotas de hoy a las <strong>" + info.timeLabel +
+          "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), foto de ese momento y no en directo: " +
+          "verifica cuota y reglas en cada casa antes de confirmar nada.";
+    }
+    var line = document.querySelector("[data-scan-freshness-line]");
+    if (line) {
+      setText(line, info.stale
+        ? "Cuotas de las " + info.timeLabel + ", " + info.ageLabel + ": sin confirmar ahora."
+        : "Cuotas de las " + info.timeLabel + ", " + info.ageLabel + ".");
+    }
+    var panelBadge = document.querySelector("[data-scan-badge]");
+    if (panelBadge) {
+      panelBadge.classList.toggle("is-stale", info.stale);
+      setText(panelBadge, info.stale
+        ? "5 detectadas a las " + info.timeLabel
+        : "5 detectadas hoy");
+    }
+    var rsBadge = document.querySelector("[data-scan-badge-rs]");
+    if (rsBadge) {
+      rsBadge.classList.toggle("is-stale", info.stale);
+      rsBadge.classList.toggle("is-green", !info.stale);
+      setText(rsBadge, info.stale
+        ? "5 detectadas a las " + info.timeLabel + " · sin confirmar"
+        : "5 detectadas hoy");
+    }
+    var catMeta = document.querySelector("[data-scan-catmeta]");
+    if (catMeta) {
+      setText(catMeta, info.stale
+        ? "5 detectadas a las " + info.timeLabel + " · sin confirmar"
+        : "5 detectadas hoy");
+    }
+    var panelTitle = document.querySelector("[data-actives-title-text]");
+    if (panelTitle && !expired) {
+      setText(panelTitle, info.stale
+        ? "Surebets detectadas hoy · sin confirmar"
+        : "Surebets activas de hoy");
+    }
+    var activeTitle = document.querySelector("[data-active-title]");
+    if (activeTitle && !expired) {
+      setText(activeTitle, info.stale
+        ? "La de hoy · detectada a las " + info.timeLabel + " · modo papel"
+        : "La activa de hoy · modo papel");
+    }
+    if (status && !expired) {
+      status.classList.toggle("today-status--amber", info.stale);
+      status.classList.toggle("today-status--green", !info.stale);
+      var title = status.querySelector("[data-ts-title]");
+      var detail = status.querySelector("[data-ts-detail]");
+      var updated = status.querySelector("[data-ts-updated]");
+      var cta = status.querySelector("[data-ts-cta]");
+      var note = status.querySelector("[data-ts-note]");
+      if (title) setText(title, info.stale ? "Hoy en ámbar" : "Hoy en verde");
+      if (detail) {
+        detail.innerHTML = info.stale
+          ? "<strong>Sin confirmar ahora:</strong> <strong>5 surebets detectadas a las " + info.timeLabel +
+            "</strong> en <strong>195 partidos</strong> escaneados · la de hoy, 20:45: US Oberlauterbach – Strasbourg Alsace · " +
+            "Ambos equipos marcan · <span class=\"ts-roi\">+0,80&nbsp;% teórico</span> en aquella foto. " +
+            "Las cuotas pueden haber cambiado o desaparecido desde entonces."
+          : "<strong>5 surebets detectadas</strong> en <strong>195 partidos</strong> escaneados · la de hoy, 20:45: " +
+            "US Oberlauterbach – Strasbourg Alsace · Ambos equipos marcan · " +
+            "<span class=\"ts-roi\">+0,80&nbsp;% teórico</span>";
+      }
+      if (updated) {
+        updated.innerHTML = "Último escaneo: hoy, viernes 18 dic 2026 · " + info.timeLabel +
+          " Europe/Madrid · <span class=\"ts-age\" data-scan-age>" + info.ageLabel + "</span> · " +
+          "foto de cuotas de esa hora, no en directo · cobertura parcial: la segunda tanda topó con el límite 429 en varias casas";
+      }
+      if (cta) {
+        cta.innerHTML = (info.stale
+          ? "Ver las detectadas a las " + info.timeLabel
+          : "Ver las surebets activas de hoy") + " <span aria-hidden=\"true\">↓</span>";
+      }
+      if (note) {
+        note.innerHTML = info.stale
+          ? "<strong>Modo papel, sin dinero real.</strong> Hasta el próximo escaneo no podemos confirmar que sigan vivas: " +
+            "verifica cuota y reglas en cada casa antes de confirmar nada, y si la cuota ya no es esa, la surebet puede haber desaparecido. " +
+            "Beneficio teórico, no garantizado. +18"
+          : "<strong>Modo papel, sin dinero real.</strong> Verifica cuota y reglas en cada casa antes de confirmar: " +
+            "beneficio teórico, no garantizado. +18";
+      }
+      status.setAttribute("aria-label", info.stale
+        ? "Estado de hoy: hoy en ámbar, cuotas sin confirmar. 5 surebets detectadas en 195 partidos escaneados hoy a las " +
+          info.timeLabel + ", " + info.ageLabel + ", con cobertura parcial. La de hoy es US Oberlauterbach contra " +
+          "Strasbourg Alsace, hoy a las 20:45, ambos equipos marcan, más 0,80 por ciento teórico en aquella foto"
+        : "Estado de hoy: hoy en verde, 5 surebets detectadas en 195 partidos escaneados a las " + info.timeLabel +
+          ", " + info.ageLabel + ", con cobertura parcial. La activa de hoy es US Oberlauterbach contra Strasbourg Alsace, " +
+          "hoy a las 20:45, ambos equipos marcan, más 0,80 por ciento teórico");
+    }
+    if (notifyBanner && typeof updateFirstFreeBanner === "function") {
+      updateFirstFreeBanner();
+    }
+  }
   function applySurebetExpiry() {
     /* Las tarjetas de «Últimas detectadas» (data-recent-calc) también
        caducan a su hora, pero no cuentan para el semáforo: este
@@ -7285,6 +7497,7 @@
     if (!untilPassed && !lastExpired) return;
     if (status.classList.contains("today-status--red")) return;
     status.classList.remove("today-status--green");
+    status.classList.remove("today-status--amber");
     status.classList.add("today-status--red");
     status.setAttribute("aria-label",
       "Estado de hoy: hoy en rojo, cero surebets activas");
@@ -7307,23 +7520,25 @@
     }
     var note = status.querySelector(".ts-note");
     if (note) {
-      note.textContent = "Seguimos escaneando y el estado se refresca cada minuto: " +
-        "en cuanto una casa se descuadre, el semáforo se pone en verde. " +
+      note.textContent = "Hasta el próximo escaneo no hay ninguna surebet confirmada: " +
+        "en cuanto detectemos una, el semáforo se pondrá en verde con su hora. " +
         "Ningún beneficio está garantizado.";
     }
   }
   applySurebetExpiry();
+  updateScanFreshness(false);
   updateLiveRefreshLabels();
   refreshLiveData();
   window.setInterval(refreshLiveData, 60000);
   window.setInterval(function () {
     updateLiveRefreshLabels();
     applySurebetExpiry();
+    updateScanFreshness(true);
   }, 1000);
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) return;
     if (Date.now() - lastRefreshAt >= 60000) refreshLiveData();
-    else { updateLiveRefreshLabels(); applySurebetExpiry(); }
+    else { updateLiveRefreshLabels(); applySurebetExpiry(); updateScanFreshness(true); }
   });
   document.querySelectorAll("[data-surebet-calc], [data-recent-calc], .match-item[data-kickoff]").forEach(function (box) {
     var moments = [];
@@ -8274,6 +8489,8 @@
     if (!banner) return;
     var state = freeClaimState();
     var hasActive = !!activeSurebetBox();
+    var scan = scanFreshness();
+    var scanStale = !!(hasActive && scan && scan.stale);
     var title = document.getElementById("ffb-title");
     var sub = document.getElementById("ffb-sub");
     var note = document.getElementById("ffb-note");
@@ -8282,6 +8499,7 @@
     var steps = document.getElementById("ffb-steps");
     var step1 = document.getElementById("ffb-step-1");
     var sig = state + "|" + (hasActive ? "active" : "none") + "|" +
+      (scanStale ? "stale:" + scan.ageLabel : "-") + "|" +
       (entitlementCheckFailed ? "failed" : "-");
     if (banner.getAttribute("data-ffb-sig") === sig) return;
     banner.setAttribute("data-ffb-sig", sig);
@@ -8307,7 +8525,9 @@
     } else if (state === "free-available") {
       title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
       sub.textContent = "Ya tienes cuenta: reclámala con patas, casas e importes. Las siguientes, en Pro.";
-      note.innerHTML = hasActive
+      note.innerHTML = scanStale
+        ? "<strong>La última detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora:</strong> revisa las patas y verifica las cuotas en cada casa antes de reclamarla; si ya cambiaron, tu primera sigue guardada para la próxima. El beneficio es teórico, nunca garantizado."
+        : hasActive
         ? "<strong>Hay una surebet activa ahora:</strong> pulsa el botón, revisa las patas y reclámala antes de que caduque. El beneficio es teórico, nunca garantizado."
         : "<strong>Ahora mismo no hay ninguna surebet activa</strong> (mira el semáforo de abajo): tu primera sigue disponible y queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.";
       cta.textContent = "Reclamar mi primera gratis";
@@ -8329,7 +8549,9 @@
     } else {
       title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
       sub.textContent = "Crea tu cuenta, reclámala con patas, casas e importes. Las siguientes, en Pro.";
-      note.innerHTML = hasActive
+      note.innerHTML = scanStale
+        ? "<strong>Sin tarjeta.</strong> La última surebet detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora: crea tu cuenta y tu primera queda guardada para cuando haya una confirmada. El beneficio es teórico, nunca garantizado."
+        : hasActive
         ? "<strong>Sin tarjeta y hay una activa ahora:</strong> crea tu cuenta y reclámala con las patas visibles antes de que caduque. El beneficio es teórico, nunca garantizado."
         : "<strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.";
       cta.textContent = "Crear cuenta gratis";

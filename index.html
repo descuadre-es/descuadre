@@ -3431,6 +3431,26 @@
   .pick-analysis ul{margin:4px 0 8px;padding-left:20px;color:var(--ink-2);font-size:.94rem;line-height:1.55}
   .pick-analysis li{margin:3px 0}
   .pick-analysis summary{cursor:pointer;font-weight:800;color:var(--navy);min-height:44px}
+  /* La Pizarra: falacia de la apuesta unilateral */
+  .gelman-card{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:20px;margin:22px 0 26px}
+  .gelman-card .gelman-kicker{margin:0 0 6px;font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+  .gelman-card h3{margin:0;color:var(--navy);font-size:1.35rem;line-height:1.2;letter-spacing:-.01em}
+  .gelman-card .gelman-by{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+  .gelman-card>p{color:var(--ink-2);line-height:1.6;margin:14px 0 0}
+  .gelman-sides{display:grid;gap:12px;margin:18px 0 0}
+  @media (min-width:700px){.gelman-sides{grid-template-columns:1fr 1fr}}
+  .gelman-side{border-radius:14px;padding:16px 18px;background:#f1f4f7}
+  .gelman-side.is-hidden{background:var(--amber-soft)}
+  .gelman-side h4{display:flex;align-items:center;gap:10px;margin:0;color:var(--navy);font-size:1.05rem}
+  .gelman-side h4 svg{flex:0 0 auto;color:var(--navy)}
+  .gelman-side p{margin:8px 0 0;color:var(--ink-2);line-height:1.55;font-size:.95rem}
+  .gelman-example{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 0;text-align:center}
+  .gelman-example div{border:1px solid var(--line);border-radius:14px;padding:12px 8px;background:var(--surface)}
+  .gelman-example small{display:block;color:var(--muted);font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .gelman-example strong{display:block;margin-top:4px;color:var(--navy);font-size:1.25rem}
+  .gelman-example .is-win strong{color:var(--green)}
+  .gelman-example .is-lose strong{color:#b3261e}
+  .gelman-card .gelman-close{border-top:1px dashed var(--line);padding-top:14px}
 </style>
 </head>
 <body>
@@ -5926,6 +5946,32 @@
       <p class="sec-lede">Apuestas que vemos probables y tres pelotazos. No son surebets: aquí se puede perder, y a veces se pierde. Ponemos nuestro porcentaje, la cuota que vimos y el porqué, sin vender humo. +18</p>
       <p>Foto del viernes 18 de diciembre, sobre las 17:30. Solo dejamos apuestas con casa y cuota comprobadas en ese momento. Si al entrar la cuota ha cambiado, manda la de tu casa, no la de esta página.</p>
       <p>Esto no evita que una casa te limite la cuenta. Sirve para no vivir solo de surebets, nada más.</p>
+
+      <article class="gelman-card" aria-labelledby="gelman-titulo">
+        <p class="gelman-kicker">Antes de mirar las apuestas</p>
+        <h3 id="gelman-titulo">La falacia de la apuesta unilateral</h3>
+        <p class="gelman-by">La idea es de Andrew Gelman, estadístico de la Universidad de Columbia. Dicha en corto: cuando una apuesta te parece clarísima, casi seguro que estás mirando solo un lado.</p>
+
+        <div class="gelman-sides">
+          <div class="gelman-side">
+            <h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2.5 2.5 0 0 0 0 5v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2.5 2.5 0 0 0 0-5Z"/><path d="M13 5v2M13 11v2M13 17v2"/></svg>Lo que ves</h4>
+            <p>El favorito. «Este gana seguro». Una cuota de 1,12 que parece dinero hecho, porque casi siempre sale.</p>
+          </div>
+          <div class="gelman-side is-hidden">
+            <h4><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5c2 0 3.7.6 5.2 1.6M22 12s-3.5 6.5-10 6.5c-2 0-3.7-.6-5.2-1.6"/><path d="m4 4 16 16"/><circle cx="12" cy="12" r="3"/></svg>Lo que no ves</h4>
+            <p>El premio es muy corto y la casa ya ha hecho su cuenta. El empate también te deja fuera, y una sola caída se come muchos aciertos.</p>
+          </div>
+        </div>
+
+        <p>Con números se ve mejor. Imagina esa cuota de 1,12:</p>
+        <div class="gelman-example" role="group" aria-label="Ejemplo con cuota 1,12: pones 100 euros, si sale ganas 12 euros y si falla pierdes 100 euros">
+          <div><small>Pones</small><strong>100&nbsp;€</strong></div>
+          <div class="is-win"><small>Si sale, ganas</small><strong>+12&nbsp;€</strong></div>
+          <div class="is-lose"><small>Si falla, pierdes</small><strong>−100&nbsp;€</strong></div>
+        </div>
+        <p>Aciertas ocho veces seguidas y llevas 96&nbsp;€ ganados. Fallas una y pierdes 100&nbsp;€. Ya vas por debajo, habiendo acertado casi todo. Para no perder con esa cuota tendrías que acertar unas 89 de cada 100 veces.</p>
+        <p class="gelman-close">Por eso aquí ponemos dos cosas, no una: la probabilidad que le damos nosotros y lo que paga la casa. Que algo sea muy probable no quiere decir que esté bien pagado. Mira las dos antes de tocar nada.</p>
+      </article>
 
       <details class="sport-sub"><summary><span>Fútbol</span><small>Cinco apuestas con cuota vista. Toca para abrir.</small></summary>
         <div class="sport-sub-body">

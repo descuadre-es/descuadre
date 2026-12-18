@@ -3346,6 +3346,10 @@
   }
   .origin-flag--es{background:linear-gradient(to bottom,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75% 100%)}
   .origin-flag--ca{background:repeating-linear-gradient(to bottom,#fcd116 0 11.12%,#da121a 11.12% 22.23%)}
+  /* cada tramo viaja entero: la senyera nunca se separa de Catalunya
+     ni la bola del mundo de la palabra mundo, tampoco al envolver en móvil */
+  .origin-part{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+  .origin-globe{flex:none;width:20px;height:20px}
   @media (max-width:560px){
     /* en móvil sigue siendo una franja horizontal a todo el ancho,
        con las banderas y el texto en fila (nunca apilado en vertical) */
@@ -5858,7 +5862,7 @@
       fondos y no garantiza beneficio alguno. Las cuotas cambian constantemente y las casas pueden limitar
       cuentas o anular apuestas según sus condiciones. Solo mayores de 18 años.
     </p>
-    <p class="foot-origin"><span class="origin-badge"><span class="origin-flag origin-flag--es" aria-hidden="true"></span>Hecho en España<span class="origin-sep" aria-hidden="true">·</span><span class="origin-flag origin-flag--ca" aria-hidden="true"></span>Desarrollado en Cataluña <span class="origin-love">con amor para todo el mundo</span></span></p>
+    <p class="foot-origin"><span class="origin-badge"><span class="origin-part"><span class="origin-flag origin-flag--es" aria-hidden="true"></span>Hecho en España</span><span class="origin-sep" aria-hidden="true">·</span><span class="origin-part">Desarrollado en <span class="origin-flag origin-flag--ca" aria-hidden="true"></span>Catalunya</span> <span class="origin-part origin-love">con amor para todo el mundo <svg class="origin-globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="#1d6fb8"/><path d="M4.2 8.2c2.4-1.5 5-1 6.4.6 1.2 1.4.4 3-1.3 3.4-1.9.5-4.2-.7-5.1-4Zm9.6-3.4c2.8.4 5 2 6 4.4-1.7.8-3.7.3-4.8-1.1-.9-1.2-1.3-2.3-1.2-3.3ZM7.4 15.2c1.8-.6 3.6.2 4.3 1.8.6 1.5-.3 3.2-1.9 3.7-1.7-.9-2.8-3-2.4-5.5Zm8.9 1c1.6-.4 3.2.3 4.1 1.7-1 1.6-2.7 2.7-4.7 3 .1-1.9.2-3.5.6-4.7Z" fill="#3fbf72"/><circle cx="12" cy="12" r="10" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/></svg></span></span></p>
   </div>
 </footer>
 

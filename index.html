@@ -2267,6 +2267,7 @@
   .paper-fine strong{color:var(--ink-2)}
 
   .invite-card{
+    align-self:start;position:sticky;top:76px;
     background:
       radial-gradient(420px 300px at 100% 0%,rgba(47,191,113,.45),transparent 64%),
       linear-gradient(155deg,#0d2f52,#07301f 135%);
@@ -2300,7 +2301,7 @@
   .invite-btn:hover{background:linear-gradient(135deg,#4ad18a,#1cab60)}
   .invite-btn svg{flex:none}
   .invite-note{margin:14px 0 0;color:#a9c2d6;font-size:.9rem;line-height:1.6}
-  .rs-paper-link{margin:14px 0 0;font-size:.95rem}
+  .rs-paper-link{margin:14px 0 0;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 20px}
   .rs-paper-link a{color:#7ce8ab;font-weight:780}
   @media (max-width:700px){
     .paper-card,.invite-card{padding:26px 20px;border-radius:26px}
@@ -2451,11 +2452,11 @@
   }
   .guide-title{
     margin:0;font-size:clamp(1.9rem,4.6vw,2.9rem);line-height:1.12;
-    letter-spacing:-.03em;font-weight:880;color:var(--navy);max-width:16ch;text-wrap:balance;
+    letter-spacing:-.03em;font-weight:880;color:#fff;max-width:16ch;text-wrap:balance;
   }
-  .guide-title .hl{color:var(--green)}
-  .guide-lede{margin:16px 0 0;color:var(--ink-2);font-size:1.04rem;line-height:1.65;max-width:58ch}
-  .guide-lede strong{color:var(--ink)}
+  .guide-title .hl{color:#4ad18a}
+  .guide-lede{margin:16px 0 0;color:#cfe0ee;font-size:1.04rem;line-height:1.65;max-width:58ch}
+  .guide-lede strong{color:#fff}
   .guide-truth{
     background:var(--navy);color:#eaf3fa;border-radius:20px;padding:26px 28px;
     border-bottom:5px solid #f0c46a;
@@ -2907,7 +2908,7 @@
         </ol>
         <p class="ffb-gloss"><strong>¿Qué es una pata?</strong> Cada apuesta que forma la surebet. Por ejemplo: una pata en una casa cubre un resultado y otra pata en otra casa cubre el contrario; entre todas, cubres todo salga lo que salga.</p>
         <p class="ffb-note" id="ffb-note"><strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.</p>
-        <p class="ffb-explain"><a href="#que-es">¿Qué es una surebet? Te lo explicamos en 30 segundos, con lo bueno y lo malo ↓</a></p>
+        <p class="ffb-explain"><a href="#que-es">¿Qué es una surebet? Te lo explicamos en 30 segundos, con lo bueno y lo malo&nbsp;↓</a></p>
       </div>
       <div class="ffb-action">
         <a class="ffb-cta" id="ffb-cta" href="#cuenta">Crear cuenta gratis</a>
@@ -2949,7 +2950,7 @@
           <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó al empezar el partido (21:00).</p>
           <p class="ts-updated" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</p>
           <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-          <p class="ts-note"><strong>En Gratis ya sirve:</strong> eventos cada minuto, información completa, historial y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Ningún beneficio está garantizado.</p>
+          <p class="ts-note"><strong>En Gratis ya es útil:</strong> eventos cada minuto, información completa, historial y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Ningún beneficio está garantizado.</p>
         </div>
       </div>
 
@@ -2971,7 +2972,7 @@
           </li>
         </ol>
         <p class="rs-fine">Beneficio teórico, nunca garantizado: si el Athletic ganaba por exactamente 1, devolución total y beneficio 0&nbsp;€.</p>
-        <p class="rs-paper-link"><a href="#modo-papel">Verla en el modo papel público, con escenarios ↓</a> · <a href="#invitar">Invitar por WhatsApp</a></p>
+        <p class="rs-paper-link"><a href="#modo-papel">Verla en el modo papel público, con escenarios&nbsp;↓</a><a href="#invitar">Invitar por WhatsApp</a></p>
       </div>
 
 
@@ -3040,7 +3041,7 @@
             <p class="ts-detail">0 surebets activas · con las cuotas consultadas hasta el momento, hoy no hay descuadre que aprovechar.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-            <p class="ts-note"><strong>En Gratis ya sirve:</strong> eventos y marcadores <strong>cada minuto</strong>, información completa de cada partido e historial de caducadas. Y con tu cuenta, <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla; las siguientes, en Pro. Pro añade el aviso inmediato y todas las activas al momento. Ningún beneficio está garantizado.</p>
+            <p class="ts-note"><strong>En Gratis ya es útil:</strong> eventos y marcadores <strong>cada minuto</strong>, información completa de cada partido e historial de caducadas. Y con tu cuenta, <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla; las siguientes, en Pro. Pro añade el aviso inmediato y todas las activas al momento. Ningún beneficio está garantizado.</p>
           </div>
         </div>
       </template>
@@ -3049,14 +3050,14 @@
     <!-- ============ MODO PAPEL PÚBLICO + INVITAR ============
          Prueba sin dinero real: cada surebet detectada se simula
          con 300 € y se cierra tras el evento. Primera operación:
-         Granada–Athletic (caducada). Las del escaneo del finde
+         Granada–Athletic (caducada). Las del escaneo del fin de semana
          entran aquí. Invitar: WhatsApp con mensaje ya escrito;
          la primera gratis es una por persona, invite o no. -->
     <section class="paper-invite" id="modo-papel" aria-labelledby="paper-title">
       <div class="paper-card">
         <span class="paper-eyebrow"><span class="dot" aria-hidden="true"></span>Modo papel · público · sin dinero real</span>
         <h2 class="paper-title" id="paper-title">Lo probamos en papel, <span class="hl">delante de todos</span></h2>
-        <p class="paper-lede">Cada surebet que detectamos se simula como si pusiéramos <strong>300&nbsp;€ en total</strong>, siempre la misma cifra para poder comparar. No se apuesta ni un euro: al acabar el evento publicamos aquí <strong>qué habría pasado</strong>, salga bien, salga a devolución o salga mal.</p>
+        <p class="paper-lede">Cada surebet que detectamos se simula como si pusiéramos <strong>300&nbsp;€ en total</strong>, siempre el mismo importe para poder comparar. No se apuesta ni un euro: al acabar el evento publicamos aquí <strong>qué habría pasado</strong>, salga bien, salga a devolución o salga mal.</p>
 
         <div class="paper-stats" aria-label="Resumen del modo papel">
           <div class="paper-stat">
@@ -3104,8 +3105,8 @@
         </article>
 
         <div class="paper-next">
-          <h3>Próximas operaciones: el escaneo del finde</h3>
-          <p>El <strong>sábado y el domingo sobre las 12:00</strong> escaneamos fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un finde no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
+          <h3>Próximas operaciones: el escaneo del fin de semana</h3>
+          <p>El <strong>sábado y el domingo sobre las 12:00</strong> escaneamos fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un fin de semana no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
         </div>
 
         <p class="paper-fine"><strong>Sin prometer nada:</strong> el total de arriba es teórico y depende del resultado; en la práctica las cuotas se mueven, una casa puede limitar el importe o anular una apuesta, y lo simulado en papel no garantiza operaciones futuras. Por eso lo enseñamos entero, también cuando salga a 0&nbsp;€.</p>
@@ -3149,7 +3150,7 @@
             <span class="dl-chip">Antes de copiarlo en real</span>
             <h3 id="day1-limits-title">5.500&nbsp;€ es un ejemplo simulado, no una recomendación</h3>
             <p><strong>No hay una cantidad segura contra los límites</strong> —ni 5.000&nbsp;€ ni ninguna otra—. Cada casa decide qué importe acepta y puede limitar una apuesta o una cuenta aunque apuestes poco. Por eso en real conviene <strong>empezar pequeño</strong> y asumir que una limitación puede llegar igualmente.</p>
-            <p class="dl-range"><strong>Orientación prudente:</strong> entre <strong>100 y 600&nbsp;€ en total por surebet</strong>, según tu saldo, empezando por la parte baja. Es una referencia de prudencia, no una garantía de que no te limiten. <a href="#cuida-tu-cuenta"><strong>Lee la guía «Cuida tu cuenta» ↓</strong></a></p>
+            <p class="dl-range"><strong>Orientación prudente:</strong> entre <strong>100 y 600&nbsp;€ en total por surebet</strong>, según tu saldo, empezando por la parte baja. Es una referencia de prudencia, no una garantía de que no te limiten. <a href="#cuida-tu-cuenta"><strong>Lee la guía «Cuida tu cuenta»&nbsp;↓</strong></a></p>
           </div>
           <ul aria-label="Medidas prudentes para reducir el riesgo de limitación">
             <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>No concentres todo</b> en una sola surebet ni en una sola casa: deja reserva y no hace falta reinvertirlo todo.</span></li>
@@ -3289,7 +3290,7 @@
         </div>
 
         <p class="day1-future"><strong>Cómo lo contaremos:</strong> al mes, «en nuestro primer mes registramos X surebets; quien hubiera empezado con 300&nbsp;€ y reinvertido todo tendría hoy Y&nbsp;€ en papel». Al año, lo mismo con el año entero. Y si no quieres reinvertirlo todo, ahí están el modo proporcional y el paralelo, con sus cifras.</p>
-        <p class="day1-warn"><strong>Ojo, que esto es una simulación teórica, no dinero real:</strong> estos cinco usuarios no existen y nadie ha apostado estos importes. Supone que cada surebet se coloca entera, a las cuotas registradas y sin que ninguna casa limite el importe, cambie la cuota o anule una pata — en la práctica eso pasa, y escalar a capitales como 5.500&nbsp;€ puede ser imposible en una sola operación. El saldo además tendría que estar repartido entre las casas de cada pata. <strong>Impuestos no incluidos</strong> y ningún beneficio futuro está garantizado: lo de arriba es lo que habría pasado en papel, no una promesa. +18.</p>
+        <p class="day1-warn"><strong>Importante: esto es una simulación teórica, no dinero real.</strong> Estos cinco usuarios no existen y nadie ha apostado estos importes. Supone que cada surebet se coloca entera, a las cuotas registradas y sin que ninguna casa limite el importe, cambie la cuota o anule una pata — en la práctica eso pasa, y escalar a capitales como 5.500&nbsp;€ puede ser imposible en una sola operación. El saldo además tendría que estar repartido entre las casas de cada pata. <strong>Impuestos no incluidos</strong> y ningún beneficio futuro está garantizado: lo de arriba es lo que habría pasado en papel, no una promesa. +18.</p>
       </article>
     </section>
 
@@ -3330,7 +3331,7 @@
           <span class="n" aria-hidden="true">3</span>
           <div>
             <h3>No pongas todo, siempre</h3>
-            <p>No hace falta reinvertirlo todo ni coger todas las surebets. Deja reserva, reparte entre operaciones si coinciden varias y <strong>deja pasar</strong> la que ya se haya movido, no te quepa en saldo o no te encaje. Perseguir una cuota que ya cambió es como se pierde dinero.</p>
+            <p>No hace falta reinvertirlo todo ni aprovechar todas las surebets. Deja reserva, reparte entre operaciones si coinciden varias y <strong>deja pasar</strong> la que ya se haya movido, no te quepa en saldo o no te encaje. Perseguir una cuota que ya cambió es como se pierde dinero.</p>
           </div>
         </li>
         <li class="guide-rule">
@@ -3358,7 +3359,7 @@
           <span class="n" aria-hidden="true">7</span>
           <div>
             <h3>Si te limitan, acéptalo</h3>
-            <p>Puede pasar aunque sigas esta guía al pie de la letra. En ese caso: revisa tu saldo, retira tu dinero por la vía normal, guarda tu registro y, si crees que hay un error, habla con el soporte de la casa. Lo que no toca es intentar saltarse la limitación.</p>
+            <p>Puede pasar aunque sigas esta guía al pie de la letra. En ese caso: revisa tu saldo, retira tu dinero por la vía normal, guarda tu registro y, si crees que hay un error, habla con el soporte de la casa. Lo que no debes hacer es intentar saltarse la limitación.</p>
           </div>
         </li>
         <li class="guide-rule">
@@ -3385,7 +3386,7 @@
         </div>
         <div class="guide-check">
           <h3>Antes de confirmar cada pata</h3>
-          <p>Treinta segundos que evitan casi todos los disgustos:</p>
+          <p>Treinta segundos que evitan casi todos los errores:</p>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>La <b>cuota sigue siendo</b> la que calculaste.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span>El importe <b>cabe en tu saldo</b> de esa casa y el total entra en tu rango prudente.</span></li>
@@ -3410,7 +3411,7 @@
           <span class="si-pill">En 30 segundos, sin humo</span>
           <h2 class="si-title" id="si-title">Dos casas no se ponen de acuerdo. Tú cubres todo y <span class="hl">cobras salga lo que salga</span>.</h2>
           <p class="si-lede">Eso es una <strong>surebet</strong>. Cuando dos casas .es ponen cuotas que no encajan entre sí, apuestas a <strong>todos los resultados</strong> repartiendo tu dinero entre ellas. A cada una de esas apuestas la llamamos <strong>una pata</strong>: gane quien gane, la pata que acierta paga más de lo que pusiste en total. No adivinas el partido: <strong>haces cuentas contra el descuadre</strong>.</p>
-          <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina cogerlas todas, a tiempo, semana tras semana. Por eso <strong>la primera te la damos gratis</strong>: para que lo compruebes con tus propios ojos.</p>
+          <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina aprovecharlas todas, a tiempo, semana tras semana. Por eso <strong>la primera te la damos gratis</strong>: para que lo compruebes con tus propios ojos.</p>
         </div>
         <div class="si-example" aria-label="Ejemplo real de hoy: Granada contra Athletic Club">
           <div class="si-ex-head">
@@ -3451,7 +3452,7 @@
           <span class="n" aria-hidden="true">2</span>
           <div>
             <h3>Te decimos cuánto en cada casa</h3>
-            <p>Patas, casas e <strong>importes calculados con tu cifra</strong>. Tú solo copias las cantidades, sin hacer cuentas.</p>
+            <p>Patas, casas e <strong>importes calculados con tu importe</strong>. Tú solo copias las cantidades, sin hacer cuentas.</p>
           </div>
         </li>
         <li>
@@ -3478,7 +3479,7 @@
           <h3>Lo bueno</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Beneficio teórico salga lo que salga:</b> no dependes de acertar el resultado.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Sin adivinar ni corazonadas:</b> es aritmética contra el descuadre, no suerte.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Sin adivinar el resultado:</b> es aritmética contra el descuadre, no suerte.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Casas legales .es</b> y tu dinero siempre en tus cuentas.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>La primera entera gratis,</b> con patas, casas e importes, para probarlo de verdad.</span></li>
           </ul>
@@ -3487,10 +3488,10 @@
           <h3>Lo malo, dicho claro</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Duran poco:</b> la cuota se mueve y el descuadre caduca. Llegar tarde es perderla.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Márgenes pequeños:</b> se gana sumando operaciones, no con un pelotazo.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Márgenes pequeños:</b> se gana sumando operaciones, no de golpe.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Las casas pueden limitarte</b> el importe o la cuenta si detectan el patrón.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>En hándicaps enteros,</b> si el resultado cae justo en la línea te devuelven todo y el beneficio es 0&nbsp;€.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Impuestos:</b> las ganancias tributan y toca declararlas.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Impuestos:</b> las ganancias tributan y hay que declararlas.</span></li>
           </ul>
         </div>
       </div>
@@ -3555,7 +3556,7 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Partidos de hoy y mañana</h2>
-      <p class="sec-lede">Partidos de <strong>hoy y mañana</strong> en las ligas principales, agrupados <strong>por competición</strong> y refrescados <strong>cada minuto</strong> desde ESPN: equipos, hora, estado, minuto y marcador. <strong>Toca un partido</strong> para abrir su calculadora con tu importe (con la cuenta gratis). Las <strong>cuotas .es guardadas</strong> solo aparecen cuando el partido coincide con la última consulta y llevan su fecha y hora; en el resto, la calculadora es <strong>manual</strong>: eliges casa y metes la cuota que veas.</p>
+      <p class="sec-lede">Partidos de <strong>hoy y mañana</strong> en las ligas principales, agrupados <strong>por competición</strong> y refrescados <strong>cada minuto</strong> desde ESPN: equipos, hora, estado, minuto y marcador. <strong>Toca un partido</strong> para abrir su calculadora con tu importe (con la cuenta gratis). Las <strong>cuotas .es guardadas</strong> solo aparecen cuando el partido coincide con la última consulta y llevan su fecha y hora; en el resto, la calculadora es <strong>manual</strong>: eliges casa y introduces la cuota que veas.</p>
       <p class="leagues-covered"><strong>Competiciones automáticas:</strong> LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, Champions League, Europa League, Conference League y Copa del Rey. Solo se muestran las competiciones con partidos hoy o mañana. El escáner de surebets en casas .es puede mirar además otros deportes y mercados de 2 o 3 resultados.</p>
       <span class="live-refresh" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span><span class="updated" id="odds-snapshot-note">Cuotas .es guardadas solo si el partido coincide · fecha y hora en cada tarjeta · pueden cambiar: verifica en la casa antes de confirmar</span>
       <p class="events-warning" id="events-espn-warning" role="status" aria-live="polite" hidden></p>
@@ -3589,7 +3590,7 @@
 
       <details class="houses-row">
         <summary>Casas .es disponibles <span>15 casas en la calculadora y tu cuenta</span></summary>
-        <p>Estas son las casas entre las que comparamos. Cuando un partido trae cuotas .es guardadas, la mejor cuota de cada resultado sale en su fila y, con su casa y su hora, dentro del detalle; en la calculadora puedes cambiar la casa de cada pata en el desplegable. Sin cuota guardada, eliges casa y metes la cuota a mano.</p>
+        <p>Estas son las casas entre las que comparamos. Cuando un partido trae cuotas .es guardadas, la mejor cuota de cada resultado sale en su fila y, con su casa y su hora, dentro del detalle; en la calculadora puedes cambiar la casa de cada pata en el desplegable. Sin cuota guardada, eliges casa e introduces la cuota a mano.</p>
         <ul class="house-chips">
           <li>bet365.es</li>
           <li>Winamax.es</li>
@@ -3764,7 +3765,7 @@
             </div>
 
             <button type="button" class="make-real-btn session-swap" data-make-real disabled aria-disabled="true">Caducada al empezar el partido</button>
-            <p class="operation-status expired session-swap" data-operation-status aria-live="polite">Esta surebet era prepartido y caducó a las 21:00, al empezar el Granada–Athletic. Las cuotas de arriba ya no son válidas: no la coloques con estas cifras.</p>
+            <p class="operation-status expired session-swap" data-operation-status aria-live="polite">Esta surebet era prepartido y caducó a las 21:00, al empezar el Granada–Athletic. Las cuotas de arriba ya no son válidas: no la coloques con estos importes.</p>
             <p class="balance-check" data-balance-check aria-live="polite"></p>
           </div>
 
@@ -3792,7 +3793,7 @@
                 <li><span>Pones <b data-put="2">68,81&nbsp;€</b> al <b>2 · Athletic Club</b></span><span class="get">Cobras <span data-get="2">96,33&nbsp;€</span> si gana el Athletic</span></li>
               </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,30&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,70&nbsp;€</b> (ROI <b data-summary-roi>-3,70&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <details open>
@@ -3853,7 +3854,7 @@
                 <li><span>Pones <b data-put="2">94,16&nbsp;€</b> al <b>2 · Real Madrid</b></span><span class="get">Cobras <span data-get="2">96,98&nbsp;€</span> si gana el Madrid</span></li>
               </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,98&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,02&nbsp;€</b> (ROI <b data-summary-roi>-3,02&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <details open>
@@ -3914,7 +3915,7 @@
                 <li><span>Pones <b data-put="2">14,34&nbsp;€</b> al <b>2 · Getafe</b></span><span class="get">Cobras <span data-get="2">96,80&nbsp;€</span> si gana el Getafe</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -3942,7 +3943,7 @@
                 <li><span>Pones <b data-put="2">2,12&nbsp;€</b> al <b>2 · Lincoln Red Imps</b></span><span class="get">Cobras <span data-get="2">97,52&nbsp;€</span> si gana el Lincoln Red Imps</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,36&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,64&nbsp;€</b> (ROI <b data-summary-roi>-2,64&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -3970,7 +3971,7 @@
                 <li><span>Pones <b data-put="2">5,38&nbsp;€</b> al <b>2 · Mjällby</b></span><span class="get">Cobras <span data-get="2">96,84&nbsp;€</span> si gana el Mjällby</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,75&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,25&nbsp;€</b> (ROI <b data-summary-roi>-3,25&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -4004,7 +4005,7 @@
                 <li><span>Pones <b data-put="2">12,91&nbsp;€</b> al <b>2 · Werder Bremen</b></span><span class="get">Cobras <span data-get="2">96,83&nbsp;€</span> si gana el Werder Bremen</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -4038,7 +4039,7 @@
                 <li><span>Pones <b data-put="2">45,37&nbsp;€</b> al <b>2 · Lazio</b></span><span class="get">Cobras <span data-get="2">97,09&nbsp;€</span> si gana el Lazio</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,09&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,91&nbsp;€</b> (ROI <b data-summary-roi>-2,91&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -4066,7 +4067,7 @@
                 <li><span>Pones <b data-put="2">74,09&nbsp;€</b> al <b>2 · Inter</b></span><span class="get">Cobras <span data-get="2">95,28&nbsp;€</span> si gana el Inter</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,28&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,72&nbsp;€</b> (ROI <b data-summary-roi>-4,72&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -4100,7 +4101,7 @@
                 <li><span>Pones <b data-put="2">30,03&nbsp;€</b> al <b>2 · Toulouse</b></span><span class="get">Cobras <span data-get="2">96,10&nbsp;€</span> si gana el Toulouse</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,06&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,94&nbsp;€</b> (ROI <b data-summary-roi>-3,94&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -4134,7 +4135,7 @@
                 <li><span>Pones <b data-put="2">21,29&nbsp;€</b> al <b>2 · Willem II</b></span><span class="get">Cobras <span data-get="2">95,80&nbsp;€</span> si gana el Willem II</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,20&nbsp;€</b> (ROI <b data-summary-roi>-4,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Escribe arriba la cifra que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -4207,8 +4208,8 @@
         <h3 class="sport-head">Más deportes <span>todo lo que admita 2 o 3 resultados</span></h3>
         <div class="sport-empty">
           <p><strong>Sin eventos cargados todavía aquí.</strong> El escáner es mundial en casas .es: béisbol (MLB y ligas del mundo), NFL, hockey hielo (NHL y ligas europeas), balonmano, voleibol, rugby, snooker, tenis de mesa, críquet, fútbol sala, bádminton, squash, golf en duelos de 2 o 3 resultados, motor en duelos y cualquier competición del mundo donde el mercado sea de <strong>2 o 3 resultados</strong> y se pueda cubrir entero entre casas .es.</p>
-          <p><strong>No práctica:</strong> el ganador de una carrera de F1 tiene unos 20 resultados posibles; cubrirlos todos entre casas .es no es práctico y queda fuera. En motor solo entrarían mercados de 2 o 3 resultados, como duelos entre pilotos.</p>
-          <p>Con el cupo gratuito de cuotas los deportes y competiciones <strong>rotan por pasadas de escaneo</strong>: no entran todos a la vez. Cuando una categoría tenga partidos escaneados, aparecerán aquí por competición, igual que Fútbol.</p>
+          <p><strong>No es práctico:</strong> el ganador de una carrera de F1 tiene unos 20 resultados posibles; cubrirlos todos entre casas .es no es práctico y queda fuera. En motor solo entrarían mercados de 2 o 3 resultados, como duelos entre pilotos.</p>
+          <p>Con el cupo gratuito de consultas de cuotas, los deportes y competiciones <strong>rotan por rondas de escaneo</strong>: no entran todos a la vez. Cuando una categoría tenga partidos escaneados, aparecerán aquí por competición, igual que Fútbol.</p>
         </div>
       </div>
 
@@ -4237,7 +4238,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>: partidos de hoy y mañana por deporte y competición</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cada partido con su calculadora</b>: cuotas .es guardadas con fecha y hora cuando coinciden, y manual en el resto, con cuánto pones / cuánto cobras</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta gratis; las siguientes, en Pro</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> con la cuenta gratis: escribes tu cifra y ves pones, cobras y beneficio</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> con la cuenta gratis: introduces tu importe y ves cuánto pones, cuánto cobras y el beneficio</span></li>
           </ul>
         </div>
         <div>
@@ -4263,7 +4264,7 @@
       </summary>
       <div class="cat-body">
         <div class="surebets-extra">
-        <p class="rs-warn"><strong>Aún no hay 10 eventos distintos:</strong> esta lista se irá llenando con cada escaneo, un evento por fila. Los demás mercados detectados en este mismo partido están en su información completa, no cuentan como eventos distintos. Y ojo: si el Athletic ganaba por exactamente 1, te devolvían todo lo puesto (beneficio 0 en ese escenario). Beneficio teórico, nunca garantizado.</p>
+        <p class="rs-warn"><strong>Aún no hay 10 eventos distintos:</strong> esta lista se irá llenando con cada escaneo, un evento por fila. Los demás mercados detectados en este mismo partido están en su información completa, no cuentan como eventos distintos. Y ten en cuenta: si el Athletic ganaba por exactamente 1, te devolvían todo lo puesto (beneficio 0 en ese escenario). Beneficio teórico, nunca garantizado.</p>
         <div class="rs-pro">
           <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> En Gratis tienes los partidos y marcadores cada minuto, la información completa, la calculadora con tu importe, tu cuenta con saldos y operaciones, este historial de caducadas y <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla con tu cuenta para probarla entera; las siguientes, en Pro. Pro es para no perderte ninguna: aviso inmediato y todas las activas con patas al momento.</p>
           <a href="#comparativa">Ver la diferencia Gratis vs Pro</a>
@@ -4298,7 +4299,7 @@
             <span class="n" aria-hidden="true">1</span>
             <div>
               <h3 class="session-swap" id="mr-step1-title">Crea tu cuenta gratis</h3>
-              <p class="session-swap" id="mr-step1-text">Ya puedes crearla arriba con email y contraseña. Guardas <strong>en qué casas .es tienes saldo y cuánto</strong> tienes en cada una. Nunca tus claves de las casas ni tu dinero.</p>
+              <p class="session-swap" id="mr-step1-text">Ya puedes crearla arriba con correo electrónico y contraseña. Guardas <strong>en qué casas .es tienes saldo y cuánto</strong> tienes en cada una. Nunca tus claves de las casas ni tu dinero.</p>
             </div>
           </li>
           <li>
@@ -4342,7 +4343,7 @@
               <li><b>Aviso inmediato</b> cuando aparece una surebet</li>
               <li><b>Todas las activas con patas, casas e importes al momento</b>, también tras reclamar tu primera gratis</li>
               <li>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes, con <b>historial de escaneos</b></li>
-              <li><b>Mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</li>
+              <li><b>Mercados amplios y hándicaps</b> en tiempo real cuando tengamos cuotas en directo</li>
               <li><b>Combinadas</b> como pata para mejorar el descuadre</li>
               <li><b>Reparto según tu saldo</b> en cada casa</li>
               <li><b>Informe anual para Hacienda</b></li>
@@ -4378,13 +4379,13 @@
   <section id="cuenta">
     <div class="wrap">
       <h2>Tu cuenta Descuadre</h2>
-      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con email y contraseña: desbloqueas la <strong>calculadora con tu importe</strong> y guardamos tu perfil, tus saldos por casa y las operaciones que prepares. Y tendrás tu <strong>primera surebet activa con las patas visibles</strong> para colocarla entera al reclamarla; las siguientes serán Pro. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
+      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con correo electrónico y contraseña: desbloqueas la <strong>calculadora con tu importe</strong> y guardamos tu perfil, tus saldos por casa y las operaciones que prepares. Y tendrás tu <strong>primera surebet activa con las patas visibles</strong> para colocarla entera al reclamarla; las siguientes serán Pro. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
 
       <div class="account-grid">
         <div class="account-card" aria-label="Crear cuenta o iniciar sesión">
           <div id="auth-guest" class="session-swap">
             <h3 id="auth-title">Crear cuenta gratis</h3>
-            <p id="auth-intro">Tarda menos de un minuto. Si te pedimos verificar el email, te llegará un enlace para confirmar la cuenta.</p>
+            <p id="auth-intro">Tarda menos de un minuto. Si te pedimos verificar el correo electrónico, te llegará un enlace para confirmar la cuenta.</p>
 
             <div class="auth-tabs" role="group" aria-label="Crear cuenta o iniciar sesión">
               <button type="button" id="auth-tab-signup" aria-pressed="true">Crear cuenta</button>
@@ -4393,7 +4394,7 @@
 
             <form id="auth-form" novalidate>
               <div class="field">
-                <label for="auth-email">Email</label>
+                <label for="auth-email">Correo electrónico</label>
                 <input type="email" id="auth-email" name="email" autocomplete="email" inputmode="email" placeholder="tu@email.com" required />
               </div>
               <div class="field">
@@ -4561,7 +4562,7 @@
         </div>
         <div class="first-free-steps" aria-labelledby="first-free-title">
           <h4 id="first-free-title">Así funciona: la primera gratis, las próximas en Pro</h4>
-          <p>Como una muestra para probarlo entero, pero atada a tu cuenta para que no se pueda repetir creando cuentas sin más.</p>
+          <p>Como una muestra para probarlo entero, pero atada a tu cuenta para que no se pueda repetir creando cuentas nuevas.</p>
           <ol>
             <li><span class="n" aria-hidden="true">1</span><span><b>Crea tu cuenta gratis.</b> Sin cuenta ves los eventos, el historial y, de una surebet activa, solo el evento y su ROI.</span></li>
             <li><span class="n" aria-hidden="true">2</span><span><b>Reclama tu primera activa.</b> Con la cuenta gratis ves sus patas, casas e importes; al pulsar «Reclamar mi primera gratis» queda guardada como operación en tu cuenta y tu primera queda marcada como usada.</span></li>
@@ -4595,7 +4596,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta; las siguientes, en Pro</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="plan-free-account-line"><b>Con cuenta gratis: calculadora con tu importe</b> y tus casas, saldos y operaciones guardados</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin aviso inmediato ni todas las activas: eso es Pro</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin mercados amplios en tiempo real, combinadas, reparto por saldo ni informe Hacienda · solo en Pro</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin mercados amplios en tiempo real, combinadas, reparto por saldo ni informe para Hacienda · solo en Pro</span></li>
           </ul>
           <div class="spacer"></div>
           <a class="btn btn-primary session-swap" id="plan-free-cta" href="#cuenta">Crear cuenta gratis</a>
@@ -4615,7 +4616,7 @@
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Gratis</b>, cuenta y calculadora incluidas</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes, con <b>historial de escaneos</b> y panel con <b>todas</b> las surebets detectadas, con sus patas visibles</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b> y <b>mercados amplios y hándicaps</b> en tiempo real cuando haya feed en directo</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b> y <b>mercados amplios y hándicaps</b> en tiempo real cuando tengamos cuotas en directo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Combinadas</b> como pata para mejorar el descuadre · solo en Pro</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso inmediato y todas las activas con patas al momento</b> cuando aparece una surebet</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Filtros avanzados</b> por casa, mercado y beneficio mínimo</span></li>
@@ -4629,7 +4630,7 @@
       </div>
 
       <p class="plans-note session-swap" id="plans-note">
-        Estado actual: <strong>Gratis ya funciona y sirve</strong>: partidos y marcadores cada minuto, información completa, historial de caducadas
+        Estado actual: <strong>Gratis ya funciona</strong>: partidos y marcadores cada minuto, información completa, historial de caducadas
         y tu primera surebet activa gratis con patas al reclamarla con tu cuenta; las siguientes, en Pro. La <strong>cuenta gratis ya está abierta</strong> con calculadora, saldos y operaciones.
         Pro está <strong>próximamente</strong> y todavía no cobramos nada.
         Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada.
@@ -4654,7 +4655,7 @@
         <h2 class="hero-headline">El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h2>
         <p class="lede">
           Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>.
-          Y el Gratis <strong>sí sirve</strong>: eventos y marcadores <strong>cada minuto</strong>, información completa
+          Y el plan Gratis <strong>sí es útil</strong>: eventos y marcadores <strong>cada minuto</strong>, información completa
           de los partidos, calculadora con tu importe y <strong>tu primera surebet activa con patas visibles</strong>
           al reclamarla con tu cuenta gratis. Pro te avisa <strong>antes de que caduque</strong>, con todas las
           activas al momento. Tú apuestas en tus cuentas, con tu dinero.
@@ -4687,7 +4688,7 @@
           <div class="n" aria-hidden="true">2</div>
           <div>
             <h3>Calculamos las patas</h3>
-            <p>Escribes la cifra que quieras poner y repartimos ese importe entre las patas; con cuenta y plan Pro, teniendo en cuenta el saldo que tienes en cada casa.</p>
+            <p>Introduces el importe que quieras poner y repartimos ese importe entre las patas; con cuenta y plan Pro, teniendo en cuenta el saldo que tienes en cada casa.</p>
           </div>
         </div>
         <div class="step">
@@ -4714,7 +4715,7 @@
           </div>
           <div>
             <h3>Escaneos de surebets</h3>
-            <p>Pasadas automáticas por las casas legales españolas buscando descuadres aprovechables. En Gratis ves el historial completo y tu primera surebet activa gratis con patas; Pro avisa de todas al momento.</p>
+            <p>Rondas automáticas de escaneo en las casas legales españolas buscando descuadres aprovechables. En Gratis ves el historial completo y tu primera surebet activa gratis con patas; Pro avisa de todas al momento.</p>
             <span class="plan-chip">Gratis: la primera con patas · Pro: todas al momento</span>
           </div>
         </div>
@@ -4769,7 +4770,7 @@
           </div>
           <div>
             <h3>Historial de escaneos</h3>
-            <p>Cada pasada queda registrada dentro de la app: qué se escaneó, cuándo y qué apareció. Sin humo: si no hay descuadre, no inventamos uno.</p>
+            <p>Cada ronda de escaneo queda registrada en Descuadre: qué se escaneó, cuándo y qué apareció. Sin humo: si no hay descuadre, no inventamos uno.</p>
             <span class="plan-chip">Historial de caducadas en Gratis</span>
           </div>
         </div>
@@ -4809,7 +4810,7 @@
         <li>Squash</li>
         <li>Y más <span>· donde haya mercado de 2 o 3 resultados en casas .es</span></li>
       </ul>
-      <p class="sports-note">El escáner es <strong>mundial en casas .es</strong>: competiciones de todo el mundo, no solo España o Europa. No todos se escanean a la vez: <strong>rotamos deportes y competiciones según el cupo gratuito</strong> de consultas de cuotas, priorizando fútbol, baloncesto/NBA y tenis y turnando el resto —boxeo, MMA, esports, pádel, dardos y los demás— para no quemar el cupo. Si un deporte tiene mercado de <strong>2 o 3 resultados</strong> en casas .es, puede entrar en la rotación; lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados, queda fuera.</p>
+      <p class="sports-note">El escáner es <strong>mundial en casas .es</strong>: competiciones de todo el mundo, no solo España o Europa. No todos se escanean a la vez: <strong>rotamos deportes y competiciones según el cupo gratuito</strong> de consultas de cuotas, priorizando fútbol, baloncesto/NBA y tenis y turnando el resto —boxeo, MMA, esports, pádel, dardos y los demás— para no agotar el cupo. Si un deporte tiene mercado de <strong>2 o 3 resultados</strong> en casas .es, puede entrar en la rotación; lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados, queda fuera.</p>
     </div>
   </section>
 
@@ -4817,7 +4818,7 @@
   <section id="honestidad">
     <div class="wrap">
       <h2>Lo que Descuadre no es</h2>
-      <p class="sec-lede">Sin letra pequeña: esto es lo que conviene saber antes de que abras la app.</p>
+      <p class="sec-lede">Sin letra pequeña: esto es lo que conviene saber antes de crear tu cuenta.</p>
       <div class="honest">
         <div>
           <h3>Tu dinero, tus cuentas</h3>
@@ -4932,7 +4933,7 @@
   "use strict";
 
   function eur(n) {
-    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00A0€";
+    return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" }) + "\u00A0€";
   }
 
   /* ----- Planes: mensual / anual ----- */
@@ -5174,7 +5175,7 @@
       statusEl.className = "operation-status expired";
       statusEl.textContent = "Esta surebet era prepartido y caducó" +
         (time ? " a las " + time : "") + ", al empezar el partido. " +
-        "Las cuotas de arriba ya no son válidas: no la coloques con estas cifras.";
+        "Las cuotas de arriba ya no son válidas: no la coloques con estos importes.";
     }
     var checkEl = box.querySelector("[data-balance-check]");
     if (checkEl) checkEl.textContent = "";
@@ -5449,15 +5450,15 @@
             "La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.");
         } else if (inPlay) {
           liveBox.style.display = "";
-          setText(strong, labelMinute + " · sin cuota .es precargada: calculadora manual");
-          setText(span, "En directo no tenemos cuotas precargadas. Abre la calculadora manual " +
-            "de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 y mete la cuota " +
+          setText(strong, labelMinute + " · sin cuota .es cargada: calculadora manual");
+          setText(span, "En directo no tenemos cuotas cargadas. Abre la calculadora manual " +
+            "de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 e introduce la cuota " +
             "en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
         } else if (manual) {
           liveBox.style.display = "";
-          setText(strong, "Sin cuota .es precargada · calculadora manual");
+          setText(strong, "Sin cuota .es cargada · calculadora manual");
           setText(span, "Para este partido no tenemos cuota guardada de la última consulta. " +
-            "Escribe tu cifra, elige la casa en cada resultado 1, X y 2 y mete la cuota que veas " +
+            "Introduce tu importe, elige la casa en cada resultado 1, X y 2 e introduce la cuota que veas " +
             "en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
         } else {
           liveBox.style.display = "none";
@@ -5479,7 +5480,7 @@
         if (phase === "finished") {
           setText(nStrong, "Partido finalizado: cuotas prepartido caducadas.");
           setText(nSpan, "Las cuotas de abajo son de antes del inicio y ya no son válidas. " +
-            "No coloques apuestas con estas cifras.");
+            "No coloques apuestas con estos importes.");
         } else {
           setText(nStrong, labelMinute + " · empezó a las " + timeLabelMs(times.kickoff) +
             ": cuotas prepartido caducadas.");
@@ -5736,13 +5737,13 @@
         '(ROI <b data-summary-roi>—</b>).</p>' +
         '<p class="odds-note">Cuotas guardadas el ' + escDyn(snapshot.label) +
         "; pueden haber cambiado: verifica cada cuota en su casa antes de confirmar. " +
-        "Escribe tu cifra y el «pones / cobras» se recalcula aquí mismo; en la calculadora " +
+        "Introduce tu importe y el «pones / cobras» se recalcula aquí mismo; en la calculadora " +
         "de abajo puedes cambiar la casa y la cuota de cada pata.</p></div></div>";
     } else {
       detailOdds =
         '<div class="live-no-odds" data-manual-odds="1">' +
-        "<strong>Sin cuota .es precargada · calculadora manual</strong>" +
-        "<span>Escribe tu cifra, elige la casa en cada resultado 1, X y 2 y mete la cuota " +
+        "<strong>Sin cuota .es cargada · calculadora manual</strong>" +
+        "<span>Introduce tu importe, elige la casa en cada resultado 1, X y 2 e introduce la cuota " +
         "que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.</span></div>";
     }
     card.innerHTML =
@@ -5973,7 +5974,7 @@
       });
       setText(oddsNote, anySnapshot
         ? "Cuotas .es guardadas solo en los partidos que coinciden · fecha y hora en cada tarjeta · pueden cambiar: verifica en la casa antes de confirmar"
-        : "Sin cuotas .es precargadas en estos partidos · calculadora manual en cada tarjeta");
+        : "Sin cuotas .es cargadas en estos partidos · calculadora manual en cada tarjeta");
     }
     renderCompetitionFilters();
     applyEventFilters();
@@ -6440,10 +6441,10 @@
     var html = "";
     html += "<h4>Surebet 1-X-2 · " + escDyn(home) + " – " + escDyn(away) + "</h4>";
     html += '<p class="calc-intro">' + (hasPreOdds
-      ? "Cuotas .es guardadas ya puestas: mejores cuotas 1X2 entre casas españolas consultadas el " + escDyn(oddsLabel) + " (foto de ese momento, no en tiempo real). Escribe la cifra que quieras poner —arriba, en «¿Cuánto quieres poner?», o aquí— y el «pones esto / cobras esto» y el beneficio se recalculan al momento. También puedes cambiar cualquier casa y cuota."
-      : "Calculadora manual: para este partido no tenemos cuota .es precargada. Escribe la cifra que quieras poner, elige la casa en cada resultado y mete la cuota que veas en ella: el reparto, lo que cobras y el beneficio se calculan aquí mismo.") + "</p>";
+      ? "Cuotas .es guardadas ya puestas: mejores cuotas 1X2 entre casas españolas consultadas el " + escDyn(oddsLabel) + " (foto de ese momento, no en tiempo real). Introduce el importe que quieras poner —arriba, en «¿Cuánto quieres poner?», o aquí— y el «pones esto / cobras esto» y el beneficio se recalculan al momento. También puedes cambiar cualquier casa y cuota."
+      : "Calculadora manual: para este partido no tenemos cuota .es cargada. Introduce el importe que quieras poner, elige la casa en cada resultado e introduce la cuota que veas en ella: el reparto, lo que cobras y el beneficio se calculan aquí mismo.") + "</p>";
     html += '<div class="field"><label for="' + uid + '-total">¿Cuánto quieres poner? · Importe total a repartir (€)</label>' +
-      '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Tu cifra en euros" autocomplete="off" value="' + defaultAmount + '" /></div>';
+      '<input type="text" id="' + uid + '-total" inputmode="decimal" placeholder="Tu importe en euros" autocomplete="off" value="' + defaultAmount + '" /></div>';
 
     outcomes.forEach(function (o, i) {
       var options = houses.map(function (house) {
@@ -6485,7 +6486,7 @@
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + escDyn(home) + " – " + escDyn(away) + '"></textarea>';
     html += '<p class="calc-note">' + (hasPreOdds
         ? "Cuotas guardadas el " + escDyn(oddsLabel) + ". "
-        : "Cuotas metidas a mano en esta calculadora. ") +
+        : "Cuotas introducidas a mano en esta calculadora. ") +
       "Las cuotas pueden cambiar: verifica cada cuota en su casa antes de confirmar la apuesta. Una casa puede limitarte o anular una apuesta, y <strong>ningún beneficio está garantizado</strong>. Importes redondeados a céntimos. Solo mayores de 18 años.</p>";
 
     panel.innerHTML = html;
@@ -6533,13 +6534,13 @@
       ? "¿Y en el 1X2, cuánto quieres poner?"
       : "¿Cuánto quieres poner?";
     var heroHint = hasPreOdds
-      ? "Escribe tu cifra: cuánto pones en cada pata, cuánto cobras y cuánto ganas se recalcula al momento."
-      : "Escribe tu cifra y mete abajo las cuotas de cada casa: el reparto, lo que cobras y el beneficio se calculan al momento.";
+      ? "Introduce tu importe: cuánto pones en cada pata, cuánto cobras y cuánto ganas se recalcula al momento."
+      : "Introduce tu importe e introduce abajo las cuotas de cada casa: el reparto, lo que cobras y el beneficio se calculan al momento.";
     amountHero.innerHTML =
       '<div class="ah-text"><label for="' + uid + '-amount">' + heroLabel + "</label>" +
       '<span class="ah-hint">' + heroHint + "</span></div>" +
       '<div class="amount-input-wrap"><input type="text" id="' + uid + '-amount" data-amount-input ' +
-      'inputmode="decimal" autocomplete="off" placeholder="Tu cifra" value="' + defaultAmount + '" />' +
+      'inputmode="decimal" autocomplete="off" placeholder="Tu importe" value="' + defaultAmount + '" />' +
       '<span class="ah-eur" aria-hidden="true">€</span></div>' +
       '<div class="amount-chips" role="group" aria-label="Importes rápidos">' +
       [50, 100, 300, 500, 1000].map(function (v) {
@@ -6701,7 +6702,7 @@
       summaryLines.push("Cobro mínimo: " + eur(minPayout) + " · Beneficio mínimo: " + signedEur(profit) + " · ROI: " + signedPct(roi));
       summaryLines.push(hasPreOdds
         ? "Cuotas .es guardadas el " + oddsLabel + "; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18."
-        : "Cuotas metidas a mano; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18.");
+        : "Cuotas introducidas a mano; pueden cambiar, verifica en la casa antes de confirmar. Ningún beneficio está garantizado. +18.");
       lastSummary = summaryLines.join("\n");
       summaryText.value = lastSummary;
 
@@ -6946,19 +6947,19 @@
     var msg = error && error.message ? error.message : "";
     var lower = msg.toLowerCase();
     if (lower.indexOf("invalid login credentials") !== -1) {
-      return "Email o contraseña incorrectos. Revisa los datos o pulsa «He olvidado mi contraseña».";
+      return "Correo electrónico o contraseña incorrectos. Revisa los datos o pulsa «He olvidado mi contraseña».";
     }
     if (lower.indexOf("email not confirmed") !== -1 || lower.indexOf("not confirmed") !== -1) {
-      return "Tu email aún no está confirmado. Abre el enlace de verificación que te enviamos y después inicia sesión.";
+      return "Tu correo electrónico aún no está confirmado. Abre el enlace de verificación que te enviamos y después inicia sesión.";
     }
     if (lower.indexOf("already registered") !== -1 || lower.indexOf("already exists") !== -1) {
-      return "Ese email ya tiene cuenta en Descuadre. Inicia sesión con tu contraseña.";
+      return "Ese correo electrónico ya tiene cuenta en Descuadre. Inicia sesión con tu contraseña.";
     }
     if (lower.indexOf("password should be at least") !== -1 || lower.indexOf("weak password") !== -1) {
       return "La contraseña es demasiado corta o débil. Usa al menos 6 caracteres, mejor con letras y números.";
     }
     if (lower.indexOf("invalid email") !== -1 || lower.indexOf("unable to validate email") !== -1) {
-      return "Ese email no parece válido. Revisa que esté bien escrito.";
+      return "Ese correo electrónico no parece válido. Revisa que esté bien escrito.";
     }
     if (lower.indexOf("rate limit") !== -1 || lower.indexOf("too many requests") !== -1) {
       return "Has hecho demasiados intentos seguidos. Espera unos minutos y vuelve a probar.";
@@ -6976,8 +6977,8 @@
     if (authTitle) authTitle.textContent = isSignup ? "Crear cuenta gratis" : "Iniciar sesión";
     if (authIntro) {
       authIntro.textContent = isSignup
-        ? "Tarda menos de un minuto. Si te pedimos verificar el email, te llegará un enlace para confirmar la cuenta."
-        : "Entra con tu email y contraseña para ver tus saldos y operaciones guardadas.";
+        ? "Tarda menos de un minuto. Si te pedimos verificar el correo electrónico, te llegará un enlace para confirmar la cuenta."
+        : "Entra con tu correo electrónico y contraseña para ver tus saldos y operaciones guardadas.";
     }
     if (authSubmit) authSubmit.textContent = isSignup ? "Crear cuenta gratis" : "Iniciar sesión";
     if (authSwitch) authSwitch.textContent = isSignup ? "Ya tengo cuenta · iniciar sesión" : "No tengo cuenta · crear cuenta gratis";
@@ -7141,7 +7142,7 @@
     }
     if (state === "checking") {
       return entitlementCheckFailed
-        ? "<strong>Tu primera gratis:</strong> no hemos podido comprobar tu cuenta ahora mismo. Pulsa «Reintentar comprobación» en el banner de arriba o recarga la página."
+        ? "<strong>Tu primera gratis:</strong> no hemos podido comprobar tu cuenta ahora mismo. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
         : "<strong>Tu primera gratis:</strong> comprobando tu cuenta…";
     }
     return "<strong>Tu primera gratis:</strong> crea tu cuenta gratis para poder reclamarla cuando haya una surebet activa. " +
@@ -7164,7 +7165,7 @@
       return legs +
         '<div class="sa-cta"><p><strong>Comprobando tu cuenta…</strong> ' +
         (entitlementCheckFailed
-          ? "No hemos podido comprobar si tu primera gratis sigue disponible. Pulsa «Reintentar comprobación» en el banner de arriba o recarga la página."
+          ? "No hemos podido comprobar si tu primera gratis sigue disponible. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
           : "Un momento: estamos comprobando tu plan y si tu primera gratis sigue disponible.") +
         "</p></div>";
     }
@@ -7247,7 +7248,7 @@
         : "Ya tienes cuenta. Estamos comprobando si tu primera gratis sigue disponible…";
       note.innerHTML = entitlementCheckFailed
         ? "Pulsa «Reintentar comprobación» y lo volvemos a mirar. El beneficio es teórico, nunca garantizado."
-        : "Un momento: en cuanto lo sepamos, este banner te dirá si puedes reclamarla o si toca Pro.";
+        : "Un momento: en cuanto lo sepamos, este aviso te dirá si puedes reclamarla o si toca Pro.";
       cta.textContent = entitlementCheckFailed ? "Reintentar comprobación" : "Comprobando tu cuenta…";
       cta.setAttribute("href", "#cuenta");
       secondary.hidden = true;
@@ -7597,7 +7598,7 @@
       lock.innerHTML =
         '<span class="lock-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>' +
         "<strong>Calculadora con cuenta gratis</strong>" +
-        "<p>Crea tu cuenta gratis para escribir tu cifra y ver cuánto pones, cuánto cobras y cuánto ganas, y guardar saldos y operaciones.</p>" +
+        "<p>Crea tu cuenta gratis para introducir tu importe y ver cuánto pones, cuánto cobras y cuánto ganas, y guardar saldos y operaciones.</p>" +
         '<a href="#cuenta">Crear cuenta gratis</a>';
       box.appendChild(lock);
     });
@@ -8043,7 +8044,7 @@
     if (!operation) {
       if (statusEl) {
         statusEl.className = "operation-status error";
-        statusEl.textContent = "Escribe primero una cifra válida en «Pones … en total».";
+        statusEl.textContent = "Introduce primero un importe válido en «Pones … en total».";
       }
       return false;
     }
@@ -8080,7 +8081,7 @@
       if (statusEl) {
         statusEl.className = "operation-status error";
         statusEl.textContent = entitlementCheckFailed
-          ? "No hemos podido comprobar tu cuenta. Pulsa «Reintentar comprobación» en el banner de arriba o recarga la página."
+          ? "No hemos podido comprobar tu cuenta. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
           : "Estamos comprobando tu cuenta y si tu primera gratis sigue disponible. Espera un momento y vuelve a pulsar.";
       }
       updateEntitlementUI();
@@ -8100,7 +8101,7 @@
     if (operation.signature === lastRegisteredSignature) {
       if (statusEl) {
         statusEl.className = "operation-status success";
-        statusEl.textContent = "Esta operación ya está guardada en tu cuenta. Abre cada casa y confirma su pata con estas cifras.";
+        statusEl.textContent = "Esta operación ya está guardada en tu cuenta. Abre cada casa y confirma su pata con estos importes.";
       }
       return true;
     }
@@ -8137,7 +8138,7 @@
           ? "Primera gratis reclamada y guardada en tu cuenta: queda marcada como usada y la próxima surebet activa será Pro. Ahora abre "
           : "Operación guardada en tu cuenta. Ahora abre ") +
           operation.legs.map(function (leg) { return leg.bookmaker; }).join(" y ") +
-          " y confirma cada pata con estas cifras. Verifica el signo de cada selección antes de confirmar.";
+          " y confirma cada pata con estos importes. Verifica el signo de cada selección antes de confirmar.";
       }
       updateEntitlementUI();
       await loadOperations(currentUser);
@@ -8181,10 +8182,10 @@
           if (statusEl && statusEl.className.indexOf("success") !== -1) {
             statusEl.className = "operation-status";
             statusEl.textContent = !currentUser
-              ? "Has cambiado la cifra. Crea tu cuenta gratis para reclamar tu primera surebet con estas cifras."
+              ? "Has cambiado el importe. Crea tu cuenta gratis para reclamar tu primera surebet con estos importes."
               : freeClaimState() === "free-available"
-                ? "Has cambiado la cifra. Pulsa «Reclamar mi primera gratis» para guardarla con estas cifras."
-                : "Has cambiado la cifra. Pulsa «Guardar operación» para guardar esta nueva operación en tu cuenta.";
+                ? "Has cambiado el importe. Pulsa «Reclamar mi primera gratis» para guardarla con estos importes."
+                : "Has cambiado el importe. Pulsa «Guardar operación» para guardar esta nueva operación en tu cuenta.";
           }
         }
         updateBalanceChecks();
@@ -8275,7 +8276,7 @@
           var session = signUpResult.data ? signUpResult.data.session : null;
           if (signedUpUser && signedUpUser.identities && signedUpUser.identities.length === 0) {
             setAuthMode("login");
-            setFormMessage(authMessage, "Ese email ya tiene cuenta en Descuadre. Inicia sesión con tu contraseña.", "info");
+            setFormMessage(authMessage, "Ese correo electrónico ya tiene cuenta en Descuadre. Inicia sesión con tu contraseña.", "info");
             return;
           }
           if (session && signedUpUser) {
@@ -8285,7 +8286,7 @@
             setAuthMode("login");
             if (authPassword) authPassword.value = "";
             if (authPasswordConfirm) authPasswordConfirm.value = "";
-            setFormMessage(authMessage, "Cuenta creada. Te hemos enviado un email de verificación: ábrelo y pulsa el enlace para confirmar tu cuenta. Después vuelve aquí e inicia sesión.", "success");
+            setFormMessage(authMessage, "Cuenta creada. Te hemos enviado un correo de verificación: ábrelo y pulsa el enlace para confirmar tu cuenta. Después vuelve aquí e inicia sesión.", "success");
           }
         } else {
           rememberSession = !authRemember || authRemember.checked;
@@ -8316,7 +8317,7 @@
       }
       var email = authEmail ? authEmail.value.trim() : "";
       if (!email || email.indexOf("@") === -1) {
-        setFormMessage(authMessage, "Escribe primero tu email y después pulsa «He olvidado mi contraseña».", "error");
+        setFormMessage(authMessage, "Escribe primero tu correo electrónico y después pulsa «He olvidado mi contraseña».", "error");
         if (authEmail) authEmail.focus();
         return;
       }
@@ -8324,7 +8325,7 @@
       try {
         var result = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo: authRedirectUrl() });
         if (result.error) throw result.error;
-        setFormMessage(authMessage, "Si ese email tiene cuenta, te llegará un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.", "success");
+        setFormMessage(authMessage, "Si ese correo electrónico tiene cuenta, te llegará un enlace para crear una contraseña nueva. Revisa también la carpeta de spam.", "success");
       } catch (error) {
         setFormMessage(authMessage, translateAuthError(error), "error");
       } finally {
@@ -8466,7 +8467,7 @@
         rows.push({ house: house, amount: Math.round(amount * 100) / 100 });
       });
       if (invalidHouse) {
-        setFormMessage(balancesMessage, "El saldo de " + invalidHouse + " debe ser una cifra igual o mayor que 0 €.", "error");
+        setFormMessage(balancesMessage, "El saldo de " + invalidHouse + " debe ser un importe igual o mayor que 0 €.", "error");
         return;
       }
       if (balancesSaveBtn) {
@@ -8508,7 +8509,7 @@
           var accountSection = document.getElementById("cuenta");
           if (accountSection) { if (window.openCategoryFor) window.openCategoryFor(accountSection); accountSection.scrollIntoView({ behavior: "smooth", block: "start" }); }
         } else if (isEmailConfirmation && user) {
-          setFormMessage(sessionMessage, "Email confirmado. Ya estás dentro de tu cuenta gratis.", "success");
+          setFormMessage(sessionMessage, "Correo electrónico confirmado. Ya estás dentro de tu cuenta gratis.", "success");
         }
         if (initialHash.indexOf("access_token=") !== -1 && window.history && window.history.replaceState) {
           window.history.replaceState(null, "", window.location.pathname + window.location.search + "#cuenta");
@@ -8579,7 +8580,7 @@
   };
   var mode = "todo";
 
-  var eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+  var eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR", useGrouping: "always" });
   function fmt(n) { return eur.format(n); }
   function fmtPct(n) {
     return (n >= 0 ? "+" : "") + n.toFixed(2).replace(".", ",") + " %";

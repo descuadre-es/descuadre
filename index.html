@@ -2325,6 +2325,46 @@
   .invite-btn:hover{background:linear-gradient(135deg,#4ad18a,#1cab60)}
   .invite-btn svg{flex:none}
   .invite-note{margin:14px 0 0;color:#a9c2d6;font-size:.9rem;line-height:1.6}
+  /* referidos: mes gratis al cumplir el invitado dos años de Pro */
+  .referral-box{
+    margin:16px 0 0;border:1px solid rgba(74,209,138,.6);
+    background:rgba(7,48,31,.55);border-radius:18px;padding:17px 18px;color:#dbe9f4;
+  }
+  .referral-box h3{margin:0 0 8px;font-size:1.12rem;line-height:1.35;color:#fff;letter-spacing:-.01em}
+  .referral-box h3 .hl{color:#4ad18a}
+  .referral-box p{margin:0 0 12px;font-size:.95rem;line-height:1.6}
+  .referral-box p strong{color:#fff}
+  .referral-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .referral-steps li{display:flex;gap:11px;font-size:.94rem;line-height:1.55}
+  .referral-steps .n{
+    flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green-bright);color:#06281a;font-weight:820;font-size:.88rem;margin-top:1px;
+  }
+  .referral-steps b{color:#fff}
+  .referral-fine{margin:12px 0 0!important;font-size:.87rem!important;color:#a9c2d6}
+  .invite-personal{margin:14px 0 0;font-size:.92rem;line-height:1.6;color:#dbe9f4;overflow-wrap:anywhere}
+  .invite-personal strong{color:#fff}
+  .invite-personal a{color:#7ce8ab;font-weight:720}
+  .invite-copy{
+    margin-top:10px;appearance:none;font:inherit;cursor:pointer;
+    min-height:46px;padding:10px 18px;border-radius:12px;
+    background:transparent;color:#fff;border:1px solid rgba(124,232,171,.7);
+    font-weight:720;font-size:.93rem;
+  }
+  .invite-copy:hover{background:rgba(47,191,113,.18)}
+  .invite-copy[hidden]{display:none!important}
+  .invite-incoming{
+    margin:14px 0 0;border:1px solid rgba(124,232,171,.65);background:rgba(47,191,113,.16);
+    border-radius:14px;padding:12px 15px;color:#eaf3fa;font-size:.93rem;line-height:1.6;
+  }
+  .invite-incoming[hidden]{display:none!important}
+  .referral-plans{
+    margin:22px auto 0;max-width:1020px;border:1px solid #a9d8bc;background:var(--green-soft);
+    border-radius:18px;padding:20px 22px;color:#14532d;line-height:1.65;font-size:.97rem;
+  }
+  .referral-plans h3{margin:0 0 7px;font-size:1.1rem;color:var(--navy);letter-spacing:-.01em}
+  .referral-plans p{margin:0}
+  .referral-plans strong{color:var(--green)}
   .rs-paper-link{margin:14px 0 0;font-size:.95rem;display:flex;flex-wrap:wrap;gap:4px 20px}
   .rs-paper-link a{color:#7ce8ab;font-weight:780}
   @media (max-width:700px){
@@ -3830,12 +3870,25 @@
         <span class="invite-eyebrow">Invitar</span>
         <h2 class="invite-title" id="invite-title">Pásaselo a un amigo. <span class="hl">Su primera, gratis.</span></h2>
         <p class="invite-lede">Un toque y se abre <strong>WhatsApp con el mensaje ya escrito</strong>: eliges el contacto y lo envías. Tu amigo entra, crea su cuenta gratis y reclama <strong>su primera surebet activa con patas</strong>.</p>
-        <p class="invite-rule"><strong>La primera gratis es una por persona, invite o no.</strong> Invitar no te da otra gratis a ti, y quien recibe la invitación tampoco tiene dos: cada cuenta tiene la suya, una sola vez.</p>
+        <p class="invite-rule"><strong>La primera gratis es una por persona, invite o no.</strong> Invitar no te da otra surebet gratis a ti, y quien recibe la invitación tampoco tiene dos: cada cuenta tiene la suya, una sola vez.</p>
+        <div class="referral-box" aria-labelledby="referral-title">
+          <h3 id="referral-title">Y si tu amigo se hace Pro, <span class="hl">tú te llevas un mes gratis</span>. Pero a los dos años.</h3>
+          <p>Sin truco y sin prisa: el mes gratis no cae al apuntarse ni al primer pago. Cae cuando tu invitado <strong>cumple dos años de Pro y renueva</strong>. Tienen que ser <strong>dos años de verdad</strong>.</p>
+          <ol class="referral-steps">
+            <li><span class="n" aria-hidden="true">1</span><span><b>Le pasas tu enlace personal</b> de invitación (con tu sesión iniciada, el botón de abajo ya lo lleva).</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span>Tu amigo crea su cuenta desde ese enlace y <b>se hace Pro</b> cuando Pro abra.</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span>Cuando <b>cumpla dos años de Pro y renueve</b>, a ti —que le enviaste el enlace— te abonamos <b>1 mes de Pro gratis</b>.</span></li>
+          </ol>
+          <p class="referral-fine">Un mes por cada amigo que cumpla los dos años. Si cancela antes de cumplirlos, no hay mes: por eso es a los dos años y no antes. Pro aún está en preparación y todavía no cobramos nada; la invitación queda registrada desde ya para que cuente cuando abra.</p>
+        </div>
+        <p class="invite-incoming" id="invite-incoming" hidden>Vienes con una invitación: al crear tu cuenta desde esta página quedará registrada quién te la envió. Tu primera surebet gratis es la tuya, una por persona.</p>
+        <p class="invite-personal" id="invite-personal"><strong>Tu enlace personal:</strong> inicia sesión y el botón de WhatsApp llevará tu código de invitación, para que el mes gratis te llegue a ti. Sin sesión, el enlace es el general y no cuenta para nadie.</p>
+        <button type="button" class="invite-copy" id="invite-copy" hidden>Copiar mi enlace de invitación</button>
         <p class="invite-msg">
           <span class="im-lbl">Mensaje que se enviará</span>
-          Te paso Descuadre: detecta surebets entre casas españolas (.es) y tu primera es gratis. Aquí gana la banca y ganas tú: <a href="https://descuadre.dpdns.org/">https://descuadre.dpdns.org/</a> (+18)
+          Te paso Descuadre: detecta surebets entre casas españolas (.es) y tu primera es gratis. Aquí gana la banca y ganas tú: <a id="invite-msg-link" href="https://descuadre.dpdns.org/">https://descuadre.dpdns.org/</a> (+18)
         </p>
-        <a class="invite-btn" href="https://wa.me/?text=Te%20paso%20Descuadre%3A%20detecta%20surebets%20entre%20casas%20espa%C3%B1olas%20%28.es%29%20y%20tu%20primera%20es%20gratis.%20Aqu%C3%AD%20gana%20la%20banca%20y%20ganas%20t%C3%BA%3A%20https%3A//descuadre.dpdns.org/%20%28%2B18%29" target="_blank" rel="noopener noreferrer" aria-label="Invitar por WhatsApp: se abre WhatsApp con el mensaje de invitación ya escrito">
+        <a class="invite-btn" id="invite-btn" href="https://wa.me/?text=Te%20paso%20Descuadre%3A%20detecta%20surebets%20entre%20casas%20espa%C3%B1olas%20%28.es%29%20y%20tu%20primera%20es%20gratis.%20Aqu%C3%AD%20gana%20la%20banca%20y%20ganas%20t%C3%BA%3A%20https%3A//descuadre.dpdns.org/%20%28%2B18%29" target="_blank" rel="noopener noreferrer" aria-label="Invitar por WhatsApp: se abre WhatsApp con el mensaje de invitación ya escrito">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
           Invitar por WhatsApp
         </a>
@@ -5342,10 +5395,16 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso de cuenta en riesgo</b> de limitación</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto según tu saldo</b> en cada casa, y reparto óptimo entre casas</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Informe anual</b> para Hacienda</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Invita y suma meses:</b> si un amigo se hace Pro desde tu enlace y <b>cumple dos años de Pro y renueva</b>, te llevas <b>1 mes gratis</b></span></li>
           </ul>
           <div class="spacer"></div>
           <div class="soon">Próximamente · aún no cobramos</div>
         </article>
+      </div>
+
+      <div class="referral-plans" aria-labelledby="referral-plans-title">
+        <h3 id="referral-plans-title">Invitar tiene premio, pero a los dos años</h3>
+        <p>Ejemplo claro: tú invitas a un amigo con <strong>tu enlace personal</strong>, él se hace Pro y, cuando <strong>cumpla dos años de Pro y renueve</strong>, a ti te abonamos <strong>otro mes gratis</strong>. No al apuntarse y no al primer pago: tienen que ser dos años de Pro de verdad, y si cancela antes no hay mes. Un mes por cada amigo que los cumpla. <a href="#invitar"><strong>Cómo invitar&nbsp;↑</strong></a></p>
       </div>
 
       <p class="plans-note session-swap" id="plans-note">
@@ -7666,6 +7725,76 @@
   function authRedirectUrl() {
     return "https://descuadre.dpdns.org/";
   }
+  /* ----- Invitaciones / referidos -----
+     Cada cuenta tiene un enlace personal ?ref=<id>. Al crear la cuenta
+     desde ese enlace, quién invitó queda guardado (metadatos de la
+     cuenta y, si la columna existe, profiles.referred_by). El premio
+     —1 mes de Pro gratis para quien invitó— se abona cuando el
+     invitado cumple dos años de Pro y renueva; eso lo aplicará la
+     facturación de Pro cuando abra (aún no cobramos nada). */
+  function validReferralCode(code) {
+    return typeof code === "string" && /^[A-Za-z0-9-]{8,64}$/.test(code);
+  }
+  var incomingReferral = null;
+  try {
+    var refParam = new URLSearchParams(window.location.search).get("ref");
+    if (validReferralCode(refParam)) incomingReferral = refParam;
+  } catch (e) { incomingReferral = null; }
+  function referralForUser(user) {
+    var code = incomingReferral;
+    if (!code && user && user.user_metadata && validReferralCode(user.user_metadata.referred_by)) {
+      code = user.user_metadata.referred_by;
+    }
+    if (!code || (user && code === user.id)) return null;
+    return code;
+  }
+  function personalInviteLink() {
+    if (!currentUser || !currentUser.id) return "https://descuadre.dpdns.org/";
+    return "https://descuadre.dpdns.org/?ref=" + encodeURIComponent(currentUser.id);
+  }
+  function updateInviteUI() {
+    var link = personalInviteLink();
+    var loggedIn = !!currentUser;
+    var msgLink = document.getElementById("invite-msg-link");
+    if (msgLink) { msgLink.href = link; msgLink.textContent = link; }
+    var btn = document.getElementById("invite-btn");
+    if (btn) {
+      var text = "Te paso Descuadre: detecta surebets entre casas españolas (.es) y tu primera es gratis. Aquí gana la banca y ganas tú: " + link + " (+18)";
+      btn.href = "https://wa.me/?text=" + encodeURIComponent(text);
+    }
+    var personal = document.getElementById("invite-personal");
+    if (personal) {
+      personal.innerHTML = loggedIn
+        ? "<strong>Tu enlace personal:</strong> <a href=\"" + link + "\">" + link + "</a> — el botón de WhatsApp ya lo lleva, para que el mes gratis te llegue a ti cuando tu invitado cumpla dos años de Pro y renueve."
+        : "<strong>Tu enlace personal:</strong> inicia sesión y el botón de WhatsApp llevará tu código de invitación, para que el mes gratis te llegue a ti. Sin sesión, el enlace es el general y no cuenta para nadie.";
+    }
+    var copyBtn = document.getElementById("invite-copy");
+    if (copyBtn) copyBtn.hidden = !loggedIn;
+    var incoming = document.getElementById("invite-incoming");
+    if (incoming) {
+      incoming.hidden = !(incomingReferral && (!currentUser || incomingReferral !== currentUser.id));
+    }
+  }
+  (function initInviteCopy() {
+    var copyBtn = document.getElementById("invite-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var link = personalInviteLink();
+        function done() {
+          copyBtn.textContent = "Enlace copiado";
+          window.setTimeout(function () { copyBtn.textContent = "Copiar mi enlace de invitación"; }, 2500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(done, function () {
+            copyBtn.textContent = link;
+          });
+        } else {
+          copyBtn.textContent = link;
+        }
+      });
+    }
+    updateInviteUI();
+  })();
   function translateAuthError(error) {
     var msg = error && error.message ? error.message : "";
     var lower = msg.toLowerCase();
@@ -8355,6 +8484,7 @@
   function updateAuthUI() {
     var loggedIn = !!currentUser;
     updateCalcLocks(loggedIn);
+    updateInviteUI();
     if (navAuthGuest) navAuthGuest.hidden = loggedIn;
     if (navAuthUser) navAuthUser.hidden = !loggedIn;
     if (navEmailEl) {
@@ -8411,13 +8541,22 @@
      free_used ya marcado. Si alguna columna no existiera en la
      tabla, se reintenta con payloads más pequeños. */
   async function createProfileIfMissing(user) {
-    var payloads = [
+    var referredBy = referralForUser(user);
+    var payloads = [];
+    if (referredBy) {
+      payloads.push(
+        { id: user.id, email: user.email || null, plan: "gratis", free_used: false, referred_by: referredBy },
+        { id: user.id, email: user.email || null, plan: "gratis", referred_by: referredBy },
+        { id: user.id, email: user.email || null, referred_by: referredBy }
+      );
+    }
+    payloads = payloads.concat([
       { id: user.id, email: user.email || null, plan: "gratis", free_used: false },
       { id: user.id, email: user.email || null, plan: "gratis" },
       { id: user.id, email: user.email || null, free_used: false },
       { id: user.id, email: user.email || null },
       { id: user.id }
-    ];
+    ]);
     for (var i = 0; i < payloads.length; i++) {
       var upserted;
       try {
@@ -8462,6 +8601,13 @@
     }
     if (existing && !existing.error && existing.data) {
       applyProfileRow(existing.data);
+      var referredByExisting = referralForUser(user);
+      if (referredByExisting && !existing.data.referred_by) {
+        try {
+          await supabaseClient.from("profiles")
+            .update({ referred_by: referredByExisting }).eq("id", user.id);
+        } catch (error) { /* si la columna aún no existe, queda en los metadatos */ }
+      }
       if (user.email && existing.data.email !== user.email) {
         try {
           var upd = await supabaseClient.from("profiles")
@@ -8989,12 +9135,14 @@
         if (authMode === "signup") {
           rememberSession = true;
           authStorageTarget = "local";
+          var signupData = { plan: "free" };
+          if (incomingReferral) signupData.referred_by = incomingReferral;
           var signUpResult = await supabaseClient.auth.signUp({
             email: email,
             password: password,
             options: {
               emailRedirectTo: authRedirectUrl(),
-              data: { plan: "free" }
+              data: signupData
             }
           });
           if (signUpResult.error) throw signUpResult.error;

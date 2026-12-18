@@ -9,7 +9,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
-<meta property="og:description" content="Solo Pro, pagando de una: 19,99 €/mes o 199 €/año. Surebets entre casas .es con patas, calculadora, combinadas, saldos e historial. Sin pago, candado. +18." />
+<meta property="og:description" content="Solo Pro, pagando de una: 19,99 €/mes o 199 €/año. Surebets entre casas .es con patas, calculadora, combinadas, saldos e historial. Sin pagar no se abre. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <meta property="og:image" content="https://descuadre.dpdns.org/assets/descuadre-corporativo.webp" />
 <meta property="og:image:alt" content="Descuadre. Aquí gana la banca y ganas tú" />
@@ -3452,6 +3452,29 @@
   .gelman-example .is-win strong{color:var(--green)}
   .gelman-example .is-lose strong{color:#b3261e}
   .gelman-card .gelman-close{border-top:1px dashed var(--line);padding-top:14px}
+
+  /* acabado sobrio: colores planos, sin brillos ni sombras de plantilla */
+  :root{--bg:#f6f6f4;--line:#dcdcd6;--radius:8px;--shadow:none;--green-bright:#1d9d5f}
+  body{background:#f6f6f4}
+  header.top{background:#fff;backdrop-filter:none}
+  .brand-hero,.compare-card.pro,footer,.invite-card,.day1-card,.paper-panel,.actives-panel{
+    background:#10283f;background-image:none;border-radius:10px;box-shadow:none;border-bottom:3px solid #1d9d5f}
+  footer{border-bottom:0}
+  .brand .mark,.cat-ic,.actives-panel .ap-ic,.paper-panel .ap-ic{background:#173a5c;background-image:none;box-shadow:none;border-radius:6px}
+  .top nav a.cta,.ts-cta,.ffb-cta,.btn-primary,.calc-toggle,.invite-btn,.today-status--amber .ts-cta{
+    background:#177a47;background-image:none;box-shadow:none;color:#fff;border-radius:6px;font-weight:700}
+  .top nav a.cta:hover,.ts-cta:hover,.ffb-cta:hover,.btn-primary:hover,.calc-toggle:hover,.invite-btn:hover{background:#12653b;background-image:none}
+  .today-status--amber .ts-cta{background:#b97d10;color:#fff}
+  .cat>summary,.actives-panel>summary,.paper-panel>summary,.match-detail,.paper-card{background:#fff;background-image:none}
+  .cat>summary:hover,.actives-panel>summary:hover,.paper-panel>summary:hover{background:#f2f2ee;background-image:none}
+  section,article,details,.card,.rs-item,.guide-item,.compare-card,.plan-card{box-shadow:none}
+  .rs-item,.guide-item,.compare-card,.plan-card{border-radius:8px}
+  .rs-roi,.rs-badge,.badge,.pill,.chip,.tag{border-radius:4px}
+  .day1-progress .dp-fill{background:#177a47;background-image:none;border-radius:3px}
+  .bottom-nav a[aria-current="page"]{background:rgba(255,255,255,.12);background-image:none;color:#fff}
+  h1,h2{letter-spacing:-.015em}
+  .wordmark{font-weight:800}
+  button,input,select{border-radius:6px}
 </style>
 </head>
 <body>
@@ -3515,7 +3538,7 @@
     <div class="first-free-banner" id="first-free-banner" data-state="guest" role="region" aria-labelledby="ffb-title">
       <div class="ffb-main">
         <p class="ffb-title" id="ffb-title">Descuadre es <span class="ffb-free">solo Pro</span></p>
-        <p class="ffb-sub" id="ffb-sub">Pagando de una: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, las patas van con candado.</p>
+        <p class="ffb-sub" id="ffb-sub">Pagando de una: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, las patas no se ven.</p>
         <ol class="ffb-steps" id="ffb-steps" aria-label="Cómo funciona">
           <li><span class="n" aria-hidden="true">1</span><span id="ffb-step-1">Crea tu cuenta</span></li>
           <li><span class="n" aria-hidden="true">2</span><span>Paga Pro y desbloquea las patas</span></li>
@@ -3894,7 +3917,7 @@
 
 
       <!-- Plantilla reutilizable · estado VERDE.
-           Modelo solo Pro: sin pago, candado
+           Modelo solo Pro: sin pagar no se abre
            con patas; al guardarla queda marcada (profiles.free_used si existe
            la columna y, en todo caso, como operación guardada) y las
            siguientes activas se bloquean con CTA a Pro. Pro desbloquea
@@ -4391,7 +4414,7 @@
           <p class="guide-lede">Las casas pueden limitar cuánto te dejan apostar, y pueden hacerlo <strong>aunque hagas todo bien</strong>. Esta guía no sirve para esconderte de nadie: sirve para <strong>no cometer imprudencias</strong>, tener tus papeles en orden y saber qué hacer si un día te limitan.</p>
         </div>
         <div class="guide-truth" role="note">
-          <h3>Lo primero, la verdad</h3>
+          <h3>Sin rodeos</h3>
           <p><span class="gt-no">No hay truco seguro</span> ni forma garantizada de evitar una limitación. Quien te venda «el método para que no te baneen nunca» te está vendiendo humo.</p>
           <p>En Descuadre <strong>no prometemos evitar límites ni baneos</strong>. Te damos el descuadre calculado y esta guía para moverte con prudencia dentro de las normas de cada casa.</p>
         </div>
@@ -4481,7 +4504,7 @@
         </div>
       </div>
 
-      <p class="guide-close"><strong>En resumen:</strong> importe prudente, saldo repartido, condiciones leídas, registro guardado y retiros normales. Y si aun así una casa te limita, no es el fin del mundo ni un fallo tuyo: es parte de este juego, y se acepta sin buscar atajos. +18, juega con responsabilidad.</p>
+      <p class="guide-close"><strong>Al final:</strong> importe prudente, saldo repartido, condiciones leídas, registro guardado y retiros normales. Y si aun así una casa te limita, no es el fin del mundo ni un fallo tuyo: es parte de este juego, y se acepta sin buscar atajos. +18, juega con responsabilidad.</p>
     </section>
 
     <!-- ============ QUÉ ES UNA SUREBET, AL PRINCIPIO ============
@@ -4570,7 +4593,7 @@
           </ul>
         </div>
         <div class="si-gb bad">
-          <h3>Lo malo, dicho claro</h3>
+          <h3>Lo malo</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Duran poco:</b> la cuota se mueve y el descuadre caduca. Llegar tarde es perderla.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.8 20h18.4L12 4Z"/><path d="M12 10v4.5M12 17.3v.01"/></svg><span><b>Márgenes pequeños:</b> se gana sumando operaciones, no de golpe.</span></li>
@@ -4871,14 +4894,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Athletic Club</span><span class="odds-val mono" data-odds-val="2">1,40</span><span class="odds-house" data-odds-house="2">LeoVegas.es</span></div>
             </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">12,84&nbsp;€</b> al <b>1 · Granada</b></span><span class="get">Cobras <span data-get="0">96,30&nbsp;€</span> si gana el Granada</span></li>
                 <li><span>Pones <b data-put="1">18,35&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,34&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">68,81&nbsp;€</b> al <b>2 · Athletic Club</b></span><span class="get">Cobras <span data-get="2">96,33&nbsp;€</span> si gana el Athletic</span></li>
               </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,30&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,70&nbsp;€</b> (ROI <b data-summary-roi>-3,70&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Foto de cuotas: antes de confirmar, mira que sigan igual en cada casa. Cambia el importe arriba y se recalcula todo.</p>
             </div>
           </div>
           <details open>
@@ -4932,14 +4955,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Real Madrid</span><span class="odds-val mono" data-odds-val="2">1,03</span><span class="odds-house" data-odds-house="2">888sport.es</span></div>
             </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">2,11&nbsp;€</b> al <b>1 · Real Ávila</b></span><span class="get">Cobras <span data-get="0">97,06&nbsp;€</span> si gana el Ávila</span></li>
                 <li><span>Pones <b data-put="1">3,73&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,98&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">94,16&nbsp;€</b> al <b>2 · Real Madrid</b></span><span class="get">Cobras <span data-get="2">96,98&nbsp;€</span> si gana el Madrid</span></li>
               </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,98&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,02&nbsp;€</b> (ROI <b data-summary-roi>-3,02&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Ojo, las cuotas se mueven. Compruébalas en la casa antes de darle a confirmar.</p>
             </div>
           </div>
           <details open>
@@ -4993,14 +5016,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Getafe</span><span class="odds-val mono" data-odds-val="2">6,75</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">67,04&nbsp;€</b> al <b>1 · Ajax</b></span><span class="get">Cobras <span data-get="0">96,81&nbsp;€</span> si gana el Ajax</span></li>
                 <li><span>Pones <b data-put="1">18,62&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,82&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">14,34&nbsp;€</b> al <b>2 · Getafe</b></span><span class="get">Cobras <span data-get="2">96,80&nbsp;€</span> si gana el Getafe</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Esto es la foto de cuando lo miramos. Si una cuota ha cambiado, mete la nueva abajo y recalcula.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5021,14 +5044,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Lincoln Red Imps</span><span class="odds-val mono" data-odds-val="2">46,00</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">94,52&nbsp;€</b> al <b>1 · Mónaco</b></span><span class="get">Cobras <span data-get="0">97,36&nbsp;€</span> si gana el Mónaco</span></li>
                 <li><span>Pones <b data-put="1">3,36&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">97,44&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">2,12&nbsp;€</b> al <b>2 · Lincoln Red Imps</b></span><span class="get">Cobras <span data-get="2">97,52&nbsp;€</span> si gana el Lincoln Red Imps</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,36&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,64&nbsp;€</b> (ROI <b data-summary-roi>-2,64&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Antes de apostar, confirma cada cuota en su casa: con que una se mueva, la cuenta cambia.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5049,14 +5072,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Mjällby</span><span class="odds-val mono" data-odds-val="2">18,00</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">83,87&nbsp;€</b> al <b>1 · Atalanta</b></span><span class="get">Cobras <span data-get="0">96,79&nbsp;€</span> si gana el Atalanta</span></li>
                 <li><span>Pones <b data-put="1">10,75&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,75&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">5,38&nbsp;€</b> al <b>2 · Mjällby</b></span><span class="get">Cobras <span data-get="2">96,84&nbsp;€</span> si gana el Mjällby</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,75&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,25&nbsp;€</b> (ROI <b data-summary-roi>-3,25&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Foto de cuotas: antes de confirmar, mira que sigan igual en cada casa. Cambia el importe arriba y se recalcula todo.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5083,14 +5106,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Werder Bremen</span><span class="odds-val mono" data-odds-val="2">7,50</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">70,40&nbsp;€</b> al <b>1 · Bayern</b></span><span class="get">Cobras <span data-get="0">96,80&nbsp;€</span> si gana el Bayern</span></li>
                 <li><span>Pones <b data-put="1">16,69&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,80&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">12,91&nbsp;€</b> al <b>2 · Werder Bremen</b></span><span class="get">Cobras <span data-get="2">96,83&nbsp;€</span> si gana el Werder Bremen</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,20&nbsp;€</b> (ROI <b data-summary-roi>-3,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Ojo, las cuotas se mueven. Compruébalas en la casa antes de darle a confirmar.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5117,14 +5140,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Lazio</span><span class="odds-val mono" data-odds-val="2">2,14</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">30,35&nbsp;€</b> al <b>1 · Frosinone</b></span><span class="get">Cobras <span data-get="0">97,12&nbsp;€</span> si gana el Frosinone</span></li>
                 <li><span>Pones <b data-put="1">24,28&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">97,12&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">45,37&nbsp;€</b> al <b>2 · Lazio</b></span><span class="get">Cobras <span data-get="2">97,09&nbsp;€</span> si gana el Lazio</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>97,09&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-2,91&nbsp;€</b> (ROI <b data-summary-roi>-2,91&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Esto es la foto de cuando lo miramos. Si una cuota ha cambiado, mete la nueva abajo y recalcula.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5145,14 +5168,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Inter</span><span class="odds-val mono" data-odds-val="2">1,286</span><span class="odds-house" data-odds-house="2">Betway.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">10,03&nbsp;€</b> al <b>1 · Lecce</b></span><span class="get">Cobras <span data-get="0">95,28&nbsp;€</span> si gana el Lecce</span></li>
                 <li><span>Pones <b data-put="1">15,88&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">95,28&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">74,09&nbsp;€</b> al <b>2 · Inter</b></span><span class="get">Cobras <span data-get="2">95,28&nbsp;€</span> si gana el Inter</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,28&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,72&nbsp;€</b> (ROI <b data-summary-roi>-4,72&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Antes de apostar, confirma cada cuota en su casa: con que una se mueva, la cuenta cambia.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5179,14 +5202,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Toulouse</span><span class="odds-val mono" data-odds-val="2">3,20</span><span class="odds-house" data-odds-house="2">Codere.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">44,69&nbsp;€</b> al <b>1 · Niza</b></span><span class="get">Cobras <span data-get="0">96,08&nbsp;€</span> si gana el Niza</span></li>
                 <li><span>Pones <b data-put="1">25,28&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">96,06&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">30,03&nbsp;€</b> al <b>2 · Toulouse</b></span><span class="get">Cobras <span data-get="2">96,10&nbsp;€</span> si gana el Toulouse</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>96,06&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-3,94&nbsp;€</b> (ROI <b data-summary-roi>-3,94&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Foto de cuotas: antes de confirmar, mira que sigan igual en cada casa. Cambia el importe arriba y se recalcula todo.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5213,14 +5236,14 @@
               <div class="odds-cell"><span class="odds-sign" aria-hidden="true">2</span><span class="odds-team">Willem II</span><span class="odds-val mono" data-odds-val="2">4,50</span><span class="odds-house" data-odds-house="2">PAF.es</span></div>
               </div>
             <div class="putget" data-putget>
-              <p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
+              <p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>100,00&nbsp;€</b> repartidos entre las tres patas</span></p>
               <ul>
                 <li><span>Pones <b data-put="0">54,76&nbsp;€</b> al <b>1 · Telstar</b></span><span class="get">Cobras <span data-get="0">95,83&nbsp;€</span> si gana el Telstar</span></li>
                 <li><span>Pones <b data-put="1">23,95&nbsp;€</b> a la <b>X · Empate</b></span><span class="get">Cobras <span data-get="1">95,80&nbsp;€</span> si hay empate</span></li>
                 <li><span>Pones <b data-put="2">21,29&nbsp;€</b> al <b>2 · Willem II</b></span><span class="get">Cobras <span data-get="2">95,80&nbsp;€</span> si gana el Willem II</span></li>
                 </ul>
               <p class="putget-verdict"><strong data-summary-verdict>No hay surebet con estas cuotas.</strong> Salga lo que salga cobras como mínimo <b data-summary-payout>95,80&nbsp;€</b>: beneficio mínimo <b data-summary-profit>-4,20&nbsp;€</b> (ROI <b data-summary-roi>-4,20&nbsp;%</b>).</p>
-              <p class="odds-note">Las cuotas pueden cambiar en cualquier momento: verifica cada cuota en su casa antes de confirmar la apuesta. Introduce arriba el importe que quieras poner y el «pones / cobras» y el beneficio se recalculan aquí mismo; en la calculadora de abajo puedes cambiar la casa y la cuota de cada pata.</p>
+              <p class="odds-note">Ojo, las cuotas se mueven. Compruébalas en la casa antes de darle a confirmar.</p>
             </div>
           </div>
           <div class="event-actions"><button type="button" class="calc-toggle" aria-expanded="true"><span class="calc-toggle-label">Cerrar calculadora</span><span class="chev" aria-hidden="true">▾</span></button></div>
@@ -5318,7 +5341,7 @@
 
       <div class="free-limits">
         <div>
-          <h3 class="session-swap" id="fl-guest-title">Sin Pro, solo la prueba en papel</h3>
+          <h3 class="session-swap" id="fl-guest-title">Sin Pro ves el modo papel</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>: partidos de hoy y mañana por deporte y competición</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cada partido con su calculadora</b>: cuotas .es guardadas con fecha y hora cuando coinciden, y manual en el resto, con cuánto pones / cuánto cobras</span></li>
@@ -5351,7 +5374,7 @@
         <div class="surebets-extra">
         <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de hoy, 18 dic a las 09:24 (<span data-scan-age>hace más de 5 horas</span>; 195 partidos, cobertura parcial por el límite 429 en varias casas; foto de cuotas, no en directo y sin confirmar ahora), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
         <div class="rs-pro">
-          <p><strong>Solo Pro, pagando de una. Sin pago, candado.</strong> Sin pagar solo ves la presentación y el modo papel público como prueba de resultados. Con Pro tienes partidos, información completa, calculadora, saldos, operaciones, historial y todas las activas con patas y aviso inmediato.</p>
+          <p><strong>Solo Pro, pagando de una. Sin pagar no se abre.</strong> Sin pagar solo ves la presentación y el modo papel público como prueba de resultados. Con Pro tienes partidos, información completa, calculadora, saldos, operaciones, historial y todas las activas con patas y aviso inmediato.</p>
           <a href="#comparativa">Ver Pro y precios</a>
         </div>
         </div>
@@ -5361,7 +5384,7 @@
       <div class="make-real-panel">
         <h2>Hacerla realidad: de ver el descuadre a colocarlo</h2>
         <p class="mr-lede session-swap" id="mr-lede">
-          <strong>Solo Pro, pagando de una. Sin pago, candado.</strong>
+          <strong>Solo Pro, pagando de una. Sin pagar no se abre.</strong>
           Sin pagar solo ves la presentación y el modo papel público como prueba de resultados. Con Pro tienes eventos, información completa, calculadora, saldos, operaciones, historial, aviso inmediato, todas las activas con patas, mercados amplios, combinadas, reparto por saldo e informe para Hacienda. 19,99&nbsp;€/mes o 199&nbsp;€/año.
         </p>
 
@@ -5487,7 +5510,7 @@
   <section id="cuenta">
     <div class="wrap">
       <h2>Tu cuenta Descuadre</h2>
-      <p class="sec-lede session-swap" id="account-lede">Crea tu cuenta con correo electrónico y contraseña y <strong>paga Pro</strong> (19,99&nbsp;€/mes o 199&nbsp;€/año) para desbloquear la <strong>calculadora, las patas, las combinadas, tus saldos y tus operaciones</strong>. Sin pago, candado. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
+      <p class="sec-lede session-swap" id="account-lede">Crea tu cuenta con correo electrónico y contraseña y <strong>paga Pro</strong> (19,99&nbsp;€/mes o 199&nbsp;€/año) para desbloquear la <strong>calculadora, las patas, las combinadas, tus saldos y tus operaciones</strong>. Sin pagar no se abre. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
 
       <div class="account-grid">
         <div class="account-card" aria-label="Crear cuenta o iniciar sesión">
@@ -5537,7 +5560,7 @@
               <p>Sesión iniciada como<br /><strong id="user-email"></strong></p>
               <span class="plan-pill" id="plan-pill">Sin Pro</span>
             </div>
-            <p>Con <strong>Pro pagado</strong> tienes la calculadora desbloqueada, saldos y operaciones. Sin pago, candado. Confirmarás tú en cada casa.</p>
+            <p>Con <strong>Pro pagado</strong> tienes la calculadora desbloqueada, saldos y operaciones. Sin pagar no se abre. Confirmarás tú en cada casa.</p>
             <p class="free-claim-status" id="free-claim-account-status" role="status"><strong>Tu acceso Pro:</strong> comprobando tu cuenta…</p>
             <div class="account-actions">
               <a class="btn btn-primary" href="#eventos-hoy">Ver surebets de hoy</a>
@@ -5632,7 +5655,7 @@
       </p>
 
       <div class="compare" id="comparativa" aria-labelledby="compare-title">
-        <h3 class="compare-title" id="compare-title">Solo Pro. <span class="hl">Sin pago, candado.</span></h3>
+        <h3 class="compare-title" id="compare-title">Solo Pro. <span class="hl">Sin pagar no se abre.</span></h3>
         <p class="compare-lede">No hay plan de 0 €, ni primera surebet de regalo, ni prueba. Pro te da <strong>todas las activas con patas al momento</strong>, aviso inmediato, calculadora, combinadas, saldos y operaciones.</p>
         <div class="compare-grid">
           
@@ -6066,7 +6089,7 @@
           <p><strong>Por qué está aquí:</strong> La Virtus llega con cuatro victorias seguidas y viene de partidos de 96 y 100 puntos. Si el Barça se atasca como en su racha europea, el marcador puede abrirse al final con faltas y tiros libres.</p>
           <p><strong>Dónde se puede torcer:</strong> El Barça juega en casa un duelo directo por el play-in y lo normal es un final apretado. Ganar por diez en el Palau no es lo mismo que ganar: hace falta que todo salga bien a la vez.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 16 % sale de separar dos cosas: que la Virtus pueda ganar, que sí, y que además lo haga con margen, que ya es otra historia. La mayoría de guiones de victoria visitante aquí son por pocos puntos.</p><p>Solo tendría sentido por encima de 6,25, que es lo que pide nuestro porcentaje. Por debajo, estarías pagando precio de pelotazo por algo que ni siquiera compensa el riesgo. Importe pequeño o nada.</p><p><strong>Fuentes:</strong> Betfair.es y AS.</p></details>
+          <p class="pick-calc-note">No hemos visto cuota en una casa española, así que no ponemos precio.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 16 % sale de separar dos cosas: que la Virtus pueda ganar, que sí, y que además lo haga con margen, que ya es otra historia. La mayoría de guiones de victoria visitante aquí son por pocos puntos.</p><p>Solo tendría sentido por encima de 6,25, que es lo que pide nuestro porcentaje. Por debajo, estarías pagando precio de pelotazo por algo que ni siquiera compensa el riesgo. Importe pequeño o nada.</p><p><strong>Fuentes:</strong> Betfair.es y AS.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6089,7 +6112,7 @@
           <p><strong>Por qué está aquí:</strong> Trotter viene de ganar 6-2 y 6-2 a Demin y en un Challenger de final de temporada el favorito puede llegar justo de piernas o de cabeza. Si se lleva el primer set, el segundo se le puede hacer muy largo a Sharipov.</p>
           <p><strong>Dónde se puede torcer:</strong> Sharipov es el tercer cabeza de serie, firma un 32-12 en pista dura en doce meses y viene de ganar su partido con comodidad. Lo normal es que imponga su ritmo desde el fondo.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 24 % a que Trotter gane el partido, pero solo un 11 % a que lo cierre sin ceder un set. Esa diferencia es el pelotazo: no basta con la sorpresa, tiene que ser limpia.</p><p>Con nuestro porcentaje necesitarías más de 9,09 para que el precio compense. Si tu casa paga menos, no es un pelotazo bien pagado, es solo una apuesta difícil.</p><p><strong>Fuentes:</strong> Betfair.es y Canal Tenis.</p></details>
+          <p class="pick-calc-note">Sin precio comprobado en España: mejor dejarlo en blanco que inventarlo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 24 % a que Trotter gane el partido, pero solo un 11 % a que lo cierre sin ceder un set. Esa diferencia es el pelotazo: no basta con la sorpresa, tiene que ser limpia.</p><p>Con nuestro porcentaje necesitarías más de 9,09 para que el precio compense. Si tu casa paga menos, no es un pelotazo bien pagado, es solo una apuesta difícil.</p><p><strong>Fuentes:</strong> Betfair.es y Canal Tenis.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6112,7 +6135,7 @@
           <p><strong>Por qué está aquí:</strong> Ball suma 13 KO en sus 23 victorias y su plan es pelear en corto, donde su presión puede hacer daño. Sube de peso, sí, pero también llega con menos desgaste en esta categoría.</p>
           <p><strong>Dónde se puede torcer:</strong> Cacace defiende en casa, tiene ventaja de tamaño y alcance y llega 25-1. Si boxea largo y suma asaltos, Ball puede acabar persiguiéndolo toda la noche sin encontrar el golpe.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 60 % para Cacace deja un 40 % para Ball, pero el KO es solo una parte de ese 40 %: lo dejamos en 18 %. Ganar a los puntos en Belfast, contra el campeón local, nos parece bastante menos probable que noquearlo.</p><p>Para que compense necesitarías más de 5,56. Y ojo con la letra pequeña de cada casa: KO, TKO y abandono pueden contar distinto según el mercado que elijas.</p><p><strong>Fuentes:</strong> Espabox y Relevo.</p></details>
+          <p class="pick-calc-note">Esta no la hemos podido comprobar en una casa .es. Sin cuota, sin selector.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 60 % para Cacace deja un 40 % para Ball, pero el KO es solo una parte de ese 40 %: lo dejamos en 18 %. Ganar a los puntos en Belfast, contra el campeón local, nos parece bastante menos probable que noquearlo.</p><p>Para que compense necesitarías más de 5,56. Y ojo con la letra pequeña de cada casa: KO, TKO y abandono pueden contar distinto según el mercado que elijas.</p><p><strong>Fuentes:</strong> Espabox y Relevo.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6125,7 +6148,7 @@
           <p><strong>Por qué está aquí:</strong> Lapilus llega 25-4 con seis victorias seguidas, experiencia en UFC y pelea en Francia. Es el veterano contra el invicto.</p>
           <p><strong>Dónde se puede torcer:</strong> McKee está 11-0 y ya venció a Sergio Pettis. Su lucha universitaria puede llevar la pelea al suelo y ganar a base de control, aunque Lapilus sea mejor en pie.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro porcentaje es un 60 % para Lapilus. Sin cuota española comprobada no podemos decir si el precio compensa: por debajo de 1,60 estarías pagando de más por un combate que puede irse a las tarjetas.</p><p>El guion de Lapilus es defender los derribos, castigar en pie y sumar asaltos. El de McKee, derribo temprano y minutos de control que los jueces premian. Antes de tocar nada, comprueba que tu casa .es tiene el combate y a qué precio.</p><p><strong>Fuentes:</strong> mma.es.</p></details>
+          <p class="pick-calc-note">No consta cuota española para esta apuesta; no la rellenamos a ojo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro porcentaje es un 60 % para Lapilus. Sin cuota española comprobada no podemos decir si el precio compensa: por debajo de 1,60 estarías pagando de más por un combate que puede irse a las tarjetas.</p><p>El guion de Lapilus es defender los derribos, castigar en pie y sumar asaltos. El de McKee, derribo temprano y minutos de control que los jueces premian. Antes de tocar nada, comprueba que tu casa .es tiene el combate y a qué precio.</p><p><strong>Fuentes:</strong> mma.es.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de MMA</h5><p>Aquí se viene a soñar un rato, no a meter dinero serio.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6135,7 +6158,7 @@
           <p><strong>Por qué está aquí:</strong> McKee está 11-0, ya venció a Sergio Pettis y su lucha puede llevar la pelea donde él quiere. Si consigue la espalda o castiga desde arriba, el final antes de las tarjetas entra en juego.</p>
           <p><strong>Dónde se puede torcer:</strong> Lapilus llega 25-4, con seis victorias seguidas y experiencia en UFC. Es un veterano duro de finalizar, y pelea en Francia con el público de su lado.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 60 % a Lapilus, así que McKee gana unas cuatro de cada diez veces en nuestro cálculo. De esas, la mitad serían antes del límite: de ahí el 20 %. El resto serían decisiones a base de control.</p><p>Necesitarías más de 5,00 para que el precio acompañe a nuestro porcentaje. Sin cuota española comprobada no afirmamos que exista ese precio: compruébalo antes de tocar nada.</p><p><strong>Fuentes:</strong> mma.es.</p></details>
+          <p class="pick-calc-note">Precio sin comprobar en casas .es: lo dejamos vacío a propósito.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 60 % a Lapilus, así que McKee gana unas cuatro de cada diez veces en nuestro cálculo. De esas, la mitad serían antes del límite: de ahí el 20 %. El resto serían decisiones a base de control.</p><p>Necesitarías más de 5,00 para que el precio acompañe a nuestro porcentaje. Sin cuota española comprobada no afirmamos que exista ese precio: compruébalo antes de tocar nada.</p><p><strong>Fuentes:</strong> mma.es.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6158,7 +6181,7 @@
           <p><strong>Por qué está aquí:</strong> La diferencia en la tabla es mínima, 16 puntos contra 15, y Torrelavega es equipo de zona alta. Si su portería aparece y Granollers se precipita, el partido puede romperse en diez minutos.</p>
           <p><strong>Dónde se puede torcer:</strong> Granollers juega en casa y Torrelavega llega sin su entrenador en el banquillo, sancionado. Además, en balonmano muchos partidos igualados se deciden por uno o dos goles, no por cuatro.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 54 % para Granollers deja el partido casi a cara o cruz, pero ganar fuera por cuatro ya es otro escalón: lo dejamos en 14 %. Es el típico pelotazo que se ve venir solo cuando ya ha pasado.</p><p>Solo compensa por encima de 7,14 según nuestro porcentaje. Si la línea de tu casa es otra, por ejemplo -2,5, ya no es esta apuesta: recalcula antes de confirmar.</p><p><strong>Fuentes:</strong> Betfair.es, ASOBAL y Cadena SER.</p></details>
+          <p class="pick-calc-note">Aquí no hemos encontrado cuota española fiable, y no vamos a fingirla.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 54 % para Granollers deja el partido casi a cara o cruz, pero ganar fuera por cuatro ya es otro escalón: lo dejamos en 14 %. Es el típico pelotazo que se ve venir solo cuando ya ha pasado.</p><p>Solo compensa por encima de 7,14 según nuestro porcentaje. Si la línea de tu casa es otra, por ejemplo -2,5, ya no es esta apuesta: recalcula antes de confirmar.</p><p><strong>Fuentes:</strong> Betfair.es, ASOBAL y Cadena SER.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6181,7 +6204,7 @@
           <p><strong>Por qué está aquí:</strong> Es sede neutral y Ottawa no tiene la ventaja completa de jugar en casa. En hockey, un portero inspirado y un gol de rebote pueden tumbar a un favorito durante un partido suelto.</p>
           <p><strong>Dónde se puede torcer:</strong> Ottawa llega 22-9-5 y Chicago 12-20-2. La diferencia de plantilla es clara y Stützle viene de marcar dos goles. Lo normal es que Ottawa mande.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 75 % para Ottawa incluía prórroga y penaltis. Si Chicago tiene que ganar en 60 minutos, sin la ayuda del tiempo extra, bajamos al 19 %. Ahí está el pelotazo de verdad.</p><p>Necesitarías más de 5,26 para que nuestro porcentaje vea sentido al precio. Comprueba que tu mercado sea el reglamentario y no el ganador con prórroga, porque son apuestas distintas.</p><p><strong>Fuentes:</strong> Casasdeapuestas y ESPN.</p></details>
+          <p class="pick-calc-note">No hemos visto cuota en una casa española, así que no ponemos precio.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 75 % para Ottawa incluía prórroga y penaltis. Si Chicago tiene que ganar en 60 minutos, sin la ayuda del tiempo extra, bajamos al 19 %. Ahí está el pelotazo de verdad.</p><p>Necesitarías más de 5,26 para que nuestro porcentaje vea sentido al precio. Comprueba que tu mercado sea el reglamentario y no el ganador con prórroga, porque son apuestas distintas.</p><p><strong>Fuentes:</strong> Casasdeapuestas y ESPN.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6194,7 +6217,7 @@
           <p><strong>Por qué está aquí:</strong> Guaguas lidera la Superliga con 27 puntos y necesita ganar para defender el liderato tras su primera derrota liguera, 1-3 ante Soria.</p>
           <p><strong>Dónde se puede torcer:</strong> Benidorm juega en casa, sin presión tras asegurar su primera Copa del Rey, y ya estuvo cerca de sorprender a Guaguas en su pista la temporada pasada.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 84 % a Guaguas, el porcentaje más alto de los deportes de equipo de hoy. Sin precio comprobado no sabemos si compensa: para que el riesgo-beneficio salga positivo necesitarías una cuota por encima de 1,19, y lo normal es que la casa pague menos.</p><p>Ojo también con el mercado que elijas: ganar el partido no es lo mismo que ganar 3-0. Un 3-1 de Guaguas cobra el ganador seco y tumba el resultado exacto. Si tu casa solo paga el 3-0 a precio corto, mejor pasar.</p><p><strong>Fuentes:</strong> RFEVB y Cadena SER.</p></details>
+          <p class="pick-calc-note">Sin precio comprobado en España: mejor dejarlo en blanco que inventarlo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 84 % a Guaguas, el porcentaje más alto de los deportes de equipo de hoy. Sin precio comprobado no sabemos si compensa: para que el riesgo-beneficio salga positivo necesitarías una cuota por encima de 1,19, y lo normal es que la casa pague menos.</p><p>Ojo también con el mercado que elijas: ganar el partido no es lo mismo que ganar 3-0. Un 3-1 de Guaguas cobra el ganador seco y tumba el resultado exacto. Si tu casa solo paga el 3-0 a precio corto, mejor pasar.</p><p><strong>Fuentes:</strong> RFEVB y Cadena SER.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de voleibol</h5><p>Este es el de la cuota bonita y el porcentaje feo.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6204,7 +6227,7 @@
           <p><strong>Por qué está aquí:</strong> Benidorm juega en casa, sin presión tras asegurar su primera Copa del Rey, y ya estuvo cerca de sorprender a Guaguas en su pista la temporada pasada. Guaguas, además, viene de su primera derrota liguera.</p>
           <p><strong>Dónde se puede torcer:</strong> Guaguas lidera la Superliga con 27 puntos y necesita ganar para defender el liderato. Nuestro 84 % para el visitante lo dice claro: la sorpresa es eso, una sorpresa.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>El 16 % es el complemento de nuestro porcentaje para Guaguas. En voleibol, ganar tres sets al líder exige sostener el saque y el bloqueo durante dos horas, no solo un buen arranque.</p><p>Para que compense necesitarías más de 6,25. Si tu casa solo ofrece hándicaps de sets, mira bien la línea: ganar un set no es ganar el partido.</p><p><strong>Fuentes:</strong> RFEVB y Cadena SER.</p></details>
+          <p class="pick-calc-note">Esta no la hemos podido comprobar en una casa .es. Sin cuota, sin selector.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>El 16 % es el complemento de nuestro porcentaje para Guaguas. En voleibol, ganar tres sets al líder exige sostener el saque y el bloqueo durante dos horas, no solo un buen arranque.</p><p>Para que compense necesitarías más de 6,25. Si tu casa solo ofrece hándicaps de sets, mira bien la línea: ganar un set no es ganar el partido.</p><p><strong>Fuentes:</strong> RFEVB y Cadena SER.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6217,7 +6240,7 @@
           <p><strong>Por qué está aquí:</strong> Lebrón y Augsburger ganaron el título masculino en Barcelona; Paula Josemaría y Beatriz González, el femenino. Lo de Córdoba es exhibición con capitanes y parejas mezcladas: motivación y formato no comparables a un torneo oficial.</p>
           <p><strong>Dónde se puede torcer:</strong> Tratar una exhibición como Premier Padel de verdad. Sin mercado serio ni cuota .es verificada, cualquier porcentaje sería inventado.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Las primeras fechas de 2027 ya están anunciadas: Gijón P2 del 1 al 7 de marzo, Miami P1 del 22 al 28 de marzo y Bruselas P2 del 18 al 25 de abril. Cuando haya cuadro y cuotas, aquí entrarán las parejas con su análisis.</p><p>Nuestra recomendación de hoy es sencilla: en pádel, este fin de semana, no tocar nada.</p><p><strong>Fuentes:</strong> Premier Padel, FIP y Ayuntamiento de Córdoba.</p></details>
+          <p class="pick-calc-note">No consta cuota española para esta apuesta; no la rellenamos a ojo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Las primeras fechas de 2027 ya están anunciadas: Gijón P2 del 1 al 7 de marzo, Miami P1 del 22 al 28 de marzo y Bruselas P2 del 18 al 25 de abril. Cuando haya cuadro y cuotas, aquí entrarán las parejas con su análisis.</p><p>Nuestra recomendación de hoy es sencilla: en pádel, este fin de semana, no tocar nada.</p><p><strong>Fuentes:</strong> Premier Padel, FIP y Ayuntamiento de Córdoba.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de pádel</h5><p>Hoy no forzamos ninguno. Aquí va el porqué, sin relleno.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6227,7 +6250,7 @@
           <p><strong>Por qué está aquí:</strong> Un pelotazo serio necesita torneo oficial, parejas definidas y un mercado con precio comprobable. En una exhibición, con capitanes y parejas mezcladas, ni la motivación ni el formato son los de siempre.</p>
           <p><strong>Dónde se puede torcer:</strong> Inventarse un porcentaje aquí sería rellenar por rellenar, justo lo que no queremos en La Pizarra.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando vuelva el circuito, con Gijón P2 en marzo como primera fecha anunciada, aquí entrará el pelotazo del pádel con su análisis y su precio.</p><p>Nuestra recomendación de hoy: en pádel, no tocar nada.</p><p><strong>Fuentes:</strong> Premier Padel, FIP y Ayuntamiento de Córdoba.</p></details>
+          <p class="pick-calc-note">Precio sin comprobar en casas .es: lo dejamos vacío a propósito.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando vuelva el circuito, con Gijón P2 en marzo como primera fecha anunciada, aquí entrará el pelotazo del pádel con su análisis y su precio.</p><p>Nuestra recomendación de hoy: en pádel, no tocar nada.</p><p><strong>Fuentes:</strong> Premier Padel, FIP y Ayuntamiento de Córdoba.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6250,7 +6273,7 @@
           <p><strong>Por qué está aquí:</strong> Sherrock ya ha competido en escenarios grandes y el Alexandra Palace empuja mucho cuando el partido se pone de su lado. Si Barry falla los dobles al principio, la presión puede comérselo.</p>
           <p><strong>Dónde se puede torcer:</strong> Barry es favorito claro, con nuestro 80 % para él, y el formato al mejor de cinco sets protege al favorito. Ganarle sin ceder un set es pedirle a Sherrock una noche casi perfecta.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 20 % a que Sherrock gane el partido, pero solo un 6 % a que lo haga 3-0. La mayoría de sus victorias imaginables pasan por un 3-1 o un 3-2 sufrido.</p><p>Necesitarías más de 16,67 para que nuestro porcentaje compense. Es calderilla o nada: de cada cien veces, esto sale unas seis.</p><p><strong>Fuentes:</strong> Bwin y blog de Kirolbet.</p></details>
+          <p class="pick-calc-note">Aquí no hemos encontrado cuota española fiable, y no vamos a fingirla.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 20 % a que Sherrock gane el partido, pero solo un 6 % a que lo haga 3-0. La mayoría de sus victorias imaginables pasan por un 3-1 o un 3-2 sufrido.</p><p>Necesitarías más de 16,67 para que nuestro porcentaje compense. Es calderilla o nada: de cada cien veces, esto sale unas seis.</p><p><strong>Fuentes:</strong> Bwin y blog de Kirolbet.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6263,7 +6286,7 @@
           <p><strong>Por qué está aquí:</strong> Kazajistán ganó su cuarto de final 2-0 a Argentina y llega con la serie corta de su lado. En selecciones nacionales, la cohesión del quinteto pesa más que los nombres.</p>
           <p><strong>Dónde se puede torcer:</strong> Mongolia también viene de un 2-0, ante Irak, y el veto de mapas puede mover mucho la probabilidad en un BO3. Sin precio español comprobado, no sabemos si compensa.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 62 % a Kazajistán. Todos los cuartos terminaron 2-0, señal de diferencias claras o de cruces desiguales, pero eso no garantiza otra barrida: en semifinales el nivel se iguala.</p><p>Antes de apostar a esports mira tres cosas: el veto de mapas, si juega el quinteto titular y si el parche es el mismo de los cuartos. Si tu casa paga por debajo de 1,61, nuestro porcentaje dice que el precio se queda corto.</p><p><strong>Fuentes:</strong> IESF y Daily Respawn Report.</p></details>
+          <p class="pick-calc-note">No hemos visto cuota en una casa española, así que no ponemos precio.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 62 % a Kazajistán. Todos los cuartos terminaron 2-0, señal de diferencias claras o de cruces desiguales, pero eso no garantiza otra barrida: en semifinales el nivel se iguala.</p><p>Antes de apostar a esports mira tres cosas: el veto de mapas, si juega el quinteto titular y si el parche es el mismo de los cuartos. Si tu casa paga por debajo de 1,61, nuestro porcentaje dice que el precio se queda corto.</p><p><strong>Fuentes:</strong> IESF y Daily Respawn Report.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de esports</h5><p>No lo mezcles con la apuesta probable: son dos cosas distintas.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6273,7 +6296,7 @@
           <p><strong>Por qué está aquí:</strong> Mongolia viene de ganar 2-0 a Irak y todos los cuartos terminaron 2-0. Si el veto de mapas le favorece, puede cerrar la serie sin dar opción al tercer mapa.</p>
           <p><strong>Dónde se puede torcer:</strong> Kazajistán también ganó 2-0 su cuarto, ante Argentina, y le damos un 62 % para ganar la serie. En semifinales el nivel se iguala y las barridas son menos seguras.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 38 % para Mongolia en la serie se reparte entre el 2-0 y el 2-1. Dejamos el 2-0 en 20 %: es plausible, pero exige ganar también el mapa que elija el rival.</p><p>Solo compensa por encima de 5,00 según nuestro porcentaje. Antes de tocar nada mira el veto, el quinteto titular y que el parche sea el mismo de los cuartos.</p><p><strong>Fuentes:</strong> IESF y Daily Respawn Report.</p></details>
+          <p class="pick-calc-note">Sin precio comprobado en España: mejor dejarlo en blanco que inventarlo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 38 % para Mongolia en la serie se reparte entre el 2-0 y el 2-1. Dejamos el 2-0 en 20 %: es plausible, pero exige ganar también el mapa que elija el rival.</p><p>Solo compensa por encima de 5,00 según nuestro porcentaje. Antes de tocar nada mira el veto, el quinteto titular y que el parche sea el mismo de los cuartos.</p><p><strong>Fuentes:</strong> IESF y Daily Respawn Report.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6286,7 +6309,7 @@
           <p><strong>Por qué está aquí:</strong> Licey llega 24-21 frente al 21-24 de Águilas y viene de barrer dos partidos a Toros del Este. Es el equipo más hecho de los dos ahora mismo.</p>
           <p><strong>Dónde se puede torcer:</strong> Águilas se juega el último puesto del Round Robin y tiene más urgencia. En béisbol invernal, sin lanzador abridor confirmado, cualquier porcentaje es provisional.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Un 55 % es casi una moneda al aire con una ligera inclinación. En béisbol el pitcher abridor manda: el mismo equipo con su as y con el quinto abridor son dos equipos distintos.</p><p>Águilas podría recuperar a Geraldo Perdomo durante el fin de semana, sin confirmar. Si al final juega y Licey rota lanzador, nuestro 55 % se queda largo. Revisa alineaciones antes de tocar nada.</p><p><strong>Fuentes:</strong> Cibao Noticias y SF Macorís.</p></details>
+          <p class="pick-calc-note">Esta no la hemos podido comprobar en una casa .es. Sin cuota, sin selector.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Un 55 % es casi una moneda al aire con una ligera inclinación. En béisbol el pitcher abridor manda: el mismo equipo con su as y con el quinto abridor son dos equipos distintos.</p><p>Águilas podría recuperar a Geraldo Perdomo durante el fin de semana, sin confirmar. Si al final juega y Licey rota lanzador, nuestro 55 % se queda largo. Revisa alineaciones antes de tocar nada.</p><p><strong>Fuentes:</strong> Cibao Noticias y SF Macorís.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de béisbol</h5><p>El guion se puede imaginar, pero imaginarlo no lo hace probable.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6296,7 +6319,7 @@
           <p><strong>Por qué está aquí:</strong> Águilas se juega el último puesto del Round Robin y tiene más urgencia que Licey. En béisbol invernal, una entrada grande con el bullpen rival flojo puede abrir el marcador de golpe.</p>
           <p><strong>Dónde se puede torcer:</strong> Licey llega 24-21 frente al 21-24 de Águilas y viene de barrer dos partidos a Toros del Este. Sin lanzador abridor confirmado, además, todo porcentaje es provisional.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 55 % para Licey deja el partido casi parejo, pero ganar por cuatro carreras ya es otro asunto: 16 % en nuestro cálculo. La mayoría de victorias locales aquí serían por una o dos carreras.</p><p>Necesitarías más de 6,25 para que el precio acompañe. Revisa el pitcher abridor de cada equipo antes de confirmar: en béisbol eso lo cambia todo.</p><p><strong>Fuentes:</strong> Cibao Noticias y SF Macorís.</p></details>
+          <p class="pick-calc-note">No consta cuota española para esta apuesta; no la rellenamos a ojo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 55 % para Licey deja el partido casi parejo, pero ganar por cuatro carreras ya es otro asunto: 16 % en nuestro cálculo. La mayoría de victorias locales aquí serían por una o dos carreras.</p><p>Necesitarías más de 6,25 para que el precio acompañe. Revisa el pitcher abridor de cada equipo antes de confirmar: en béisbol eso lo cambia todo.</p><p><strong>Fuentes:</strong> Cibao Noticias y SF Macorís.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6309,7 +6332,7 @@
           <p><strong>Por qué está aquí:</strong> Leinster juega en casa con un equipo competitivo tras perder ante Sale en Champions Cup. En Dublín, contra casi cualquiera, parte favorito.</p>
           <p><strong>Dónde se puede torcer:</strong> Glasgow es líder invicto de la URC con 25 puntos, por los 23 de Leinster, y recupera a Josh McKay como zaguero. No es un visitante cualquiera.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 78 % reconoce el factor casa sin exagerarlo: Glasgow llega mejor en la tabla y sin perder en sus últimos cinco partidos. Si tu casa paga por debajo de 1,28, el precio exige más de lo que nosotros le damos.</p><p>En rugby, además, el hándicap suele contar mejor la historia que el ganador seco. Leinster puede ganar de tres y dejar fuera a quien buscó una línea larga. Mira la línea antes que el nombre.</p><p><strong>Fuentes:</strong> URC y previa del partido.</p></details>
+          <p class="pick-calc-note">Precio sin comprobar en casas .es: lo dejamos vacío a propósito.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 78 % reconoce el factor casa sin exagerarlo: Glasgow llega mejor en la tabla y sin perder en sus últimos cinco partidos. Si tu casa paga por debajo de 1,28, el precio exige más de lo que nosotros le damos.</p><p>En rugby, además, el hándicap suele contar mejor la historia que el ganador seco. Leinster puede ganar de tres y dejar fuera a quien buscó una línea larga. Mira la línea antes que el nombre.</p><p><strong>Fuentes:</strong> URC y previa del partido.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de rugby</h5><p>Aquí manda el precio: sin cuota alta, no hay pelotazo que valga.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6319,7 +6342,7 @@
           <p><strong>Por qué está aquí:</strong> Glasgow es líder invicto de la URC con 25 puntos, por los 23 de Leinster, y recupera a Josh McKay como zaguero. No es un visitante cualquiera: llega mejor en la tabla y sin perder en sus últimos cinco partidos.</p>
           <p><strong>Dónde se puede torcer:</strong> Leinster juega en Dublín, donde parte favorito contra casi cualquiera, y sale con un equipo competitivo tras perder ante Sale en Champions Cup. Nuestro 78 % para el local marca el tamaño de la sorpresa.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>El 22 % es el complemento de nuestro porcentaje para Leinster, contando que en rugby el empate también puede aparecer y dejarte fuera. Es un pelotazo con argumentos, no una lotería.</p><p>Para que compense necesitarías más de 4,55. Si tu casa ofrece hándicap, compáralo: Glasgow perdiendo por poco puede cobrar el hándicap y tumbar el ganador seco.</p><p><strong>Fuentes:</strong> URC y previa del partido.</p></details>
+          <p class="pick-calc-note">Aquí no hemos encontrado cuota española fiable, y no vamos a fingirla.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>El 22 % es el complemento de nuestro porcentaje para Leinster, contando que en rugby el empate también puede aparecer y dejarte fuera. Es un pelotazo con argumentos, no una lotería.</p><p>Para que compense necesitarías más de 4,55. Si tu casa ofrece hándicap, compáralo: Glasgow perdiendo por poco puede cobrar el hándicap y tumbar el ganador seco.</p><p><strong>Fuentes:</strong> URC y previa del partido.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6342,7 +6365,7 @@
           <p><strong>Por qué está aquí:</strong> Seattle está 2-3 como visitante, viaja de costa a costa y juega en semana corta. En la NFL, un mal cuarto del favorito basta para que el equipo eliminado se crezca en casa.</p>
           <p><strong>Dónde se puede torcer:</strong> Philadelphia está 4-9, eliminado, viene de perder 0-27 en casa y sin Jalen Hurts el resto de la temporada. Seattle llega 8-5 peleando por playoffs y ganó sus dos últimos partidos 36-10 y 38-10.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 85 % para Seattle deja un 15 % para Philadelphia. Es el pelotazo clásico de la NFL: se puede imaginar, pero lo normal es ver ganar al equipo que se juega algo.</p><p>Necesitarías más de 6,67 para que nuestro porcentaje vea sentido al precio. Con Joe Milton III de quarterback titular, importa mucho si el mercado es ganador seco o con hándicap de puntos.</p><p><strong>Fuentes:</strong> Casasdeapuestas y previas de la semana 15.</p></details>
+          <p class="pick-calc-note">No hemos visto cuota en una casa española, así que no ponemos precio.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 85 % para Seattle deja un 15 % para Philadelphia. Es el pelotazo clásico de la NFL: se puede imaginar, pero lo normal es ver ganar al equipo que se juega algo.</p><p>Necesitarías más de 6,67 para que nuestro porcentaje vea sentido al precio. Con Joe Milton III de quarterback titular, importa mucho si el mercado es ganador seco o con hándicap de puntos.</p><p><strong>Fuentes:</strong> Casasdeapuestas y previas de la semana 15.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6355,7 +6378,7 @@
           <p><strong>Por qué está aquí:</strong> Palma lidera con pleno, 12 victorias en 12 partidos y 36 puntos, diez más que el Barça. Si gana, es campeón del Torneo Apertura a falta de dos jornadas. Viene de ganar 6-2 al Barça y 5-2 al Inter.</p>
           <p><strong>Dónde se puede torcer:</strong> Palma no gana un partido de liga en Cartagena desde noviembre de 2019. El ambiente, la necesidad local y el empate hacen que una cuota corta deje poco margen.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 76 %, menos de lo que sugiere el pleno de victorias, porque la pista de Cartagena se le atraganta históricamente. Jimbee es undécimo con 14 puntos y viene de empatar 3-3 el derbi ante ElPozo.</p><p>Y ojo con el final: en fútbol sala el portero-jugador puede dar la vuelta a un marcador en dos minutos. Un 3-1 a falta de tres minutos no está cerrado ni de lejos. Si tu casa paga menos de 1,32, nuestro porcentaje dice que no compensa.</p><p><strong>Fuentes:</strong> Sports de ca Nostra, RFEF y comparador de cuotas.</p></details>
+          <p class="pick-calc-note">Sin precio comprobado en España: mejor dejarlo en blanco que inventarlo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 76 %, menos de lo que sugiere el pleno de victorias, porque la pista de Cartagena se le atraganta históricamente. Jimbee es undécimo con 14 puntos y viene de empatar 3-3 el derbi ante ElPozo.</p><p>Y ojo con el final: en fútbol sala el portero-jugador puede dar la vuelta a un marcador en dos minutos. Un 3-1 a falta de tres minutos no está cerrado ni de lejos. Si tu casa paga menos de 1,32, nuestro porcentaje dice que no compensa.</p><p><strong>Fuentes:</strong> Sports de ca Nostra, RFEF y comparador de cuotas.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de fútbol sala</h5><p>La sorpresa del deporte, con su porqué y su precio mínimo.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6365,7 +6388,7 @@
           <p><strong>Por qué está aquí:</strong> Palma no gana un partido de liga en Cartagena desde noviembre de 2019. El ambiente y la necesidad local hacen que esta pista se le atragante históricamente al líder.</p>
           <p><strong>Dónde se puede torcer:</strong> Palma lidera con pleno, 12 victorias en 12 partidos, y viene de ganar 6-2 al Barça y 5-2 al Inter. Nuestro 76 % para el visitante deja poco sitio a la sorpresa, y el empate también te deja fuera.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Dejamos la victoria local en 18 %, con el resto repartido entre Palma y el empate. En fútbol sala el portero-jugador puede dar la vuelta a un marcador en dos minutos, para bien y para mal.</p><p>Solo compensa por encima de 5,56 según nuestro porcentaje. Si tu casa paga el 1X, eso ya es otra apuesta, más probable y peor pagada.</p><p><strong>Fuentes:</strong> Sports de ca Nostra, RFEF y comparador de cuotas.</p></details>
+          <p class="pick-calc-note">Esta no la hemos podido comprobar en una casa .es. Sin cuota, sin selector.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Dejamos la victoria local en 18 %, con el resto repartido entre Palma y el empate. En fútbol sala el portero-jugador puede dar la vuelta a un marcador en dos minutos, para bien y para mal.</p><p>Solo compensa por encima de 5,56 según nuestro porcentaje. Si tu casa paga el 1X, eso ya es otra apuesta, más probable y peor pagada.</p><p><strong>Fuentes:</strong> Sports de ca Nostra, RFEF y comparador de cuotas.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6378,7 +6401,7 @@
           <p><strong>Por qué está aquí:</strong> En tenis de mesa los partidos son cortos y las rachas larguísimas: un defensor incómodo puede sacar de quicio a un atacante muy superior sobre el papel. Sin cara a cara ni precio comprobado, no hay análisis serio.</p>
           <p><strong>Dónde se puede torcer:</strong> Confundir actividad competitiva con mercado apostable. Apostar a una serie menor sin datos es jugar a ciegas con nombres que no conoces.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando vuelva el circuito grande, aquí miraremos cara a cara, estilo y cansancio del torneo, como en cualquier deporte de raqueta. El favorito corto en partidos a pocos sets engaña mucho.</p><p>Hoy, nuestra recomendación es no tocar nada en tenis de mesa.</p><p><strong>Fuentes:</strong> Inside the Games y Edges and Nets.</p></details>
+          <p class="pick-calc-note">No consta cuota española para esta apuesta; no la rellenamos a ojo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando vuelva el circuito grande, aquí miraremos cara a cara, estilo y cansancio del torneo, como en cualquier deporte de raqueta. El favorito corto en partidos a pocos sets engaña mucho.</p><p>Hoy, nuestra recomendación es no tocar nada en tenis de mesa.</p><p><strong>Fuentes:</strong> Inside the Games y Edges and Nets.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de tenis de mesa</h5><p>Hoy no forzamos ninguno. Aquí va el porqué, sin relleno.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6388,7 +6411,7 @@
           <p><strong>Por qué está aquí:</strong> En tenis de mesa un defensor incómodo puede sacar de quicio a un atacante superior, pero sin cara a cara ni precio comprobado cualquier porcentaje sería inventado.</p>
           <p><strong>Dónde se puede torcer:</strong> Apostar a una serie menor sin datos es jugar a ciegas con nombres que no conoces. Eso no es un pelotazo analizado, es rellenar.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando vuelva el circuito grande miraremos cara a cara, estilo y cansancio del torneo, y ahí entrará el pelotazo con su precio.</p><p>Hoy, nuestra recomendación es no tocar nada en tenis de mesa.</p><p><strong>Fuentes:</strong> Inside the Games y Edges and Nets.</p></details>
+          <p class="pick-calc-note">Precio sin comprobar en casas .es: lo dejamos vacío a propósito.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando vuelva el circuito grande miraremos cara a cara, estilo y cansancio del torneo, y ahí entrará el pelotazo con su precio.</p><p>Hoy, nuestra recomendación es no tocar nada en tenis de mesa.</p><p><strong>Fuentes:</strong> Inside the Games y Edges and Nets.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6401,7 +6424,7 @@
           <p><strong>Por qué está aquí:</strong> El circuito arranca de nuevo en enero con el Malaysia Open, un Super 1000 en Kuala Lumpur, donde los mercados son más profundos y los hándicaps tienen sentido.</p>
           <p><strong>Dónde se puede torcer:</strong> Usar partidos de ligas menores o mercados en directo sin identificar bien competición, horario y casa. Eso es rellenar por rellenar.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>En bádminton el cansancio del torneo pesa muchísimo: tres partidos duros seguidos dejan las piernas vacías. Cuando vuelva el circuito miraremos cuadro, días de descanso y si el favorito viene de un partido a tres sets.</p><p>Hoy no hay apuesta que defender. En enero, con partidos y precios de verdad, volveremos a mirar.</p><p><strong>Fuentes:</strong> BWF World Tour.</p></details>
+          <p class="pick-calc-note">Aquí no hemos encontrado cuota española fiable, y no vamos a fingirla.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>En bádminton el cansancio del torneo pesa muchísimo: tres partidos duros seguidos dejan las piernas vacías. Cuando vuelva el circuito miraremos cuadro, días de descanso y si el favorito viene de un partido a tres sets.</p><p>Hoy no hay apuesta que defender. En enero, con partidos y precios de verdad, volveremos a mirar.</p><p><strong>Fuentes:</strong> BWF World Tour.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de bádminton</h5><p>Hoy no forzamos ninguno. Aquí va el porqué, sin relleno.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6411,7 +6434,7 @@
           <p><strong>Por qué está aquí:</strong> El circuito arranca de nuevo en enero con el Malaysia Open, un Super 1000 en Kuala Lumpur, donde los mercados son más profundos y el análisis tiene sentido.</p>
           <p><strong>Dónde se puede torcer:</strong> Usar ligas menores o mercados en directo sin identificar bien competición, horario y casa sería rellenar por rellenar.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>En enero, con cuadro, días de descanso y partidos a tres sets sobre la mesa, aquí irá el pelotazo del bádminton con su porqué.</p><p>Hoy no hay apuesta ni pelotazo que defender en este deporte.</p><p><strong>Fuentes:</strong> BWF World Tour.</p></details>
+          <p class="pick-calc-note">No hemos visto cuota en una casa española, así que no ponemos precio.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>En enero, con cuadro, días de descanso y partidos a tres sets sobre la mesa, aquí irá el pelotazo del bádminton con su porqué.</p><p>Hoy no hay apuesta ni pelotazo que defender en este deporte.</p><p><strong>Fuentes:</strong> BWF World Tour.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6424,7 +6447,7 @@
           <p><strong>Por qué está aquí:</strong> Egipto es defensor del título y primer cabeza de serie. En semifinales venció 2-0 a Inglaterra con Youssef Ibrahim y Mostafa Asal, dos jugadores de máximo nivel.</p>
           <p><strong>Dónde se puede torcer:</strong> Francia, segundo cabeza de serie, remontó a India 2-1 y no llegaba a la final desde 2009. El formato, al mejor de tres partidos individuales, castiga una mala elección del orden.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 76 % para Egipto. También se juega la final femenina Egipto–Malasia, con las números 1, 2, 3 y 5 del mundo en el equipo egipcio: favorito aún más claro, tampoco con cuota española localizada.</p><p>Sin precio comprobado no decimos si compensa. Como referencia, para que nuestro porcentaje salga a cuenta necesitarías más de 1,32. Por debajo, es probable pero caro, como casi todo en esta fila.</p><p><strong>Fuentes:</strong> World Squash.</p></details>
+          <p class="pick-calc-note">Sin precio comprobado en España: mejor dejarlo en blanco que inventarlo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 76 % para Egipto. También se juega la final femenina Egipto–Malasia, con las número 1, 2, 3 y 5 del mundo en el equipo egipcio: favorito aún más claro, tampoco con cuota española localizada.</p><p>Sin precio comprobado no decimos si compensa. Como referencia, para que nuestro porcentaje salga a cuenta necesitarías más de 1,32. Por debajo, es probable pero caro, como casi todo en esta fila.</p><p><strong>Fuentes:</strong> World Squash.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de squash</h5><p>Si lo tocas, que sea sabiendo que lo probable es perderlo.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6434,7 +6457,7 @@
           <p><strong>Por qué está aquí:</strong> Francia, segundo cabeza de serie, remontó a India 2-1 y no llegaba a la final desde 2009. El formato, al mejor de tres partidos individuales, castiga una mala elección del orden por parte de Egipto.</p>
           <p><strong>Dónde se puede torcer:</strong> Egipto es defensor del título y primer cabeza de serie, con Youssef Ibrahim y Mostafa Asal a máximo nivel. Nuestro 76 % para Egipto deja la sorpresa francesa en minoría, y el 2-0 todavía más.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 24 % a que Francia gane la eliminatoria, pero solo un 10 % a que lo haga sin perder un partido. La mayoría de guiones franceses pasan por un 2-1 sufrido.</p><p>Necesitarías más de 10,00 para que nuestro porcentaje compense. Comprueba si tu casa ofrece resultado exacto de la eliminatoria o solo ganador, porque no es lo mismo.</p><p><strong>Fuentes:</strong> World Squash.</p></details>
+          <p class="pick-calc-note">Esta no la hemos podido comprobar en una casa .es. Sin cuota, sin selector.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 24 % a que Francia gane la eliminatoria, pero solo un 10 % a que lo haga sin perder un partido. La mayoría de guiones franceses pasan por un 2-1 sufrido.</p><p>Necesitarías más de 10,00 para que nuestro porcentaje compense. Comprueba si tu casa ofrece resultado exacto de la eliminatoria o solo ganador, porque no es lo mismo.</p><p><strong>Fuentes:</strong> World Squash.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6457,7 +6480,7 @@
           <p><strong>Por qué está aquí:</strong> Lyu ya eliminó a Mark Allen por 4-2 y llega con confianza. En snooker, ganar los frames cerrados puede meter al favorito en una dinámica de errores de la que cuesta salir.</p>
           <p><strong>Dónde se puede torcer:</strong> Wu aseguró terminar el año como número uno mundial, venció 4-0 a Zhang Anda en la ronda anterior y el formato largo favorece al jugador superior. Nuestro 82 % para Wu marca el tamaño de la sorpresa.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>El 18 % es el complemento de nuestro porcentaje para Wu. Al mejor de 11 frames hay tiempo para corregir un mal inicio, así que la sorpresa necesita sostener el nivel toda la noche, no solo un buen arranque.</p><p>Para que compense necesitarías más de 5,56. Si tu casa ofrece hándicap de frames, compáralo antes de decidir.</p><p><strong>Fuentes:</strong> Betfair.es y orden de juego del Scottish Open.</p></details>
+          <p class="pick-calc-note">No consta cuota española para esta apuesta; no la rellenamos a ojo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>El 18 % es el complemento de nuestro porcentaje para Wu. Al mejor de 11 frames hay tiempo para corregir un mal inicio, así que la sorpresa necesita sostener el nivel toda la noche, no solo un buen arranque.</p><p>Para que compense necesitarías más de 5,56. Si tu casa ofrece hándicap de frames, compáralo antes de decidir.</p><p><strong>Fuentes:</strong> Betfair.es y orden de juego del Scottish Open.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6470,7 +6493,7 @@
           <p><strong>Por qué está aquí:</strong> Sixers lidera inicialmente la clasificación tras su primer partido. Thunder perdió ante Adelaide pese a los 223/3 de su rival, con Matt Short haciendo 78 en 40 bolas contra ellos.</p>
           <p><strong>Dónde se puede torcer:</strong> Es un derbi de Sídney con Thunder como local nominal y el formato T20 reduce la fiabilidad de cualquier favorito: dos overs buenos cambian el partido entero.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 60 % a Sixers. En críquet hay que mirar primero el formato y luego el pitch y el clima: la humedad cambia la bola y el equipo que batea segundo no siempre tiene ventaja.</p><p>Sin cuota española exacta para Sixers no afirmamos que compense. Si tu casa paga por encima de 1,67, nuestro porcentaje empieza a verle sentido; por debajo, es el favorito de siempre pagado como siempre.</p><p><strong>Fuentes:</strong> Betfair.es y Big Bash League.</p></details>
+          <p class="pick-calc-note">Precio sin comprobar en casas .es: lo dejamos vacío a propósito.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 60 % a Sixers. En críquet hay que mirar primero el formato y luego el pitch y el clima: la humedad cambia la bola y el equipo que batea segundo no siempre tiene ventaja.</p><p>Sin cuota española exacta para Sixers no afirmamos que compense. Si tu casa paga por encima de 1,67, nuestro porcentaje empieza a verle sentido; por debajo, es el favorito de siempre pagado como siempre.</p><p><strong>Fuentes:</strong> Betfair.es y Big Bash League.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de críquet</h5><p>Este paga el susto solo si la casa se pasa de generosa.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6493,7 +6516,7 @@
           <p><strong>Por qué está aquí:</strong> Matt Kuchar defiende título tras ganar en 2025 con 33 bajo par y siete golpes de ventaja. El formato scramble a 36 hoyos premia la regularidad de la pareja.</p>
           <p><strong>Dónde se puede torcer:</strong> Este año cambia de compañero, juega con Carson en lugar de Cameron, y hay 20 equipos: incluso el favorito tiene una probabilidad absoluta baja. Bernhard Langer ha ganado el torneo seis veces.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 16 % lo dice todo: en golf, apostar al ganador como si fuera probable es la falacia de arriba en estado puro. Salen veinte parejas y gana una.</p><p>También compiten Nelly Korda con Petr Korda, Brooks Koepka con Bob Koepka y Cameron Young con David Young. Si se hace, que sea importe pequeño y sabiendo que lo normal, incluso con el favorito, es perder.</p><p><strong>Fuentes:</strong> PGA Tour.</p></details>
+          <p class="pick-calc-note">Aquí no hemos encontrado cuota española fiable, y no vamos a fingirla.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 16 % lo dice todo: en golf, apostar al ganador como si fuera probable es la falacia de arriba en estado puro. Salen veinte parejas y gana una.</p><p>También compiten Nelly Korda con Petr Korda, Brooks Koepka con Bob Koepka y Cameron Young con David Young. Si se hace, que sea importe pequeño y sabiendo que lo normal, incluso con el favorito, es perder.</p><p><strong>Fuentes:</strong> PGA Tour.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de golf</h5><p>Para echarle cinco euros, no para arreglar el mes.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6503,7 +6526,7 @@
           <p><strong>Por qué está aquí:</strong> Langer ha ganado este torneo seis veces. En un formato scramble a 36 hoyos, la regularidad de una pareja que conoce el campo puede tumbar a nombres más jóvenes.</p>
           <p><strong>Dónde se puede torcer:</strong> Salen 20 equipos y gana uno. Incluso nuestro favorito, Matt Kuchar, se queda en un 16 %. Para Langer, con la edad en contra frente a parejas como los Korda o los Koepka, el porcentaje baja mucho.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 8 %: es un pelotazo con historia detrás, no un nombre sacado al azar. Aun así, de cada cien torneos iguales, esto sale unas ocho veces.</p><p>Necesitarías más de 12,50 para que nuestro porcentaje compense. En golf, apostar al ganador como si fuera probable es la falacia de arriba en estado puro.</p><p><strong>Fuentes:</strong> PGA Tour.</p></details>
+          <p class="pick-calc-note">No hemos visto cuota en una casa española, así que no ponemos precio.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 8 %: es un pelotazo con historia detrás, no un nombre sacado al azar. Aun así, de cada cien torneos iguales, esto sale unas ocho veces.</p><p>Necesitarías más de 12,50 para que nuestro porcentaje compense. En golf, apostar al ganador como si fuera probable es la falacia de arriba en estado puro.</p><p><strong>Fuentes:</strong> PGA Tour.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6526,7 +6549,7 @@
           <p><strong>Por qué está aquí:</strong> Antonelli es el campeón defensor y la segunda opción del mercado, por detrás de Verstappen. Si su coche sale bien de los test de pretemporada, repetir título deja de sonar a locura.</p>
           <p><strong>Dónde se puede torcer:</strong> Verstappen cerró 2026 ganando en Las Vegas y Abu Dabi y es la primera opción del mercado a 2,80 en Betfair.es. Además, es una apuesta a casi un año vista: fiabilidad y desarrollo pueden cambiar el orden por completo.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 33 % para Verstappen deja sitio a otros nombres, y a Antonelli le damos un 20 %. No es un pelotazo imposible, pero tu dinero duerme meses y el coche manda más que el piloto en muchos circuitos.</p><p>Solo compensa por encima de 5,00 según nuestro porcentaje. Si tu casa paga menos, el precio ya descuenta que es el campeón defensor.</p><p><strong>Fuentes:</strong> Betfair.es y calendario F1 2027.</p></details>
+          <p class="pick-calc-note">Sin precio comprobado en España: mejor dejarlo en blanco que inventarlo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 33 % para Verstappen deja sitio a otros nombres, y a Antonelli le damos un 20 %. No es un pelotazo imposible, pero tu dinero duerme meses y el coche manda más que el piloto en muchos circuitos.</p><p>Solo compensa por encima de 5,00 según nuestro porcentaje. Si tu casa paga menos, el precio ya descuenta que es el campeón defensor.</p><p><strong>Fuentes:</strong> Betfair.es y calendario F1 2027.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6539,7 +6562,7 @@
           <p><strong>Por qué está aquí:</strong> Van der Poel ganó en Amberes la temporada pasada y domina especialmente bien la arena. Thibau Nys, dominador del inicio de temporada, no compite.</p>
           <p><strong>Dónde se puede torcer:</strong> Es su debut invernal, igual que el de Wout van Aert, que fue séptimo aquí el año pasado. Una mala salida, una caída o una avería en la arena elimina la ventaja técnica en segundos.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 58 %, favorito sin ser fijo. Michael Vanthourenhout llega líder de la Copa del Mundo con 90 puntos y conoce el circuito de memoria.</p><p>En ciclocross manda el recorrido: arena, barro y viento separan más que las piernas en algunos tramos. Si tu casa paga por debajo de 1,72, nuestro porcentaje dice que el precio se queda corto para un debut.</p><p><strong>Fuentes:</strong> Ciclo21 y EsCiclismo.</p></details>
+          <p class="pick-calc-note">Esta no la hemos podido comprobar en una casa .es. Sin cuota, sin selector.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 58 %, favorito sin ser fijo. Michael Vanthourenhout llega líder de la Copa del Mundo con 90 puntos y conoce el circuito de memoria.</p><p>En ciclocross manda el recorrido: arena, barro y viento separan más que las piernas en algunos tramos. Si tu casa paga por debajo de 1,72, nuestro porcentaje dice que el precio se queda corto para un debut.</p><p><strong>Fuentes:</strong> Ciclo21 y EsCiclismo.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de ciclismo</h5><p>El pelotazo se mira por el precio, no por las ganas de que salga.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6549,7 +6572,7 @@
           <p><strong>Por qué está aquí:</strong> Es también su debut invernal y en ciclocross una mala salida, una caída o una avería en la arena elimina la ventaja técnica de Van der Poel en segundos. Ahí puede aparecer Van Aert.</p>
           <p><strong>Dónde se puede torcer:</strong> Van der Poel ganó en Amberes la temporada pasada y domina especialmente bien la arena. Nuestro 58 % para él, con Thibau Nys ausente, deja a Van Aert como alternativa lejana; fue séptimo aquí el año pasado.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 18 % a Van Aert. Michael Vanthourenhout, líder de la Copa del Mundo con 90 puntos, también está en la pelea, así que el pelotazo no es solo cosa de dos.</p><p>Necesitarías más de 5,56 para que nuestro porcentaje compense. En ciclocross manda el recorrido: mira el estado de la arena antes de confirmar.</p><p><strong>Fuentes:</strong> Ciclo21 y EsCiclismo.</p></details>
+          <p class="pick-calc-note">No consta cuota española para esta apuesta; no la rellenamos a ojo.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Le damos un 18 % a Van Aert. Michael Vanthourenhout, líder de la Copa del Mundo con 90 puntos, también está en la pelea, así que el pelotazo no es solo cosa de dos.</p><p>Necesitarías más de 5,56 para que nuestro porcentaje compense. En ciclocross manda el recorrido: mira el estado de la arena antes de confirmar.</p><p><strong>Fuentes:</strong> Ciclo21 y EsCiclismo.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -6562,7 +6585,7 @@
           <p><strong>Por qué está aquí:</strong> Werro es la número uno del mundo, tercera ochocentista más rápida de la historia con 1:53.70 y mejor atleta europea de 2026. Ya ganó la reunión de Madrid y vuelve a defender título.</p>
           <p><strong>Dónde se puede torcer:</strong> Faltan semanas y la lista de participantes aún se está cerrando. En atletismo una salida mala o un mal día te deja fuera sin remedio, y en 800 m el tráfico de la primera vuelta decide mucho.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 65 % es una estimación de hoy, no de febrero: habrá que rehacerla con la lista definitiva, marcas de la temporada y estado de forma. También están confirmados en Gallur Tentoglou en longitud, Molly Caudery en pértiga y un peso femenino con Mitton, Schilder y Roos.</p><p>Este fin de semana hay campeonato nacional sub-20 por clubes en Zaragoza, pero no convertimos competiciones juveniles en apuestas. Cuando abra el mercado de Madrid, aquí irá el análisis con precio.</p><p><strong>Fuentes:</strong> World Indoor Tour Gold Madrid.</p></details>
+          <p class="pick-calc-note">Precio sin comprobar en casas .es: lo dejamos vacío a propósito.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Nuestro 65 % es una estimación de hoy, no de febrero: habrá que rehacerla con la lista definitiva, marcas de la temporada y estado de forma. También están confirmados en Gallur Tentoglou en longitud, Molly Caudery en pértiga y un peso femenino con Mitton, Schilder y Roos.</p><p>Este fin de semana hay campeonato nacional sub-20 por clubes en Zaragoza, pero no convertimos competiciones juveniles en apuestas. Cuando abra el mercado de Madrid, aquí irá el análisis con precio.</p><p><strong>Fuentes:</strong> World Indoor Tour Gold Madrid.</p></details>
         </article></div></div>
         
                   <div class="prob-row baja pelotazo-row"><h5>Pelotazo de atletismo</h5><p>Hoy no forzamos ninguno. Aquí va el porqué, sin relleno.</p><div class="pick-grid"><article class="pick-card longshot">
@@ -6572,7 +6595,7 @@
           <p><strong>Por qué está aquí:</strong> Werro es la número uno del mundo en 800 m y vuelve a defender título en Madrid, pero la lista de participantes aún se está cerrando. Sin rivales confirmados ni precio, no hay porcentaje serio que dar.</p>
           <p><strong>Dónde se puede torcer:</strong> Convertir competiciones juveniles, como el campeonato sub-20 por clubes de Zaragoza, en apuestas sería rellenar por rellenar.</p>
           <p class="risk-badge">Sin cuota .es verificada en la foto: no inventamos el precio</p>
-          <p class="pick-calc-note">Sin cuota comprobada gratis en una casa española: no ponemos selector ni precio inventado. Si la ves en tu casa, esa es la que manda.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando abra el mercado de Madrid, con lista definitiva y marcas de la temporada, aquí irá el pelotazo del atletismo con su análisis.</p><p>Hoy, en atletismo, no tocar nada.</p><p><strong>Fuentes:</strong> World Indoor Tour Gold Madrid.</p></details>
+          <p class="pick-calc-note">Aquí no hemos encontrado cuota española fiable, y no vamos a fingirla.</p><details class="pick-analysis"><summary>Leer el análisis</summary><p>Cuando abra el mercado de Madrid, con lista definitiva y marcas de la temporada, aquí irá el pelotazo del atletismo con su análisis.</p><p>Hoy, en atletismo, no tocar nada.</p><p><strong>Fuentes:</strong> World Indoor Tour Gold Madrid.</p></details>
         </article></div></div>
         </div>
       </details>
@@ -7465,7 +7488,7 @@
             escDyn(snapshot.houses[i]) + "</span></div>";
         }).join("") + "</div>" +
         '<div class="putget" data-putget>' +
-        '<p class="putget-head">Pones esto → cobras esto <span>· con <b data-summary-total>—</b> repartidos entre las tres patas</span></p>' +
+        '<p class="putget-head">Pones esto, cobras esto <span>· con <b data-summary-total>—</b> repartidos entre las tres patas</span></p>' +
         "<ul>" + names.map(function (name, i) {
           return "<li><span>Pones <b data-put=\"" + i + "\">—</b> al <b>" + signs[i] + " · " +
             escDyn(name) + '</b></span><span class="get">Cobras <span data-get="' + i +
@@ -8379,7 +8402,7 @@
     html += '<div aria-live="polite">' +
       '<div class="verdict no"><p class="v-title">Faltan datos</p>' +
       "<p>Escribe el importe total y las tres cuotas (1, X y 2) para ver si hay surebet en este partido.</p></div>" +
-      '<h5 class="putget-title">Pones esto → cobras esto</h5>' +
+      '<h5 class="putget-title">Pones esto, cobras esto</h5>' +
       '<ul class="stake-list"></ul>' +
       '<div class="mini-stats">' +
         '<div class="stat"><div class="s-lbl">Cobro mínimo</div><div class="s-val mono" data-stat="payout">—</div></div>' +
@@ -8393,7 +8416,7 @@
       '<span class="copy-feedback" role="status"></span></div>';
     html += '<div class="make-real-mini" data-make-real-mini><div class="mrm-text">' +
       '<strong class="mrm-title session-swap">El siguiente paso: hacerla realidad</strong>' +
-      '<p class="mrm-copy session-swap">Con Pro pagado tienes calculadora, saldos, operaciones y todas las activas con patas. Sin pago, candado. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
+      '<p class="mrm-copy session-swap">Con Pro pagado tienes calculadora, saldos, operaciones y todas las activas con patas. Sin pagar no se abre. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
       '<a class="btn mrm-cta session-swap" href="#cuenta">Crear cuenta y pagar Pro</a></div>';
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + escDyn(home) + " – " + escDyn(away) + '"></textarea>';
     html += '<p class="calc-note">' + (hasPreOdds
@@ -9197,7 +9220,7 @@
     if (step1) step1.textContent = state === "guest" ? "Crea tu cuenta" : "Cuenta creada";
     if (state === "free-used") {
       title.textContent = "Sin Pro, candado · Hazte Pro";
-      sub.textContent = "Tu cuenta no tiene Pro pagado: las patas van con candado. Pro (19,99 €/mes o 199 €/año) desbloquea todo y te avisa en el momento.";
+      sub.textContent = "Tu cuenta no tiene Pro pagado: las patas no se ven. Pro (19,99 €/mes o 199 €/año) desbloquea todo y te avisa en el momento.";
       note.innerHTML = "<strong>Sin letra pequeña:</strong> no hay plan de 0 € ni prueba. El beneficio es teórico, nunca garantizado.";
       cta.textContent = "Hazte Pro";
       cta.setAttribute("href", "#planes");
@@ -9213,7 +9236,7 @@
       secondary.hidden = true;
     } else if (state === "free-available") {
       title.innerHTML = "Descuadre es <span class=\"ffb-free\">solo Pro</span>";
-      sub.textContent = "Pagando de una: 19,99 €/mes o 199 €/año. Sin pago, candado.";
+      sub.textContent = "Pagando de una: 19,99 €/mes o 199 €/año. Sin pagar no se abre.";
       note.innerHTML = scanStale
         ? "<strong>La última detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora:</strong> revisa las patas y verifica las cuotas en cada casa antes de confirmarla; verifica las cuotas en cada casa. El beneficio es teórico, nunca garantizado."
         : hasActive
@@ -9237,7 +9260,7 @@
       secondary.hidden = true;
     } else {
       title.innerHTML = "Descuadre es <span class=\"ffb-free\">solo Pro</span>";
-      sub.textContent = "Pagando de una: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, las patas van con candado.";
+      sub.textContent = "Pagando de una: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, las patas no se ven.";
       note.innerHTML = scanStale
         ? "<strong>Pagando de una.</strong> La última surebet detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora: crea tu cuenta y paga Pro para ver las patas cuando haya una confirmada. El beneficio es teórico, nunca garantizado."
         : hasActive
@@ -9475,24 +9498,24 @@
     swapById("hero-account-cta", "Ir a mi cuenta");
     swapById("intro-cta", "Ir a mi cuenta");
     swapById("hero-note",
-      "Ya tienes cuenta (<strong>" + email + "</strong>): el acceso completo es con <strong>Pro pagado</strong>; sin pago, candado. Sin custodiar tu dinero.");
-    swapById("fl-guest-title", "Sin Pro, solo la prueba en papel");
+      "Ya tienes cuenta (<strong>" + email + "</strong>): el acceso completo es con <strong>Pro pagado</strong>; sin pagar no se abre. Sin custodiar tu dinero.");
+    swapById("fl-guest-title", "Sin Pro ves el modo papel");
     swapById("fl-account-title", "Lo que añade Pro");
     swapById("fl-account-line",
       "<b>Calculadora, saldos y operaciones</b> · solo con Pro pagado");
     swapById("account-lede",
-      "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Con Pro pagado tienes calculadora, saldos, operaciones y patas; sin pago, candado. " +
+      "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Con Pro pagado tienes calculadora, saldos, operaciones y patas; sin pagar no se abre. " +
       "<strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos ni te pediremos las claves de las casas.");
     swapById("mr-lede",
-      "<strong>Ya tienes cuenta.</strong> <strong>Solo Pro, pagando de una. Sin pago, candado.</strong> " +
-      "Con Pro pagado tienes partidos, información completa, calculadora, casas, saldos, operaciones, historial, aviso inmediato y todas las activas con patas. Sin pago, candado. 19,99&nbsp;€/mes o 199&nbsp;€/año.");
+      "<strong>Ya tienes cuenta.</strong> <strong>Solo Pro, pagando de una. Sin pagar no se abre.</strong> " +
+      "Con Pro pagado tienes partidos, información completa, calculadora, casas, saldos, operaciones, historial, aviso inmediato y todas las activas con patas. Sin pagar no se abre. 19,99&nbsp;€/mes o 199&nbsp;€/año.");
     swapById("mr-step1-title", "Ya tienes cuenta");
     swapById("mr-step1-text",
       "Sesión iniciada como <strong>" + email + "</strong>. Guarda <strong>en qué casas .es tienes saldo y cuánto</strong> " +
       "tienes en cada una. Nunca tus claves de las casas ni tu dinero.");
     swapById("tier-free-tag", "Solo Pro");
     swapById("tier-free-title", "Pro · pagando de una");
-    swapById("tier-free-for", "Con Pro pagado: todo desbloqueado. Sin pago, candado.");
+    swapById("tier-free-for", "Con Pro pagado: todo desbloqueado. Sin pagar no se abre.");
     swapById("mr-account-cta", "Ir a mi cuenta");
     swapById("mr-cta-pill", "Sesión iniciada");
     swapById("mr-cta-note",
@@ -9503,13 +9526,13 @@
     swapById("feature-account-chip", "Solo Pro · reparto por saldo incluido");
     swapById("plan-free-cta", "Ir a mi cuenta");
     swapById("plans-lede",
-      "Un solo plan, sin letra pequeña: Pro pagando de una. <strong>Ya tienes cuenta</strong>: sin pago, candado; con Pro, calculadora, casas, saldos y operaciones " +
+      "Un solo plan, sin letra pequeña: Pro pagando de una. <strong>Ya tienes cuenta</strong>: sin pagar no se abre; con Pro, calculadora, casas, saldos y operaciones " +
       "y todas las activas con patas. Pro te avisa antes de que caduque. " +
       "19,99 €/mes o 199 €/año.");
     swapById("plan-free-account-line",
-      "Ya tienes cuenta: con <b>Pro pagado</b>, calculadora, casas, saldos y operaciones; sin pago, candado");
+      "Ya tienes cuenta: con <b>Pro pagado</b>, calculadora, casas, saldos y operaciones; sin pagar no se abre");
     swapById("plans-note",
-      "<strong>Ya tienes cuenta.</strong> El acceso completo es con <strong>Pro pagado</strong> (19,99 €/mes o 199 €/año), sin prueba. Sin pago, candado. " +
+      "<strong>Ya tienes cuenta.</strong> El acceso completo es con <strong>Pro pagado</strong> (19,99 €/mes o 199 €/año), sin prueba. Sin pagar no se abre. " +
       "Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.");
 
     var summary = document.getElementById("mr-session-summary");

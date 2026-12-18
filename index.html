@@ -4,12 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
-<meta name="description" content="¿Qué es una surebet? Dos casas .es no se ponen de acuerdo, cubres todos los resultados y el beneficio teórico sale salga lo que salga. Descuadre lo detecta y te dice cuánto poner en cada casa: tu primera surebet activa gratis con patas, las siguientes en Pro, que te avisa antes de que caduque. Lo bueno y lo malo, sin humo ni beneficio garantizado. +18." />
+<meta name="description" content="Descuadre detecta surebets entre casas .es y te dice cuánto poner en cada casa. Acceso solo con Pro: 19,99 €/mes o 199 €/año, sin plan de 0 € ni prueba. Modo papel público como prueba de resultados. Sin beneficio garantizado. +18." />
 <link rel="canonical" href="https://descuadre.dpdns.org/" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content="es_ES" />
 <meta property="og:title" content="Descuadre — Surebets entre casas .es, calculadas" />
-<meta property="og:description" content="Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque. Surebets entre casas .es, con calculadora, saldos e historial en Gratis. +18." />
+<meta property="og:description" content="Solo Pro, pagando de una: 19,99 €/mes o 199 €/año. Surebets entre casas .es con patas, calculadora, combinadas, saldos e historial. Sin pago, candado. +18." />
 <meta property="og:url" content="https://descuadre.dpdns.org/" />
 <meta property="og:image" content="https://descuadre.dpdns.org/assets/descuadre-corporativo.webp" />
 <meta property="og:image:alt" content="Descuadre. Aquí gana la banca y ganas tú" />
@@ -567,7 +567,7 @@
   .event-calc .calc-note{color:var(--muted);font-size:.85rem;line-height:1.55;margin:14px 0 0}
   .event-calc .calc-note strong{color:var(--ink-2)}
 
-  /* ---------- calculadora gratuita ---------- */
+  /* ---------- calculadora Pro ---------- */
   .calc-card{
     background:var(--surface);border:1px solid var(--line);border-radius:20px;
     box-shadow:var(--shadow);padding:30px;
@@ -689,7 +689,7 @@
     .stat .s-val{font-size:1.18rem}
   }
 
-  /* ---------- comparativa Gratis vs Pro + candados ---------- */
+  /* ---------- comparativa acceso sin pago vs Pro + candados ---------- */
   .compare{margin:0 0 42px;scroll-margin-top:84px}
   .compare-title{
     margin:0 0 10px;font-size:clamp(1.45rem,3.6vw,2rem);line-height:1.22;
@@ -750,7 +750,7 @@
     .locked-leg .ll-blur{white-space:normal}
   }
 
-  /* calculadora solo con cuenta gratis: sin sesión se ve el candado */
+  /* calculadora solo con cuenta con Pro pagado: sin sesión se ve el candado */
   .calc-lock{display:none}
   html.guest-locked .putget,
   html.guest-locked .event-calc,
@@ -777,7 +777,7 @@
   }
   .calc-lock a:hover{background:#096a3a}
 
-  /* tarjeta de activa tras la primera gratis: evento y ROI, patas con candado */
+  /* tarjeta de activa tras la acceso Pro: evento y ROI, patas con candado */
   .active-locked .locked-legs{margin-top:14px;background:rgba(255,255,255,.82)}
   .active-locked .sa-cta{
     margin-top:14px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;
@@ -790,9 +790,9 @@
     background:var(--green-bright);color:var(--navy);font-weight:760;text-decoration:none;
   }
 
-  /* ----- primera gratis: candado de plan en surebets activas -----
-     Sin cuenta, o con la primera ya reclamada en Gratis, de una activa
-     solo se ven evento y ROI. La primera reclamada y Pro ven las patas.
+  /* ----- acceso Pro: candado de plan en surebets activas -----
+     Sin Pro pagado, de una activa solo se ven evento y ROI.
+     Solo Pro ve las patas.
      Las caducadas (historial) nunca se bloquean. */
   .surebet-alert.is-plan-locked .amount-hero,
   .surebet-alert.is-plan-locked ul,
@@ -1541,7 +1541,7 @@
 
   .rs-fine{margin:10px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
 
-  /* banner primera pantalla: la primera gratis, sin letra pequeña */
+  /* banner primera pantalla: la acceso Pro, sin letra pequeña */
   .first-free-banner{
     display:flex;align-items:center;gap:18px 34px;flex-wrap:wrap;
     background:var(--surface);border:2px solid var(--green);border-radius:20px;
@@ -1619,7 +1619,7 @@
   /* Usuario Pro: ya sabe qué es una surebet, así que fuera toda la
      explicación (sección, enlace del banner y definición de «pata»)
      y directa a lo funcional: semáforo, eventos, calculadora y cuenta.
-     Invitados y Gratis la siguen viendo: es el gancho de entrada.
+     Sin Pro se ve la presentación y el modo papel público.
      La clase la pone el JS al comprobar profiles.plan = pro. */
   html.pro-user #que-es,
   html.pro-user .ffb-gloss,
@@ -1933,7 +1933,7 @@
   }
   /* ============================================================
      REDISEÑO PREMIUM 2026 — fintech oscura, en toda la web
-     (vista invitado/Gratis y vista Pro, categorías y tarjetas).
+     (vista sin Pro y vista Pro, categorías y tarjetas).
      Solo presentación: funciones, Supabase, partidos automáticos,
      planes y candados quedan intactos.
      ============================================================ */
@@ -2045,7 +2045,7 @@
   .rs-warn{border-radius:16px}
   .rs-pro{border-radius:18px;background:rgba(4,16,30,.7);border:1px solid rgba(47,191,113,.45)}
 
-  /* banner primera gratis: tarjeta blanca con profundidad */
+  /* banner acceso Pro: tarjeta blanca con profundidad */
   .first-free-banner{
     border:2px solid rgba(47,191,113,.75);border-radius:30px;padding:36px 40px;
     background:linear-gradient(180deg,#ffffff,#f2faf5);
@@ -2317,7 +2317,7 @@
   .invite-btn:hover{background:linear-gradient(135deg,#4ad18a,#1cab60)}
   .invite-btn svg{flex:none}
   .invite-note{margin:14px 0 0;color:#a9c2d6;font-size:.9rem;line-height:1.6}
-  /* referidos: mes gratis para ambos al cumplir el invitado un año de Pro */
+  /* referidos: mes incluido para ambos al cumplir el invitado un año de Pro */
   .referral-box{
     margin:16px 0 0;border:1px solid rgba(74,209,138,.6);
     background:rgba(7,48,31,.55);border-radius:18px;padding:17px 18px;color:#dbe9f4;
@@ -2638,7 +2638,7 @@
   .rs-fine{margin-top:8px;font-size:.82rem}
   .rs-paper-link{margin-top:7px;font-size:.88rem}
 
-  /* banner primera gratis: una franja corta, título + botón */
+  /* banner acceso Pro: una franja corta, título + botón */
   .first-free-banner{
     flex-wrap:nowrap;align-items:center;gap:16px 30px;
     padding:18px 24px;border-radius:22px;
@@ -3453,26 +3453,26 @@
 
   <!-- ============ HERO: LOGO, ESLOGAN Y SEMÁFORO DE HOY ============ -->
   <div class="wrap hero">
-    <!-- Banner primera pantalla: qué es gratis, qué es Pro y qué
+    <!-- Banner primera pantalla: acceso solo Pro y qué
          toca hacer, según la sesión. Lo actualiza el JS con el
          estado real de la cuenta (sin cuenta / primera disponible /
-         primera reclamada / Pro). Sin letra pequeña: si ahora no
+         sin Pro / Pro). Sin letra pequeña: si ahora no
          hay ninguna activa, se dice; beneficio nunca garantizado. -->
     <div class="first-free-banner" id="first-free-banner" data-state="guest" role="region" aria-labelledby="ffb-title">
       <div class="ffb-main">
-        <p class="ffb-title" id="ffb-title">Tu primera surebet, <span class="ffb-free">gratis</span></p>
-        <p class="ffb-sub" id="ffb-sub">Crea tu cuenta, reclámala con patas, casas e importes. Las siguientes, en Pro.</p>
+        <p class="ffb-title" id="ffb-title">Descuadre es <span class="ffb-free">solo Pro</span></p>
+        <p class="ffb-sub" id="ffb-sub">Pagando de una: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, las patas van con candado.</p>
         <ol class="ffb-steps" id="ffb-steps" aria-label="Cómo funciona">
-          <li><span class="n" aria-hidden="true">1</span><span id="ffb-step-1">Crea tu cuenta gratis</span></li>
-          <li><span class="n" aria-hidden="true">2</span><span>Reclama la primera con patas</span></li>
-          <li><span class="n" aria-hidden="true">3</span><span>Las siguientes, en Pro</span></li>
+          <li><span class="n" aria-hidden="true">1</span><span id="ffb-step-1">Crea tu cuenta</span></li>
+          <li><span class="n" aria-hidden="true">2</span><span>Paga Pro y desbloquea las patas</span></li>
+          <li><span class="n" aria-hidden="true">3</span><span>Todas las activas, con aviso inmediato</span></li>
         </ol>
         <p class="ffb-gloss"><strong>¿Qué es una pata?</strong> Cada apuesta que forma la surebet. Por ejemplo: una pata en una casa cubre un resultado y otra pata en otra casa cubre el contrario; entre todas, cubres todo salga lo que salga.</p>
-        <p class="ffb-note" id="ffb-note"><strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.</p>
+        <p class="ffb-note" id="ffb-note"><strong>Sin plan de 0 € ni prueba.</strong> El modo papel público enseña los resultados; el acceso a las patas, la calculadora y las combinadas es solo con Pro pagado. El beneficio es teórico, nunca garantizado.</p>
         <p class="ffb-explain"><a href="#que-es">¿Qué es una surebet? Te lo explicamos en 30 segundos, con lo bueno y lo malo&nbsp;↓</a></p>
       </div>
       <div class="ffb-action">
-        <a class="ffb-cta" id="ffb-cta" href="#cuenta">Crear cuenta gratis</a>
+        <a class="ffb-cta" id="ffb-cta" href="#cuenta">Crear cuenta y pagar Pro</a>
         <a class="ffb-secondary" id="ffb-secondary" href="#cuenta">Ya tengo cuenta · Iniciar sesión</a>
         <p class="ffb-age-row"><span class="ffb-age" role="img" aria-label="Solo para mayores de 18 años">+18</span> Solo para mayores de edad</p>
       </div>
@@ -3567,7 +3567,7 @@
             <li><span class="sc-result">No marcan los dos (marca uno o ninguno, incluido 0-0) → ganas</span><span class="sc-money">Cobras <span data-sa-get="1">302,40&nbsp;€</span> <small>(<span data-sa-profit-for="1">+2,40&nbsp;€</span>)</small></span></li>
           </ul>
         </div>
-        <button type="button" class="make-real-btn session-swap" data-make-real>Crear cuenta y reclamar mi primera gratis</button>
+        <button type="button" class="make-real-btn session-swap" data-make-real>Crear cuenta y pagar Pro</button>
         <p class="operation-status session-swap" data-operation-status aria-live="polite"><strong>Modo papel, sin dinero real:</strong> con 300&nbsp;€ cobras 302,40&nbsp;€ (+2,40&nbsp;€) marquen los dos o no marquen los dos. El empate no es un resultado aparte: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Cuotas de la foto de las 09:24, no en directo: verifica en Betway.es y bet365.es que la cuota y las reglas de «Ambos equipos marcan» siguen igual antes de confirmar nada. Beneficio teórico, no garantizado. +18</p>
         <p class="balance-check" data-balance-check aria-live="polite"></p>
       </div>
@@ -3840,14 +3840,14 @@
 
 
       <!-- Plantilla reutilizable · estado VERDE.
-           Modelo primera gratis: la cuenta gratis reclama 1 surebet activa
+           Modelo solo Pro: sin pago, candado
            con patas; al guardarla queda marcada (profiles.free_used si existe
            la columna y, en todo caso, como operación guardada) y las
            siguientes activas se bloquean con CTA a Pro. Pro desbloquea
            todas. La tarjeta activa se publica como [data-surebet-calc] con
            sus patas y el JS aplica el candado según plan y operaciones.
-           Al caducar, pasa al historial, completo también en Gratis. -->
-      <template id="semaforo-verde-gratis">
+           Al caducar, pasa al historial, completo también sin Pro. -->
+      <template id="semaforo-verde-pro">
         <div class="today-status today-status--green" role="status" aria-label="Estado de hoy: hay una surebet activa">
           <div class="traffic" aria-hidden="true">
             <span class="lamp red"></span>
@@ -3857,34 +3857,34 @@
           <div class="ts-body">
             <p class="ts-label">Semáforo de hoy</p>
             <p class="ts-title">Hay una surebet activa</p>
-            <p class="ts-detail">Evento · <span class="ts-roi">ROI +0,00&nbsp;%</span> · con tu cuenta gratis reclamas tu primera activa con patas; las siguientes, en Pro.</p>
+            <p class="ts-detail">Evento · <span class="ts-roi">ROI +0,00&nbsp;%</span> · las patas solo se ven con Pro pagado.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#comparativa">Ver qué desbloquea Pro <span aria-hidden="true">→</span></a>
-            <p class="ts-note">Gratis te deja probarlo de verdad; Pro te avisa antes de que caduque. Ningún beneficio está garantizado.</p>
+            <p class="ts-note">Solo Pro, pagando de una: te avisa antes de que caduque. Ningún beneficio está garantizado.</p>
           </div>
         </div>
       </template>
 
       <!-- Plantilla de referencia · cómo se ve una ACTIVA bloqueada cuando
-           ya se reclamó la primera gratis (o sin cuenta): solo evento y ROI,
+           ya se reclamó la acceso Pro (o sin cuenta): solo evento y ROI,
            patas con candado. En la tarjeta real [data-surebet-calc] este
            candado lo inserta el JS según profiles.plan y nº de operaciones. -->
-      <template id="surebet-activa-gratis">
-        <div class="surebet-alert active-locked" data-kickoff="" role="note" aria-label="Surebet activa, patas bloqueadas en Gratis">
+      <template id="surebet-activa-pro">
+        <div class="surebet-alert active-locked" data-kickoff="" role="note" aria-label="Surebet activa, patas bloqueadas sin Pro">
           <div class="sa-head">
             <h4>Surebet activa</h4>
             <span class="sa-roi">ROI +0,00&nbsp;%</span>
           </div>
-          <p class="simple-match">Evento · ya has reclamado tu primera gratis: de esta activa se ve el evento y su ROI</p>
+          <p class="simple-match">Evento · sin Pro pagado: de esta activa se ve el evento y su ROI</p>
           <div class="locked-legs">
-            <p class="ll-title">Patas bloqueadas en Gratis</p>
+            <p class="ll-title">Patas bloqueadas sin Pro</p>
             <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
             <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
-            <p class="ll-note">Tu primera activa sí fue con patas visibles al reclamarla. Cuando esta caduque, entrará en el historial completo, también en Gratis.</p>
+            <p class="ll-note">Las patas solo se ven con Pro pagado. El modo papel público queda como prueba de resultados.</p>
           </div>
           <div class="sa-cta">
-            <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque:</strong> aviso inmediato y todas las activas con patas, casas e importes al momento.</p>
-            <a href="#comparativa">Ver Gratis vs Pro</a>
+            <p><strong>Solo Pro, pagando de una, te avisa antes de que caduque:</strong> aviso inmediato y todas las activas con patas, casas e importes al momento.</p>
+            <a href="#comparativa">Ver Pro y precios</a>
           </div>
         </div>
       </template>
@@ -3904,7 +3904,7 @@
             <p class="ts-detail">0 surebets activas · con las cuotas consultadas hasta el momento, hoy no hay descuadre que aprovechar.</p>
             <p class="ts-updated">Actualizar fecha y hora al activarla</p>
             <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
-            <p class="ts-note"><strong>En Gratis ya es útil:</strong> eventos y marcadores <strong>cada minuto</strong>, información completa de cada partido e historial de caducadas. Y con tu cuenta, <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla; las siguientes, en Pro. Pro añade el aviso inmediato y todas las activas al momento. Ningún beneficio está garantizado.</p>
+            <p class="ts-note"><strong>Sin pagar</strong> solo ves la presentación y el modo papel público como prueba de resultados. <strong>Pro</strong> desbloquea eventos, información completa, historial, patas y aviso inmediato. Ningún beneficio está garantizado.</p>
           </div>
         </div>
       </template>
@@ -3916,7 +3916,7 @@
          Granada–Athletic (cerrada). Las 5 del escaneo del viernes
          18 dic 2026, 09:24, quedan pendientes hasta que se jueguen.
          Invitar: WhatsApp con mensaje ya escrito;
-         la primera gratis es una por persona, invite o no. -->
+         la acceso Pro es una por persona, invite o no. -->
     <section class="paper-invite" id="modo-papel" aria-labelledby="paper-title">
       <div class="paper-card">
         <span class="paper-eyebrow"><span class="dot" aria-hidden="true"></span>Modo papel · público · sin dinero real</span>
@@ -4127,27 +4127,27 @@
 
       <div class="invite-card" id="invitar" aria-labelledby="invite-title">
         <span class="invite-eyebrow">Invitar</span>
-        <h2 class="invite-title" id="invite-title">Pásaselo a un amigo. <span class="hl">Su primera, gratis.</span></h2>
-        <p class="invite-lede">Un toque y se abre <strong>WhatsApp con el mensaje ya escrito</strong>: eliges el contacto y lo envías. Tu amigo entra, crea su cuenta gratis y reclama <strong>su primera surebet activa con patas</strong>.</p>
-        <p class="invite-rule"><strong>La primera gratis es una por persona, invite o no.</strong> Invitar no te da otra surebet gratis a ti, y quien recibe la invitación tampoco tiene dos: cada cuenta tiene la suya, una sola vez.</p>
+        <h2 class="invite-title" id="invite-title">Pásaselo a un amigo. <span class="hl">Pro, pagando de una.</span></h2>
+        <p class="invite-lede">Un toque y se abre <strong>WhatsApp con el mensaje ya escrito</strong>: eliges el contacto y lo envías. Tu amigo entra, crea su cuenta y paga <strong>Pro para desbloquear las patas</strong>.</p>
+        <p class="invite-rule"><strong>El acceso es solo con Pro pagado, invite o no.</strong> Invitar no desbloquea nada: cada persona paga su Pro.</p>
         <div class="referral-box" aria-labelledby="referral-title">
-          <h3 id="referral-title">Y si tu amigo se hace Pro, <span class="hl">al año os lleváis un mes gratis cada uno</span>.</h3>
-          <p>Sin truco y sin prisa: el mes gratis no cae al apuntarse ni al primer pago. Cae cuando tu invitado <strong>cumple un año de Pro</strong>, y es <strong>para los dos</strong>: un mes para ti y otro para él.</p>
+          <h3 id="referral-title">Y si tu amigo se hace Pro, <span class="hl">al año os lleváis un mes incluido cada uno</span>.</h3>
+          <p>Sin truco y sin prisa: el mes incluido no cae al apuntarse ni al primer pago. Cae cuando tu invitado <strong>cumple un año de Pro</strong>, y es <strong>para los dos</strong>: un mes para ti y otro para él.</p>
           <ol class="referral-steps">
             <li><span class="n" aria-hidden="true">1</span><span><b>Le pasas tu enlace personal</b> de invitación (con tu sesión iniciada, el botón de abajo ya lo lleva).</span></li>
-            <li><span class="n" aria-hidden="true">2</span><span>Tu amigo crea su cuenta desde ese enlace y <b>se hace Pro</b> cuando Pro abra.</span></li>
-            <li><span class="n" aria-hidden="true">3</span><span>Cuando <b>cumpla un año de Pro</b>, os abonamos <b>1 mes de Pro gratis a cada uno</b>: a ti, que le enviaste el enlace, y a tu amigo.</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span>Tu amigo crea su cuenta desde ese enlace y <b>se hace Pro</b> al pagar Pro.</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span>Cuando <b>cumpla un año de Pro</b>, os abonamos <b>1 mes de Pro incluido a cada uno</b>: a ti, que le enviaste el enlace, y a tu amigo.</span></li>
           </ol>
-          <p class="referral-fine">Un mes para cada uno por cada amigo que cumpla el año. Si cancela antes de cumplirlo, no hay mes: por eso es al año y no antes. Pro aún está en preparación y todavía no cobramos nada; la invitación queda registrada desde ya para que cuente cuando abra.</p>
+          <p class="referral-fine">Un mes para cada uno por cada amigo que cumpla el año. Si cancela antes de cumplirlo, no hay mes: por eso es al año y no antes. Pro aún está en preparación y el acceso es pagando Pro; la invitación queda registrada desde ya para que cuente cuando abra.</p>
         </div>
-        <p class="invite-incoming" id="invite-incoming" hidden>Vienes con una invitación: al crear tu cuenta desde esta página quedará registrada quién te la envió. Tu primera surebet gratis es la tuya, una por persona.</p>
-        <p class="invite-personal" id="invite-personal"><strong>Tu enlace personal:</strong> inicia sesión y el botón de WhatsApp llevará tu código de invitación, para que el mes gratis os llegue a los dos cuando tu amigo cumpla un año de Pro. Sin sesión, el enlace es el general y no cuenta para nadie.</p>
+        <p class="invite-incoming" id="invite-incoming" hidden>Vienes con una invitación: al crear tu cuenta desde esta página quedará registrada quién te la envió. El acceso sigue siendo solo con Pro pagado.</p>
+        <p class="invite-personal" id="invite-personal"><strong>Tu enlace personal:</strong> inicia sesión y el botón de WhatsApp llevará tu código de invitación, para que el mes incluido os llegue a los dos cuando tu amigo cumpla un año de Pro. Sin sesión, el enlace es el general y no cuenta para nadie.</p>
         <button type="button" class="invite-copy" id="invite-copy" hidden>Copiar mi enlace de invitación</button>
         <p class="invite-msg">
           <span class="im-lbl">Mensaje que se enviará</span>
-          Te paso Descuadre: detecta surebets entre casas españolas (.es) y tu primera es gratis. Aquí gana la banca y ganas tú: <a id="invite-msg-link" href="https://descuadre.dpdns.org/">https://descuadre.dpdns.org/</a> (+18)
+          Te paso Descuadre: detecta surebets entre casas españolas (.es) y es solo Pro pagando. Aquí gana la banca y ganas tú: <a id="invite-msg-link" href="https://descuadre.dpdns.org/">https://descuadre.dpdns.org/</a> (+18)
         </p>
-        <a class="invite-btn" id="invite-btn" href="https://wa.me/?text=Te%20paso%20Descuadre%3A%20detecta%20surebets%20entre%20casas%20espa%C3%B1olas%20%28.es%29%20y%20tu%20primera%20es%20gratis.%20Aqu%C3%AD%20gana%20la%20banca%20y%20ganas%20t%C3%BA%3A%20https%3A//descuadre.dpdns.org/%20%28%2B18%29" target="_blank" rel="noopener noreferrer" aria-label="Invitar por WhatsApp: se abre WhatsApp con el mensaje de invitación ya escrito">
+        <a class="invite-btn" id="invite-btn" href="https://wa.me/?text=Te%20paso%20Descuadre%3A%20detecta%20surebets%20entre%20casas%20espa%C3%B1olas%20%28.es%29%20y%20es%20solo%20Pro%20pagando%3A%2019%2C99%20%E2%82%AC%2Fmes%20o%20199%20%E2%82%AC%2Fa%C3%B1o.%20Aqu%C3%AD%20gana%20la%20banca%20y%20ganas%20t%C3%BA%3A%20https%3A//descuadre.dpdns.org/%20%28%2B18%29" target="_blank" rel="noopener noreferrer" aria-label="Invitar por WhatsApp: se abre WhatsApp con el mensaje de invitación ya escrito">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg>
           Invitar por WhatsApp
         </a>
@@ -4442,7 +4442,7 @@
           <span class="si-pill">En 30 segundos, sin humo</span>
           <h2 class="si-title" id="si-title">Dos casas no se ponen de acuerdo. Tú cubres todo y <span class="hl">cobras salga lo que salga</span>.</h2>
           <p class="si-lede">Eso es una <strong>surebet</strong>. Cuando dos casas .es ponen cuotas que no encajan entre sí, apuestas a <strong>todos los resultados</strong> repartiendo tu dinero entre ellas. A cada una de esas apuestas la llamamos <strong>una pata</strong>: gane quien gane, la pata que acierta paga más de lo que pusiste en total. No adivinas el partido: <strong>haces cuentas contra el descuadre</strong>.</p>
-          <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina aprovecharlas todas, a tiempo, semana tras semana. Por eso <strong>la primera te la damos gratis</strong>: para que lo compruebes con tus propios ojos.</p>
+          <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina aprovecharlas todas, a tiempo, semana tras semana. Por eso enseñamos el <strong>modo papel público</strong>: para que compruebes los resultados con tus propios ojos antes de pagar Pro.</p>
         </div>
         <div class="si-example" aria-label="Ejemplo real de hoy: Granada contra Athletic Club">
           <div class="si-ex-head">
@@ -4498,7 +4498,7 @@
       <div class="si-needs">
         <h3>Qué necesitas para hacerlo</h3>
         <ul>
-          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuenta gratis</b> en Descuadre</span></li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuenta con Pro pagado</b> en Descuadre</span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cuentas en casas .es</b> (+18)</span></li>
           <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Saldo repartido</b> entre ellas</span></li>
         </ul>
@@ -4512,7 +4512,7 @@
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Beneficio teórico salga lo que salga:</b> no dependes de acertar el resultado.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Sin adivinar el resultado:</b> es aritmética contra el descuadre, no suerte.</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Casas legales .es</b> y tu dinero siempre en tus cuentas.</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>La primera entera gratis,</b> con patas, casas e importes, para probarlo de verdad.</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Modo papel público,</b> con resultados y operaciones simuladas, como prueba antes de pagar.</span></li>
           </ul>
         </div>
         <div class="si-gb bad">
@@ -4529,10 +4529,10 @@
 
       <div class="si-cta">
         <div class="si-cta-main">
-          <p class="si-cta-title">La primera, entera y <span class="hl">gratis</span>. Las siguientes, en Pro.</p>
-          <p class="si-cta-note">Gratis la primera, después lo otro: Pro te avisa en el momento y desbloquea todas las activas antes de que caduquen. Sin tarjeta para empezar. Beneficio teórico, nunca garantizado. +18.</p>
+          <p class="si-cta-title">Solo Pro, <span class="hl">pagando de una</span>. Todas las activas, con aviso inmediato.</p>
+          <p class="si-cta-note">Pro te avisa en el momento y desbloquea todas las activas antes de que caduquen. Pagando de una: 19,99 €/mes o 199 €/año. Beneficio teórico, nunca garantizado. +18.</p>
         </div>
-        <a class="si-cta-btn session-swap" id="intro-cta" href="#cuenta">Crear cuenta gratis</a>
+        <a class="si-cta-btn session-swap" id="intro-cta" href="#cuenta">Crear cuenta y pagar Pro</a>
       </div>
     </section>
 
@@ -4587,7 +4587,7 @@
   <section id="eventos-hoy">
     <div class="wrap">
       <h2>Partidos de hoy y mañana</h2>
-      <p class="sec-lede">Partidos de <strong>hoy y mañana</strong> en las ligas principales, agrupados <strong>por competición</strong> y refrescados <strong>cada minuto</strong> desde ESPN: equipos, hora, estado, minuto y marcador. <strong>Toca un partido</strong> para abrir su calculadora con tu importe (con la cuenta gratis). Las <strong>cuotas .es guardadas</strong> solo aparecen cuando el partido coincide con la última consulta y llevan su fecha y hora; en el resto, la calculadora es <strong>manual</strong>: eliges casa y introduces la cuota que veas.</p>
+      <p class="sec-lede">Partidos de <strong>hoy y mañana</strong> en las ligas principales, agrupados <strong>por competición</strong> y refrescados <strong>cada minuto</strong> desde ESPN: equipos, hora, estado, minuto y marcador. <strong>Toca un partido</strong> para abrir su calculadora con tu importe (con la cuenta con Pro pagado). Las <strong>cuotas .es guardadas</strong> solo aparecen cuando el partido coincide con la última consulta y llevan su fecha y hora; en el resto, la calculadora es <strong>manual</strong>: eliges casa y introduces la cuota que veas.</p>
       <p class="leagues-covered"><strong>Competiciones automáticas:</strong> LaLiga, Premier League, Serie A, Bundesliga, Ligue 1, Champions League, Europa League, Conference League y Copa del Rey. Solo se muestran las competiciones con partidos hoy o mañana. El escáner de surebets en casas .es puede mirar además otros deportes y mercados de 2 o 3 resultados.</p>
       <span class="live-refresh" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</span><span class="updated" id="odds-snapshot-note">Cuotas .es guardadas solo si el partido coincide · fecha y hora en cada tarjeta · pueden cambiar: verifica en la casa antes de confirmar</span>
       <p class="events-warning" id="events-espn-warning" role="status" aria-live="polite" hidden></p>
@@ -4660,7 +4660,7 @@
           <p class="event-meta">Nuevo Mirandilla (JP Financial Estadio Cádiz) · M+ LaLiga 3</p>
           <div class="live-no-odds">
             <strong>Partido finalizado · cuotas en directo ya no aplican</strong>
-            <span>Este partido ya terminó según su hora estimada de fin: no coloques apuestas con el marcador antiguo. La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.</span>
+            <span>Este partido ya terminó según su hora estimada de fin: no coloques apuestas con el marcador antiguo. La calculadora manual de abajo sigue disponible con tu cuenta con Pro pagado para otros eventos.</span>
           </div>
           <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
@@ -4707,7 +4707,7 @@
           <p class="event-meta">Estadi Nacional, Andorra la Vella · M+ LaLiga 4</p>
           <div class="live-no-odds">
             <strong>Partido finalizado · cuotas en directo ya no aplican</strong>
-            <span>Este partido ya terminó según su hora estimada de fin: no coloques apuestas con el marcador antiguo. La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.</span>
+            <span>Este partido ya terminó según su hora estimada de fin: no coloques apuestas con el marcador antiguo. La calculadora manual de abajo sigue disponible con tu cuenta con Pro pagado para otros eventos.</span>
           </div>
           <details open>
             <summary>Información del evento · plantilla, posición e histórico</summary>
@@ -5240,7 +5240,7 @@
         <div class="sport-empty">
           <p><strong>Sin eventos cargados todavía aquí.</strong> El escáner es mundial en casas .es: béisbol (MLB y ligas del mundo), NFL, hockey hielo (NHL y ligas europeas), balonmano, voleibol, rugby, snooker, tenis de mesa, críquet, fútbol sala, bádminton, squash, golf en duelos de 2 o 3 resultados, motor en duelos y cualquier competición del mundo donde el mercado sea de <strong>2 o 3 resultados</strong> y se pueda cubrir entero entre casas .es.</p>
           <p><strong>No es práctico:</strong> el ganador de una carrera de F1 tiene unos 20 resultados posibles; cubrirlos todos entre casas .es no es práctico y queda fuera. En motor solo entrarían mercados de 2 o 3 resultados, como duelos entre pilotos.</p>
-          <p>Con el cupo gratuito de consultas de cuotas, los deportes y competiciones <strong>rotan por rondas de escaneo</strong>: no entran todos a la vez. Cuando una categoría tenga partidos escaneados, aparecerán aquí por competición, igual que Fútbol.</p>
+          <p>Con el cupo de consultas de cuotas, los deportes y competiciones <strong>rotan por rondas de escaneo</strong>: no entran todos a la vez. Cuando una categoría tenga partidos escaneados, aparecerán aquí por competición, igual que Fútbol.</p>
         </div>
       </div>
 
@@ -5264,20 +5264,20 @@
 
       <div class="free-limits">
         <div>
-          <h3 class="session-swap" id="fl-guest-title">Gratis incluye, de verdad</h3>
+          <h3 class="session-swap" id="fl-guest-title">Sin Pro, solo la prueba en papel</h3>
           <ul>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>: partidos de hoy y mañana por deporte y competición</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Cada partido con su calculadora</b>: cuotas .es guardadas con fecha y hora cuando coinciden, y manual en el resto, con cuánto pones / cuánto cobras</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta gratis; las siguientes, en Pro</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> con la cuenta gratis: introduces tu importe y ves cuánto pones, cuánto cobras y el beneficio</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>las surebets activas con patas visibles en Pro</b> con Pro pagado</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> con la cuenta con Pro pagado: introduces tu importe y ves cuánto pones, cuánto cobras y el beneficio</span></li>
           </ul>
         </div>
         <div>
-          <h3 class="session-swap" id="fl-account-title">Tu cuenta gratis y lo que añade Pro</h3>
+          <h3 class="session-swap" id="fl-account-title">Tu cuenta con Pro pagado y lo que añade Pro</h3>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="fl-account-line"><b>Cuenta gratis: calculadora, saldos y operaciones</b> · guardas tus casas, cuánto tienes en cada una y lo que preparas</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="fl-account-line"><b>Cuenta con Pro pagado: calculadora, saldos y operaciones</b> · guardas tus casas, cuánto tienes en cada una y lo que preparas</span></li>
             <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: aviso inmediato y todas las activas con patas al momento</b>, mercados amplios y escáner de combinadas</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · próximamente</span></li>
+            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span><b>Pro: reparto según tu saldo</b> en cada casa e <b>informe anual para Hacienda</b> · pagando de una</span></li>
           </ul>
         </div>
       </div>
@@ -5297,8 +5297,8 @@
         <div class="surebets-extra">
         <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de hoy, 18 dic a las 09:24 (<span data-scan-age>hace más de 5 horas</span>; 195 partidos, cobertura parcial por el límite 429 en varias casas; foto de cuotas, no en directo y sin confirmar ahora), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
         <div class="rs-pro">
-          <p><strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> En Gratis tienes los partidos y marcadores cada minuto, la información completa, la calculadora con tu importe, tu cuenta con saldos y operaciones, este historial de caducadas y <strong>tu primera surebet activa con las patas visibles</strong> al reclamarla con tu cuenta para probarla entera; las siguientes, en Pro. Pro es para no perderte ninguna: aviso inmediato y todas las activas con patas al momento.</p>
-          <a href="#comparativa">Ver la diferencia Gratis vs Pro</a>
+          <p><strong>Solo Pro, pagando de una. Sin pago, candado.</strong> Sin pagar solo ves la presentación y el modo papel público como prueba de resultados. Con Pro tienes partidos, información completa, calculadora, saldos, operaciones, historial y todas las activas con patas y aviso inmediato.</p>
+          <a href="#comparativa">Ver Pro y precios</a>
         </div>
         </div>
   <!-- ============ HACERLA REALIDAD: CUENTA Y MODELO ============ -->
@@ -5307,12 +5307,8 @@
       <div class="make-real-panel">
         <h2>Hacerla realidad: de ver el descuadre a colocarlo</h2>
         <p class="mr-lede session-swap" id="mr-lede">
-          <strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong>
-          En Gratis tienes eventos y marcadores cada minuto, la información completa de los partidos, la calculadora
-          con tu importe, tu cuenta con saldos y operaciones, el historial de caducadas y tu primera surebet activa gratis con
-          patas visibles al reclamarla con tu cuenta. Pro es el paso siguiente: aviso inmediato y todas las
-          activas con patas al momento, mercados amplios, combinadas, reparto por saldo e informe para Hacienda.
-          Por eso tiene sentido pagar 19,99&nbsp;€: no por poder probarlo, sino por no perderte ninguna.
+          <strong>Solo Pro, pagando de una. Sin pago, candado.</strong>
+          Sin pagar solo ves la presentación y el modo papel público como prueba de resultados. Con Pro tienes eventos, información completa, calculadora, saldos, operaciones, historial, aviso inmediato, todas las activas con patas, mercados amplios, combinadas, reparto por saldo e informe para Hacienda. 19,99&nbsp;€/mes o 199&nbsp;€/año.
         </p>
 
         <div class="session-summary" id="mr-session-summary" hidden>
@@ -5329,15 +5325,15 @@
           <li>
             <span class="n" aria-hidden="true">1</span>
             <div>
-              <h3 class="session-swap" id="mr-step1-title">Crea tu cuenta gratis</h3>
+              <h3 class="session-swap" id="mr-step1-title">Crea tu cuenta</h3>
               <p class="session-swap" id="mr-step1-text">Ya puedes crearla arriba con correo electrónico y contraseña. Guardas <strong>en qué casas .es tienes saldo y cuánto</strong> tienes en cada una. Nunca tus claves de las casas ni tu dinero.</p>
             </div>
           </li>
           <li>
             <span class="n" aria-hidden="true">2</span>
             <div>
-              <h3>Según tu plan, ves las patas</h3>
-              <p>En Gratis, tu <strong>primera surebet activa va con patas visibles al reclamarla con tu cuenta</strong>. <strong>Pro</strong> te avisa al momento de todas las activas, con patas, casas e importes repartidos <strong>según tu saldo</strong> en cada casa.</p>
+              <h3>Con Pro pagado, ves las patas</h3>
+              <p>Sin pagar, <strong>candado</strong>. <strong>Pro</strong> te avisa al momento de todas las activas, con patas, casas e importes repartidos <strong>según tu saldo</strong> en cada casa.</p>
             </div>
           </li>
           <li>
@@ -5350,29 +5346,17 @@
         </ol>
 
         <div class="tiers">
-          <article class="tier">
-            <span class="tier-tag session-swap" id="tier-free-tag">Ya funciona</span>
-            <h3 class="session-swap" id="tier-free-title">Gratis</h3>
-            <p class="tier-price mono">0&nbsp;€</p>
-            <p class="tier-for session-swap" id="tier-free-for">Para probarlo de verdad, sin pagar.</p>
-            <ul>
-              <li><b>Eventos y marcadores cada minuto</b>, por deporte y competición, e <b>información completa de los partidos</b></li>
-              <li><b>Historial de caducadas completo</b>, con patas y beneficio teórico</li>
-              <li>De una surebet activa, sin cuenta ves el <b>evento y su ROI</b></li>
-              <li><b>Con tu cuenta gratis: calculadora con tu importe</b> y tus casas, saldos y operaciones guardados</li>
-              <li><b>Reclama tu primera surebet activa con patas visibles</b> y colócala entera; al guardarla queda marcada y las siguientes son Pro</li>
-            </ul>
-          </article>
+          
 
           <article class="tier featured">
-            <span class="tier-tag">El completo · próximamente</span>
+            <span class="tier-tag">El completo · pagando de una</span>
             <h3>Pro</h3>
             <p class="tier-price mono">19,99&nbsp;€<small>/mes · o 199&nbsp;€/año</small></p>
             <p class="tier-for">Para enterarte al momento, no cuando ya se movió.</p>
             <ul>
-              <li>Todo lo de Gratis</li>
+              <li>Todo Descuadre, sin candados</li>
               <li><b>Aviso inmediato</b> cuando aparece una surebet</li>
-              <li><b>Todas las activas con patas, casas e importes al momento</b>, también tras reclamar tu primera gratis</li>
+              <li><b>Todas las activas con patas, casas e importes al momento</b>, sin candados</li>
               <li>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes, con <b>historial de escaneos</b></li>
               <li><b>Mercados amplios y hándicaps</b> en tiempo real cuando tengamos cuotas en directo</li>
               <li><b>Escáner automático de combinadas</b> como patas para mejorar el descuadre</li>
@@ -5382,14 +5366,12 @@
           </article>
         </div>
         <div class="mr-cta">
-          <a class="btn btn-primary session-swap" id="mr-account-cta" href="#cuenta" aria-describedby="mr-cta-note">Crear cuenta gratis</a>
-          <span class="soon-pill session-swap" id="mr-cta-pill">Cuenta gratis ya abierta</span>
+          <a class="btn btn-primary session-swap" id="mr-account-cta" href="#cuenta" aria-describedby="mr-cta-note">Crear cuenta y pagar Pro</a>
+          <span class="soon-pill session-swap" id="mr-cta-pill">Acceso solo con Pro pagado</span>
           <a class="btn btn-ghost" href="#planes">Ver planes y precios</a>
         </div>
         <p class="mr-note session-swap" id="mr-cta-note">
-          La <strong>cuenta gratis ya está abierta</strong>: solo pedimos email y contraseña para guardar tu perfil,
-          tus saldos y tus operaciones. Pro sigue en preparación y todavía no cobramos nada; cuando abra
-          Pro tendrá 7 días de prueba sin tarjeta. Y siempre igual: <strong>apostar se confirma manualmente en cada
+          La <strong>cuenta se crea para pagar Pro</strong>: pedimos email y contraseña para tu perfil. Sin pago, candado en saldos, operaciones, calculadora, patas y combinadas. Sin prueba: pagando de una. Y siempre igual: <strong>apostar se confirma manualmente en cada
           casa, con tu dinero en tus cuentas; nosotros no lo custodiamos</strong> y ningún beneficio está garantizado. +18.
         </p>
       </div>
@@ -5401,21 +5383,21 @@
     <details class="cat" id="cat-combinadas">
       <summary>
         <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
-        <span class="cat-txt"><strong>Combinadas</strong><small>Escáner automático de combinadas como patas</small></span>
-        <span class="cat-meta">Solo Pro</span>
+        <span class="cat-txt"><strong>Combinadas</strong><small>Escáner automático de combinadas como patas · solo pagando</small></span>
+        <span class="cat-meta">🔒 Solo Pro pagando</span>
         <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="cat-body">
   <section id="combinadas">
     <div class="wrap">
       <h2>Escáner automático de combinadas</h2>
-      <p class="sec-lede">Apartado propio, solo Pro. En cada escaneo cruzamos dos partidos distintos y montamos las 4 combinadas que cubren todas las combinaciones, cada una en una sola casa .es, con importe por pata y tabla de qué pasa según el resultado.</p>
+      <p class="sec-lede">Apartado propio, solo Pro pagando: pagando de una, sin prueba. En cada escaneo cruzamos dos partidos distintos y montamos las 4 combinadas que cubren todas las combinaciones, cada una en una sola casa .es, con importe por pata y tabla de qué pasa según el resultado.</p>
       <div class="feature wide">
         <div class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
         <div>
-          <h3>🔒 Solo en Pro</h3>
-          <p>En Gratis este apartado se ve, pero las patas de combinadas quedan con candado. En Pro verás las 4 combinadas con casa, cuota e importe. La cuota combinada es teórica: verifícala en la casa antes de confirmar. Sin beneficio garantizado. +18</p>
-          <span class="plan-chip">Solo Plan Pro</span>
+          <h3>🔒 Solo en Pro, pagando de una</h3>
+          <p>Combinadas es solo Pro pagando, sin prueba: las patas quedan con candado hasta pagar Pro. En Pro verás las 4 combinadas con casa, cuota e importe. La cuota combinada es teórica: verifícala en la casa antes de confirmar. Sin beneficio garantizado. +18</p>
+          <span class="plan-chip">🔒 Solo Plan Pro pagando</span>
           <p><a class="btn btn-primary" href="#planes">Ver Pro</a></p>
         </div>
       </div>
@@ -5427,7 +5409,7 @@
       <summary>
         <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-3.4 4-5 7.5-5s6.3 1.6 7.5 5"/></svg></span>
         <span class="cat-txt"><strong>Mi cuenta</strong><small>Saldos por casa, operaciones guardadas y calculadora</small></span>
-        <span class="cat-meta ">Gratis</span>
+        <span class="cat-meta ">🔒 Solo Pro</span>
         <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="cat-body">
@@ -5435,12 +5417,12 @@
   <section id="cuenta">
     <div class="wrap">
       <h2>Tu cuenta Descuadre</h2>
-      <p class="sec-lede session-swap" id="account-lede">Crea tu <strong>cuenta gratis</strong> con correo electrónico y contraseña: desbloqueas la <strong>calculadora con tu importe</strong> y guardamos tu perfil, tus saldos por casa y las operaciones que prepares. Y tendrás tu <strong>primera surebet activa con las patas visibles</strong> para colocarla entera al reclamarla; las siguientes serán Pro. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
+      <p class="sec-lede session-swap" id="account-lede">Crea tu cuenta con correo electrónico y contraseña y <strong>paga Pro</strong> (19,99&nbsp;€/mes o 199&nbsp;€/año) para desbloquear la <strong>calculadora, las patas, las combinadas, tus saldos y tus operaciones</strong>. Sin pago, candado. <strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos, no apostamos por ti y nunca te pediremos las claves de las casas.</p>
 
       <div class="account-grid">
         <div class="account-card" aria-label="Crear cuenta o iniciar sesión">
           <div id="auth-guest" class="session-swap">
-            <h3 id="auth-title">Crear cuenta gratis</h3>
+            <h3 id="auth-title">Crear cuenta y pagar Pro</h3>
             <p id="auth-intro">Tarda menos de un minuto. Si te pedimos verificar el correo electrónico, te llegará un enlace para confirmar la cuenta.</p>
 
             <div class="auth-tabs" role="group" aria-label="Crear cuenta o iniciar sesión">
@@ -5470,7 +5452,7 @@
                 <input type="checkbox" id="auth-remember" checked aria-label="Mantener sesión activa" />
                 <span><strong>Mantener sesión activa</strong><small>Seguirás dentro al recargar o volver a abrir la página. Desmárcalo en un dispositivo compartido: la sesión solo durará en esta pestaña.</small></span>
               </label>
-              <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Crear cuenta gratis</button>
+              <button type="submit" class="btn btn-primary auth-submit" id="auth-submit">Crear cuenta y pagar Pro</button>
               <div class="auth-links">
                 <button type="button" class="text-button" id="auth-switch">Ya tengo cuenta · iniciar sesión</button>
                 <button type="button" class="text-button" id="auth-forgot" hidden>He olvidado mi contraseña</button>
@@ -5483,10 +5465,10 @@
             <h3>Ya tienes cuenta</h3>
             <div class="session-box">
               <p>Sesión iniciada como<br /><strong id="user-email"></strong></p>
-              <span class="plan-pill" id="plan-pill">Plan gratis</span>
+              <span class="plan-pill" id="plan-pill">Sin Pro</span>
             </div>
-            <p>Tu <strong>calculadora ya está desbloqueada</strong> en cada partido. Guarda tus saldos a la derecha y registra tus operaciones; tu primera surebet activa irá con patas visibles al reclamarla, y confirmarás tú en cada casa.</p>
-            <p class="free-claim-status" id="free-claim-account-status" role="status"><strong>Tu primera gratis:</strong> comprobando tu cuenta…</p>
+            <p>Con <strong>Pro pagado</strong> tienes la calculadora desbloqueada, saldos y operaciones. Sin pago, candado. Confirmarás tú en cada casa.</p>
+            <p class="free-claim-status" id="free-claim-account-status" role="status"><strong>Tu acceso Pro:</strong> comprobando tu cuenta…</p>
             <div class="account-actions">
               <a class="btn btn-primary" href="#eventos-hoy">Ver surebets de hoy</a>
               <button type="button" class="btn btn-ghost" id="auth-signout">Cerrar sesión</button>
@@ -5566,8 +5548,8 @@
     <details class="cat" id="cat-planes">
       <summary>
         <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>
-        <span class="cat-txt"><strong>Planes</strong><small>Gratis te deja probarlo · Pro te avisa antes de que caduque</small></span>
-        <span class="cat-meta ">Desde 0 €</span>
+        <span class="cat-txt"><strong>Planes</strong><small>Solo Pro, pagando de una</small></span>
+        <span class="cat-meta ">19,99 €/mes o 199 €/año</span>
         <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
       </summary>
       <div class="cat-body">
@@ -5576,35 +5558,16 @@
     <div class="wrap">
       <h2>Planes</h2>
       <p class="sec-lede session-swap" id="plans-lede">
-        Dos planes, sin letra pequeña: Gratis y Pro. <strong>Gratis te deja probarlo de verdad</strong>: partidos cada minuto, información completa,
-        calculadora con tu importe, cuenta con saldos y operaciones, historial de caducadas y tu primera surebet activa gratis con patas al reclamarla.
-        <strong>Pro te avisa antes de que caduque</strong>. Pro está en preparación y todavía no cobramos nada.
+        Un solo plan, sin letra pequeña: <strong>Pro, pagando de una</strong>. <strong>19,99&nbsp;€/mes o 199&nbsp;€/año</strong>. Sin pago no hay acceso a patas, calculadora, combinadas, saldos ni operaciones: candado. El modo papel público queda como prueba de resultados.
       </p>
 
       <div class="compare" id="comparativa" aria-labelledby="compare-title">
-        <h3 class="compare-title" id="compare-title">Gratis te deja probarlo de verdad. <span class="hl">Pro te avisa antes de que caduque.</span></h3>
-        <p class="compare-lede">El Gratis no es un escaparate: es para <strong>usarlo y comprobar que funciona</strong>, incluida una surebet entera con sus patas. Pro no te vende el acceso a probarlo; te vende <strong>no perderte ninguna</strong>: aviso inmediato y todas las activas al momento, antes de que la cuota se mueva.</p>
+        <h3 class="compare-title" id="compare-title">Solo Pro. <span class="hl">Sin pago, candado.</span></h3>
+        <p class="compare-lede">No hay plan de 0 €, ni primera surebet de regalo, ni prueba. Pro te da <strong>todas las activas con patas al momento</strong>, aviso inmediato, calculadora, combinadas, saldos y operaciones.</p>
         <div class="compare-grid">
-          <article class="compare-card free">
-            <span class="cc-tag">Gratis · 0&nbsp;€</span>
-            <h3>Lo pruebas de verdad</h3>
-            <p class="cc-sub">Todo lo que necesitas para usar Descuadre y colocar tu primera surebet, sin pagar.</p>
-            <ul>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>, por deporte y competición</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Información completa de los partidos</b>: cuotas .es, fichas, histórico y pones / cobras</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Calculadora con tu importe</b> y <b>cuenta con saldos y operaciones</b> guardados</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b>, con patas, casas y beneficio teórico</span></li>
-              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta gratis; las siguientes, en Pro</span></li>
-            </ul>
-            <div class="locked-legs" aria-label="Ejemplo de cómo se ven las surebets activas siguientes tras reclamar tu primera gratis">
-              <p class="ll-title">Y el resto de activas, en Gratis</p>
-              <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 1 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
-              <div class="locked-leg"><span class="lock-ic" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span><b>Pata 2 · casa oculta</b> · <span class="ll-blur">importe y cuota ocultos</span></span></div>
-              <p class="ll-note">Tu primera surebet activa gratis va entera, con patas. Las demás activas se ven con evento y ROI en Gratis; en Pro, todas con patas y aviso inmediato.</p>
-            </div>
-          </article>
+          
           <article class="compare-card pro">
-            <span class="cc-tag">Pro · próximamente</span>
+            <span class="cc-tag">Pro · 19,99&nbsp;€/mes o 199&nbsp;€/año</span>
             <h3>Te avisa antes de que caduque</h3>
             <p class="cc-sub">Para no perderte ninguna: todas las activas, al momento, mientras las cuotas siguen ahí.</p>
             <ul>
@@ -5617,46 +5580,30 @@
           </article>
         </div>
         <div class="first-free-steps" aria-labelledby="first-free-title">
-          <h4 id="first-free-title">Así funciona: la primera gratis, las próximas en Pro</h4>
-          <p>Como una muestra para probarlo entero, pero atada a tu cuenta para que no se pueda repetir creando cuentas nuevas.</p>
+          <h4 id="first-free-title">Así funciona: cuenta, pago y acceso</h4>
+          <p>Sin atajos: crear la cuenta no desbloquea nada. El acceso se abre con el pago de Pro.</p>
           <ol>
-            <li><span class="n" aria-hidden="true">1</span><span><b>Crea tu cuenta gratis.</b> Sin cuenta ves los eventos, el historial y, de una surebet activa, solo el evento y su ROI.</span></li>
-            <li><span class="n" aria-hidden="true">2</span><span><b>Reclama tu primera activa.</b> Con la cuenta gratis ves sus patas, casas e importes; al pulsar «Reclamar mi primera gratis» queda guardada como operación en tu cuenta y tu primera queda marcada como usada.</span></li>
-            <li><span class="n" aria-hidden="true">3</span><span><b>Las siguientes, en Pro.</b> Tras reclamar la primera, las demás activas se ven con evento y ROI y las patas con candado. <b>Pro las desbloquea todas</b>, con aviso inmediato antes de que caduquen.</span></li>
+            <li><span class="n" aria-hidden="true">1</span><span><b>Crea tu cuenta.</b> Sin pagar solo ves la presentación y el modo papel público como prueba de resultados.</span></li>
+            <li><span class="n" aria-hidden="true">2</span><span><b>Paga Pro:</b> 19,99&nbsp;€/mes o 199&nbsp;€/año. Con el pago se desbloquean patas, casas, importes, calculadora y combinadas.</span></li>
+            <li><span class="n" aria-hidden="true">3</span><span><b>Todas las activas, con aviso inmediato.</b> Sin pago, patas con candado. <b>Pro las desbloquea todas</b> antes de que caduquen.</span></li>
           </ol>
-          <p class="free-claim-status" id="free-claim-status" role="status"><strong>Tu primera gratis:</strong> crea tu cuenta gratis para poder reclamarla cuando haya una surebet activa. <a href="#cuenta">Crear cuenta gratis</a></p>
+          <p class="free-claim-status" id="free-claim-status" role="status"><strong>Acceso solo con Pro pagado:</strong> crea tu cuenta y paga Pro para ver las patas. <a href="#cuenta">Crear cuenta y pagar Pro</a></p>
         </div>
         <div class="compare-middle">
-          <p><b>Gratis · 0&nbsp;€:</b> con tu cuenta, calculadora con tu importe, casas, saldos y operaciones guardados, y tu primera surebet activa gratis con patas al reclamarla.</p>
-          <p><b>Pro · 19,99&nbsp;€/mes o 199&nbsp;€/año previsto:</b> aviso inmediato y <b>todas las activas con patas</b> al momento, no solo tu primera gratis.</p>
+          <p><b>Sin pago:</b> presentación y modo papel público como prueba de resultados. Patas, calculadora, combinadas, saldos y operaciones, con candado.</p>
+          <p><b>Pro · 19,99&nbsp;€/mes o 199&nbsp;€/año:</b> aviso inmediato y <b>todas las activas con patas</b> al momento.</p>
         </div>
-        <p class="compare-note">Pro está en preparación y <strong>todavía no cobramos nada</strong>. Cuando abra Pro tendrá 7 días de prueba sin tarjeta. Ningún beneficio está garantizado: la cuota puede moverse o una casa puede limitarte.</p>
+        <p class="compare-note">No hay prueba ni acceso sin pago. Ningún beneficio está garantizado: la cuota puede moverse o una casa puede limitarte.</p>
       </div>
 
       <div class="toggle" role="group" aria-label="Periodo de facturación">
         <button type="button" id="btn-monthly" aria-pressed="true">Mensual</button>
-        <button type="button" id="btn-yearly" aria-pressed="false">Anual · 2 meses gratis</button>
+        <button type="button" id="btn-yearly" aria-pressed="false">Anual · ahorras 40,88&nbsp;€</button>
       </div>
-      <p class="toggle-note" id="toggle-note">Precios mensuales previstos. El plan anual sale a dos meses gratis.</p>
+      <p class="toggle-note" id="toggle-note">Mensual 19,99&nbsp;€ o anual 199&nbsp;€: el anual ahorra 40,88&nbsp;€ frente a pagar mes a mes.</p>
 
       <div class="plans">
-        <!-- Gratis -->
-        <article class="plan">
-          <h3>Gratis</h3>
-          <p class="for">Para probarlo de verdad, sin pagar.</p>
-          <div class="price"><span class="amount mono">0&nbsp;€</span><span class="per">para siempre</span></div>
-          <p class="price-alt">&nbsp;</p>
-          <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Eventos y marcadores en directo, cada minuto</b>, por deporte y competición</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Información completa de los partidos</b>: cuotas .es, fichas e histórico</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Historial de caducadas completo</b> y <b>tu primera surebet activa con patas visibles</b> al reclamarla con tu cuenta; las siguientes, en Pro</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span class="session-swap" id="plan-free-account-line"><b>Con cuenta gratis: calculadora con tu importe</b> y tus casas, saldos y operaciones guardados</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin aviso inmediato ni todas las activas: eso es Pro</span></li>
-            <li class="off"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Sin mercados amplios en tiempo real, combinadas, reparto por saldo ni informe para Hacienda · solo en Pro</span></li>
-          </ul>
-          <div class="spacer"></div>
-          <a class="btn btn-primary session-swap" id="plan-free-cta" href="#cuenta">Crear cuenta gratis</a>
-        </article>
+        
 
         <!-- Pro -->
         <article class="plan featured">
@@ -5667,36 +5614,31 @@
             <span class="amount mono" data-monthly="19,99&nbsp;€" data-yearly="199&nbsp;€">19,99&nbsp;€</span>
             <span class="per" data-monthly="/mes" data-yearly="/año">/mes</span>
           </div>
-          <p class="price-alt" data-monthly="o 199&nbsp;€/año · 2 meses gratis" data-yearly="equivale a 16,58&nbsp;€/mes">o 199&nbsp;€/año · 2 meses gratis</p>
-          <p class="trial">Al abrir: 7 días gratis, sin tarjeta.</p>
+          <p class="price-alt" data-monthly="o 199&nbsp;€/año · ahorras 40,88&nbsp;€" data-yearly="equivale a 16,58&nbsp;€/mes">o 199&nbsp;€/año · ahorras 40,88&nbsp;€</p>
           <ul>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Todo lo del plan <b>Gratis</b>, cuenta y calculadora incluidas</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Cuenta, calculadora, saldos y operaciones incluidos</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span>Fútbol, tenis, baloncesto, pádel, dardos, boxeo, MMA, esports y más deportes, con <b>historial de escaneos</b> y panel con <b>todas</b> las surebets detectadas, con sus patas visibles</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escaneos más frecuentes</b> y <b>mercados amplios y hándicaps</b> en tiempo real cuando tengamos cuotas en directo</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escáner automático de combinadas</b> como patas para mejorar el descuadre · solo en Pro</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Escáner automático de combinadas</b> como patas para mejorar el descuadre · 🔒 solo en Pro pagando</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso inmediato y todas las activas con patas al momento</b> cuando aparece una surebet</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Filtros avanzados</b> por casa, mercado y beneficio mínimo</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Aviso de cuenta en riesgo</b> de limitación</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Reparto según tu saldo</b> en cada casa, y reparto óptimo entre casas</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Informe anual</b> para Hacienda</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Invita y suma meses:</b> si un amigo se hace Pro desde tu enlace y <b>cumple un año de Pro</b>, os lleváis <b>1 mes gratis cada uno</b></span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg><span><b>Invita y suma meses:</b> si un amigo se hace Pro desde tu enlace y <b>cumple un año de Pro</b>, os lleváis <b>1 mes incluido cada uno</b></span></li>
           </ul>
           <div class="spacer"></div>
-          <div class="soon">Próximamente · aún no cobramos</div>
+          <a class="btn btn-primary" href="#cuenta">Crear cuenta y pagar Pro</a>
         </article>
       </div>
 
       <div class="referral-plans" aria-labelledby="referral-plans-title">
-        <h3 id="referral-plans-title">Invitar tiene premio: al año, un mes gratis para los dos</h3>
-        <p>Ejemplo claro: tú invitas a un amigo con <strong>tu enlace personal</strong>, él se hace Pro y, cuando <strong>cumpla un año de Pro</strong>, os abonamos <strong>1 mes gratis a cada uno</strong>: a ti y a él. No al apuntarse y no al primer pago: tiene que ser un año de Pro de verdad, y si cancela antes no hay mes. Un mes para cada uno por cada amigo que lo cumpla. <a href="#invitar"><strong>Cómo invitar&nbsp;↑</strong></a></p>
+        <h3 id="referral-plans-title">Invitar tiene premio: al año, un mes incluido para los dos</h3>
+        <p>Ejemplo claro: tú invitas a un amigo con <strong>tu enlace personal</strong>, él se hace Pro y, cuando <strong>cumpla un año de Pro</strong>, os abonamos <strong>1 mes de Pro incluido a cada uno</strong>: a ti y a él. No al apuntarse y no al primer pago: tiene que ser un año de Pro de verdad, y si cancela antes no hay mes. Un mes para cada uno por cada amigo que lo cumpla. <a href="#invitar"><strong>Cómo invitar&nbsp;↑</strong></a></p>
       </div>
 
       <p class="plans-note session-swap" id="plans-note">
-        Estado actual: <strong>Gratis ya funciona</strong>: partidos y marcadores cada minuto, información completa, historial de caducadas
-        y tu primera surebet activa gratis con patas al reclamarla con tu cuenta; las siguientes, en Pro. La <strong>cuenta gratis ya está abierta</strong> con calculadora, saldos y operaciones.
-        Pro está <strong>próximamente</strong> y todavía no cobramos nada.
-        Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada.
-        Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
+        Acceso <strong>solo con Pro pagado</strong>: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, candado en patas, calculadora, combinadas, saldos y operaciones. El modo papel público queda como prueba de resultados. Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.
       </p>
     </div>
   </section>
@@ -5713,20 +5655,20 @@
       <div class="cat-body">
     <div class="hero-grid">
       <div>
-        <span class="status session-swap" id="hero-status"><span class="dot" aria-hidden="true"></span> Cuenta gratis ya abierta · aún no cobramos</span>
+        <span class="status session-swap" id="hero-status"><span class="dot" aria-hidden="true"></span> Solo Pro · 19,99 €/mes o 199 €/año</span>
         <h2 class="hero-headline">El <span class="hl">descuadre</span> entre casas, calculado antes de apostar.</h2>
         <p class="lede">
           Descuadre busca <strong>surebets entre casas de apuestas legales españolas (.es)</strong>.
-          Y el plan Gratis <strong>sí es útil</strong>: eventos y marcadores <strong>cada minuto</strong>, información completa
-          de los partidos, calculadora con tu importe y <strong>tu primera surebet activa con patas visibles</strong>
-          al reclamarla con tu cuenta gratis. Pro te avisa <strong>antes de que caduque</strong>, con todas las
+          Con <strong>Pro pagado</strong> tienes eventos y marcadores <strong>cada minuto</strong>, información completa
+          de los partidos, calculadora con tu importe y <strong>todas las surebets activas con patas visibles</strong>.
+          Pro te avisa <strong>antes de que caduque</strong>, con todas las
           activas al momento. Tú apuestas en tus cuentas, con tu dinero.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary session-swap" id="hero-account-cta" href="#cuenta">Crear cuenta gratis</a>
+          <a class="btn btn-primary session-swap" id="hero-account-cta" href="#cuenta">Crear cuenta y pagar Pro</a>
           <a class="btn btn-ghost" href="#eventos-hoy">Ver partidos de hoy</a>
         </div>
-        <p class="hero-note session-swap" id="hero-note">Gratis incluye partidos y marcadores <strong>cada minuto</strong>, información completa, historial de caducadas y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Con la <strong>cuenta gratis</strong> sumas la calculadora con tu importe y guardas casas, saldos y operaciones. Sin tarjeta y sin custodiar tu dinero. <a href="#comparativa">Gratis vs Pro, claro</a>.</p>
+        <p class="hero-note session-swap" id="hero-note">Sin pagar solo ves la presentación y el <strong>modo papel público</strong> como prueba de resultados. Con <strong>Pro pagado</strong> tienes partidos, información completa, surebets activas con patas, calculadora, combinadas, saldos y operaciones. Sin custodiar tu dinero. <a href="#comparativa">Pro y precios, claro</a>.</p>
       </div>
     </div>
   <!-- ============ CÓMO FUNCIONA ============ -->
@@ -5777,8 +5719,8 @@
           </div>
           <div>
             <h3>Escaneos de surebets</h3>
-            <p>Rondas automáticas de escaneo en las casas legales españolas buscando descuadres aprovechables. En Gratis ves el historial completo y tu primera surebet activa gratis con patas; Pro avisa de todas al momento.</p>
-            <span class="plan-chip">Gratis: la primera con patas · Pro: todas al momento</span>
+            <p>Rondas automáticas de escaneo en las casas legales españolas buscando descuadres aprovechables. Sin pagar solo ves el modo papel público; Pro avisa de todas las activas al momento, con patas.</p>
+            <span class="plan-chip">🔒 Solo Pro: todas las activas con patas al momento</span>
           </div>
         </div>
 
@@ -5789,7 +5731,7 @@
           <div>
             <h3>Patas según tu saldo</h3>
             <p>Con tu cuenta guardas tus casas y saldos, y en Pro el reparto se calcula con lo que tienes en cada casa, no con un importe ideal que luego no puedes cubrir.</p>
-            <span class="plan-chip session-swap" id="feature-account-chip">Cuenta gratis ya disponible · reparto por saldo en Pro</span>
+            <span class="plan-chip session-swap" id="feature-account-chip">🔒 Solo Pro pagando · reparto por saldo incluido</span>
           </div>
         </div>
 
@@ -5833,7 +5775,7 @@
           <div>
             <h3>Historial de escaneos</h3>
             <p>Cada ronda de escaneo queda registrada en Descuadre: qué se escaneó, cuándo y qué apareció. Sin humo: si no hay descuadre, no inventamos uno.</p>
-            <span class="plan-chip">Historial de caducadas en Gratis</span>
+            <span class="plan-chip">Historial de caducadas sin Pro</span>
           </div>
         </div>
         <div class="feature wide">
@@ -5842,7 +5784,7 @@
           </div>
           <div>
             <h3>Escáner automático de combinadas</h3>
-            <p>En cada escaneo, Descuadre cruza automáticamente dos partidos distintos (ambos marcan y más/menos goles) y monta las 4 combinadas que cubren todas las combinaciones de resultados, cada una en una sola casa .es, con el importe de cada pata y la tabla de qué pasa según el resultado. Combinar dos descuadres así puede subir el beneficio teórico sobre el mismo dinero, a cambio de colocar 4 combinadas. La cuota combinada es teórica (producto de las simples de esa casa): hay que verificarla en la casa antes de confirmar, porque puede aplicar límites o anular una selección. Sin beneficio garantizado. Solo en el plan Pro; en Gratis no se muestran las patas de combinadas.</p>
+            <p>En cada escaneo, Descuadre cruza automáticamente dos partidos distintos (ambos marcan y más/menos goles) y monta las 4 combinadas que cubren todas las combinaciones de resultados, cada una en una sola casa .es, con el importe de cada pata y la tabla de qué pasa según el resultado. Combinar dos descuadres así puede subir el beneficio teórico sobre el mismo dinero, a cambio de colocar 4 combinadas. La cuota combinada es teórica (producto de las simples de esa casa): hay que verificarla en la casa antes de confirmar, porque puede aplicar límites o anular una selección. Sin beneficio garantizado. Solo en el plan Pro pagando, de una: es solo Pro pagando, sin prueba; sin Pro no se muestran las patas de combinadas.</p>
             <span class="plan-chip">Solo Plan Pro</span>
           </div>
         </div>
@@ -5872,7 +5814,7 @@
         <li>Squash</li>
         <li>Y más <span>· donde haya mercado de 2 o 3 resultados en casas .es</span></li>
       </ul>
-      <p class="sports-note">El escáner es <strong>mundial en casas .es</strong>: competiciones de todo el mundo, no solo España o Europa. No todos se escanean a la vez: <strong>rotamos deportes y competiciones según el cupo gratuito</strong> de consultas de cuotas, priorizando fútbol, baloncesto/NBA y tenis y turnando el resto —boxeo, MMA, esports, pádel, dardos y los demás— para no agotar el cupo. Si un deporte tiene mercado de <strong>2 o 3 resultados</strong> en casas .es, puede entrar en la rotación; lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados, queda fuera.</p>
+      <p class="sports-note">El escáner es <strong>mundial en casas .es</strong>: competiciones de todo el mundo, no solo España o Europa. No todos se escanean a la vez: <strong>rotamos deportes y competiciones según el cupo de consultas</strong> de consultas de cuotas, priorizando fútbol, baloncesto/NBA y tenis y turnando el resto —boxeo, MMA, esports, pádel, dardos y los demás— para no agotar el cupo. Si un deporte tiene mercado de <strong>2 o 3 resultados</strong> en casas .es, puede entrar en la rotación; lo no práctico, como el ganador de una carrera de F1 con unos 20 resultados, queda fuera.</p>
     </div>
   </section>
 
@@ -5906,7 +5848,7 @@
           <p>
             Si el juego deja de ser un ocio, para y busca ayuda: el portal <strong>JugarBIEN</strong> de la
             Dirección General de Ordenación del Juego (DGOJ) reúne recursos de apoyo y autoexclusión, y la
-            línea gratuita de FEJAR atiende en el <strong class="mono">900&nbsp;200&nbsp;225</strong>.
+            línea de ayuda de FEJAR atiende en el <strong class="mono">900&nbsp;200&nbsp;225</strong>.
           </p>
         </div>
       </div>
@@ -5925,7 +5867,7 @@
       <span class="foot-brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 64 52" focusable="false"><rect x="3" y="3" width="36" height="25" rx="7" fill="none" stroke="#ffffff" stroke-width="5"/><rect x="25" y="24" width="36" height="25" rx="7" fill="#2fbf71"/><path d="M13 39h15M22 33l6 6-6 6" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span> Descuadre
         <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
       </span>
-      <span class="foot-status">Plan Gratis disponible · Pro próximamente · Juega con responsabilidad</span>
+      <span class="foot-status">Solo Pro · 19,99 €/mes o 199 €/año · Juega con responsabilidad</span>
     </div>
     <p>
       Descuadre es una herramienta de cálculo y escaneo de cuotas entre casas de apuestas legales españolas
@@ -6018,8 +5960,8 @@
       el.innerHTML = yearly ? el.getAttribute("data-yearly") : el.getAttribute("data-monthly");
     });
     note.textContent = yearly
-      ? "Precios anuales previstos: dos meses gratis frente a pagar mes a mes."
-      : "Precios mensuales previstos. El plan anual sale a dos meses gratis.";
+      ? "Precios anuales previstos: dos meses incluidos frente a pagar mes a mes."
+      : "Mensual 19,99&nbsp;€ o anual 199&nbsp;€: el anual ahorra 40,88&nbsp;€ frente a pagar mes a mes.";
   }
   if (btnMonthly && btnYearly) {
     btnMonthly.addEventListener("click", function () { setPeriod(false); });
@@ -6032,7 +5974,7 @@
      Escáner mundial en casas .es: cualquier competición del mundo con
      mercado de 2 o 3 resultados. Hoy solo Fútbol tiene partidos cargados;
      el resto de categorías se llenará en próximos escaneos, rotando por
-     el cupo gratuito. */
+     el cupo de consultas. */
   var SPORT_COMPETITIONS = {
     "futbol": [
       ["todas", "Todas"], ["laliga", "LaLiga"], ["premier", "Premier League"],
@@ -6170,7 +6112,7 @@
   }
   document.querySelectorAll(".match-item").forEach(initMatchItem);
 
-  /* ----- Calculadora integrada en cada partido (plan Gratis) ----- */
+  /* ----- Calculadora integrada en cada partido (acceso con Pro pagado) ----- */
   function parseNum(value) {
     if (typeof value !== "string") return NaN;
     var clean = value.replace(/\s/g, "").replace(",", ".");
@@ -6249,7 +6191,7 @@
     var checkEl = box.querySelector("[data-balance-check]");
     if (checkEl) checkEl.textContent = "";
     /* Al caducar entra en el historial completo: se retira el candado
-       de plan (primera gratis / Pro) si lo tenía puesto. */
+       de plan (acceso Pro / Pro) si lo tenía puesto. */
     if (typeof updateEntitlementUI === "function") updateEntitlementUI();
     var card = box.closest(".match-item");
     if (card) {
@@ -6516,12 +6458,12 @@
           liveBox.style.display = "";
           setText(strong, "Partido finalizado · ya no se puede apostar a este partido");
           setText(span, "Este partido ya terminó: no coloques apuestas con el marcador antiguo. " +
-            "La calculadora manual de abajo sigue disponible con tu cuenta gratis para otros eventos.");
+            "La calculadora manual de abajo sigue disponible con tu cuenta con Pro pagado para otros eventos.");
         } else if (inPlay) {
           liveBox.style.display = "";
           setText(strong, labelMinute + " · sin cuota .es cargada: calculadora manual");
           setText(span, "En directo no tenemos cuotas cargadas. Abre la calculadora manual " +
-            "de abajo con tu cuenta gratis, elige la casa en cada resultado 1, X y 2 e introduce la cuota " +
+            "de abajo con tu cuenta con Pro pagado, elige la casa en cada resultado 1, X y 2 e introduce la cuota " +
             "en directo que veas en ella: te dirá cuánto pones en cada pata y cuánto cobras si sale cada resultado.");
         } else if (manual) {
           liveBox.style.display = "";
@@ -7723,8 +7665,8 @@
       '<span class="copy-feedback" role="status"></span></div>';
     html += '<div class="make-real-mini" data-make-real-mini><div class="mrm-text">' +
       '<strong class="mrm-title session-swap">El siguiente paso: hacerla realidad</strong>' +
-      '<p class="mrm-copy session-swap">Con la cuenta gratis tienes calculadora, saldos y operaciones, y tu primera surebet activa gratis con patas visibles al reclamarla. Pro avisará al momento de todas las activas. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
-      '<a class="btn mrm-cta session-swap" href="#cuenta">Crear cuenta gratis</a></div>';
+      '<p class="mrm-copy session-swap">Con Pro pagado tienes calculadora, saldos, operaciones y todas las activas con patas. Sin pago, candado. Confirmas tú manualmente en cada casa: no custodiamos tu dinero.</p></div>' +
+      '<a class="btn mrm-cta session-swap" href="#cuenta">Crear cuenta y pagar Pro</a></div>';
     html += '<textarea class="calc-summary" rows="7" readonly hidden aria-label="Resumen del cálculo de ' + escDyn(home) + " – " + escDyn(away) + '"></textarea>';
     html += '<p class="calc-note">' + (hasPreOdds
         ? "Cuotas guardadas el " + escDyn(oddsLabel) + ". "
@@ -8145,22 +8087,22 @@
   var lastOperationTitle = "";
   var lastRegisteredSignature = "";
   var registeringOperation = false;
-  /* ----- Modelo primera gratis -----
-     Cuenta gratis: reclama 1 surebet activa con patas. Al guardarla
+  /* ----- Modelo acceso Pro -----
+     Solo Pro pagado ve las patas.
      queda marcada en profiles.free_used (si la columna existe) y, en
      todo caso, como operación guardada en operations. Las siguientes
      activas se bloquean con CTA a Pro; Pro desbloquea todas.
-     Regla de patas en una activa: plan pro, o gratis sin ninguna
+     Regla de patas en una activa: solo plan Pro pagado
      operación y sin free_used. La activa ya reclamada (misma operación
      guardada) sigue visible para poder colocarla. */
   var currentPlan = null; /* null = aún sin comprobar; "free" | "pro" */
   var profileFreeUsed = false;
-  /* La primera gratis se comprueba con dos fuentes: profiles
+  /* La acceso Pro se comprueba con dos fuentes: profiles
      (plan + free_used) y operations (nº de operaciones). Basta que
      una de las dos responda para dar un estado claro; solo si las
      dos fallan tras reintentar se dice que no se ha podido
      comprobar. Que operations falle no bloquea si el perfil dice
-     que la primera sigue disponible (o ya reclamada / Pro). */
+     si tiene Pro pagado o no. */
   var profileLoaded = false;
   var operationsLoaded = false;
   var profileCheckFailed = false;
@@ -8189,9 +8131,9 @@
      Cada cuenta tiene un enlace personal ?ref=<id>. Al crear la cuenta
      desde ese enlace, quién invitó queda guardado (metadatos de la
      cuenta y, si la columna existe, profiles.referred_by). El premio
-     —1 mes de Pro gratis para quien invitó y otro para el invitado—
+     —1 mes de Pro incluido para quien invitó y otro para el invitado—
      se abona cuando el invitado cumple un año de Pro; eso lo aplicará la
-     facturación de Pro cuando abra (aún no cobramos nada). */
+     facturación de Pro cuando abra (acceso pagando Pro nada). */
   function validReferralCode(code) {
     return typeof code === "string" && /^[A-Za-z0-9-]{8,64}$/.test(code);
   }
@@ -8219,14 +8161,14 @@
     if (msgLink) { msgLink.href = link; msgLink.textContent = link; }
     var btn = document.getElementById("invite-btn");
     if (btn) {
-      var text = "Te paso Descuadre: detecta surebets entre casas españolas (.es) y tu primera es gratis. Aquí gana la banca y ganas tú: " + link + " (+18)";
+      var text = "Te paso Descuadre: detecta surebets entre casas españolas (.es) y es solo Pro pagando. Aquí gana la banca y ganas tú: " + link + " (+18)";
       btn.href = "https://wa.me/?text=" + encodeURIComponent(text);
     }
     var personal = document.getElementById("invite-personal");
     if (personal) {
       personal.innerHTML = loggedIn
-        ? "<strong>Tu enlace personal:</strong> <a href=\"" + link + "\">" + link + "</a> — el botón de WhatsApp ya lo lleva, para que os llegue el mes gratis a los dos cuando tu invitado cumpla un año de Pro."
-        : "<strong>Tu enlace personal:</strong> inicia sesión y el botón de WhatsApp llevará tu código de invitación, para que el mes gratis os llegue a los dos cuando tu amigo cumpla un año de Pro. Sin sesión, el enlace es el general y no cuenta para nadie.";
+        ? "<strong>Tu enlace personal:</strong> <a href=\"" + link + "\">" + link + "</a> — el botón de WhatsApp ya lo lleva, para que os llegue el mes incluido a los dos cuando tu invitado cumpla un año de Pro."
+        : "<strong>Tu enlace personal:</strong> inicia sesión y el botón de WhatsApp llevará tu código de invitación, para que el mes incluido os llegue a los dos cuando tu amigo cumpla un año de Pro. Sin sesión, el enlace es el general y no cuenta para nadie.";
     }
     var copyBtn = document.getElementById("invite-copy");
     if (copyBtn) copyBtn.hidden = !loggedIn;
@@ -8286,14 +8228,14 @@
     var isSignup = authMode === "signup";
     if (authTabSignup) authTabSignup.setAttribute("aria-pressed", String(isSignup));
     if (authTabLogin) authTabLogin.setAttribute("aria-pressed", String(!isSignup));
-    if (authTitle) authTitle.textContent = isSignup ? "Crear cuenta gratis" : "Iniciar sesión";
+    if (authTitle) authTitle.textContent = isSignup ? "Crear cuenta y pagar Pro" : "Iniciar sesión";
     if (authIntro) {
       authIntro.textContent = isSignup
         ? "Tarda menos de un minuto. Si te pedimos verificar el correo electrónico, te llegará un enlace para confirmar la cuenta."
         : "Entra con tu correo electrónico y contraseña para ver tus saldos y operaciones guardadas.";
     }
-    if (authSubmit) authSubmit.textContent = isSignup ? "Crear cuenta gratis" : "Iniciar sesión";
-    if (authSwitch) authSwitch.textContent = isSignup ? "Ya tengo cuenta · iniciar sesión" : "No tengo cuenta · crear cuenta gratis";
+    if (authSubmit) authSubmit.textContent = isSignup ? "Crear cuenta y pagar Pro" : "Iniciar sesión";
+    if (authSwitch) authSwitch.textContent = isSignup ? "Ya tengo cuenta · iniciar sesión" : "No tengo cuenta · crear cuenta con Pro pagado";
     if (authForgot) authForgot.hidden = isSignup;
     if (authConfirmWrap) authConfirmWrap.hidden = !isSignup;
     if (authAgeWrap) authAgeWrap.hidden = !isSignup;
@@ -8422,25 +8364,20 @@
     return !!keys[boxOperationKey(box)];
   }
   /* guest | checking | free-available | free-used | pro.
-     Disponible/reclamada/Pro en cuanto responda el perfil o las
+     Pro o sin Pro en cuanto responda el perfil o las
      operaciones; "checking" solo mientras cargan o si ambas
      fuentes fallaron tras reintentar. */
   function freeClaimState() {
     if (!currentUser) return "guest";
     if (isProPlan()) return "pro";
-    if (profileFreeUsed || (operationsCount !== null && operationsCount !== undefined && operationsCount >= 1)) {
-      return "free-used";
-    }
-    if (profileLoaded || operationsLoaded) return "free-available";
+    if (profileLoaded || operationsLoaded) return "free-used";
     return "checking";
   }
   function canSeeLegsForBox(box) {
     /* La activa publicada como operación pública del modo papel
        se enseña entera, con patas, a todo el mundo. */
-    if (box && box.getAttribute("data-public-paper") === "1") return true;
     var state = freeClaimState();
-    if (state === "pro" || state === "free-available") return true;
-    return boxAlreadyClaimed(box);
+    return state === "pro";
   }
   function freeClaimStatusHtml() {
     var state = freeClaimState();
@@ -8448,20 +8385,19 @@
       return "<strong>Plan Pro:</strong> todas las surebets activas desbloqueadas, con patas al momento.";
     }
     if (state === "free-available") {
-      return "<strong>Tu primera gratis está disponible:</strong> cuando haya una surebet activa verás sus patas y podrás reclamarla; " +
-        "al guardarla quedará marcada como usada y las siguientes serán Pro.";
+      return "<strong>Sin Pro pagado, candado:</strong> paga Pro para ver las patas de las surebets activas.";
     }
     if (state === "free-used") {
-      return "<strong>Ya has reclamado tu primera gratis.</strong> Las siguientes surebets activas se ven con evento y ROI y las patas con candado: " +
-        "<a href=\"#planes\">Pro las desbloquea todas</a> (en preparación, aún no cobramos).";
+      return "<strong>Sin Pro pagado, candado.</strong> De las surebets activas solo ves evento y ROI; las patas se desbloquean pagando Pro: " +
+        "<a href=\"#planes\">19,99 €/mes o 199 €/año</a>.";
     }
     if (state === "checking") {
       return entitlementCheckFailed
-        ? "<strong>Tu primera gratis:</strong> no hemos podido comprobar tu cuenta ahora mismo. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
-        : "<strong>Tu primera gratis:</strong> comprobando tu cuenta…";
+        ? "<strong>Tu acceso Pro:</strong> no hemos podido comprobar tu cuenta ahora mismo. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
+        : "<strong>Tu acceso Pro:</strong> comprobando tu cuenta…";
     }
-    return "<strong>Tu primera gratis:</strong> crea tu cuenta gratis para poder reclamarla cuando haya una surebet activa. " +
-      "<a href=\"#cuenta\">Crear cuenta gratis</a>";
+    return "<strong>Acceso solo con Pro pagado:</strong> crea tu cuenta y paga Pro para ver las patas de las surebets activas. " +
+      "<a href=\"#cuenta\">Crear cuenta y pagar Pro</a>";
   }
   function planLockHtml(state) {
     var legs =
@@ -8472,34 +8408,32 @@
       "</div>";
     if (state === "guest") {
       return legs +
-        '<div class="sa-cta"><p><strong>Tu primera surebet activa es gratis, con patas.</strong> ' +
-        "Crea tu cuenta gratis y reclámala: verás casas, cuotas e importes para colocarla entera. Las siguientes serán Pro.</p>" +
-        '<a href="#cuenta">Crear cuenta y reclamar mi primera gratis</a></div>';
+        '<div class="sa-cta"><p><strong>Las patas van con candado sin Pro.</strong> ' +
+        "Crea tu cuenta y paga Pro (19,99 €/mes o 199 €/año) para ver casas, cuotas e importes.</p>" +
+        '<a href="#cuenta">Crear cuenta y pagar Pro</a></div>';
     }
     if (state === "checking") {
       return legs +
         '<div class="sa-cta"><p><strong>Comprobando tu cuenta…</strong> ' +
         (entitlementCheckFailed
-          ? "No hemos podido comprobar si tu primera gratis sigue disponible. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
-          : "Un momento: estamos comprobando tu plan y si tu primera gratis sigue disponible.") +
+          ? "No hemos podido comprobar si tienes Pro pagado. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
+          : "Un momento: estamos comprobando tu plan y si tienes Pro pagado.") +
         "</p></div>";
     }
     return legs +
-      '<div class="sa-cta"><p><strong>Ya has reclamado tu primera gratis.</strong> ' +
+      '<div class="sa-cta"><p><strong>Sin Pro pagado, candado.</strong> ' +
       "De esta activa ves el evento y su ROI; las patas, casas e importes se desbloquean con <strong>Pro</strong>, " +
-      "que además te avisa al momento antes de que caduque. Pro está en preparación y aún no cobramos.</p>" +
-      '<a href="#planes">Quiero Pro para las siguientes</a></div>';
+      "que además te avisa al momento antes de que caduque. Pro cuesta 19,99 €/mes o 199 €/año.</p>" +
+      '<a href="#planes">Quiero Pro</a></div>';
   }
   function freeClaimBannerHtml(state, claimed) {
     if (state === "pro") {
       return "<strong>Plan Pro:</strong> todas las activas desbloqueadas. Guarda la operación y confirma cada pata en su casa.";
     }
     if (claimed) {
-      return "<strong>Primera gratis reclamada:</strong> estas son las patas de tu operación guardada, para que puedas colocarla. " +
-        "La próxima surebet activa será Pro.";
+      return "<strong>Plan Pro:</strong> estas son las patas de tu operación guardada, para que puedas colocarla.";
     }
-    return "<strong>Esta puede ser tu primera gratis:</strong> ves las patas, casas e importes. " +
-      "Al pulsar «Reclamar mi primera gratis» quedará guardada en tu cuenta y marcada como usada; las siguientes activas serán Pro.";
+    return "<strong>Plan Pro:</strong> ves las patas, casas e importes. Guarda la operación y confirma cada pata en su casa.";
   }
   /* Banner de primera pantalla: mismo estado real que el resto de
      la página, dicho en claro nada más entrar. */
@@ -8531,14 +8465,14 @@
     banner.setAttribute("data-ffb-sig", sig);
     banner.setAttribute("data-state", state);
     if (steps) steps.hidden = !(state === "guest" || state === "free-available");
-    if (step1) step1.textContent = state === "guest" ? "Crea tu cuenta gratis" : "Cuenta creada";
+    if (step1) step1.textContent = state === "guest" ? "Crea tu cuenta" : "Cuenta creada";
     if (state === "free-used") {
-      title.textContent = "Primera gratis reclamada · Hazte Pro para las siguientes";
-      sub.textContent = "Ya probaste la primera entera, con patas, casas e importes. Pro desbloquea todas las siguientes y te avisa en el momento, antes de que caduquen.";
-      note.innerHTML = "<strong>Sin letra pequeña:</strong> Pro está en preparación y <strong>aún no cobramos nada</strong>. Mira los planes y decide con calma. El beneficio es teórico, nunca garantizado.";
-      cta.textContent = "Hazte Pro para las siguientes";
+      title.textContent = "Sin Pro, candado · Hazte Pro";
+      sub.textContent = "Tu cuenta no tiene Pro pagado: las patas van con candado. Pro (19,99 €/mes o 199 €/año) desbloquea todo y te avisa en el momento.";
+      note.innerHTML = "<strong>Sin letra pequeña:</strong> no hay plan de 0 € ni prueba. El beneficio es teórico, nunca garantizado.";
+      cta.textContent = "Hazte Pro";
       cta.setAttribute("href", "#planes");
-      secondary.textContent = "Ver la diferencia Gratis vs Pro";
+      secondary.textContent = "Ver Pro y precios";
       secondary.setAttribute("href", "#comparativa");
       secondary.hidden = false;
     } else if (state === "pro") {
@@ -8549,38 +8483,38 @@
       cta.setAttribute("href", "#eventos-hoy");
       secondary.hidden = true;
     } else if (state === "free-available") {
-      title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
-      sub.textContent = "Ya tienes cuenta: reclámala con patas, casas e importes. Las siguientes, en Pro.";
+      title.innerHTML = "Descuadre es <span class=\"ffb-free\">solo Pro</span>";
+      sub.textContent = "Pagando de una: 19,99 €/mes o 199 €/año. Sin pago, candado.";
       note.innerHTML = scanStale
-        ? "<strong>La última detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora:</strong> revisa las patas y verifica las cuotas en cada casa antes de reclamarla; si ya cambiaron, tu primera sigue guardada para la próxima. El beneficio es teórico, nunca garantizado."
+        ? "<strong>La última detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora:</strong> revisa las patas y verifica las cuotas en cada casa antes de confirmarla; verifica las cuotas en cada casa. El beneficio es teórico, nunca garantizado."
         : hasActive
-        ? "<strong>Hay una surebet activa ahora:</strong> pulsa el botón, revisa las patas y reclámala antes de que caduque. El beneficio es teórico, nunca garantizado."
+        ? "<strong>Hay una surebet activa ahora:</strong> paga Pro y revisa las patas antes de que caduque. El beneficio es teórico, nunca garantizado."
         : "<strong>Ahora mismo no hay ninguna surebet activa</strong> (mira el semáforo de abajo): tu primera sigue disponible y queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.";
-      cta.textContent = "Reclamar mi primera gratis";
+      cta.textContent = "Pagar Pro";
       cta.setAttribute("href", hasActive ? "#hacerla-realidad" : "#eventos-hoy");
-      secondary.textContent = "Ver cómo funciona Gratis vs Pro";
+      secondary.textContent = "Ver cómo funciona Pro";
       secondary.setAttribute("href", "#comparativa");
       secondary.hidden = false;
     } else if (state === "checking") {
-      title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
+      title.innerHTML = "Descuadre es <span class=\"ffb-free\">solo Pro</span>";
       sub.textContent = entitlementCheckFailed
-        ? "Ya tienes cuenta, pero no hemos podido comprobar si tu primera gratis sigue disponible."
-        : "Ya tienes cuenta. Estamos comprobando si tu primera gratis sigue disponible…";
+        ? "Ya tienes cuenta, pero no hemos podido comprobar si tienes Pro pagado."
+        : "Ya tienes cuenta. Estamos comprobando si tienes Pro pagado…";
       note.innerHTML = entitlementCheckFailed
         ? "Pulsa «Reintentar comprobación» y lo volvemos a mirar. El beneficio es teórico, nunca garantizado."
-        : "Un momento: en cuanto lo sepamos, este aviso te dirá si puedes reclamarla o si toca Pro.";
+        : "Un momento: en cuanto lo sepamos, este aviso te dirá si tienes acceso o si toca pagar Pro.";
       cta.textContent = entitlementCheckFailed ? "Reintentar comprobación" : "Comprobando tu cuenta…";
       cta.setAttribute("href", "#cuenta");
       secondary.hidden = true;
     } else {
-      title.innerHTML = "Tu primera surebet, <span class=\"ffb-free\">gratis</span>";
-      sub.textContent = "Crea tu cuenta, reclámala con patas, casas e importes. Las siguientes, en Pro.";
+      title.innerHTML = "Descuadre es <span class=\"ffb-free\">solo Pro</span>";
+      sub.textContent = "Pagando de una: 19,99&nbsp;€/mes o 199&nbsp;€/año. Sin pago, las patas van con candado.";
       note.innerHTML = scanStale
-        ? "<strong>Sin tarjeta.</strong> La última surebet detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora: crea tu cuenta y tu primera queda guardada para cuando haya una confirmada. El beneficio es teórico, nunca garantizado."
+        ? "<strong>Pagando de una.</strong> La última surebet detectada es de las " + scan.timeLabel + " (" + scan.ageLabel + ") y no está confirmada ahora: crea tu cuenta y paga Pro para ver las patas cuando haya una confirmada. El beneficio es teórico, nunca garantizado."
         : hasActive
-        ? "<strong>Sin tarjeta y hay una activa ahora:</strong> crea tu cuenta y reclámala con las patas visibles antes de que caduque. El beneficio es teórico, nunca garantizado."
-        : "<strong>Sin tarjeta.</strong> Si ahora mismo no hay ninguna surebet activa, tu primera queda guardada en tu cuenta para cuando aparezca. El beneficio es teórico, nunca garantizado.";
-      cta.textContent = "Crear cuenta gratis";
+        ? "<strong>Pagando de una y hay una activa ahora:</strong> crea tu cuenta y paga Pro para ver las patas antes de que caduque. El beneficio es teórico, nunca garantizado."
+        : "<strong>Sin plan de 0 € ni prueba.</strong> El modo papel público enseña los resultados; el acceso a las patas, la calculadora y las combinadas es solo con Pro pagado. El beneficio es teórico, nunca garantizado.";
+      cta.textContent = "Crear cuenta y pagar Pro";
       cta.setAttribute("href", "#cuenta");
       secondary.textContent = "Ya tengo cuenta · Iniciar sesión";
       secondary.setAttribute("href", "#cuenta");
@@ -8625,6 +8559,7 @@
     var state = freeClaimState();
     /* Pro ya sabe de qué va: sin apartado explicativo, solo lo funcional. */
     document.documentElement.classList.toggle("pro-user", state === "pro");
+    if (typeof updateCalcLocks === "function") updateCalcLocks(!!currentUser);
     updateFirstFreeBanner();
     var statusHtml = freeClaimStatusHtml();
     ["free-claim-status", "free-claim-account-status"].forEach(function (id) {
@@ -8637,9 +8572,9 @@
     var pill = document.getElementById("plan-pill");
     if (pill) {
       pill.textContent = state === "pro" ? "Plan Pro"
-        : state === "free-used" ? "Plan gratis · primera reclamada"
-        : state === "free-available" ? "Plan gratis · primera disponible"
-        : "Plan gratis";
+        : state === "free-used" ? "Sin Pro · candado"
+        : state === "free-available" ? "Sin Pro · candado"
+        : "Sin Pro";
     }
     document.querySelectorAll("[data-surebet-calc]").forEach(function (box) {
       var lock = box.querySelector(":scope > .plan-lock");
@@ -8682,8 +8617,8 @@
         lock.hidden = false;
         lock.innerHTML = planLockHtml(state);
         lock.setAttribute("aria-label", state === "guest"
-          ? "Surebet activa: patas bloqueadas sin cuenta, tu primera es gratis al crearla"
-          : "Surebet activa: patas bloqueadas, ya reclamaste tu primera gratis y las siguientes son Pro");
+          ? "Surebet activa: patas bloqueadas sin cuenta, es solo Pro pagando al crearla"
+          : "Surebet activa: patas bloqueadas sin Pro pagado");
       }
       var button = box.querySelector("[data-make-real]");
       if (button && canSee && !button.disabled) {
@@ -8720,7 +8655,7 @@
         return;
       }
       if (!currentUser) {
-        checkEl.textContent = "Crea tu cuenta gratis para guardar tus saldos y esta operación.";
+        checkEl.textContent = "Crea tu cuenta para guardar tus saldos y esta operación.";
         return;
       }
       var hasAnyBalance = Object.keys(savedBalances).length > 0;
@@ -8784,22 +8719,22 @@
     var claimText = claimState === "pro"
       ? "<strong>Plan Pro:</strong> todas las activas desbloqueadas"
       : claimState === "free-available"
-        ? "<strong>Tu primera gratis:</strong> disponible para reclamar"
+        ? "<strong>Sin Pro:</strong> candado"
         : claimState === "free-used"
-          ? "<strong>Tu primera gratis:</strong> ya reclamada · las siguientes, en Pro"
+          ? "<strong>Sin Pro:</strong> candado"
           : entitlementCheckFailed
-            ? "<strong>Tu primera gratis:</strong> no hemos podido comprobarla ahora mismo"
-            : "<strong>Tu primera gratis:</strong> comprobando…";
+            ? "<strong>Acceso Pro:</strong> no hemos podido comprobarlo ahora mismo"
+            : "<strong>Acceso Pro:</strong> comprobando…";
     return balancesText + " · " + operationsText + " · " + claimText + ".";
   }
   function makeRealButtonLabel(box) {
     var state = freeClaimState();
-    if (state === "guest") return "Crear cuenta y reclamar mi primera gratis";
-    if (state === "free-available") return "Reclamar mi primera gratis · guardar operación";
+    if (state === "guest") return "Crear cuenta y pagar Pro";
+    if (state === "free-available") return "Pagar Pro";
     if (state === "pro") return "Guardar operación";
     if (box && boxAlreadyClaimed(box)) return "Guardar operación";
     if (state === "checking") return "Comprobando tu cuenta…";
-    return "Ver Pro para las siguientes";
+    return "Pagar Pro";
   }
   function updateSessionUI() {
     var loggedIn = !!currentUser;
@@ -8811,47 +8746,41 @@
     swapById("hero-account-cta", "Ir a mi cuenta");
     swapById("intro-cta", "Ir a mi cuenta");
     swapById("hero-note",
-      "Ya tienes cuenta (<strong>" + email + "</strong>): tu <strong>calculadora está desbloqueada</strong> y tus saldos se guardan en <a href=\"#cuenta\">tu cuenta</a>. " +
-      "Y tu primera surebet activa irá con patas visibles al reclamarla. Sin custodiar tu dinero.");
-    swapById("fl-guest-title", "Con tu cuenta ya tienes");
+      "Ya tienes cuenta (<strong>" + email + "</strong>): el acceso completo es con <strong>Pro pagado</strong>; sin pago, candado. Sin custodiar tu dinero.");
+    swapById("fl-guest-title", "Sin Pro, solo la prueba en papel");
     swapById("fl-account-title", "Lo que añade Pro");
     swapById("fl-account-line",
-      "<b>Calculadora, saldos y operaciones</b> · ya activos en tu cuenta gratis, con tu primera surebet activa gratis");
+      "<b>Calculadora, saldos y operaciones</b> · solo con Pro pagado");
     swapById("account-lede",
-      "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Tu calculadora está desbloqueada y aquí están tu perfil, " +
-      "tus saldos por casa y las operaciones que guardes, y tu primera surebet activa gratis con patas visibles al reclamarla. " +
+      "Ya tienes cuenta: sesión iniciada como <strong>" + email + "</strong>. Con Pro pagado tienes calculadora, saldos, operaciones y patas; sin pago, candado. " +
       "<strong>Tu dinero sigue en tus cuentas de cada casa</strong>: no lo custodiamos ni te pediremos las claves de las casas.");
     swapById("mr-lede",
-      "<strong>Ya tienes cuenta.</strong> <strong>Gratis te deja probarlo de verdad. Pro te avisa antes de que caduque.</strong> " +
-      "Con tu sesión iniciada tienes partidos cada minuto, información completa, calculadora desbloqueada, casas, saldos y operaciones, " +
-      "historial de caducadas y tu primera surebet activa gratis con patas visibles al reclamarla. Pro añade aviso inmediato y todas las activas al momento. " +
-      "Por eso tiene sentido pagar 19,99&nbsp;€: no por poder probarlo, sino por no perderte ninguna.");
+      "<strong>Ya tienes cuenta.</strong> <strong>Solo Pro, pagando de una. Sin pago, candado.</strong> " +
+      "Con Pro pagado tienes partidos, información completa, calculadora, casas, saldos, operaciones, historial, aviso inmediato y todas las activas con patas. Sin pago, candado. 19,99&nbsp;€/mes o 199&nbsp;€/año.");
     swapById("mr-step1-title", "Ya tienes cuenta");
     swapById("mr-step1-text",
       "Sesión iniciada como <strong>" + email + "</strong>. Guarda <strong>en qué casas .es tienes saldo y cuánto</strong> " +
       "tienes en cada una. Nunca tus claves de las casas ni tu dinero.");
-    swapById("tier-free-tag", "Tu plan actual");
-    swapById("tier-free-title", "Gratis · tu plan");
-    swapById("tier-free-for", "Ya estás dentro: calculadora desbloqueada y saldos guardados.");
+    swapById("tier-free-tag", "Solo Pro");
+    swapById("tier-free-title", "Pro · pagando de una");
+    swapById("tier-free-for", "Con Pro pagado: todo desbloqueado. Sin pago, candado.");
     swapById("mr-account-cta", "Ir a mi cuenta");
     swapById("mr-cta-pill", "Sesión iniciada");
     swapById("mr-cta-note",
       "Ya tienes cuenta (<strong>" + email + "</strong>): tus saldos y operaciones se guardan en tu perfil. " +
-      "Pro sigue en preparación y todavía no cobramos nada; cuando abra tendrá 7 días de prueba sin tarjeta. " +
+      "Pro es el único acceso, sin prueba: pagando de una. " +
       "Y siempre igual: <strong>apostar se confirma manualmente en cada casa, con tu dinero en tus cuentas; " +
       "nosotros no lo custodiamos</strong> y ningún beneficio está garantizado. +18.");
-    swapById("feature-account-chip", "Ya activo en tu cuenta · reparto por saldo en Pro");
+    swapById("feature-account-chip", "🔒 Solo Pro pagando · reparto por saldo incluido");
     swapById("plan-free-cta", "Ir a mi cuenta");
     swapById("plans-lede",
-      "Dos planes, sin letra pequeña: Gratis y Pro. <strong>Ya tienes cuenta</strong>: calculadora desbloqueada, casas, saldos y operaciones guardados " +
-      "y tu primera surebet activa gratis con patas visibles al reclamarla. Pro te avisa antes de que caduque, con todas las activas al momento. " +
-      "Pro está en preparación: este es su precio previsto y todavía no cobramos nada.");
+      "Un solo plan, sin letra pequeña: Pro pagando de una. <strong>Ya tienes cuenta</strong>: sin pago, candado; con Pro, calculadora, casas, saldos y operaciones " +
+      "y todas las activas con patas. Pro te avisa antes de que caduque. " +
+      "19,99 €/mes o 199 €/año.");
     swapById("plan-free-account-line",
-      "Ya tienes cuenta: <b>calculadora desbloqueada</b> y tus casas, saldos y operaciones guardados");
+      "Ya tienes cuenta: con <b>Pro pagado</b>, calculadora, casas, saldos y operaciones; sin pago, candado");
     swapById("plans-note",
-      "Estado actual: <strong>ya tienes cuenta</strong>, con la calculadora desbloqueada y tus saldos guardados. " +
-      "Pro está <strong>próximamente</strong> y todavía no cobramos nada. " +
-      "Cuando abramos Pro, la prueba de 7 días será sin tarjeta: si no te convence, no pagas nada. " +
+      "<strong>Ya tienes cuenta.</strong> El acceso completo es con <strong>Pro pagado</strong> (19,99 €/mes o 199 €/año), sin prueba. Sin pago, candado. " +
       "Apostar siempre se confirma manualmente en cada casa: no custodiamos tu dinero.");
 
     var summary = document.getElementById("mr-session-summary");
@@ -8866,7 +8795,7 @@
     if (mrSaveBtn && !mrSaveBtn.disabled) {
       var mrState = freeClaimState();
       mrSaveBtn.textContent = mrState === "free-available"
-        ? "Reclamar mi primera gratis"
+        ? "Pagar Pro"
         : mrState === "free-used" ? "Ver Pro para las siguientes"
         : "Guardar operación";
     }
@@ -8899,7 +8828,7 @@
         }).filter(Boolean).join(" y ");
         swapSessionHtml(statusEl,
           (claimState === "free-available"
-            ? "Ya tienes cuenta (" + email + ") y tu primera gratis está disponible: pulsa «Reclamar mi primera gratis» y quedará guardada y marcada como usada. "
+            ? "Ya tienes cuenta (" + email + "): sin Pro pagado, candado. "
             : "Ya tienes cuenta (" + email + "): pulsa «Guardar operación» y la guardaremos en tu cuenta. ") +
           "Después confirmas tú cada pata" + (houses ? " en " + escapeHtml(houses) : " en cada casa") +
           ": no custodiamos tu dinero. Verifica el signo de cada selección en su casa antes de confirmar.");
@@ -8909,9 +8838,9 @@
   }
 
 
-  /* Calculadora con cuenta gratis: sin sesión, candado visible en cada
-     bloque de cálculo. La primera surebet activa va con patas visibles al reclamarla con tu cuenta
-     en Gratis; el resto de activas, sin patas en el HTML (ver plantilla). */
+  /* Calculadora con cuenta con Pro pagado: sin sesión, candado visible en cada
+     bloque de cálculo. Las patas solo se ven con Pro pagado
+     sin Pro; el resto de activas, sin patas en el HTML (ver plantilla). */
   function ensureCalcLocks() {
     document.querySelectorAll(".putget, .event-calc, .match-detail > .amount-hero").forEach(function (box) {
       if (box.querySelector(":scope > .calc-lock")) return;
@@ -8919,19 +8848,20 @@
       lock.className = "calc-lock";
       lock.innerHTML =
         '<span class="lock-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>' +
-        "<strong>Calculadora con cuenta gratis</strong>" +
-        "<p>Crea tu cuenta gratis para introducir tu importe y ver cuánto pones, cuánto cobras y cuánto ganas, y guardar saldos y operaciones.</p>" +
-        '<a href="#cuenta">Crear cuenta gratis</a>';
+        "<strong>Calculadora con cuenta con Pro pagado</strong>" +
+        "<p>Crea tu cuenta para introducir tu importe y ver cuánto pones, cuánto cobras y cuánto ganas, y guardar saldos y operaciones.</p>" +
+        '<a href="#cuenta">Crear cuenta y pagar Pro</a>';
       box.appendChild(lock);
     });
   }
   function updateCalcLocks(loggedIn) {
     ensureCalcLocks();
-    document.documentElement.classList.toggle("guest-locked", !loggedIn);
+    var unlocked = typeof isProPlan === "function" && isProPlan();
+    document.documentElement.classList.toggle("guest-locked", !unlocked);
     document.querySelectorAll(".putget, .event-calc, .match-detail > .amount-hero").forEach(function (box) {
       Array.prototype.forEach.call(box.children, function (child) {
         if (child.classList && child.classList.contains("calc-lock")) return;
-        if ("inert" in child) child.inert = !loggedIn;
+        if ("inert" in child) child.inert = !unlocked;
       });
     });
   }
@@ -8967,8 +8897,8 @@
     if (authGuest) authGuest.hidden = loggedIn;
     if (authUserBox) authUserBox.hidden = !loggedIn;
     if (userEmailEl) userEmailEl.textContent = loggedIn ? (currentUser.email || "") : "";
-    balanceInputs.forEach(function (input) { input.disabled = !loggedIn; });
-    if (balancesSaveBtn) balancesSaveBtn.disabled = !loggedIn;
+    balanceInputs.forEach(function (input) { input.disabled = !(typeof isProPlan === "function" && isProPlan()); });
+    if (balancesSaveBtn) balancesSaveBtn.disabled = !(typeof isProPlan === "function" && isProPlan());
     if (balancesIntro) {
       balancesIntro.textContent = loggedIn
         ? "Escribe cuánto tienes ahora en cada casa y pulsa «Guardar saldos». Lo usaremos para avisarte si una pata no te cabe."
@@ -8987,7 +8917,7 @@
 
   function applyProfileRow(row) {
     if (!row) return;
-    currentPlan = normalizePlan(row.plan) || "free";
+    currentPlan = normalizePlan(row.plan) || "sin-pago";
     profileFreeUsed = profileFreeUsed || row.free_used === true || row.free_used === 1 ||
       row.free_used === "true" || !!row.free_used_at ||
       row.free_claim_used === true || !!row.free_claimed_at;
@@ -9012,14 +8942,14 @@
     var payloads = [];
     if (referredBy) {
       payloads.push(
-        { id: user.id, email: user.email || null, plan: "gratis", free_used: false, referred_by: referredBy },
-        { id: user.id, email: user.email || null, plan: "gratis", referred_by: referredBy },
+        { id: user.id, email: user.email || null, plan: "sin-pago", free_used: false, referred_by: referredBy },
+        { id: user.id, email: user.email || null, plan: "sin-pago", referred_by: referredBy },
         { id: user.id, email: user.email || null, referred_by: referredBy }
       );
     }
     payloads = payloads.concat([
-      { id: user.id, email: user.email || null, plan: "gratis", free_used: false },
-      { id: user.id, email: user.email || null, plan: "gratis" },
+      { id: user.id, email: user.email || null, plan: "sin-pago", free_used: false },
+      { id: user.id, email: user.email || null, plan: "sin-pago" },
       { id: user.id, email: user.email || null, free_used: false },
       { id: user.id, email: user.email || null },
       { id: user.id }
@@ -9037,8 +8967,8 @@
       if (reread.data) { applyProfileRow(reread.data); return true; }
       if (!reread.error) {
         /* Upsert correcto y sin fila legible: perfil recién creado
-           en Gratis con la primera disponible. */
-        currentPlan = "free";
+           sin Pro con la primera disponible. */
+        currentPlan = "sin-pago";
         profileLoaded = true;
         profileCheckFailed = false;
         refreshEntitlementFailure();
@@ -9142,7 +9072,7 @@
     lastOperationTitle = rows && rows.length
       ? (rows[0].event || rows[0].title || rows[0].name || "")
       : "";
-    /* La primera operación guardada marca la primera gratis como usada;
+    /* La primera operación guardada marca la acceso Pro como usada;
        su evento sigue visible para poder colocarla. */
     savedOperationKeys = {};
     all.forEach(function (row) {
@@ -9157,8 +9087,8 @@
     if (!rows || !rows.length) {
       operationsEmpty.hidden = false;
       operationsEmpty.textContent = profileFreeUsed
-        ? "Todavía no has guardado ninguna operación aquí, pero tu primera gratis ya consta como reclamada en tu perfil: las siguientes surebets activas son Pro."
-        : "Todavía no has guardado ninguna operación: tu primera surebet activa gratis sigue disponible para reclamarla cuando haya una activa.";
+        ? "Todavía no has guardado ninguna operación aquí, pero tu acceso Pro ya consta como reclamada en tu perfil: las siguientes surebets activas son Pro."
+        : "Todavía no has guardado ninguna operación: las surebets activas en Pro sigue disponible para reclamarla cuando haya una activa.";
       updateSessionUI();
       return;
     }
@@ -9173,7 +9103,7 @@
       var details = [];
       if (row === oldest || row.is_first === true || row.free_claim === true ||
           row.claim_type === "primera_gratis" || row.status === "primera_gratis") {
-        details.push("tu primera gratis");
+        details.push("tu acceso Pro");
       }
       if (row.market) details.push(row.market);
       var dateValue = row.created_at || row.inserted_at || row.createdAt;
@@ -9235,7 +9165,7 @@
       if (attempt === 0) await waitMs(600);
     }
     if (result.error) {
-      /* Operations no responde: no bloquea la primera gratis si el
+      /* Operations no responde: no bloquea la acceso Pro si el
          perfil ya dio un estado (disponible, reclamada o Pro). */
       operationsCheckFailed = true;
       refreshEntitlementFailure();
@@ -9391,10 +9321,10 @@
       pendingBox = box;
       if (statusEl) {
         statusEl.className = "operation-status error";
-        statusEl.textContent = "Primero crea tu cuenta gratis o inicia sesión para reclamar tu primera surebet gratis. Al entrar la guardaremos y volverás aquí para abrir cada casa.";
+        statusEl.textContent = "Primero crea tu cuenta con Pro pagado o inicia sesión para reclamar las surebets en Pro. Al entrar la guardaremos y volverás aquí para abrir cada casa.";
       }
       setAuthMode("signup");
-      setFormMessage(authMessage, "Crea tu cuenta gratis o inicia sesión y reclamaremos tu primera surebet gratis: " + operation.event + ".", "info");
+      setFormMessage(authMessage, "Crea tu cuenta o inicia sesión y reclamaremos las surebets en Pro: " + operation.event + ".", "info");
       var accountSection = document.getElementById("cuenta");
       if (accountSection) {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -9421,7 +9351,7 @@
         statusEl.className = "operation-status error";
         statusEl.textContent = entitlementCheckFailed
           ? "No hemos podido comprobar tu cuenta. Pulsa «Reintentar comprobación» en el aviso de arriba o recarga la página."
-          : "Estamos comprobando tu cuenta y si tu primera gratis sigue disponible. Espera un momento y vuelve a pulsar.";
+          : "Estamos comprobando tu cuenta y si tienes Pro pagado. Espera un momento y vuelve a pulsar.";
       }
       updateEntitlementUI();
       return false;
@@ -9448,12 +9378,12 @@
     registeringOperation = true;
     if (button) {
       button.disabled = true;
-      button.textContent = isFirstFreeClaim ? "Reclamando tu primera gratis…" : "Guardando operación…";
+      button.textContent = isFirstFreeClaim ? "Reclamando tu acceso Pro…" : "Guardando operación…";
     }
     if (statusEl) {
       statusEl.className = "operation-status";
       statusEl.textContent = isFirstFreeClaim
-        ? "Reclamando tu primera gratis y guardándola en tu cuenta…"
+        ? "Reclamando tu acceso Pro y guardándola en tu cuenta…"
         : "Guardando la operación en tu cuenta…";
     }
     try {
@@ -9468,13 +9398,13 @@
       if (button) {
         button.disabled = true;
         button.textContent = isFirstFreeClaim
-          ? "Primera gratis reclamada · operación guardada"
+          ? "Acceso Pro reclamada · operación guardada"
           : "Operación guardada";
       }
       if (statusEl) {
         statusEl.className = "operation-status success";
         statusEl.textContent = (isFirstFreeClaim
-          ? "Primera gratis reclamada y guardada en tu cuenta: queda marcada como usada y la próxima surebet activa será Pro. Ahora abre "
+          ? "Acceso Pro reclamada y guardada en tu cuenta: queda marcada como usada y la próxima surebet activa será Pro. Ahora abre "
           : "Operación guardada en tu cuenta. Ahora abre ") +
           operation.legs.map(function (leg) { return leg.bookmaker; }).join(" y ") +
           " y confirma cada pata con estos importes. Verifica el signo de cada selección antes de confirmar.";
@@ -9490,7 +9420,7 @@
       }
       if (statusEl) {
         statusEl.className = "operation-status error";
-        statusEl.textContent = "No hemos podido guardar la operación en tu cuenta, así que tu primera gratis no se ha consumido. Revisa tu conexión y vuelve a pulsar para registrarla.";
+        statusEl.textContent = "No hemos podido guardar la operación en tu cuenta, así que tu acceso Pro no se ha consumido. Revisa tu conexión y vuelve a pulsar para registrarla.";
       }
       return false;
     } finally {
@@ -9521,9 +9451,9 @@
           if (statusEl && statusEl.className.indexOf("success") !== -1) {
             statusEl.className = "operation-status";
             statusEl.textContent = !currentUser
-              ? "Has cambiado el importe. Crea tu cuenta gratis para reclamar tu primera surebet con estos importes."
+              ? "Has cambiado el importe. Crea tu cuenta y paga Pro para ver las patas con estos importes."
               : freeClaimState() === "free-available"
-                ? "Has cambiado el importe. Pulsa «Reclamar mi primera gratis» para guardarla con estos importes."
+                ? "Has cambiado el importe. Paga Pro para guardar la operación con estos importes."
                 : "Has cambiado el importe. Pulsa «Guardar operación» para guardar esta nueva operación en tu cuenta.";
           }
         }
@@ -9602,7 +9532,7 @@
         if (authMode === "signup") {
           rememberSession = true;
           authStorageTarget = "local";
-          var signupData = { plan: "free" };
+          var signupData = { plan: "sin-pago" };
           if (incomingReferral) signupData.referred_by = incomingReferral;
           var signUpResult = await supabaseClient.auth.signUp({
             email: email,
@@ -9643,7 +9573,7 @@
       } finally {
         if (authSubmit) {
           authSubmit.disabled = false;
-          authSubmit.textContent = authMode === "signup" ? "Crear cuenta gratis" : "Iniciar sesión";
+          authSubmit.textContent = authMode === "signup" ? "Crear cuenta y pagar Pro" : "Iniciar sesión";
         }
       }
     });
@@ -9850,7 +9780,7 @@
           var accountSection = document.getElementById("cuenta");
           if (accountSection) { if (window.openCategoryFor) window.openCategoryFor(accountSection); accountSection.scrollIntoView({ behavior: "smooth", block: "start" }); }
         } else if (isEmailConfirmation && user) {
-          setFormMessage(sessionMessage, "Correo electrónico confirmado. Ya estás dentro de tu cuenta gratis.", "success");
+          setFormMessage(sessionMessage, "Correo electrónico confirmado. Ya estás dentro de tu cuenta con Pro pagado.", "success");
         }
         if (initialHash.indexOf("access_token=") !== -1 && window.history && window.history.replaceState) {
           window.history.replaceState(null, "", window.location.pathname + window.location.search + "#cuenta");
@@ -10126,16 +10056,16 @@
     "uk":    ["Перекладаємо сайт…", "Сайт українською", "Не вдалося завантажити повний перекладач; основні тексти перекладено.", "Відкрити повністю перекладену версію"]
   };
   /* Textos principales por si el traductor completo no carga. */
-  var KEYS = ["Eventos","Modo papel","Guía","Planes","Iniciar sesión","Crear cuenta","Mi cuenta","Cerrar sesión","Surebets entre casas .es","Crea tu cuenta gratis","Reclama la primera con patas","Las siguientes, en Pro","Crear cuenta gratis","Ya tengo cuenta · Iniciar sesión","Solo para mayores de edad","Semáforo de hoy","Hoy en verde","Hoy en rojo","Ver las surebets activas de hoy","Surebets activas de hoy","Toca para verlas todas","Últimas surebets detectadas","Partidos de hoy y mañana","Tu cuenta Descuadre","Cómo funciona","Qué hace Descuadre","Lo que Descuadre no es","Inicio","Cuenta","Idioma","Traducción automática de toda la web. La versión oficial es la española.","Gratis","Mensual","Correo electrónico","Contraseña","He olvidado mi contraseña","Fútbol","Baloncesto","Tenis","Más deportes","Pones","Cobras","en total","Juego responsable","Invitar por WhatsApp","Ver planes y precios","Crear cuenta y reclamar mi primera gratis"];
+  var KEYS = ["Eventos","Modo papel","Guía","Planes","Iniciar sesión","Crear cuenta","Mi cuenta","Cerrar sesión","Surebets entre casas .es","Crea tu cuenta","Paga Pro y desbloquea las patas","Todas las activas, con aviso inmediato","Crear cuenta y pagar Pro","Ya tengo cuenta · Iniciar sesión","Solo para mayores de edad","Semáforo de hoy","Hoy en verde","Hoy en rojo","Ver las surebets activas de hoy","Surebets activas de hoy","Toca para verlas todas","Últimas surebets detectadas","Partidos de hoy y mañana","Tu cuenta Descuadre","Cómo funciona","Qué hace Descuadre","Lo que Descuadre no es","Inicio","Cuenta","Idioma","Traducción automática de toda la web. La versión oficial es la española.","Pro","Mensual","Correo electrónico","Contraseña","He olvidado mi contraseña","Fútbol","Baloncesto","Tenis","Más deportes","Pones","Cobras","en total","Juego responsable","Invitar por WhatsApp","Ver planes y precios","Crear cuenta y pagar Pro"];
   var DICT = {
-    "ca": ["Esdeveniments","Mode paper","Guia","Plans","Inicia la sessió","Crea un compte","El meu compte","Tanca la sessió","Surebets entre cases .es","Crea el teu compte gratuït","Reclama la primera amb potes","Les següents, a Pro","Crear compte gratuït","Ja tinc compte · Inicia la sessió","Només per a majors d'edat","Semàfor d'avui","Avui en verd","Avui en vermell","Veure les surebets actives d'avui","Surebets actives d'avui","Toca per veure-les totes","Últimes surebets detectades","Partits d'avui i demà","El teu compte Descuadre","Com funciona","Què fa Descuadre","El que Descuadre no és","Inici","Compte","Idioma","Traducció automàtica de tota la web. La versió oficial és l'espanyola.","Gratuït","Mensual","Correu electrònic","Contrasenya","He oblidat la contrasenya","Futbol","Bàsquet","Tennis","Més esports","Posa","Cobra","en total","Joc responsable","Convida per WhatsApp","Veure plans i preus","Crear compte i reclamar la meva primera gratuïta"],
-    "en": ["Events","Paper mode","Guide","Plans","Log in","Create account","My account","Log out","Surebets across .es bookmakers","Create your free account","Claim the first one with legs","The rest, on Pro","Create free account","I already have an account · Log in","Adults only (18+)","Today's traffic light","Green today","Red today","See today's active surebets","Today's active surebets","Tap to see them all","Latest surebets detected","Matches today and tomorrow","Your Descuadre account","How it works","What Descuadre does","What Descuadre is not","Home","Account","Language","Automatic translation of the whole site. The Spanish version is the official one.","Free","Monthly","Email","Password","I forgot my password","Football","Basketball","Tennis","More sports","You stake","You get","in total","Responsible gambling","Invite on WhatsApp","See plans and prices","Create account and claim my first free one"],
-    "de": ["Events","Papiermodus","Ratgeber","Pläne","Anmelden","Konto erstellen","Mein Konto","Abmelden","Surebets zwischen .es-Buchmachern","Erstelle dein kostenloses Konto","Sichere dir die erste mit Beinen","Die nächsten mit Pro","Kostenloses Konto erstellen","Ich habe schon ein Konto · Anmelden","Nur für Erwachsene (18+)","Ampel heute","Heute grün","Heute rot","Aktive Surebets von heute ansehen","Aktive Surebets von heute","Tippen, um alle zu sehen","Zuletzt erkannte Surebets","Spiele heute und morgen","Dein Descuadre-Konto","So funktioniert es","Was Descuadre macht","Was Descuadre nicht ist","Start","Konto","Sprache","Automatische Übersetzung der gesamten Website. Die spanische Version ist die offizielle.","Kostenlos","Monatlich","E-Mail","Passwort","Passwort vergessen","Fußball","Basketball","Tennis","Weitere Sportarten","Du setzt","Du erhältst","insgesamt","Verantwortungsvolles Spielen","Per WhatsApp einladen","Pläne und Preise ansehen","Konto erstellen und meine erste kostenlose sichern"],
-    "fr": ["Événements","Mode papier","Guide","Formules","Se connecter","Créer un compte","Mon compte","Se déconnecter","Surebets entre bookmakers .es","Crée ton compte gratuit","Réclame la première avec ses branches","Les suivantes, avec Pro","Créer un compte gratuit","J'ai déjà un compte · Se connecter","Réservé aux adultes (18+)","Feu du jour","Vert aujourd'hui","Rouge aujourd'hui","Voir les surebets actives du jour","Surebets actives du jour","Touche pour tout voir","Dernières surebets détectées","Matchs d'aujourd'hui et de demain","Ton compte Descuadre","Comment ça marche","Ce que fait Descuadre","Ce que Descuadre n'est pas","Accueil","Compte","Langue","Traduction automatique de tout le site. La version officielle est l'espagnole.","Gratuit","Mensuel","E-mail","Mot de passe","J'ai oublié mon mot de passe","Football","Basket","Tennis","Plus de sports","Tu mises","Tu touches","au total","Jeu responsable","Inviter sur WhatsApp","Voir les formules et les prix","Créer un compte et réclamer ma première gratuite"],
-    "zh-CN": ["赛事","纸上模式","指南","套餐","登录","创建账户","我的账户","退出登录","西班牙 .es 博彩公司之间的 surebet","创建免费账户","领取第一个（含各腿）","其余的在 Pro 中","创建免费账户","我已有账户 · 登录","仅限成年人（18+）","今日信号灯","今日绿灯","今日红灯","查看今日活跃的 surebet","今日活跃的 surebet","点击查看全部","最近检测到的 surebet","今天和明天的比赛","你的 Descuadre 账户","工作原理","Descuadre 做什么","Descuadre 不是什么","首页","账户","语言","全站自动翻译。西班牙语版为官方版本。","免费","按月","电子邮箱","密码","忘记密码","足球","篮球","网球","更多运动","你下注","你获得","总计","负责任博彩","通过 WhatsApp 邀请","查看套餐和价格","创建账户并领取我的第一个免费 surebet"],
-    "ja": ["イベント","ペーパーモード","ガイド","プラン","ログイン","アカウント作成","マイアカウント","ログアウト",".es ブックメーカー間の surebet","無料アカウントを作成","脚付きで最初の一つを受け取る","次からは Pro で","無料アカウントを作成","すでにアカウントがある · ログイン","成人のみ（18歳以上）","今日の信号","今日はグリーン","今日はレッド","今日のアクティブな surebet を見る","今日のアクティブな surebet","タップしてすべて見る","最近検出された surebet","今日と明日の試合","あなたの Descuadre アカウント","仕組み","Descuadre がすること","Descuadre ではないもの","ホーム","アカウント","言語","サイト全体の自動翻訳です。公式版はスペイン語版です。","無料","月額","メールアドレス","パスワード","パスワードを忘れた","サッカー","バスケットボール","テニス","その他のスポーツ","賭ける額","受け取る額","合計","責任あるギャンブル","WhatsApp で招待","プランと料金を見る","アカウントを作成して最初の無料分を受け取る"],
-    "ru": ["События","Бумажный режим","Руководство","Тарифы","Войти","Создать аккаунт","Мой аккаунт","Выйти","Surebet между букмекерами .es","Создай бесплатный аккаунт","Забери первую с плечами","Следующие — в Pro","Создать бесплатный аккаунт","У меня уже есть аккаунт · Войти","Только для совершеннолетних (18+)","Светофор на сегодня","Сегодня зелёный","Сегодня красный","Посмотреть активные surebet на сегодня","Активные surebet на сегодня","Нажми, чтобы увидеть все","Последние обнаруженные surebet","Матчи сегодня и завтра","Твой аккаунт Descuadre","Как это работает","Что делает Descuadre","Чем Descuadre не является","Главная","Аккаунт","Язык","Автоматический перевод всего сайта. Официальная версия — испанская.","Бесплатно","Ежемесячно","Электронная почта","Пароль","Я забыл пароль","Футбол","Баскетбол","Теннис","Другие виды спорта","Ставишь","Получаешь","всего","Ответственная игра","Пригласить в WhatsApp","Посмотреть тарифы и цены","Создать аккаунт и забрать первую бесплатную"],
-    "uk": ["Події","Паперовий режим","Посібник","Тарифи","Увійти","Створити обліковий запис","Мій обліковий запис","Вийти","Surebet між букмекерами .es","Створи безкоштовний обліковий запис","Забери першу з плечима","Наступні — у Pro","Створити безкоштовний обліковий запис","У мене вже є обліковий запис · Увійти","Лише для повнолітніх (18+)","Світлофор на сьогодні","Сьогодні зелений","Сьогодні червоний","Переглянути активні surebet на сьогодні","Активні surebet на сьогодні","Натисни, щоб побачити всі","Останні виявлені surebet","Матчі сьогодні й завтра","Твій обліковий запис Descuadre","Як це працює","Що робить Descuadre","Чим Descuadre не є","Головна","Обліковий запис","Мова","Автоматичний переклад усього сайту. Офіційна версія — іспанська.","Безкоштовно","Щомісяця","Електронна пошта","Пароль","Я забув пароль","Футбол","Баскетбол","Теніс","Інші види спорту","Ставиш","Отримуєш","загалом","Відповідальна гра","Запросити у WhatsApp","Переглянути тарифи та ціни","Створити обліковий запис і забрати першу безкоштовну"]
+    "ca": ["Esdeveniments","Mode paper","Guia","Plans","Inicia la sessió","Crea un compte","El meu compte","Tanca la sessió","Surebets entre cases .es","Crea el teu compte","Paga Pro i desbloqueja les potes","Totes les actives, amb avís immediat","Crear compte i pagar Pro","Ja tinc compte · Inicia la sessió","Només per a majors d'edat","Semàfor d'avui","Avui en verd","Avui en vermell","Veure les surebets actives d'avui","Surebets actives d'avui","Toca per veure-les totes","Últimes surebets detectades","Partits d'avui i demà","El teu compte Descuadre","Com funciona","Què fa Descuadre","El que Descuadre no és","Inici","Compte","Idioma","Traducció automàtica de tota la web. La versió oficial és l'espanyola.","Pro","Mensual","Correu electrònic","Contrasenya","He oblidat la contrasenya","Futbol","Bàsquet","Tennis","Més esports","Posa","Cobra","en total","Joc responsable","Convida per WhatsApp","Veure plans i preus","Crear compte i pagar Pro"],
+    "en": ["Events","Paper mode","Guide","Plans","Log in","Create account","My account","Log out","Surebets across .es bookmakers","Create your account","Pay for Pro and unlock the legs","All active surebets, with instant alerts","Create account and pay for Pro","I already have an account · Log in","Adults only (18+)","Today's traffic light","Green today","Red today","See today's active surebets","Today's active surebets","Tap to see them all","Latest surebets detected","Matches today and tomorrow","Your Descuadre account","How it works","What Descuadre does","What Descuadre is not","Home","Account","Language","Automatic translation of the whole site. The Spanish version is the official one.","Pro","Monthly","Email","Password","I forgot my password","Football","Basketball","Tennis","More sports","You stake","You get","in total","Responsible gambling","Invite on WhatsApp","See plans and prices","Create account and pay for Pro"],
+    "de": ["Events","Papiermodus","Ratgeber","Pläne","Anmelden","Konto erstellen","Mein Konto","Abmelden","Surebets zwischen .es-Buchmachern","Erstelle dein Konto","Zahle für Pro und schalte die Beine frei","Alle aktiven Surebets, mit Sofortwarnung","Konto erstellen und Pro zahlen","Ich habe schon ein Konto · Anmelden","Nur für Erwachsene (18+)","Ampel heute","Heute grün","Heute rot","Aktive Surebets von heute ansehen","Aktive Surebets von heute","Tippen, um alle zu sehen","Zuletzt erkannte Surebets","Spiele heute und morgen","Dein Descuadre-Konto","So funktioniert es","Was Descuadre macht","Was Descuadre nicht ist","Start","Konto","Sprache","Automatische Übersetzung der gesamten Website. Die spanische Version ist die offizielle.","Pro","Monatlich","E-Mail","Passwort","Passwort vergessen","Fußball","Basketball","Tennis","Weitere Sportarten","Du setzt","Du erhältst","insgesamt","Verantwortungsvolles Spielen","Per WhatsApp einladen","Pläne und Preise ansehen","Konto erstellen und Pro zahlen"],
+    "fr": ["Événements","Mode papier","Guide","Formules","Se connecter","Créer un compte","Mon compte","Se déconnecter","Surebets entre bookmakers .es","Crée ton compte","Paie Pro et débloque les branches","Toutes les actives, avec alerte immédiate","Créer un compte et payer Pro","J'ai déjà un compte · Se connecter","Réservé aux adultes (18+)","Feu du jour","Vert aujourd'hui","Rouge aujourd'hui","Voir les surebets actives du jour","Surebets actives du jour","Touche pour tout voir","Dernières surebets détectées","Matchs d'aujourd'hui et de demain","Ton compte Descuadre","Comment ça marche","Ce que fait Descuadre","Ce que Descuadre n'est pas","Accueil","Compte","Langue","Traduction automatique de tout le site. La version officielle est l'espagnole.","Pro","Mensuel","E-mail","Mot de passe","J'ai oublié mon mot de passe","Football","Basket","Tennis","Plus de sports","Tu mises","Tu touches","au total","Jeu responsable","Inviter sur WhatsApp","Voir les formules et les prix","Créer un compte et payer Pro"],
+    "zh-CN": ["赛事","纸上模式","指南","套餐","登录","创建账户","我的账户","退出登录","西班牙 .es 博彩公司之间的 surebet","创建账户","支付 Pro 并解锁各腿","所有活跃 surebet，即时提醒","创建账户并支付 Pro","我已有账户 · 登录","仅限成年人（18+）","今日信号灯","今日绿灯","今日红灯","查看今日活跃的 surebet","今日活跃的 surebet","点击查看全部","最近检测到的 surebet","今天和明天的比赛","你的 Descuadre 账户","工作原理","Descuadre 做什么","Descuadre 不是什么","首页","账户","语言","全站自动翻译。西班牙语版为官方版本。","Pro","按月","电子邮箱","密码","忘记密码","足球","篮球","网球","更多运动","你下注","你获得","总计","负责任博彩","通过 WhatsApp 邀请","查看套餐和价格","创建账户并支付 Pro"],
+    "ja": ["イベント","ペーパーモード","ガイド","プラン","ログイン","アカウント作成","マイアカウント","ログアウト",".es ブックメーカー間の surebet","アカウントを作成","Pro に支払って脚を解除","アクティブな surebet すべて、即時通知付き","アカウントを作成して Pro に支払う","すでにアカウントがある · ログイン","成人のみ（18歳以上）","今日の信号","今日はグリーン","今日はレッド","今日のアクティブな surebet を見る","今日のアクティブな surebet","タップしてすべて見る","最近検出された surebet","今日と明日の試合","あなたの Descuadre アカウント","仕組み","Descuadre がすること","Descuadre ではないもの","ホーム","アカウント","言語","サイト全体の自動翻訳です。公式版はスペイン語版です。","Pro","月額","メールアドレス","パスワード","パスワードを忘れた","サッカー","バスケットボール","テニス","その他のスポーツ","賭ける額","受け取る額","合計","責任あるギャンブル","WhatsApp で招待","プランと料金を見る","アカウントを作成して Pro に支払う"],
+    "ru": ["События","Бумажный режим","Руководство","Тарифы","Войти","Создать аккаунт","Мой аккаунт","Выйти","Surebet между букмекерами .es","Создай аккаунт","Оплати Pro и открой плечи","Все активные surebet, с мгновенными оповещениями","Создать аккаунт и оплатить Pro","У меня уже есть аккаунт · Войти","Только для совершеннолетних (18+)","Светофор на сегодня","Сегодня зелёный","Сегодня красный","Посмотреть активные surebet на сегодня","Активные surebet на сегодня","Нажми, чтобы увидеть все","Последние обнаруженные surebet","Матчи сегодня и завтра","Твой аккаунт Descuadre","Как это работает","Что делает Descuadre","Чем Descuadre не является","Главная","Аккаунт","Язык","Автоматический перевод всего сайта. Официальная версия — испанская.","Pro","Ежемесячно","Электронная почта","Пароль","Я забыл пароль","Футбол","Баскетбол","Теннис","Другие виды спорта","Ставишь","Получаешь","всего","Ответственная игра","Пригласить в WhatsApp","Посмотреть тарифы и цены","Создать аккаунт и забрать Pro"],
+    "uk": ["Події","Паперовий режим","Посібник","Тарифи","Увійти","Створити обліковий запис","Мій обліковий запис","Вийти","Surebet між букмекерами .es","Створи обліковий запис","Оплати Pro і відкрий плечі","Усі активні surebet, з миттєвими сповіщеннями","Створити обліковий запис і оплатити Pro","У мене вже є обліковий запис · Увійти","Лише для повнолітніх (18+)","Світлофор на сьогодні","Сьогодні зелений","Сьогодні червоний","Переглянути активні surebet на сьогодні","Активні surebet на сьогодні","Натисни, щоб побачити всі","Останні виявлені surebet","Матчі сьогодні й завтра","Твій обліковий запис Descuadre","Як це працює","Що робить Descuadre","Чим Descuadre не є","Головна","Обліковий запис","Мова","Автоматичний переклад усього сайту. Офіційна версія — іспанська.","Pro","Щомісяця","Електронна пошта","Пароль","Я забув пароль","Футбол","Баскетбол","Теніс","Інші види спорту","Ставиш","Отримуєш","загалом","Відповідальна гра","Запросити у WhatsApp","Переглянути тарифи та ціни","Створити обліковий запис і забрати Pro"]
   };
 
   /* Datos personales fuera del traductor: correo de la sesión, saldos,

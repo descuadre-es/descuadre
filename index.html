@@ -3250,6 +3250,100 @@
     .actives-body{gap:14px;margin-top:14px}
   }
 
+
+  /* ---------- selector de idioma ---------- */
+  .lang-menu{position:relative;margin-left:6px;flex:none}
+  .lang-btn{
+    appearance:none;font:inherit;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;
+    padding:9px 13px;border-radius:999px;background:#fff;color:var(--navy);
+    border:1px solid #b9c9d4;font-size:.9rem;font-weight:760;
+  }
+  .lang-btn:hover{border-color:var(--navy-2);background:#eef3f6}
+  .lang-btn svg{flex:none}
+  .lang-btn .lang-chev{transition:transform .18s ease;color:var(--muted)}
+  .lang-btn[aria-expanded="true"] .lang-chev{transform:rotate(180deg)}
+  .lang-panel{
+    position:absolute;right:0;top:calc(100% + 10px);z-index:80;
+    width:min(316px,88vw);background:var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:12px;
+    box-shadow:0 24px 56px -18px rgba(14,42,71,.38);
+  }
+  .lang-panel[hidden]{display:none!important}
+  .lang-panel-title{margin:4px 8px 2px;font-size:1rem;font-weight:790;color:var(--navy);letter-spacing:-.01em}
+  .lang-list{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px}
+  .lang-opt{
+    width:100%;appearance:none;font:inherit;cursor:pointer;text-align:left;
+    display:flex;align-items:center;gap:9px;min-height:48px;
+    padding:10px 11px;border-radius:12px;background:transparent;
+    border:1px solid transparent;color:var(--ink);font-size:.95rem;
+  }
+  .lang-opt:hover{background:#eef3f6}
+  .lang-opt[aria-checked="true"]{background:var(--green-soft);border-color:#a9d8bc;color:#14532d;font-weight:740}
+  .lang-code{
+    flex:none;min-width:36px;text-align:center;padding:3px 6px;border-radius:7px;
+    background:#e8eff5;color:var(--navy-2);font-size:.72rem;font-weight:820;letter-spacing:.05em;
+  }
+  .lang-opt[aria-checked="true"] .lang-code{background:var(--green);color:#fff}
+  .lang-check{margin-left:auto;color:var(--green);font-weight:820;visibility:hidden}
+  .lang-opt[aria-checked="true"] .lang-check{visibility:visible}
+  .lang-note{
+    margin:12px 6px 4px;padding-top:11px;border-top:1px solid var(--line);
+    color:var(--muted);font-size:.83rem;line-height:1.55;
+  }
+  .lang-toast{
+    position:fixed;left:50%;transform:translateX(-50%);z-index:95;
+    bottom:max(22px,calc(env(safe-area-inset-bottom,0px) + var(--bottom-padding,0px) + 18px));
+    width:max-content;max-width:min(92vw,560px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;
+    background:var(--navy);color:#fff;border-radius:14px;padding:13px 18px;
+    font-size:.94rem;font-weight:640;line-height:1.45;text-align:center;
+    box-shadow:0 20px 44px -14px rgba(14,42,71,.55);
+  }
+  .lang-toast[hidden]{display:none!important}
+  .lang-toast a{color:#7ce8ab;font-weight:780}
+  .lang-toast button{
+    appearance:none;font:inherit;cursor:pointer;background:transparent;border:0;
+    color:#c7d5e2;font-size:1.05rem;line-height:1;padding:6px;
+  }
+  @media (max-width:700px){
+    .lang-menu{margin-left:2px}
+    .lang-btn{min-height:40px;padding:8px 10px;font-size:.84rem;gap:5px}
+    .lang-toast{bottom:max(96px,calc(env(safe-area-inset-bottom,0px) + var(--bottom-padding,0px) + 84px))}
+    /* en móvil la cabecera va en una línea: logo, sesión, cuenta e idioma.
+       El nombre junto al logo se oculta (el logo grande va justo debajo)
+       para que el selector de idioma quepa entero sin scroll lateral. */
+    .top-in{flex-wrap:nowrap;min-width:0}
+    .top nav{flex-wrap:nowrap;min-width:0}
+    .brand>span:last-child{display:none}
+    .brand .mark{width:32px;height:32px}
+  }
+  @media (max-width:400px){
+    .top nav button.nav-login,.top nav button.nav-logout,.top nav a.cta{padding:8px 7px;font-size:.8rem}
+    .lang-btn{padding:8px 8px}
+    .lang-btn .lang-chev{display:none}
+  }
+  /* traductor automático: sin su barra ni resaltados, manda nuestro menú */
+  #google_translate_element{display:none!important}
+  .goog-te-banner-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd{display:none!important}
+  body{top:0!important}
+  .goog-text-highlight{background:none!important;box-shadow:none!important}
+  /* idiomas también en el pie */
+  .foot-lang{
+    margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);
+    display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;
+  }
+  .foot-lang-label{color:#fff;font-weight:740;display:inline-flex;align-items:center;gap:9px}
+  .foot-lang-list{display:flex;flex-wrap:wrap;gap:8px}
+  .foot-lang-list button{
+    appearance:none;font:inherit;cursor:pointer;min-height:42px;padding:9px 15px;
+    border-radius:999px;background:transparent;color:#eaf3fa;
+    border:1px solid rgba(255,255,255,.38);font-size:.92rem;font-weight:620;
+  }
+  .foot-lang-list button:hover{border-color:#fff}
+  .foot-lang-list button[aria-pressed="true"]{
+    background:var(--green-bright);border-color:transparent;color:var(--navy);font-weight:780;
+  }
+
 </style>
 </head>
 <body>
@@ -3274,6 +3368,24 @@
         <a class="cta nav-account" id="nav-account" href="#cuenta"><span>Mi cuenta</span><small class="nav-email" id="nav-email"></small></a>
         <button type="button" class="nav-logout" id="nav-signout">Cerrar sesión</button>
       </span>
+      <div class="lang-menu">
+        <button type="button" class="lang-btn notranslate" id="lang-btn" translate="no" aria-haspopup="true" aria-expanded="false" aria-controls="lang-panel" aria-label="Idioma: Español. Cambiar idioma"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg><span id="lang-btn-code">ES</span><svg class="lang-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+        <div class="lang-panel" id="lang-panel" hidden role="menu" aria-label="Elegir idioma">
+          <p class="lang-panel-title">Idioma</p>
+          <ul class="lang-list notranslate" translate="no">
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="es" aria-checked="true" lang="es"><span class="lang-code" aria-hidden="true">ES</span>Español<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="ca" aria-checked="false" lang="ca"><span class="lang-code" aria-hidden="true">CA</span>Català<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="en" aria-checked="false" lang="en"><span class="lang-code" aria-hidden="true">EN</span>English<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="de" aria-checked="false" lang="de"><span class="lang-code" aria-hidden="true">DE</span>Deutsch<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="fr" aria-checked="false" lang="fr"><span class="lang-code" aria-hidden="true">FR</span>Français<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="zh-CN" aria-checked="false" lang="zh-CN"><span class="lang-code" aria-hidden="true">ZH</span>中文<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="ja" aria-checked="false" lang="ja"><span class="lang-code" aria-hidden="true">JA</span>日本語<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="ru" aria-checked="false" lang="ru"><span class="lang-code" aria-hidden="true">RU</span>Русский<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          <li><button type="button" class="lang-opt" role="menuitemradio" data-lang="uk" aria-checked="false" lang="uk"><span class="lang-code" aria-hidden="true">UK</span>Українська<span class="lang-check" aria-hidden="true">✓</span></button></li>
+          </ul>
+          <p class="lang-note">Traducción automática de toda la web. La versión oficial es la española.</p>
+        </div>
+      </div>
       <span class="age" role="img" aria-label="Solo para mayores de 18 años">+18</span>
     </nav>
   </div>
@@ -5733,6 +5845,10 @@
       fondos y no garantiza beneficio alguno. Las cuotas cambian constantemente y las casas pueden limitar
       cuentas o anular apuestas según sus condiciones. Solo mayores de 18 años.
     </p>
+    <div class="foot-lang">
+      <span class="foot-lang-label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg> Idioma</span>
+      <span class="foot-lang-list notranslate" id="foot-lang-list" translate="no"></span>
+    </div>
   </div>
 </footer>
 
@@ -9713,6 +9829,323 @@
   }
 
   render();
+})();
+</script>
+
+<script>
+/* Selector de idioma: español, catalán, inglés, alemán, francés,
+   chino, japonés, ruso y ucraniano. La traducción completa de la
+   página la hace el traductor automático de Google, dirigido desde
+   nuestro menú (sin su barra). Si no carga, se traducen los textos
+   principales con el diccionario de abajo y se ofrece la versión
+   traducida completa. La versión oficial es la española. */
+(function () {
+  "use strict";
+  var LANGS = {
+    "es":    { name: "Español",       short: "ES" },
+    "ca":    { name: "Català",        short: "CA" },
+    "en":    { name: "English",       short: "EN" },
+    "de":    { name: "Deutsch",       short: "DE" },
+    "fr":    { name: "Français",      short: "FR" },
+    "zh-CN": { name: "中文",   short: "ZH" },
+    "ja":    { name: "日本語",         short: "JA" },
+    "ru":    { name: "Русский",       short: "RU" },
+    "uk":    { name: "Українська",    short: "UK" }
+  };
+  var UI = {
+    "es":    ["Traduciendo la web…", "Web en español", "No se pudo cargar el traductor completo; textos principales traducidos.", "Abrir versión traducida completa"],
+    "ca":    ["Traduint la web…", "Web en català", "No s'ha pogut carregar el traductor complet; textos principals traduïts.", "Obrir la versió traduïda completa"],
+    "en":    ["Translating the site…", "Site in English", "The full translator could not load; main texts translated.", "Open the fully translated version"],
+    "de":    ["Website wird übersetzt…", "Website auf Deutsch", "Der vollständige Übersetzer konnte nicht geladen werden; Haupttexte übersetzt.", "Vollständig übersetzte Version öffnen"],
+    "fr":    ["Traduction du site…", "Site en français", "Le traducteur complet n'a pas pu se charger ; textes principaux traduits.", "Ouvrir la version entièrement traduite"],
+    "zh-CN": ["正在翻译网站…", "网站已切换为中文", "完整翻译器加载失败，已翻译主要文本。", "打开完整翻译版"],
+    "ja":    ["サイトを翻訳中…", "日本語で表示中", "完全な翻訳を読み込めませんでした。主要テキストを翻訳しました。", "完全な翻訳版を開く"],
+    "ru":    ["Переводим сайт…", "Сайт на русском", "Не удалось загрузить полный переводчик; основные тексты переведены.", "Открыть полностью переведённую версию"],
+    "uk":    ["Перекладаємо сайт…", "Сайт українською", "Не вдалося завантажити повний перекладач; основні тексти перекладено.", "Відкрити повністю перекладену версію"]
+  };
+  /* Textos principales por si el traductor completo no carga. */
+  var KEYS = ["Eventos","Modo papel","Guía","Planes","Iniciar sesión","Crear cuenta","Mi cuenta","Cerrar sesión","Surebets entre casas .es","Crea tu cuenta gratis","Reclama la primera con patas","Las siguientes, en Pro","Crear cuenta gratis","Ya tengo cuenta · Iniciar sesión","Solo para mayores de edad","Semáforo de hoy","Hoy en verde","Hoy en rojo","Ver las surebets activas de hoy","Surebets activas de hoy","Toca para verlas todas","Últimas surebets detectadas","Partidos de hoy y mañana","Tu cuenta Descuadre","Cómo funciona","Qué hace Descuadre","Lo que Descuadre no es","Inicio","Cuenta","Idioma","Traducción automática de toda la web. La versión oficial es la española.","Gratis","Mensual","Correo electrónico","Contraseña","He olvidado mi contraseña","Fútbol","Baloncesto","Tenis","Más deportes","Pones","Cobras","en total","Juego responsable","Invitar por WhatsApp","Ver planes y precios","Crear cuenta y reclamar mi primera gratis"];
+  var DICT = {
+    "ca": ["Esdeveniments","Mode paper","Guia","Plans","Inicia la sessió","Crea un compte","El meu compte","Tanca la sessió","Surebets entre cases .es","Crea el teu compte gratuït","Reclama la primera amb potes","Les següents, a Pro","Crear compte gratuït","Ja tinc compte · Inicia la sessió","Només per a majors d'edat","Semàfor d'avui","Avui en verd","Avui en vermell","Veure les surebets actives d'avui","Surebets actives d'avui","Toca per veure-les totes","Últimes surebets detectades","Partits d'avui i demà","El teu compte Descuadre","Com funciona","Què fa Descuadre","El que Descuadre no és","Inici","Compte","Idioma","Traducció automàtica de tota la web. La versió oficial és l'espanyola.","Gratuït","Mensual","Correu electrònic","Contrasenya","He oblidat la contrasenya","Futbol","Bàsquet","Tennis","Més esports","Posa","Cobra","en total","Joc responsable","Convida per WhatsApp","Veure plans i preus","Crear compte i reclamar la meva primera gratuïta"],
+    "en": ["Events","Paper mode","Guide","Plans","Log in","Create account","My account","Log out","Surebets across .es bookmakers","Create your free account","Claim the first one with legs","The rest, on Pro","Create free account","I already have an account · Log in","Adults only (18+)","Today's traffic light","Green today","Red today","See today's active surebets","Today's active surebets","Tap to see them all","Latest surebets detected","Matches today and tomorrow","Your Descuadre account","How it works","What Descuadre does","What Descuadre is not","Home","Account","Language","Automatic translation of the whole site. The Spanish version is the official one.","Free","Monthly","Email","Password","I forgot my password","Football","Basketball","Tennis","More sports","You stake","You get","in total","Responsible gambling","Invite on WhatsApp","See plans and prices","Create account and claim my first free one"],
+    "de": ["Events","Papiermodus","Ratgeber","Pläne","Anmelden","Konto erstellen","Mein Konto","Abmelden","Surebets zwischen .es-Buchmachern","Erstelle dein kostenloses Konto","Sichere dir die erste mit Beinen","Die nächsten mit Pro","Kostenloses Konto erstellen","Ich habe schon ein Konto · Anmelden","Nur für Erwachsene (18+)","Ampel heute","Heute grün","Heute rot","Aktive Surebets von heute ansehen","Aktive Surebets von heute","Tippen, um alle zu sehen","Zuletzt erkannte Surebets","Spiele heute und morgen","Dein Descuadre-Konto","So funktioniert es","Was Descuadre macht","Was Descuadre nicht ist","Start","Konto","Sprache","Automatische Übersetzung der gesamten Website. Die spanische Version ist die offizielle.","Kostenlos","Monatlich","E-Mail","Passwort","Passwort vergessen","Fußball","Basketball","Tennis","Weitere Sportarten","Du setzt","Du erhältst","insgesamt","Verantwortungsvolles Spielen","Per WhatsApp einladen","Pläne und Preise ansehen","Konto erstellen und meine erste kostenlose sichern"],
+    "fr": ["Événements","Mode papier","Guide","Formules","Se connecter","Créer un compte","Mon compte","Se déconnecter","Surebets entre bookmakers .es","Crée ton compte gratuit","Réclame la première avec ses branches","Les suivantes, avec Pro","Créer un compte gratuit","J'ai déjà un compte · Se connecter","Réservé aux adultes (18+)","Feu du jour","Vert aujourd'hui","Rouge aujourd'hui","Voir les surebets actives du jour","Surebets actives du jour","Touche pour tout voir","Dernières surebets détectées","Matchs d'aujourd'hui et de demain","Ton compte Descuadre","Comment ça marche","Ce que fait Descuadre","Ce que Descuadre n'est pas","Accueil","Compte","Langue","Traduction automatique de tout le site. La version officielle est l'espagnole.","Gratuit","Mensuel","E-mail","Mot de passe","J'ai oublié mon mot de passe","Football","Basket","Tennis","Plus de sports","Tu mises","Tu touches","au total","Jeu responsable","Inviter sur WhatsApp","Voir les formules et les prix","Créer un compte et réclamer ma première gratuite"],
+    "zh-CN": ["赛事","纸上模式","指南","套餐","登录","创建账户","我的账户","退出登录","西班牙 .es 博彩公司之间的 surebet","创建免费账户","领取第一个（含各腿）","其余的在 Pro 中","创建免费账户","我已有账户 · 登录","仅限成年人（18+）","今日信号灯","今日绿灯","今日红灯","查看今日活跃的 surebet","今日活跃的 surebet","点击查看全部","最近检测到的 surebet","今天和明天的比赛","你的 Descuadre 账户","工作原理","Descuadre 做什么","Descuadre 不是什么","首页","账户","语言","全站自动翻译。西班牙语版为官方版本。","免费","按月","电子邮箱","密码","忘记密码","足球","篮球","网球","更多运动","你下注","你获得","总计","负责任博彩","通过 WhatsApp 邀请","查看套餐和价格","创建账户并领取我的第一个免费 surebet"],
+    "ja": ["イベント","ペーパーモード","ガイド","プラン","ログイン","アカウント作成","マイアカウント","ログアウト",".es ブックメーカー間の surebet","無料アカウントを作成","脚付きで最初の一つを受け取る","次からは Pro で","無料アカウントを作成","すでにアカウントがある · ログイン","成人のみ（18歳以上）","今日の信号","今日はグリーン","今日はレッド","今日のアクティブな surebet を見る","今日のアクティブな surebet","タップしてすべて見る","最近検出された surebet","今日と明日の試合","あなたの Descuadre アカウント","仕組み","Descuadre がすること","Descuadre ではないもの","ホーム","アカウント","言語","サイト全体の自動翻訳です。公式版はスペイン語版です。","無料","月額","メールアドレス","パスワード","パスワードを忘れた","サッカー","バスケットボール","テニス","その他のスポーツ","賭ける額","受け取る額","合計","責任あるギャンブル","WhatsApp で招待","プランと料金を見る","アカウントを作成して最初の無料分を受け取る"],
+    "ru": ["События","Бумажный режим","Руководство","Тарифы","Войти","Создать аккаунт","Мой аккаунт","Выйти","Surebet между букмекерами .es","Создай бесплатный аккаунт","Забери первую с плечами","Следующие — в Pro","Создать бесплатный аккаунт","У меня уже есть аккаунт · Войти","Только для совершеннолетних (18+)","Светофор на сегодня","Сегодня зелёный","Сегодня красный","Посмотреть активные surebet на сегодня","Активные surebet на сегодня","Нажми, чтобы увидеть все","Последние обнаруженные surebet","Матчи сегодня и завтра","Твой аккаунт Descuadre","Как это работает","Что делает Descuadre","Чем Descuadre не является","Главная","Аккаунт","Язык","Автоматический перевод всего сайта. Официальная версия — испанская.","Бесплатно","Ежемесячно","Электронная почта","Пароль","Я забыл пароль","Футбол","Баскетбол","Теннис","Другие виды спорта","Ставишь","Получаешь","всего","Ответственная игра","Пригласить в WhatsApp","Посмотреть тарифы и цены","Создать аккаунт и забрать первую бесплатную"],
+    "uk": ["Події","Паперовий режим","Посібник","Тарифи","Увійти","Створити обліковий запис","Мій обліковий запис","Вийти","Surebet між букмекерами .es","Створи безкоштовний обліковий запис","Забери першу з плечима","Наступні — у Pro","Створити безкоштовний обліковий запис","У мене вже є обліковий запис · Увійти","Лише для повнолітніх (18+)","Світлофор на сьогодні","Сьогодні зелений","Сьогодні червоний","Переглянути активні surebet на сьогодні","Активні surebet на сьогодні","Натисни, щоб побачити всі","Останні виявлені surebet","Матчі сьогодні й завтра","Твій обліковий запис Descuadre","Як це працює","Що робить Descuadre","Чим Descuadre не є","Головна","Обліковий запис","Мова","Автоматичний переклад усього сайту. Офіційна версія — іспанська.","Безкоштовно","Щомісяця","Електронна пошта","Пароль","Я забув пароль","Футбол","Баскетбол","Теніс","Інші види спорту","Ставиш","Отримуєш","загалом","Відповідальна гра","Запросити у WhatsApp","Переглянути тарифи та ціни","Створити обліковий запис і забрати першу безкоштовну"]
+  };
+
+  /* Datos personales fuera del traductor: correo de la sesión, saldos,
+     operaciones guardadas y enlace personal de invitación no se
+     traducen ni se envían al traductor; solo va el texto público. */
+  ["#nav-email", "[data-session-email]", "#user-email", "#balances-total",
+   "#operations-list", "#invite-personal", "#invite-msg-link",
+   "input[type=email]", "input[type=password]"].forEach(function (sel) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      el.classList.add("notranslate");
+      el.setAttribute("translate", "no");
+    });
+  });
+
+  var btn = document.getElementById("lang-btn");
+  var panel = document.getElementById("lang-panel");
+  var codeEl = document.getElementById("lang-btn-code");
+  if (!btn || !panel) return;
+  var current = "es";
+  var gtState = "idle"; /* idle | loading | ready | failed */
+  var gtQueue = [];
+  var gtApplied = false;
+  var originals = new Map();
+  var toastTimer = null;
+
+  /* aviso flotante (traducido ya, no lo toca el traductor) */
+  var toast = document.createElement("div");
+  toast.className = "lang-toast notranslate";
+  toast.setAttribute("translate", "no");
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  toast.hidden = true;
+  document.body.appendChild(toast);
+  function showToast(html, sticky) {
+    toast.innerHTML = html + ' <button type="button" aria-label="Cerrar">✕</button>';
+    toast.hidden = false;
+    toast.querySelector("button").addEventListener("click", function () { toast.hidden = true; });
+    window.clearTimeout(toastTimer);
+    if (!sticky) toastTimer = window.setTimeout(function () { toast.hidden = true; }, 4200);
+  }
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function syncUI() {
+    codeEl.textContent = LANGS[current].short;
+    btn.setAttribute("aria-label", "Idioma: " + LANGS[current].name + ". Cambiar idioma");
+    document.documentElement.lang = current;
+    panel.querySelectorAll("[data-lang]").forEach(function (el) {
+      el.setAttribute("aria-checked", el.getAttribute("data-lang") === current ? "true" : "false");
+    });
+    document.querySelectorAll("[data-lang-foot]").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-lang-foot") === current ? "true" : "false");
+    });
+  }
+
+  /* idiomas del pie, mismos que el menú de la cabecera */
+  var footList = document.getElementById("foot-lang-list");
+  if (footList) {
+    Object.keys(LANGS).forEach(function (code) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = LANGS[code].name;
+      b.setAttribute("data-lang-foot", code);
+      b.setAttribute("lang", code);
+      b.setAttribute("aria-pressed", code === current ? "true" : "false");
+      b.addEventListener("click", function () { selectLang(code); });
+      footList.appendChild(b);
+    });
+  }
+
+  function setCookie(code) {
+    try {
+      document.cookie = "googtrans=/es/" + code + ";path=/;max-age=31536000;SameSite=Lax";
+    } catch (e) { /* sin cookies: vale para esta visita */ }
+  }
+  function clearCookie() {
+    try {
+      var host = window.location.hostname;
+      var parts = host.split(".");
+      var domains = ["", host, "." + host];
+      if (parts.length > 2) domains.push("." + parts.slice(1).join("."));
+      domains.forEach(function (d) {
+        document.cookie = "googtrans=;path=/;max-age=0" + (d ? ";domain=" + d : "");
+      });
+    } catch (e) { /* nada */ }
+  }
+  function cookieLang() {
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/es\/([^;]+)/);
+    return m && LANGS[decodeURIComponent(m[1])] ? decodeURIComponent(m[1]) : null;
+  }
+
+  /* diccionario de reserva */
+  function applyDict(code) {
+    var words = DICT[code];
+    if (!words) return;
+    var map = {};
+    KEYS.forEach(function (k, i) { map[k] = words[i]; });
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (node) {
+        var el = node.parentElement;
+        if (!el || el.closest("script,style,.notranslate,#google_translate_element,textarea")) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (!originals.has(node)) originals.set(node, node.nodeValue);
+      var orig = originals.get(node);
+      var m = orig.match(/^(\s*)([\s\S]*?)(\s*)$/);
+      var key = m[2].replace(/\s+/g, " ").trim();
+      if (map[key]) node.nodeValue = m[1] + map[key] + m[3];
+    });
+  }
+  function restoreDict() {
+    originals.forEach(function (value, node) { node.nodeValue = value; });
+  }
+
+  function fallback(code) {
+    applyDict(code);
+    var url = "https://descuadre-dpdns-org.translate.goog/?_x_tr_sl=es&_x_tr_tl=" +
+      encodeURIComponent(code) + "&_x_tr_hl=" + encodeURIComponent(code);
+    showToast(esc(UI[code][2]) + ' <a href="' + url + '" target="_blank" rel="noopener noreferrer">' +
+      esc(UI[code][3]) + " ↗</a>", true);
+  }
+
+  function combo() { return document.querySelector(".goog-te-combo"); }
+  function loadGT(cb) {
+    if (gtState === "ready") { cb(true); return; }
+    if (gtState === "failed") { cb(false); return; }
+    gtQueue.push(cb);
+    if (gtState === "loading") return;
+    gtState = "loading";
+    var holder = document.createElement("div");
+    holder.id = "google_translate_element";
+    holder.setAttribute("aria-hidden", "true");
+    document.body.appendChild(holder);
+    var done = false;
+    function finish(ok) {
+      if (done) return;
+      done = true;
+      gtState = ok ? "ready" : "failed";
+      var queue = gtQueue; gtQueue = [];
+      queue.forEach(function (fn) { fn(ok); });
+    }
+    window.googleTranslateElementInit = function () {
+      try {
+        new window.google.translate.TranslateElement({
+          pageLanguage: "es",
+          includedLanguages: "es,ca,en,de,fr,zh-CN,ja,ru,uk",
+          autoDisplay: false
+        }, "google_translate_element");
+      } catch (e) { finish(false); return; }
+      var tries = 0;
+      var poll = window.setInterval(function () {
+        tries += 1;
+        if (combo()) { window.clearInterval(poll); finish(true); }
+        else if (tries > 60) { window.clearInterval(poll); finish(false); }
+      }, 100);
+    };
+    var script = document.createElement("script");
+    script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+    script.async = true;
+    script.onerror = function () { finish(false); };
+    document.head.appendChild(script);
+    window.setTimeout(function () { if (!combo()) finish(false); }, 8000);
+  }
+
+  function applyGT(code) {
+    var sel = combo();
+    if (!sel) { fallback(code); return; }
+    sel.value = code;
+    var ev;
+    try { ev = new Event("change", { bubbles: true }); }
+    catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent("change", true, false); }
+    sel.dispatchEvent(ev);
+    gtApplied = true;
+    var tries = 0;
+    var poll = window.setInterval(function () {
+      tries += 1;
+      var cls = document.documentElement.className;
+      if (cls.indexOf("translated-") !== -1) {
+        window.clearInterval(poll);
+        showToast(esc(UI[code][1]) + " · " + esc(LANGS[code].name), false);
+      } else if (tries > 90) {
+        window.clearInterval(poll);
+        if (current === code) fallback(code);
+      }
+    }, 100);
+  }
+
+  function selectLang(code) {
+    if (!LANGS[code]) return;
+    current = code;
+    syncUI();
+    closePanel();
+    if (code === "es") {
+      clearCookie();
+      restoreDict();
+      if (gtApplied) {
+        var sel = combo();
+        if (sel) {
+          sel.value = "";
+          var ev;
+          try { ev = new Event("change", { bubbles: true }); }
+          catch (e) { ev = document.createEvent("HTMLEvents"); ev.initEvent("change", true, false); }
+          sel.dispatchEvent(ev);
+        }
+        window.setTimeout(function () {
+          if (document.documentElement.className.indexOf("translated-") !== -1) {
+            window.location.reload();
+          } else {
+            gtApplied = false;
+            showToast(esc(UI.es[1]), false);
+          }
+        }, 900);
+      } else {
+        showToast(esc(UI.es[1]), false);
+      }
+      return;
+    }
+    setCookie(code);
+    restoreDict(); /* el traductor parte siempre del español */
+    showToast(esc(UI[code][0]), true);
+    loadGT(function (ok) {
+      if (current !== code) return;
+      if (ok) applyGT(code); else fallback(code);
+    });
+  }
+
+  /* abrir y cerrar la pestaña de idiomas */
+  function closePanel() {
+    panel.hidden = true;
+    btn.setAttribute("aria-expanded", "false");
+  }
+  btn.addEventListener("click", function (event) {
+    event.stopPropagation();
+    var open = panel.hidden;
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      var active = panel.querySelector('[aria-checked="true"]');
+      if (active) active.focus();
+    }
+  });
+  panel.addEventListener("click", function (event) { event.stopPropagation(); });
+  document.addEventListener("click", function () { if (!panel.hidden) closePanel(); });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !panel.hidden) { closePanel(); btn.focus(); }
+  });
+  panel.querySelectorAll("[data-lang]").forEach(function (el) {
+    el.addEventListener("click", function () { selectLang(el.getAttribute("data-lang")); });
+  });
+
+  /* idioma guardado de otra visita, o pedido en la dirección (?lang=en) */
+  var wanted = null;
+  try {
+    var param = new URLSearchParams(window.location.search).get("lang");
+    if (param && LANGS[param]) wanted = param;
+  } catch (e) { /* sin parámetro */ }
+  if (!wanted) wanted = cookieLang();
+  if (wanted && wanted !== "es") {
+    current = wanted;
+    syncUI();
+    loadGT(function (ok) {
+      if (current !== wanted) return;
+      if (ok) applyGT(wanted); else fallback(wanted);
+    });
+  } else {
+    syncUI();
+  }
 })();
 </script>
 </body>

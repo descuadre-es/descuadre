@@ -2970,6 +2970,34 @@
     .ts-detail{font-size:.94rem}
   }
 
+  /* ============================================================
+     SEMÁFORO EN HORIZONTAL — la píldora va arriba, con las tres
+     luces en fila (rojo · ámbar · verde), y el texto ocupa todo
+     el ancho de la tarjeta debajo. En vertical robaba una
+     columna entera y dejaba el texto estrecho y la tarjeta
+     larguísima. Solo presentación: contenido intacto.
+     ============================================================ */
+  .today-status{flex-direction:column;align-items:stretch;gap:18px}
+  .traffic{
+    flex-direction:row;width:auto;height:auto;align-self:flex-start;
+    justify-content:flex-start;gap:12px;padding:12px 16px;
+  }
+  .traffic .lamp{width:22px;height:22px;flex:none}
+  @media (max-width:919px){
+    .today-status{flex-direction:column;gap:16px}
+    .traffic{flex-direction:row;width:auto;align-self:flex-start;gap:11px;padding:11px 15px}
+    .traffic .lamp{width:20px;height:20px}
+  }
+  @media (max-width:480px){
+    .today-status{gap:14px}
+    .traffic{gap:10px;padding:10px 14px}
+    .traffic .lamp{width:19px;height:19px}
+  }
+  @media (max-width:380px){
+    .traffic{gap:9px;padding:9px 13px}
+    .traffic .lamp{width:17px;height:17px}
+  }
+
 </style>
 </head>
 <body>

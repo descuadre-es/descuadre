@@ -2267,13 +2267,17 @@
   .paper-fine strong{color:var(--ink-2)}
 
   .invite-card{
-    align-self:start;position:sticky;top:76px;
+    align-self:start;scroll-margin-top:84px;
     background:
       radial-gradient(420px 300px at 100% 0%,rgba(47,191,113,.45),transparent 64%),
       linear-gradient(155deg,#0d2f52,#07301f 135%);
     border:1px solid rgba(47,191,113,.55);color:#eaf3fa;
     display:flex;flex-direction:column;
   }
+  /* Solo se queda fija en pantalla ancha, junto a la tarjeta de modo papel.
+     En móvil (una columna) va en el flujo normal: si no, se clavaba arriba
+     y el texto siguiente pasaba por debajo al bajar. */
+  @media (min-width:980px){.invite-card{position:sticky;top:76px}}
   .invite-eyebrow{align-self:flex-start;background:rgba(47,191,113,.2);color:#7ce8ab;border:1px solid rgba(47,191,113,.55)}
   .invite-title{margin:16px 0 10px;font-size:clamp(1.9rem,4.4vw,2.55rem);line-height:1.12;letter-spacing:-.032em;font-weight:900;color:#fff;max-width:16ch;text-wrap:balance}
   .invite-title .hl{color:#4ad18a}

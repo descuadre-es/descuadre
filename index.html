@@ -2863,6 +2863,187 @@
     .top nav button.nav-login{padding:6px 7px}
     .top nav a.cta{padding:6px 8px}
   }
+
+  /* ---------- comprobador rápido móvil (2 cuotas, junto al semáforo) ----------
+     Sin PC ni extensión: metes las dos cuotas que ves en tus casas
+     en el móvil y el resultado sale al instante, sin bajar. */
+  .quick-check{
+    grid-column:1/-1;background:var(--surface);color:var(--ink);
+    border-radius:20px;padding:20px 22px;
+  }
+  .qc-head{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+  .qc-title{margin:0;font-size:1.32rem;line-height:1.2;font-weight:800;letter-spacing:-.02em;color:var(--navy)}
+  .qc-title .hl{color:var(--green)}
+  .qc-sub{margin:5px 0 0;color:var(--ink-2);font-size:.93rem;line-height:1.5;max-width:62ch}
+  .qc-amount{display:flex;align-items:center;gap:9px;flex:none}
+  .qc-amount label{font-weight:700;color:var(--navy);font-size:.92rem}
+  .qc-amount-box{display:flex;align-items:center;gap:4px;border:1.5px solid #b9c9d4;border-radius:13px;padding:0 13px;background:#fbfcfd}
+  .qc-amount-box:focus-within{border-color:var(--green);background:#fff}
+  .qc-amount-box input{
+    width:88px;min-height:54px;border:0;background:transparent;font:inherit;
+    font-size:1.3rem;font-weight:780;color:var(--navy);text-align:right;
+    font-variant-numeric:tabular-nums;padding:0;
+  }
+  .qc-amount-box input:focus{outline:none}
+  .qc-amount-box span{font-weight:750;color:var(--muted);font-size:1.1rem}
+  .qc-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .qc-chips button{
+    appearance:none;font:inherit;cursor:pointer;min-height:48px;flex:1 1 84px;
+    padding:10px 14px;border-radius:12px;border:1px solid #c9d6df;background:#eef3f6;
+    color:var(--navy);font-weight:750;font-size:1rem;
+  }
+  .qc-chips button[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qc-legs{display:grid;gap:10px;margin-top:14px}
+  @media (min-width:760px){ .qc-legs{grid-template-columns:1fr 1fr} }
+  .qc-leg{border:1px solid var(--line);border-radius:15px;padding:13px 14px;background:#fbfcfd}
+  .qc-leg-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .qc-leg-badge{
+    flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;
+    background:var(--navy);color:#fff;font-weight:800;font-size:.98rem;
+  }
+  .qc-leg-name{font-weight:740;color:var(--navy);line-height:1.25}
+  .qc-leg-name small{display:block;color:var(--muted);font-weight:550;font-size:.8rem}
+  .qc-leg-inputs{display:grid;grid-template-columns:1fr 118px;gap:9px}
+  .qc-leg-inputs label{display:block;font-weight:650;color:var(--navy);font-size:.82rem;margin-bottom:5px}
+  .qc-leg-inputs select,.qc-leg-inputs input{
+    width:100%;min-height:56px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);
+    background:#fff;border:1.5px solid #b9c9d4;border-radius:12px;
+  }
+  .qc-leg-inputs select{
+    appearance:none;-webkit-appearance:none;cursor:pointer;font-weight:680;color:var(--navy);
+    padding-right:34px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1.5 7 7.5 13 1.5' fill='none' stroke='%230e2a47' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;
+  }
+  .qc-leg-inputs input{
+    font-size:1.45rem;font-weight:780;color:var(--navy);text-align:center;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em;
+  }
+  .qc-leg-inputs select:focus,.qc-leg-inputs input:focus{border-color:var(--green)}
+  .qc-result{margin-top:13px;border-radius:15px;padding:15px 17px;border:1px solid}
+  .qc-result.yes{background:var(--green-soft);border-color:#a9d8bc;color:#14532d}
+  .qc-result.no{background:var(--amber-soft);border-color:#f0dcb2;color:var(--amber-ink)}
+  .qc-verdict{margin:0;font-size:1.28rem;font-weight:820;letter-spacing:-.02em;line-height:1.25}
+  .qc-result.yes .qc-verdict{color:var(--green)}
+  .qc-result.no .qc-verdict{color:#8a5f0d}
+  .qc-putget{list-style:none;margin:11px 0 0;padding:0;display:grid;gap:8px}
+  @media (min-width:760px){ .qc-putget{grid-template-columns:1fr 1fr} }
+  .qc-putget li{
+    display:flex;justify-content:space-between;align-items:center;gap:6px 14px;flex-wrap:wrap;
+    background:rgba(255,255,255,.78);border-radius:11px;padding:10px 13px;
+    color:var(--ink-2);font-size:.95rem;line-height:1.45;
+  }
+  .qc-putget li b{color:var(--navy);font-size:1.12rem;white-space:nowrap}
+  .qc-putget li .qc-get{color:var(--green);font-weight:780;white-space:nowrap}
+  .qc-scenarios{margin:11px 0 0;font-size:.95rem;line-height:1.6}
+  .qc-scenarios strong{font-weight:780}
+  .qc-note{margin:10px 0 0;color:var(--muted);font-size:.85rem;line-height:1.55}
+  .qc-note strong{color:var(--ink-2)}
+  @media (max-width:700px){
+    .quick-check{padding:15px 14px;border-radius:16px}
+    .qc-title{font-size:1.16rem}
+    .qc-sub{font-size:.85rem}
+    .qc-head{align-items:flex-start}
+    .qc-amount{width:100%;justify-content:space-between}
+    .qc-amount-box input{width:104px;min-height:56px;font-size:1.4rem}
+    .qc-leg{padding:11px 12px}
+    .qc-leg-inputs{grid-template-columns:1fr 108px}
+    .qc-leg-inputs select,.qc-leg-inputs input{min-height:58px}
+    .qc-result{padding:13px 14px}
+    .qc-verdict{font-size:1.2rem}
+  }
+
+  /* ============================================================
+     PRIMERA PANTALLA MÓVIL — bloque superior comprimido.
+     Logo y semáforo en una franja baja y, justo debajo, el
+     comprobador entero: importe, las dos patas lado a lado y
+     el resultado, sin bajar y sin quedar bajo la navegación
+     inferior. Claro y conciso para el cliente. */
+  @media (max-width:700px){
+    .hero{padding-top:8px;gap:9px}
+    .brand-hero{
+      grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);
+      gap:10px;padding:12px;border-radius:20px;
+    }
+    .logo-lockup{flex-direction:row;align-items:center;gap:8px}
+    .logo-mark{width:42px}
+    .wordmark{font-size:1.28rem}
+    .slogan{margin-top:7px;font-size:.95rem;line-height:1.22}
+    .brand-sub{
+      margin-top:6px;font-size:.7rem;line-height:1.38;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    .brand-sub .age-inline{width:20px;height:20px;font-size:.52rem;vertical-align:-4px;margin-right:4px}
+    .brand-sub-more{display:none}
+    /* semáforo compacto: luces, estado y una línea; el botón a
+       eventos ya está en la navegación inferior */
+    .today-status{padding:10px 11px;gap:6px;border-radius:15px}
+    .traffic{gap:6px;padding:5px 8px}
+    .traffic .lamp{width:11px;height:11px}
+    .ts-label,.ts-updated,.ts-cta,.ts-note{display:none}
+    .ts-title{font-size:1.12rem;line-height:1.15;margin:0 0 3px}
+    .ts-detail{
+      font-size:.76rem;line-height:1.38;
+      display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    }
+    /* comprobador: importe arriba, patas en dos columnas */
+    .quick-check{padding:12px;border-radius:16px}
+    .qc-head{flex-wrap:nowrap;align-items:center;gap:10px}
+    .qc-head>div:first-child{min-width:0}
+    .qc-title{font-size:1.08rem;line-height:1.15}
+    .qc-sub{margin-top:3px;font-size:.78rem;line-height:1.35}
+    .qc-amount{width:auto;flex:none;flex-direction:column;align-items:flex-end;gap:3px}
+    .qc-amount label{font-size:.72rem;white-space:nowrap}
+    .qc-amount-box{padding:0 9px;border-radius:11px}
+    .qc-amount-box input{width:64px;min-height:42px;font-size:1.18rem}
+    .qc-amount-box span{font-size:.95rem}
+    .qc-chips{margin-top:8px;gap:6px;flex-wrap:nowrap}
+    .qc-chips button{min-height:36px;flex:1 1 0;padding:6px 8px;font-size:.88rem;border-radius:10px}
+    .qc-legs{grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+    .qc-leg{padding:9px;border-radius:13px;min-width:0}
+    .qc-leg-head{gap:7px;margin-bottom:7px}
+    .qc-leg-badge{width:24px;height:24px;font-size:.82rem;border-radius:7px}
+    .qc-leg-name{font-size:.88rem}
+    .qc-leg-name small{font-size:.68rem}
+    .qc-leg-inputs{grid-template-columns:1fr;gap:6px}
+    .qc-leg-inputs label{font-size:.68rem;line-height:1.2;margin-bottom:2px}
+    .qc-leg-inputs select,.qc-leg-inputs input{min-height:42px;padding:7px 9px;border-radius:10px}
+    .qc-leg-inputs select{font-size:.86rem;padding-right:26px;background-position:right 8px center}
+    .qc-leg-inputs input{font-size:1.28rem;min-height:44px}
+    /* resultado: veredicto, cuánto pones y cobras en cada pata */
+    .qc-result{margin-top:9px;padding:10px 11px;border-radius:13px}
+    .qc-verdict{font-size:1.02rem;line-height:1.22}
+    .qc-putget{grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+    .qc-putget li{
+      flex-direction:column;align-items:flex-start;gap:1px;
+      padding:8px 9px;font-size:.78rem;line-height:1.35;border-radius:10px;min-width:0;
+    }
+    .qc-putget li b{font-size:1.05rem}
+    .qc-scenarios{margin-top:8px;font-size:.82rem;line-height:1.42}
+    .qc-note{margin-top:8px;font-size:.72rem;line-height:1.42}
+  }
+  @media (max-width:380px){
+    .brand-hero{gap:8px;padding:10px}
+    .logo-mark{width:36px}
+    .wordmark{font-size:1.12rem}
+    .slogan{font-size:.88rem}
+    .ts-title{font-size:1.02rem}
+    .ts-detail{font-size:.72rem}
+    .quick-check{padding:10px}
+    .qc-title{font-size:1rem}
+    .qc-amount-box input{width:56px}
+  }
+  /* pantallas bajas: se recorta lo secundario para que el
+     resultado siga entrando en la primera pantalla */
+  @media (max-width:700px) and (max-height:740px){
+    .qc-sub{display:none}
+    .brand-sub{-webkit-line-clamp:1}
+    .slogan{font-size:.88rem;margin-top:5px}
+    .qc-chips button{min-height:34px}
+    .qc-leg-inputs select{min-height:40px}
+    .qc-leg-inputs input{min-height:42px}
+    .qc-scenarios{font-size:.78rem}
+  }
 </style>
 </head>
 <body>
@@ -2934,7 +3115,7 @@
           <h1 class="wordmark">Des<span class="wm-green">cuadre</span></h1>
         </div>
         <p class="slogan">Aquí gana la banca y <span class="sg-hl">ganas tú</span>.</p>
-        <p class="brand-sub"><span class="age-inline" role="img" aria-label="Solo para mayores de 18 años">+18</span>Surebets entre casas legales españolas (.es), calculadas antes de apostar. Tú juegas en tus cuentas.</p>
+        <p class="brand-sub"><span class="age-inline" role="img" aria-label="Solo para mayores de 18 años">+18</span>Surebets entre casas legales españolas (.es)<span class="brand-sub-more">, calculadas antes de apostar. Tú juegas en tus cuentas.</span></p>
       </div>
 
       <!-- Semáforo de hoy · estado ROJO: la surebet prepartido del
@@ -2951,11 +3132,81 @@
         <div class="ts-body">
           <p class="ts-label">Semáforo de hoy</p>
           <p class="ts-title">Hoy en rojo</p>
-          <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó al empezar el partido (21:00).</p>
+          <p class="ts-detail">0 surebets activas · la del Granada–Athletic caducó a las 21:00.</p>
           <p class="ts-updated" data-live-refresh aria-live="off">Actualizando estado… · se refresca cada minuto</p>
           <a class="ts-cta" href="#eventos-hoy">Ver los partidos de hoy <span aria-hidden="true">→</span></a>
           <p class="ts-note"><strong>En Gratis ya es útil:</strong> eventos cada minuto, información completa, historial y <strong>tu primera surebet activa gratis con patas</strong> al reclamarla con tu cuenta. Ningún beneficio está garantizado.</p>
         </div>
+      </div>
+
+      <!-- Comprobador rápido móvil: sin PC ni extensión. Metes las dos
+           cuotas que ves ahora en tus casas y dice al instante si hay
+           surebet, cuánto poner en cada casa y qué cobras en cada
+           escenario. Precargado con el ejemplo real ya caducado
+           (Granada–Athletic, 17 dic 2026) para ver cómo funciona. -->
+      <div class="quick-check" id="comprobador" aria-labelledby="qc-title">
+        <div class="qc-head">
+          <div>
+            <h2 class="qc-title" id="qc-title">Comprobador rápido: <span class="hl">¿hay surebet?</span></h2>
+            <p class="qc-sub">Mete las dos cuotas que veas en tus casas.</p>
+          </div>
+          <div class="qc-amount">
+            <label for="qc-total">Total a poner</label>
+            <span class="qc-amount-box"><input type="text" id="qc-total" inputmode="decimal" autocomplete="off" value="300" aria-label="Importe total que quieres poner, en euros" /><span aria-hidden="true">€</span></span>
+          </div>
+        </div>
+        <div class="qc-chips" role="group" aria-label="Importes rápidos">
+          <button type="button" data-qc-amount="100" aria-pressed="false">100&nbsp;€</button>
+          <button type="button" data-qc-amount="300" aria-pressed="true">300&nbsp;€</button>
+          <button type="button" data-qc-amount="600" aria-pressed="false">600&nbsp;€</button>
+        </div>
+        <div class="qc-legs">
+          <div class="qc-leg">
+            <div class="qc-leg-head">
+              <span class="qc-leg-badge" aria-hidden="true">1</span>
+              <span class="qc-leg-name">Pata 1<small>Un resultado</small></span>
+            </div>
+            <div class="qc-leg-inputs">
+              <div>
+                <label for="qc-house-1">Casa</label>
+                <select id="qc-house-1">
+                  <option>bet365.es</option><option>Winamax.es</option><option selected>Codere.es</option><option>Betfair.es</option><option>Bwin.es</option><option>888sport.es</option><option>Betway.es</option><option>LeoVegas.es</option><option>PokerStars.es</option><option>PAF.es</option><option>Luckia</option><option>Sportium</option><option>William Hill</option><option>Retabet</option><option>Versus</option>
+                </select>
+              </div>
+              <div>
+                <label for="qc-odds-1">Cuota</label>
+                <input type="text" id="qc-odds-1" inputmode="decimal" autocomplete="off" value="2,35" aria-label="Cuota de la pata 1" />
+              </div>
+            </div>
+          </div>
+          <div class="qc-leg">
+            <div class="qc-leg-head">
+              <span class="qc-leg-badge" aria-hidden="true">2</span>
+              <span class="qc-leg-name">Pata 2<small>El contrario</small></span>
+            </div>
+            <div class="qc-leg-inputs">
+              <div>
+                <label for="qc-house-2">Casa</label>
+                <select id="qc-house-2">
+                  <option selected>bet365.es</option><option>Winamax.es</option><option>Codere.es</option><option>Betfair.es</option><option>Bwin.es</option><option>888sport.es</option><option>Betway.es</option><option>LeoVegas.es</option><option>PokerStars.es</option><option>PAF.es</option><option>Luckia</option><option>Sportium</option><option>William Hill</option><option>Retabet</option><option>Versus</option>
+                </select>
+              </div>
+              <div>
+                <label for="qc-odds-2">Cuota</label>
+                <input type="text" id="qc-odds-2" inputmode="decimal" autocomplete="off" value="2,05" aria-label="Cuota de la pata 2" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="qc-result yes" id="qc-result" aria-live="polite">
+          <p class="qc-verdict" id="qc-verdict">Sí hay surebet: ≈&nbsp;+28,46&nbsp;€ teóricos (+9,49&nbsp;%)</p>
+          <ul class="qc-putget">
+            <li><span>Pones en <strong id="qc-put-house-1">Codere.es</strong></span><b id="qc-put-1">139,77&nbsp;€</b><span class="qc-get" id="qc-get-1">cobras 328,46&nbsp;€</span></li>
+            <li><span>Pones en <strong id="qc-put-house-2">bet365.es</strong></span><b id="qc-put-2">160,23&nbsp;€</b><span class="qc-get" id="qc-get-2">cobras 328,47&nbsp;€</span></li>
+          </ul>
+          <p class="qc-scenarios" id="qc-scenarios"><strong>Si gana la pata 1:</strong> cobras 328,46&nbsp;€ (+28,46&nbsp;€). <strong>Si gana la pata 2:</strong> cobras 328,47&nbsp;€ (+28,47&nbsp;€). Casi lo mismo, gane quien gane.</p>
+        </div>
+        <p class="qc-note"><strong>Ejemplo caducado</strong> (Granada–Athletic, 17 dic 2026): cambia las cuotas por las tuyas. Solo vale si cubres <strong>todos los resultados</strong>, empate incluido. Verifica la cuota antes de confirmar: puede cambiar y <strong>el beneficio no está garantizado</strong>. +18.</p>
       </div>
 
       <!-- Últimas surebets detectadas: un evento distinto por fila,
@@ -8754,6 +9005,103 @@
   }
 
   render();
+})();
+</script>
+<script>
+/* Comprobador rápido móvil (2 cuotas, junto al semáforo).
+   Sin PC ni extensión: importe + casa y cuota de cada pata, y el
+   resultado sale al instante. Mismo redondeo a céntimos que el
+   resto de calculadoras de la página. */
+(function () {
+  "use strict";
+  var totalEl = document.getElementById("qc-total");
+  if (!totalEl) return;
+  var houseEls = [document.getElementById("qc-house-1"), document.getElementById("qc-house-2")];
+  var oddsEls = [document.getElementById("qc-odds-1"), document.getElementById("qc-odds-2")];
+  var resultEl = document.getElementById("qc-result");
+  var verdictEl = document.getElementById("qc-verdict");
+  var scenariosEl = document.getElementById("qc-scenarios");
+  var putHouseEls = [document.getElementById("qc-put-house-1"), document.getElementById("qc-put-house-2")];
+  var putEls = [document.getElementById("qc-put-1"), document.getElementById("qc-put-2")];
+  var getEls = [document.getElementById("qc-get-1"), document.getElementById("qc-get-2")];
+  var chips = document.querySelectorAll("[data-qc-amount]");
+
+  var eur = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
+  function fmt(n) { return eur.format(n); }
+  function signed(n) { return (n >= 0 ? "+" : "−") + fmt(Math.abs(n)); }
+  function pct(n) { return (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(2).replace(".", ",") + " %"; }
+  function parseNum(v) {
+    v = String(v || "").replace(/[\s€]/g, "");
+    if (v.indexOf(",") !== -1) v = v.replace(/\./g, "").replace(",", ".");
+    var n = parseFloat(v);
+    return isFinite(n) ? n : NaN;
+  }
+
+  function compute() {
+    var total = parseNum(totalEl.value);
+    var odds = oddsEls.map(function (el) { return parseNum(el.value); });
+    chips.forEach(function (chip) {
+      chip.setAttribute("aria-pressed",
+        parseNum(chip.getAttribute("data-qc-amount")) === total ? "true" : "false");
+    });
+    houseEls.forEach(function (el, i) { putHouseEls[i].textContent = el.value; });
+
+    if (!(total > 0) || !(odds[0] > 1) || !(odds[1] > 1)) {
+      resultEl.className = "qc-result no";
+      verdictEl.textContent = "Faltan datos";
+      putEls.forEach(function (el) { el.textContent = "—"; });
+      getEls.forEach(function (el) { el.textContent = ""; });
+      scenariosEl.innerHTML = "Escribe el <strong>total</strong> y las <strong>dos cuotas</strong> (más de 1,00) de tus casas.";
+      return;
+    }
+
+    var inv = odds.map(function (o) { return 1 / o; });
+    var sumInv = inv[0] + inv[1];
+    var stakes = inv.map(function (v) { return Math.round(total * v / sumInv * 100) / 100; });
+    var diff = Math.round((total - stakes[0] - stakes[1]) * 100) / 100;
+    if (diff !== 0) {
+      var biggest = stakes[0] >= stakes[1] ? 0 : 1;
+      stakes[biggest] = Math.round((stakes[biggest] + diff) * 100) / 100;
+    }
+    var payouts = stakes.map(function (stake, i) { return stake * odds[i]; });
+    var profits = payouts.map(function (p) { return p - total; });
+    var minProfit = Math.min(profits[0], profits[1]);
+    var isSurebet = sumInv < 1;
+
+    stakes.forEach(function (stake, i) { putEls[i].textContent = fmt(stake); });
+    payouts.forEach(function (p, i) { getEls[i].textContent = "cobras " + fmt(p); });
+
+    if (isSurebet) {
+      resultEl.className = "qc-result yes";
+      verdictEl.textContent = "Sí hay surebet: ≈ " + signed(minProfit) +
+        " teóricos (" + pct(minProfit / total * 100) + ")";
+      scenariosEl.innerHTML =
+        "<strong>Si gana la pata 1:</strong> cobras " + fmt(payouts[0]) +
+        " (" + signed(profits[0]) + "). " +
+        "<strong>Si gana la pata 2:</strong> cobras " + fmt(payouts[1]) +
+        " (" + signed(profits[1]) + "). Casi lo mismo, gane quien gane.";
+    } else {
+      resultEl.className = "qc-result no";
+      verdictEl.textContent = "No hay surebet con estas cuotas";
+      scenariosEl.innerHTML =
+        "Perderías <strong>" + fmt(Math.abs(minProfit)) + "</strong> salga lo que salga. " +
+        "<strong>Si gana la pata 1:</strong> cobras " + fmt(payouts[0]) + " (" + signed(profits[0]) + "). " +
+        "<strong>Si gana la pata 2:</strong> cobras " + fmt(payouts[1]) + " (" + signed(profits[1]) + "). " +
+        "Hacen falta cuotas más descompensadas.";
+    }
+  }
+
+  [totalEl].concat(houseEls, oddsEls).forEach(function (el) {
+    el.addEventListener("input", compute);
+    el.addEventListener("change", compute);
+  });
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      totalEl.value = chip.getAttribute("data-qc-amount");
+      compute();
+    });
+  });
+  compute();
 })();
 </script>
 </body>

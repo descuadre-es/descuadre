@@ -3637,6 +3637,158 @@
   .day1-counter,.day1-mode,.day1-panel,.guide-truth{background:#f7f5f0!important;background-image:none!important;border:1px solid #d8d2c4!important;border-radius:4px!important;box-shadow:none!important;color:#191919!important}
   .day1-table th,.day1-table td{border-color:#d8d2c4!important}
   .guide-rules li,.guide-item{background:#fff!important;color:#191919!important}
+
+/* ===== REDISEÑO RADICAL 19:13 — lista simple, alto contraste =====
+   José: diferente de verdad y que se vea todo. Fuera hero, fuera
+   tarjetas flotantes: una columna, blanco/negro/amarillo, filetes
+   gruesos y texto grande. Esta capa va la última y manda. */
+*{box-sizing:border-box!important;border-radius:0!important;box-shadow:none!important;text-shadow:none!important}
+html{scroll-behavior:auto!important}
+body{margin:0!important;background:#e8e8e8!important;color:#111!important;font-family:Arial,Helvetica,sans-serif!important;font-size:17px!important;line-height:1.55!important;padding-bottom:76px!important}
+[hidden]{display:none!important}
+.wrap{max-width:860px!important;margin:0 auto!important;padding-left:18px!important;padding-right:18px!important}
+main{background:#fff!important;color:#111!important;border-left:3px solid #111;border-right:3px solid #111;max-width:860px;margin:0 auto}
+main p,main li,main td,main th,main label,main small,main span,main div{color:inherit}
+main a{color:#003fa3;text-decoration:underline;text-underline-offset:3px}
+img,svg,video,canvas{max-width:100%!important;height:auto}
+:focus-visible{outline:4px solid #ffdf00!important;outline-offset:2px!important}
+
+/* franja + cabecera: barra negra, nada de logo gigante */
+.preview-strip{background:#ffdf00!important;color:#111!important;font-weight:700!important;text-align:center;padding:10px 14px!important;font-size:15px!important;border-bottom:3px solid #111}
+header.top{position:sticky!important;top:0;z-index:60;background:#111!important;color:#fff!important;border-bottom:5px solid #ffdf00!important}
+.top-in{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 14px!important;padding-top:10px!important;padding-bottom:10px!important}
+.brand{color:#fff!important;text-decoration:none!important;font-size:24px!important;font-weight:900!important;letter-spacing:.02em;text-transform:uppercase;display:flex!important;align-items:center;gap:10px}
+.brand .mark{display:none!important}
+.brand small{display:block!important;color:#ffdf00!important;font-size:12px!important;font-weight:700;text-transform:none;letter-spacing:0}
+header.top nav{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;margin-left:auto}
+header.top nav a{color:#fff!important}
+.nav-login,.nav-logout{background:transparent!important;color:#fff!important;border:2px solid #fff!important;min-height:44px;padding:8px 12px!important;font:inherit;font-weight:700;cursor:pointer}
+.cta,#nav-signup,.nav-account{background:#ffdf00!important;color:#111!important;border:2px solid #ffdf00!important;min-height:44px;padding:9px 14px!important;font-weight:900!important;text-decoration:none!important;display:inline-flex!important;align-items:center}
+.lang-btn{background:#fff!important;color:#111!important;border:2px solid #fff!important;min-height:44px;padding:8px 12px!important;font:inherit;font-weight:800;cursor:pointer}
+.lang-panel{background:#fff!important;color:#111!important;border:3px solid #111!important;padding:14px!important}
+.lang-panel *{color:#111!important}
+.age{border:3px solid #d40000!important;color:#d40000!important;background:#fff!important;font-weight:900;padding:2px 7px!important}
+header.top .age{color:#fff!important;background:#d40000!important;border-color:#fff!important}
+
+/* portada sin hero: aviso amarillo + titular + semáforo en lista */
+.hero{padding-top:18px!important;padding-bottom:8px!important}
+.first-free-banner{background:#ffdf00!important;color:#111!important;border:3px solid #111!important;padding:18px!important;margin:0 0 22px!important;display:block!important}
+.first-free-banner *{color:#111!important}
+.ffb-title{font-size:30px!important;line-height:1.1!important;font-weight:900!important;margin:0 0 8px!important}
+.ffb-sub{font-size:19px!important;font-weight:700;margin:0 0 12px!important}
+.ffb-steps{margin:12px 0!important;padding-left:24px!important}
+.ffb-steps li{margin:6px 0!important}
+.ffb-steps .n{background:#111!important;color:#ffdf00!important;font-weight:900;padding:1px 8px!important;margin-right:8px}
+.ffb-cta,.ts-cta{display:block!important;background:#111!important;color:#ffdf00!important;text-align:center;font-size:19px!important;font-weight:900!important;text-decoration:none!important;padding:15px!important;margin:14px 0 10px!important;border:3px solid #111!important}
+.ffb-secondary{display:block!important;background:#fff!important;color:#111!important;text-align:center;font-weight:800!important;text-decoration:none!important;padding:13px!important;border:3px solid #111!important}
+.brand-hero{display:block!important;background:#fff!important;color:#111!important;border:0!important;padding:0!important;margin:0!important}
+.brand-intro{border-top:8px solid #111;padding-top:14px!important;margin-bottom:18px!important}
+.paper-kicker{font-size:14px!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.06em;margin:0!important}
+.paper-masthead,h1{font-family:Arial,Helvetica,sans-serif!important;font-size:52px!important;line-height:.95!important;font-weight:900!important;letter-spacing:-.03em;text-transform:uppercase;margin:4px 0 10px!important;color:#111!important}
+.paper-standfirst{font-size:21px!important;line-height:1.35!important;font-weight:700;margin:0!important}
+.today-status{display:block!important;background:#fff!important;color:#111!important;border:3px solid #111!important;border-left:14px solid #f5a400!important;padding:16px!important;margin:0 0 18px!important}
+.today-status--green{border-left-color:#087f23!important}
+.today-status--red{border-left-color:#d40000!important}
+.traffic{display:flex!important;flex-direction:row!important;gap:10px!important;background:#111!important;width:max-content!important;padding:9px 12px!important;margin-bottom:12px!important}
+.traffic .lamp{width:22px!important;height:22px!important;border-radius:50%!important;border:2px solid #fff!important;opacity:.28}
+.traffic .lamp.red{background:#d40000!important}.traffic .lamp.amber{background:#f5a400!important}.traffic .lamp.green{background:#19a33c!important}
+.today-status--amber .lamp.amber,.today-status--green .lamp.green,.today-status--red .lamp.red{opacity:1!important}
+.ts-label{font-size:14px!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.08em;margin:0!important}
+.ts-title{font-size:34px!important;line-height:1.05!important;font-weight:900!important;margin:4px 0 10px!important;color:#111!important}
+.ts-detail{font-size:19px!important;margin:0 0 10px!important}
+.ts-updated,.ts-note{font-size:15px!important;color:#222!important}
+
+/* secciones como índice: titular grande, filete, lista */
+section{padding:26px 0!important;border-top:5px solid #111!important;margin:0!important;background:#fff!important;color:#111!important}
+h2{font-family:Arial,Helvetica,sans-serif!important;font-size:30px!important;line-height:1.08!important;font-weight:900!important;text-transform:uppercase;letter-spacing:-.01em;color:#111!important;margin:0 0 14px!important}
+h3{font-size:21px!important;line-height:1.2!important;font-weight:900!important;color:#111!important;margin:18px 0 8px!important}
+h4{font-size:18px!important;font-weight:900!important;color:#111!important}
+.sec-lede,[class*="-lede"]{font-size:18px!important;color:#111!important}
+
+/* desplegables: barra negra tocable, dentro blanco */
+details{border:3px solid #111!important;background:#fff!important;color:#111!important;margin:14px 0!important}
+details>summary{background:#111!important;color:#fff!important;cursor:pointer;padding:16px!important;font-size:19px!important;font-weight:900!important;line-height:1.3!important;list-style:none}
+details>summary *{color:#fff!important}
+details>summary::-webkit-details-marker{display:none}
+details>div,details>section{padding:16px!important}
+.cat>summary,.actives-panel>summary,.paper-panel>summary{display:flex!important;align-items:center;gap:12px!important}
+.sport-sub>summary{background:#ffdf00!important;color:#111!important}
+.sport-sub>summary *{color:#111!important}
+.pick-analysis>summary,.event-calc>summary{background:#fff!important;color:#003fa3!important;text-decoration:underline;border-bottom:2px solid #111}
+.pick-analysis>summary *,.event-calc>summary *{color:#003fa3!important}
+
+/* tarjetas = filas de lista, sin flotar */
+[class*="card"],.surebet-alert,.recent-surebets,.paper-op,.day1,.guide,.invite-card,.compare-card,.account-card,.make-real-panel,.surebet-intro,.today-card,.event-card,.pick-card,.feature,.guide-rule,.team-ficha,.sport-group,.league-group{background:#fff!important;background-image:none!important;color:#111!important;border:2px solid #111!important;padding:16px!important;margin:14px 0!important}
+[class*="card"] *, .surebet-alert *,.paper-op *,.day1 *,.guide *,.invite-card *,.pick-card *{color:inherit}
+.prob-row{border-left:12px solid #111!important;padding:12px!important;margin:14px 0!important;background:#fff!important}
+.prob-row.alta{border-left-color:#087f23!important;background:#eef8f0!important}
+.prob-row.media{border-left-color:#f5a400!important;background:#fff7e0!important}
+.prob-row.baja,.prob-row.longshot{border-left-color:#d40000!important;background:#fff0f0!important}
+.risk-badge,.paper-badge,.ap-badge,.plan-chip,.sa-roi,.roi{display:inline-block!important;background:#111!important;color:#ffdf00!important;font-weight:900!important;padding:3px 9px!important;margin:4px 4px 4px 0!important}
+.simple-legs,.paper-legs,.simple-scenarios,.paper-scenarios{list-style:none!important;padding:0!important;margin:12px 0!important}
+.simple-legs li,.paper-legs li,.simple-scenarios li,.paper-scenarios li{border-top:2px solid #111!important;padding:12px 2px!important;display:block!important}
+.sc-money,.odds-val,.get{font-weight:900!important;font-size:19px!important}
+.odds-board,.odds-wrap{border:2px solid #111!important}
+.odds-cell{border-top:1px solid #999!important;padding:10px!important;background:#fff!important;color:#111!important}
+.match-row{display:flex!important;gap:10px!important;align-items:center;justify-content:space-between;border-top:2px solid #111!important;padding:14px 2px!important;color:#111!important;text-decoration:none!important;background:#fff!important}
+
+/* formularios y botones grandes, imposibles de perder */
+input,select,textarea{width:100%!important;min-height:52px!important;font-size:17px!important;font-family:inherit!important;color:#111!important;background:#fff!important;border:3px solid #111!important;padding:11px 12px!important;margin:6px 0 12px!important}
+input[type="checkbox"],input[type="radio"]{width:26px!important;height:26px!important;min-height:26px!important;accent-color:#111}
+button,.btn,.btn-primary,.make-real-btn,.house-open,.calc-toggle,.invite-btn,.si-cta-btn{min-height:52px!important;background:#111!important;color:#fff!important;border:3px solid #111!important;font:inherit!important;font-weight:900!important;padding:12px 16px!important;cursor:pointer;text-decoration:none!important;display:inline-flex!important;align-items:center;justify-content:center;gap:8px;margin:8px 0!important}
+.btn:not(.btn-primary),.house-open{background:#fff!important;color:#111!important}
+.amount-input-wrap{display:flex!important;align-items:center;gap:8px!important}
+.amount-input-wrap input{font-size:26px!important;font-weight:900!important;text-align:right}
+.pick-grid,.events-grid,.guide-rules,.compare-grid,.day1-grid{display:block!important}
+table{display:block!important;max-width:100%!important;overflow-x:auto!important;border-collapse:collapse!important}
+th{background:#111!important;color:#fff!important;padding:10px!important;text-align:left}
+td{border:1px solid #777!important;padding:10px!important;color:#111!important;background:#fff!important}
+
+/* pie y navegación inferior */
+footer{background:#111!important;color:#fff!important;border-top:6px solid #ffdf00!important;padding:26px 0 34px!important}
+footer *{color:#fff!important}
+footer a{color:#ffdf00!important}
+footer .age{background:#d40000!important;color:#fff!important;border-color:#fff!important}
+.bottom-nav{position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:70;display:flex!important;overflow-x:auto!important;background:#111!important;border-top:4px solid #ffdf00!important;padding:0!important}
+.bottom-nav a{flex:1 0 76px!important;color:#fff!important;text-decoration:none!important;text-align:center;font-size:12px!important;font-weight:800!important;line-height:1.15;padding:8px 4px 9px!important;display:flex!important;flex-direction:column!important;align-items:center;gap:3px}
+.bottom-nav a svg{width:23px!important;height:23px!important}
+.bottom-nav a[aria-current="page"]{background:#ffdf00!important;color:#111!important}
+
+@media (max-width:700px){
+  body{font-size:17px!important}
+  .wrap{padding-left:15px!important;padding-right:15px!important}
+  main{border-left:0;border-right:0}
+  .paper-masthead,h1{font-size:44px!important}
+  h2{font-size:27px!important}
+  .ffb-title{font-size:27px!important}
+  .ts-title{font-size:31px!important}
+  header.top nav{margin-left:0}
+  .hide-s{display:none!important}
+  section{padding:22px 0!important}
+  details>div,details>section{padding:13px!important}
+  [class*="card"],.surebet-alert,.pick-card,.event-card{padding:14px!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* contraste: ningún texto blanco heredado sobre fondo claro */
+main *{color:inherit!important}
+main a{color:#003fa3!important}
+main details>summary,main details>summary *{color:#fff!important}
+main .sport-sub>summary,main .sport-sub>summary *{color:#111!important}
+main .pick-analysis>summary,main .pick-analysis>summary *,main .event-calc>summary,main .event-calc>summary *{color:#003fa3!important}
+main button,main .btn-primary,main .make-real-btn,main .calc-toggle,main .invite-btn,main .si-cta-btn{color:#fff!important}
+main .btn:not(.btn-primary),main .house-open,main .amount-chips button{color:#111!important;background:#fff!important}
+main .ffb-cta,main .ts-cta{color:#ffdf00!important}
+main .ffb-secondary{color:#111!important}
+main .risk-badge,main .paper-badge,main .ap-badge,main .plan-chip,main .sa-roi,main .roi,main .ffb-steps .n{color:#ffdf00!important}
+main .age{color:#d40000!important}
+.amount-hero,.make-real-mini,.session-summary,.calc-lock,.si-example,.referral-box,.day1-counter,.day1-mode,.day1-panel,.guide-truth,.trust-item,.rs-pro{background:#f2f2f2!important;background-image:none!important;color:#111!important;border:2px solid #111!important;padding:14px!important}
+.amount-hero *,.make-real-mini *,.session-summary *,.calc-lock *,.si-example *,.referral-box *{color:#111!important}
+.amount-hero input{background:#fff!important;color:#111!important}
+.step .n,.si-steps .n,.odds-sign,.leg-badge,.cat-ic,.ap-ic{background:#111!important;color:#ffdf00!important}
+.sport-filters button[aria-pressed="true"],.league-filters button[aria-pressed="true"],.calc-mode button[aria-pressed="true"],.auth-tabs button[aria-pressed="true"]{background:#111!important;color:#ffdf00!important}
+.lang-toast{background:#111!important;color:#fff!important;border:3px solid #ffdf00!important;padding:12px 16px!important}
+
 </style>
 </head>
 <body>
@@ -3734,7 +3886,7 @@
            las 20:45, al empezar el Oberlauterbach–Strasbourg; el JS
            pone el semáforo en rojo a esa hora. Al publicar un
            escaneo nuevo, actualizar data-scan-at y los textos. -->
-      <div class="today-status today-status--amber" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-18T20:45:00+01:00" role="status" aria-label="Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 16:04 a 16:18, 4 partidos y 5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región. La detectada a las 09:24 no se pudo re-confirmar">
+      <div class="today-status today-status--amber" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-18T20:45:00+01:00" role="status" aria-label="Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 18:57 a 19:11, 5 partidos y 5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región de hoy. Las detectadas a las 09:24 quedan sin confirmar">
         <div class="traffic" aria-hidden="true">
           <span class="lamp red"></span>
           <span class="lamp amber"></span>
@@ -3743,8 +3895,8 @@
         <div class="ts-body">
           <p class="ts-label">Semáforo de hoy</p>
           <p class="ts-title" data-ts-title>Hoy en ámbar</p>
-          <p class="ts-detail" data-ts-detail>Revisión de las 16:04: ninguna surebet confirmada en lo mirado. Las 5 de las 09:24 quedan abajo sin confirmar.</p>
-          <p class="ts-updated" data-ts-updated>Última revisión hoy 16:04–16:18 · foto de cuotas, no en directo · escaneo de las 09:24 (<span class="ts-age" data-scan-age>hace más de 6 horas</span>) sin confirmar</p>
+          <p class="ts-detail" data-ts-detail>Revisión de las 18:57–19:11: ninguna surebet confirmada en lo mirado. Las 5 de las 09:24 quedan abajo sin confirmar.</p>
+          <p class="ts-updated" data-ts-updated>Última revisión hoy 18:57–19:11 · foto de cuotas, no en directo · escaneo de las 09:24 (<span class="ts-age" data-scan-age>hace más de 9 horas</span>) sin confirmar</p>
           <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las 5 de las 09:24</a>
           <p class="ts-note" data-ts-note>Modo papel, sin dinero real. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18</p>
         </div>
@@ -8256,8 +8408,8 @@
       banner.innerHTML = info.stale
         ? "<strong>Cuotas sin confirmar ahora.</strong> Todo lo de este apartado es la foto del escaneo de hoy a las <strong>" +
           info.timeLabel + "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), no cuotas en directo. " +
-          "Pueden haber cambiado o desaparecido: en la revisión pública de las 16:04–16:18 no salió " +
-          "ninguna surebet confirmada en los 4 partidos mirados. Verifica cuota y reglas en cada casa " +
+          "Pueden haber cambiado o desaparecido: en la revisión pública de las 18:57–19:11 no salió " +
+          "ninguna surebet confirmada en los 5 partidos mirados. Verifica cuota y reglas en cada casa " +
           "antes de confirmar nada."
         : "<strong>Escaneo reciente.</strong> Cuotas de hoy a las <strong>" + info.timeLabel +
           "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), foto de ese momento y no en directo: " +
@@ -8303,7 +8455,7 @@
         : "La activa de hoy · modo papel");
     }
     if (status && !expired) {
-      /* Revisión pública 16:04-16:18 sin surebet confirmada y con
+      /* Revisión pública 18:57-19:11 sin surebet confirmada y con
          cobertura parcial: ámbar honesto, nunca verde por la foto
          anterior de las 09:24. */
       status.classList.add("today-status--amber");
@@ -8315,17 +8467,17 @@
       var note = status.querySelector("[data-ts-note]");
       if (title) setText(title, "Hoy en ámbar");
       if (detail) {
-        detail.innerHTML = "<strong>Revisión de las 16:04–16:18:</strong> miramos cuotas públicas de " +
-          "<strong>4 partidos de esta noche</strong> en <strong>5 casas accesibles</strong> " +
+        detail.innerHTML = "<strong>Revisión de las 18:57–19:11:</strong> miramos cuotas públicas de " +
+          "<strong>5 partidos de hoy, mañana y el domingo</strong> en <strong>5 casas accesibles</strong> " +
           "(Winamax, 888sport, Betway, PokerStars y Paf) y <strong>no salió ninguna surebet confirmada</strong> " +
           "en resultado 1X2, ambos equipos marcan ni más/menos de 2,5 goles. La de las 09:24, " +
-          "US Oberlauterbach – Strasbourg Alsace (hoy 20:45), <strong>no se pudo re-confirmar</strong>: " +
-          "en Betway el «sí marcan los dos» ya estaba a 3,80 y bet365 bloqueó la visita.";
+          "US Oberlauterbach – Strasbourg Alsace (hoy 20:45), <strong>sigue sin cuadrar</strong>: " +
+          "el mejor «sí marcan los dos» visto fue 3,10 en Paf y el mejor «no» 1,35 en Winamax.";
       }
       if (updated) {
-        updated.innerHTML = "Última revisión: hoy, viernes 18 dic 2026 · 16:04–16:18 Europe/Madrid · " +
-          "foto de cuotas públicas de esa hora, no en directo · cobertura parcial: saltadas bet365 " +
-          "(bloqueo antibot) y Codere, Betfair, Bwin y LeoVegas (no disponibles en la región detectada) · " +
+        updated.innerHTML = "Última revisión: hoy, viernes 18 dic 2026 · 18:57–19:11 Europe/Madrid · " +
+          "foto de cuotas públicas de esa hora, no en directo · cobertura parcial: saltadas todo el día " +
+          "bet365, Codere, Betfair, Bwin y LeoVegas, que ya bloquearon o no estaban disponibles hoy · " +
           "escaneo anterior de las " + info.timeLabel + " (<span class=\"ts-age\" data-scan-age>" +
           info.ageLabel + "</span>) sin confirmar";
       }
@@ -8340,9 +8492,9 @@
           "confirmar nada. Beneficio teórico, no garantizado. +18";
       }
       status.setAttribute("aria-label",
-        "Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 16:04 a 16:18, 4 partidos y " +
-        "5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región. " +
-        "La detectada a las " + info.timeLabel + " no se pudo re-confirmar");
+        "Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de 18:57 a 19:11, 5 partidos y " +
+        "5 casas accesibles, sin ninguna surebet confirmada; 5 casas saltadas por bloqueo o región de hoy. " +
+        "Las detectadas a las " + info.timeLabel + " quedan sin confirmar");
     }
     if (notifyBanner && typeof updateFirstFreeBanner === "function") {
       updateFirstFreeBanner();

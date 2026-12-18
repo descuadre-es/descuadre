@@ -3115,6 +3115,36 @@
     .brand-hero .brand-sub{font-size:.78rem}
   }
 
+  /* ============================================================
+     SEMÁFORO EN EL MEDIO — con la imagen corporativa a todo el
+     ancho, la fila de debajo (texto +18 a la izquierda y tarjeta
+     del semáforo a la derecha) quedaba descuadrada: un texto
+     pequeño frente a una tarjeta grande. Ahora el texto +18 va
+     centrado bajo la imagen y la tarjeta del semáforo va en el
+     centro, con la píldora de luces y su texto también
+     centrados. La activa y las últimas siguen a todo el ancho.
+     Solo presentación: contenido intacto.
+     ============================================================ */
+  .brand-hero .brand-sub{
+    grid-column:1/-1;grid-row:2;justify-self:center;
+    text-align:center;max-width:64ch;
+  }
+  .brand-hero>.today-status{
+    grid-column:1/-1;grid-row:3;justify-self:center;
+    width:min(800px,100%);align-items:center;text-align:center;
+  }
+  .brand-hero>.today-status .traffic{align-self:center;justify-content:center}
+  .brand-hero>.today-status .ts-body{align-items:center;width:100%}
+  .brand-hero>.today-status .ts-detail{max-width:58ch}
+  .brand-hero>.today-status .ts-note{max-width:62ch}
+  .brand-hero>.today-status .ts-cta{align-self:center}
+  @media (max-width:700px){
+    /* en móvil la tarjeta ocupa todo el ancho, centrada por
+       definición, y el botón sigue a todo el ancho para tocarlo
+       fácil; la píldora y los textos quedan centrados */
+    .brand-hero>.today-status .ts-cta{align-self:stretch}
+  }
+
 </style>
 </head>
 <body>

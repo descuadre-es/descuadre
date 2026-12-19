@@ -484,7 +484,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       las 20:45, al empezar el Oberlauterbach–Strasbourg; el JS
       pone el semáforo en rojo a esa hora. Al publicar un
       escaneo nuevo, actualizar data-scan-at y los textos. -->
-   <div class="today-status today-status--amber" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T23:59:00+01:00" role="status" aria-label="Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de hoy sábado 19 dic, 10:55 a 11:01. Solo Winamax dejó ver cuotas; bet365 y Betfair bloquearon y la pasada se paró por nuestra regla, Codere no estaba disponible por región y el resto de casas no se miró. Ninguna surebet confirmada. Las 5 de ayer a las 09:24 quedan como registro caducado">
+   <div class="today-status today-status--red" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T23:59:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas confirmadas. El escaneo grande de hoy sábado 19 dic a las 12:00 no se pudo hacer: el proveedor gratuito de cuotas devolvió límite 429 en la primera petición y no se repitió. En la revisión pública de 10:55 a 11:01 tampoco salió ninguna surebet confirmada. Las 5 de ayer quedan como registro sin confirmar">
     <div class="traffic" aria-hidden="true">
      <span class="lamp red"></span>
      <span class="lamp amber"></span>
@@ -492,11 +492,11 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     </div>
     <div class="ts-body">
      <p class="ts-label">Semáforo de hoy</p>
-     <p class="ts-title" data-ts-title>Hoy en ámbar</p>
-     <p class="ts-detail" data-ts-detail><strong>Revisión de hoy, 10:55–11:01:</strong> solo <strong>Winamax</strong> dejó ver cuotas (Sevilla–Racing, Osasuna–Villarreal, Barça–Real Sociedad y Celta–Atlético de mañana). <strong>bet365 y Betfair bloquearon</strong>, así que paramos la pasada entera por nuestra regla; Codere no estaba disponible por región y el resto de casas no se miró hoy. Con una sola casa no se puede cruzar nada: <strong>ninguna surebet confirmada</strong>. Próximo escaneo grande hoy a las 12:00.</p>
-     <p class="ts-updated" data-ts-updated>Última revisión: hoy, sábado 19 dic 2026 · 10:55–11:01 Europe/Madrid · foto de cuotas públicas de esa hora, no en directo · las 5 de ayer a las 09:24 quedan abajo como registro caducado</p>
-     <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las 5 de ayer, caducadas</a>
-     <p class="ts-note" data-ts-note>Modo papel, sin dinero real. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18</p>
+     <p class="ts-title" data-ts-title>Hoy en rojo</p>
+     <p class="ts-detail" data-ts-detail><strong>0 surebets activas confirmadas hoy.</strong> El escaneo grande de las <strong>12:00 no se pudo hacer</strong>: el proveedor gratuito de cuotas devolvió <strong>límite 429 en la primera petición</strong> (cuota gratuita agotada o limitada) y, por nuestra regla, <strong>no lo repetimos</strong> ni inventamos resultados. En la revisión pública de hoy, <strong>10:55–11:01</strong>, tampoco salió ninguna confirmada: solo Winamax dejó ver cuotas y bet365 y Betfair bloquearon. Las 5 de ayer quedan abajo como registro sin confirmar; la de Chambly–Epinal de hoy 15:30 sigue pendiente en modo papel con la foto de ayer, <strong>no como activa confirmada</strong>.</p>
+     <p class="ts-updated" data-ts-updated>Actualizado: hoy, sábado 19 dic 2026 · 12:00 Europe/Madrid · escaneo grande parado por límite 429 del proveedor gratuito · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas, foto de esa hora, no en directo)</p>
+     <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las últimas detectadas y el modo papel</a>
+     <p class="ts-note" data-ts-note><strong>Modo papel, sin dinero real:</strong> Oberlauterbach 0–8 Strasbourg cerró ayer en <strong>+2,40&nbsp;€ teóricos</strong> sobre 300&nbsp;€; el total cerrado va en <strong>+30,87&nbsp;€ teóricos</strong>. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18</p>
     </div>
    </div>
 
@@ -508,22 +508,22 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <summary>
      <span class="ap-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2.4" fill="currentColor" stroke="none"/></svg></span>
      <span class="ap-txt">
-      <span class="ap-title" id="actives-title"><span data-actives-title-text>Surebets de ayer · registro caducado</span> <span class="ap-badge is-stale" data-scan-badge>5 detectadas ayer a las 09:24</span></span>
-      <span class="ap-sub"><span class="ap-open-hint">Toca para verlas todas</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: las de ayer y las últimas detectadas, con patas, casas, importes y escenarios. <strong data-scan-freshness-line>Cuotas de ayer a las 09:24: caducadas, ya no se pueden apostar.</strong></span>
+      <span class="ap-title" id="actives-title"><span data-actives-title-text>Últimas detectadas · sin confirmar hoy</span> <span class="ap-badge is-stale" data-scan-badge>5 detectadas ayer a las 09:24</span></span>
+      <span class="ap-sub"><span class="ap-open-hint">Toca para verlas todas</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: las de ayer y las últimas detectadas, con patas, casas, importes y escenarios. <strong data-scan-freshness-line>Cuotas de ayer a las 09:24: sin confirmar hoy; hoy el escaneo grande paró por límite 429.</strong></span>
      </span>
      <span class="ap-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
     </summary>
     <div class="actives-body">
-   <p class="scan-freshness" data-scan-freshness role="note"><strong>Registro de ayer, caducado.</strong> Todo lo de este apartado es la foto del escaneo de ayer viernes a las <strong>09:24</strong>, no cuotas en directo ni oportunidades de hoy. En la revisión de hoy 10:55–11:01 no salió ninguna surebet confirmada.</p>
+   <p class="scan-freshness" data-scan-freshness role="note"><strong>Registro de ayer, sin confirmar hoy.</strong> Todo lo de este apartado es la foto del escaneo de ayer viernes a las <strong>09:24</strong>, no cuotas en directo ni oportunidades confirmadas de hoy. Hoy el escaneo grande de las 12:00 paró por límite 429 del proveedor gratuito y en la revisión pública 10:55–11:01 no salió ninguna surebet confirmada.</p>
 
    <!-- Activa de hoy, con patas visibles y total editable (300 €):
       es la operación pública del modo papel de hoy. -->
    <div class="surebet-alert simple-surebet" id="activa-hoy" data-surebet-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-18T20:45:00+01:00" data-odds="3.60,1.40" data-event="US Oberlauterbach – Strasbourg Alsace" data-market="Ambos equipos marcan" role="note" aria-label="Surebet activa de hoy en modo papel, US Oberlauterbach contra Strasbourg Alsace, ambos equipos marcan">
     <div class="sa-head">
-     <h4 data-active-title>La de hoy · detectada a las 09:24 · modo papel</h4>
+     <h4 data-active-title>La de ayer · cerrada 0–8 · modo papel</h4>
      <span class="sa-roi">+0,80&nbsp;% teórico</span>
     </div>
-    <p class="simple-match">US Oberlauterbach – Strasbourg Alsace · Copa de Francia · hoy 20:45, hora peninsular · Ambos equipos marcan</p>
+    <p class="simple-match">US Oberlauterbach 0–8 Strasbourg Alsace · Copa de Francia · ayer 18 dic, 20:45, hora peninsular · Ambos equipos marcan · cerrada en modo papel</p>
     <div class="amount-hero simple-amount">
      <div class="ah-text">
       <label for="sa-oberlauterbach-hoy-amount">Pones</label>
@@ -559,6 +559,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <button type="button" class="make-real-btn session-swap" data-make-real>Crear cuenta gratis</button>
     <p class="operation-status session-swap" data-operation-status aria-live="polite"><strong>Modo papel, sin dinero real:</strong> con 300&nbsp;€ cobras 302,40&nbsp;€ (+2,40&nbsp;€) marquen los dos o no marquen los dos. El empate no es un resultado aparte: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Cuotas de la foto de las 09:24, no en directo: verifica en Betway.es y bet365.es que la cuota y las reglas de «Ambos equipos marcan» siguen igual antes de confirmar nada. Beneficio teórico, no garantizado. +18</p>
     <p class="balance-check" data-balance-check aria-live="polite"></p>
+    <p class="rs-card-note"><strong>Cerrada en papel:</strong> acabó <strong>0–8</strong>, no marcaron los dos y cobró la pata del «no» de bet365.es: <strong>302,40&nbsp;€ (+2,40&nbsp;€ teóricos)</strong> sobre los 300&nbsp;€ simulados. Es el teórico de la foto de ayer a las 09:24; por la tarde esa cuota ya no se pudo re-confirmar.</p>
    </div>
 
    <!-- Últimas surebets detectadas: un evento distinto por tarjeta,
@@ -575,14 +576,14 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      <h2 class="rs-title" id="rs-title">Últimas surebets detectadas</h2>
      <span class="rs-badge is-stale" data-scan-badge-rs>5 detectadas a las 09:24 · sin confirmar</span>
     </div>
-    <p class="rs-sub">Último escaneo: hoy, viernes 18 dic 2026 a las <strong>09:24 Europe/Madrid</strong> (<strong data-scan-age>hace más de 5 horas</strong>): <strong>195 partidos</strong> escaneados y <strong>5 surebets detectadas</strong>. Es una <strong>foto de cuotas de esa hora, no en directo</strong>, así que <strong>ahora no están confirmadas</strong> y pueden haber cambiado o desaparecido; además, la segunda tanda topó con el <strong>límite 429 en varias casas</strong> y la cobertura es <strong>parcial</strong>. Una tarjeta por evento distinto, con el importe editable —<strong>300&nbsp;€ en total</strong> por defecto— en modo papel, y al final la del día&nbsp;1 ya cerrada:</p>
+    <p class="rs-sub">Último escaneo completo: ayer, viernes 18 dic 2026 a las <strong>09:24 Europe/Madrid</strong> (<strong data-scan-age>hace más de 5 horas</strong>): <strong>195 partidos</strong> escaneados y <strong>5 surebets detectadas</strong>. Hoy sábado a las <strong>12:00</strong> el escaneo grande <strong>no se pudo hacer</strong>: el proveedor gratuito devolvió <strong>límite 429 en la primera petición</strong> y no lo repetimos. Lo de abajo es una <strong>foto de cuotas de ayer, no en directo</strong>, así que <strong>hoy no está confirmado</strong> y puede haber cambiado o desaparecido. Una tarjeta por evento distinto, con el importe editable —<strong>300&nbsp;€ en total</strong> por defecto— en modo papel, y al final la del día&nbsp;1 ya cerrada:</p>
     <div class="rs-cards">
     <div class="surebet-alert simple-surebet" data-recent-calc data-public-paper="1" data-scan-at="2026-12-18T09:24:00+01:00" data-kickoff="2026-12-19T15:30:00+01:00" data-odds="2.05,2.00" data-event="FC Chambly Oise – Epinal" data-market="Más/Menos de 2,5 goles" role="note" aria-label="Surebet detectada en modo papel, FC Chambly Oise – Epinal, Más/Menos de 2,5 goles">
      <div class="sa-head">
       <h4>FC Chambly Oise – Epinal</h4>
       <span class="sa-roi">ROI +1,23&nbsp;% teórico</span>
      </div>
-     <p class="simple-match">Copa de Francia · mañana 19 dic, 15:30, hora peninsular · Más/Menos de 2,5 goles</p>
+     <p class="simple-match">Copa de Francia · hoy 19 dic, 15:30, hora peninsular · Más/Menos de 2,5 goles · pendiente en papel, cuota de ayer sin confirmar</p>
     <div class="amount-hero simple-amount">
      <div class="ah-text">
       <label for="sa-chambly-amount">Pones</label>
@@ -663,7 +664,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <h4>US Oberlauterbach – Strasbourg Alsace</h4>
       <span class="sa-roi">ROI +0,80&nbsp;% teórico</span>
      </div>
-     <p class="simple-match">Copa de Francia · hoy 18 dic, 20:45, hora peninsular · Ambos equipos marcan · la activa de hoy</p>
+     <p class="simple-match">Copa de Francia · ayer 18 dic, 20:45, hora peninsular · Ambos equipos marcan · cerrada 0–8 en modo papel</p>
     <div class="amount-hero simple-amount">
      <div class="ah-text">
       <label for="sa-oberlauterbach-amount">Pones</label>
@@ -820,7 +821,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      <p class="rs-card-note"><strong>Cerrada:</strong> acabó 0–6, ganó la pata Athletic −1 y los 300&nbsp;€ simulados habrían cobrado 328,47&nbsp;€. Cuotas ya no válidas: es el registro del día 1, no una oportunidad para apostar ahora.</p>
     </div>
     </div>
-    <p class="rs-fine">Beneficio teórico, nunca garantizado: las cuotas pueden haber cambiado desde las 09:24. Verifica cuota y reglas en cada casa antes de confirmar; en modo papel no se apuesta dinero real. +18</p>
+    <p class="rs-fine">Beneficio teórico, nunca garantizado: las cuotas pueden haber cambiado desde ayer a las 09:24 y hoy no se pudieron re-confirmar por el límite 429. Verifica cuota y reglas en cada casa antes de confirmar; en modo papel no se apuesta dinero real. +18</p>
     <p class="rs-paper-link"><a href="#modo-papel">Verlas en el modo papel público, con escenarios&nbsp;↓</a><a href="#invitar">Compartir por WhatsApp</a></p>
    </div>
 
@@ -916,7 +917,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      <div class="paper-stat">
       <span class="ps-lbl">Operaciones en papel</span>
       <span class="ps-val">6</span>
-      <span class="ps-sub">1 cerrada · 1 en juego · 4 pendientes · revisado 18 dic 20:55</span>
+      <span class="ps-sub">2 cerradas · 4 pendientes · revisado 19 dic 12:00</span>
      </div>
      <div class="paper-stat">
       <span class="ps-lbl">Simulado por operación</span>
@@ -925,7 +926,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      </div>
      <div class="paper-stat good total">
       <span class="ps-lbl">Total teórico cerrado</span>
-      <span class="ps-val">+28,47&nbsp;€</span>
+      <span class="ps-val">+30,87&nbsp;€</span>
       <span class="ps-sub">con 300&nbsp;€ simulados · teórico, nunca prometido</span>
      </div>
     </div>
@@ -938,7 +939,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <span class="ap-ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg></span>
       <span class="ap-txt">
        <span class="ap-title" id="paper-panel-title">Partidos en papel <span class="ap-badge">6 operaciones</span></span>
-       <span class="ap-sub"><span class="ap-open-hint">Toca para verlos todos</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: 5 pendientes y 1 cerrada, con patas, casas, importes y escenarios de cada operación simulada con 300&nbsp;€.</span>
+       <span class="ap-sub"><span class="ap-open-hint">Toca para verlos todos</span><span class="ap-close-hint">Toca para cerrar el apartado</span>: 4 pendientes y 2 cerradas, con patas, casas, importes y escenarios de cada operación simulada con 300&nbsp;€.</span>
       </span>
       <span class="ap-chev" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></span>
      </summary>
@@ -946,9 +947,9 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
     <article class="paper-op" aria-labelledby="paper-op-oberlauterbach-title">
      <div class="paper-op-head">
-      <h3 id="paper-op-oberlauterbach-title">US Oberlauterbach – Strasbourg Alsace<small>Ambos equipos marcan · Copa de Francia · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido hoy 18 dic a las 20:45, hora peninsular</small></h3>
+      <h3 id="paper-op-oberlauterbach-title">US Oberlauterbach – Strasbourg Alsace<small>Ambos equipos marcan · Copa de Francia · detectada ayer 18 dic 2026, 09:24 Europe/Madrid · partido ayer 18 dic a las 20:45, hora peninsular</small></h3>
       <span class="paper-badges">
-       <span class="paper-badge open">En juego · hoy 20:45</span>
+       <span class="paper-badge expired">Cerrada · Oberlauterbach 0–8 Strasbourg</span>
        <span class="paper-badge roi">ROI teórico +0,80&nbsp;%</span>
       </span>
      </div>
@@ -967,14 +968,14 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <li><span>Marcan los dos equipos</span><span class="sc-money">Cobras 302,40&nbsp;€ <small>(+2,40&nbsp;€)</small></span></li>
       <li><span>No marcan los dos (marca uno o ninguno, incluido 0-0)</span><span class="sc-money">Cobras 302,40&nbsp;€ <small>(+2,40&nbsp;€)</small></span></li>
      </ul>
-     <p class="paper-op-note"><strong>Estado a las 20:55: en juego, todavía sin cerrar.</strong> Al revisar iba 0-0 en los primeros minutos, así que no sumamos nada todavía: si marcan los dos o no marcan los dos, los 300&nbsp;€ simulados cobrarían 302,40&nbsp;€ (+2,40&nbsp;€ teóricos) al acabar. El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Revisión de las 16:12: en Betway el «sí» ya estaba a 3,80 y bet365 bloqueó la visita, así que esta operación queda como foto de las 09:24 sin re-confirmar, no como surebet activa confirmada. Sin dinero real.</p>
+     <p class="paper-op-note"><strong>Estado: cerrada.</strong> El partido acabó <strong>US Oberlauterbach 0–8 Strasbourg Alsace</strong>: no marcaron los dos y cobró la pata del «no» de bet365.es, así que los 300&nbsp;€ simulados habrían cobrado <strong>302,40&nbsp;€ (+2,40&nbsp;€ teóricos)</strong>. Sumado a lo ya cerrado, el modo papel va en <strong>+30,87&nbsp;€ teóricos</strong>. El empate no era un resultado aparte en este mercado: un empate con goles entraba en «marcan los dos» y el 0-0 en «no marcan los dos». Ojo: es el teórico de la foto de ayer a las 09:24; por la tarde esa cuota ya no se pudo re-confirmar (en Betway el «sí» estaba a 3,80 y bet365 bloqueó la visita). Sin dinero real.</p>
     </article>
 
     <article class="paper-op" aria-labelledby="paper-op-chambly-title">
      <div class="paper-op-head">
-      <h3 id="paper-op-chambly-title">FC Chambly Oise – Epinal<small>Más/Menos de 2,5 goles · Copa de Francia · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido mañana 19 dic a las 15:30, hora peninsular</small></h3>
+      <h3 id="paper-op-chambly-title">FC Chambly Oise – Epinal<small>Más/Menos de 2,5 goles · Copa de Francia · detectada ayer 18 dic 2026, 09:24 Europe/Madrid · partido hoy 19 dic a las 15:30, hora peninsular</small></h3>
       <span class="paper-badges">
-       <span class="paper-badge open">Pendiente · mañana 15:30</span>
+       <span class="paper-badge open">Pendiente · hoy 15:30</span>
        <span class="paper-badge roi">ROI teórico +1,23&nbsp;%</span>
       </span>
      </div>
@@ -993,12 +994,12 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <li><span>Hay 3 goles o más</span><span class="sc-money">Cobras 303,71&nbsp;€ <small>(+3,71&nbsp;€)</small></span></li>
       <li><span>Hay 0, 1 o 2 goles (incluido empate 0-0 o 1-1)</span><span class="sc-money">Cobras 303,70&nbsp;€ <small>(+3,70&nbsp;€)</small></span></li>
      </ul>
-     <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+     <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Salió del escaneo de ayer (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de ayer a las 09:24, no en directo y sin re-confirmar hoy: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
     </article>
 
     <article class="paper-op" aria-labelledby="paper-op-teruel-title">
      <div class="paper-op-head">
-      <h3 id="paper-op-teruel-title">CD Teruel – FC Cartagena<small>Más/Menos de 2,5 goles · Primera Federación · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
+      <h3 id="paper-op-teruel-title">CD Teruel – FC Cartagena<small>Más/Menos de 2,5 goles · Primera Federación · detectada ayer 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
       <span class="paper-badges">
        <span class="paper-badge open">Pendiente · 20 dic 12:00</span>
        <span class="paper-badge roi">ROI teórico +0,90&nbsp;%</span>
@@ -1019,12 +1020,12 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <li><span>Hay 3 goles o más</span><span class="sc-money">Cobras 302,68&nbsp;€ <small>(+2,68&nbsp;€)</small></span></li>
       <li><span>Hay 0, 1 o 2 goles (incluido empate 0-0 o 1-1)</span><span class="sc-money">Cobras 302,69&nbsp;€ <small>(+2,69&nbsp;€)</small></span></li>
      </ul>
-     <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+     <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte: un 0-0 o un 1-1 entra en «Menos de 2,5 goles». Salió del escaneo de ayer (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de ayer a las 09:24, no en directo y sin re-confirmar hoy: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
     </article>
 
     <article class="paper-op" aria-labelledby="paper-op-tenerife-b-title">
      <div class="paper-op-head">
-      <h3 id="paper-op-tenerife-b-title">CD Tenerife B – CA Antoniano<small>Empate no válido (Draw No Bet) · Segunda Federación · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
+      <h3 id="paper-op-tenerife-b-title">CD Tenerife B – CA Antoniano<small>Empate no válido (Draw No Bet) · Segunda Federación · detectada ayer 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
       <span class="paper-badges">
        <span class="paper-badge open">Pendiente · 20 dic 12:00</span>
        <span class="paper-badge roi">ROI teórico +0,71&nbsp;%</span>
@@ -1046,12 +1047,12 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <li><span>Gana el CA Antoniano</span><span class="sc-money">Cobras 302,14&nbsp;€ <small>(+2,14&nbsp;€)</small></span></li>
       <li class="refund"><span>Empatan → te devuelven lo puesto, según las reglas de cada casa</span><span class="sc-money">Devolución: 300&nbsp;€ <small>(0&nbsp;€)</small></span></li>
      </ul>
-     <p class="paper-op-note"><strong>Estado: pendiente.</strong> En «Empate no válido» el empate no gana ni pierde: se devuelve lo puesto en cada casa, según sus reglas. Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+     <p class="paper-op-note"><strong>Estado: pendiente.</strong> En «Empate no válido» el empate no gana ni pierde: se devuelve lo puesto en cada casa, según sus reglas. Salió del escaneo de ayer (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de ayer a las 09:24, no en directo y sin re-confirmar hoy: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
     </article>
 
     <article class="paper-op" aria-labelledby="paper-op-rayo-cantabria-title">
      <div class="paper-op-head">
-      <h3 id="paper-op-rayo-cantabria-title">Rayo Cantabria – Bergantinos FC<small>Ambos equipos marcan · Segunda Federación · detectada hoy 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
+      <h3 id="paper-op-rayo-cantabria-title">Rayo Cantabria – Bergantinos FC<small>Ambos equipos marcan · Segunda Federación · detectada ayer 18 dic 2026, 09:24 Europe/Madrid · partido 20 dic a las 12:00, hora peninsular</small></h3>
       <span class="paper-badges">
        <span class="paper-badge open">Pendiente · 20 dic 12:00</span>
        <span class="paper-badge roi">ROI teórico +0,18&nbsp;%</span>
@@ -1072,7 +1073,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <li><span>Marcan los dos equipos</span><span class="sc-money">Cobras 300,53&nbsp;€ <small>(+0,53&nbsp;€)</small></span></li>
       <li><span>No marcan los dos (marca uno o ninguno, incluido 0-0)</span><span class="sc-money">Cobras 300,54&nbsp;€ <small>(+0,54&nbsp;€)</small></span></li>
      </ul>
-     <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Salió del escaneo de hoy (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de las 09:24, no en directo: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
+     <p class="paper-op-note"><strong>Estado: pendiente.</strong> El empate no es un resultado aparte en este mercado: un empate con goles entra en «marcan los dos» y el 0-0 en «no marcan los dos». Salió del escaneo de ayer (195 partidos, 5 surebets detectadas, cobertura parcial) y se cerrará tras el partido con el resultado real. Cuotas de la foto de ayer a las 09:24, no en directo y sin re-confirmar hoy: verifica cuota y reglas en cada casa antes de confirmar nada. Sin dinero real.</p>
     </article>
 
     <article class="paper-op" aria-labelledby="paper-op-title">
@@ -1103,8 +1104,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     </article>
 
     <div class="paper-next">
-     <h3>Próximo escaneo: el fin de semana</h3>
-     <p>Hoy ya escaneamos <strong>195 partidos a las 09:24</strong> y salieron <strong>5 surebets</strong>, con cobertura parcial porque la segunda tanda topó con el límite 429 en varias casas. El <strong>sábado y el domingo sobre las 12:00</strong> seguimos con fútbol, tenis y baloncesto, con boxeo, MMA o esports en rotación. <strong>Cada surebet detectada entrará en esta lista</strong> simulada con 300&nbsp;€, con sus patas y escenarios, y se cerrará tras el evento con el resultado real. Si un día no aparece ninguna, no inventamos ninguna: aquí solo entra lo detectado de verdad.</p>
+     <h3>Hoy el escaneo grande paró por límite 429</h3>
+     <p>Ayer escaneamos <strong>195 partidos a las 09:24</strong> y salieron <strong>5 surebets</strong>. Hoy sábado a las <strong>12:00</strong> el proveedor gratuito de cuotas devolvió <strong>límite 429 en la primera petición</strong> (cuota gratuita agotada o limitada): <strong>no lo repetimos</strong> y no inventamos ninguna surebet nueva. Quedan <strong>4 pendientes en papel</strong> de ayer (Chambly–Epinal hoy 15:30 y tres mañana 20 dic a las 12:00), que se cerrarán tras cada partido con el resultado real. El próximo escaneo previsto es <strong>mañana domingo sobre las 12:00</strong>, si la cuota gratuita lo permite; si sigue el 429, lo diremos igual de claro.</p>
     </div>
 
      </div>
@@ -1148,7 +1149,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    <article class="day1" id="desde-dia-1" aria-labelledby="day1-title">
     <span class="day1-eyebrow"><span class="dot" aria-hidden="true"></span>Desde el día 1 · fundación: 17 dic 2026 · actualizado cada día</span>
     <h2 class="day1-title" id="day1-title">¿Y si hubieras empezado <span class="hl">el primer día</span>?</h2>
-    <p class="day1-lede">Cinco usuarios <strong>simulados</strong> —con <strong>100&nbsp;€, 300&nbsp;€, 600&nbsp;€, 1.000&nbsp;€ y 5.500&nbsp;€</strong>— hacen en papel <strong>todas las surebets que registramos desde hoy</strong>, día a día. Al cumplir un mes enseñaremos el mes entero; al año, el año entero: <strong>cuántas surebets hubo y cuánto habría sumado</strong> cada capital reinvirtiendo. Sin elegir solo las buenas: entran todas, también las que salgan a devolución.</p>
+    <p class="day1-lede">Cinco usuarios <strong>simulados</strong> —con <strong>100&nbsp;€, 300&nbsp;€, 600&nbsp;€, 1.000&nbsp;€ y 5.500&nbsp;€</strong>— hacen en papel <strong>todas las surebets que registramos desde el 17 dic</strong>, día a día. Al cumplir un mes enseñaremos el mes entero; al año, el año entero: <strong>cuántas surebets hubo y cuánto habría sumado</strong> cada capital reinvirtiendo. Sin elegir solo las buenas: entran todas, también las que salgan a devolución.</p>
 
     <div class="day1-limits" id="limites-casas" role="note" aria-labelledby="day1-limits-title">
      <div>
@@ -1168,17 +1169,17 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <div class="day1-counters" aria-label="Contadores desde la fundación">
      <div class="day1-counter">
       <span class="dc-lbl">Desde la fundación</span>
-      <span class="dc-val" id="day1-days">Día 1</span>
-      <span class="dc-sub" id="day1-days-sub">17 dic 2026 · primer día registrado</span>
+      <span class="dc-val" id="day1-days">Día 3</span>
+      <span class="dc-sub" id="day1-days-sub">17 dic 2026 · primer mes en curso</span>
      </div>
      <div class="day1-counter">
       <span class="dc-lbl">Surebets cerradas</span>
-      <span class="dc-val" id="day1-ops">1</span>
-      <span class="dc-sub">y 5 pendientes en modo papel</span>
+      <span class="dc-val" id="day1-ops">2</span>
+      <span class="dc-sub">y 4 pendientes en modo papel</span>
      </div>
      <div class="day1-counter">
       <span class="dc-lbl">Rumbo al primer mes</span>
-      <span class="dc-val" id="day1-month">Día 1 de 31</span>
+      <span class="dc-val" id="day1-month">Día 3 de 31</span>
       <span class="dc-sub">primer mes completo: 17 ene 2027</span>
      </div>
      <div class="day1-counter">
@@ -1189,7 +1190,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     </div>
     <div class="day1-progress" aria-hidden="true">
      <div class="dp-track"><div class="dp-fill" id="day1-progress-fill"></div></div>
-     <p id="day1-progress-text"><strong>Día 1 de 31</strong> del primer mes. Cada día que cerremos operaciones, esta barra y los saldos se actualizan.</p>
+     <p id="day1-progress-text"><strong>Día 3 de 31</strong> del primer mes. Cada día que cerremos operaciones, esta barra y los saldos se actualizan.</p>
     </div>
 
     <div class="day1-modes" role="group" aria-label="Cómo reinvierte cada usuario simulado">
@@ -1206,56 +1207,56 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <span>Si coinciden varias surebets, el saldo se reparte a partes iguales entre todas: ningún euro se usa dos veces y no te pierdes ninguna.</span>
      </button>
     </div>
-    <p class="day1-mode-note" id="day1-mode-note" role="status"><strong>Reinvertir todo:</strong> el día 1 solo hubo 1 surebet registrada, así que «todo» y «en paralelo» coinciden hoy. La diferencia aparecerá cuando coincidan varias a la vez.</p>
+    <p class="day1-mode-note" id="day1-mode-note" role="status"><strong>Reinvertir todo:</strong> van 2 surebets cerradas, una tras otra, así que «todo» y «en paralelo» coinciden por ahora. La diferencia aparecerá cuando coincidan varias a la vez. Hoy no entró ninguna nueva: el escaneo de las 12:00 paró por límite 429.</p>
 
     <ul class="day1-users" aria-label="Saldo simulado de cada usuario">
      <li class="day1-user" data-day1-user="100">
       <span class="du-who">Usuario simulado</span>
       <span class="du-start">empezó con 100&nbsp;€</span>
-      <span class="du-now-lbl">Saldo tras el día 1</span>
-      <span class="du-now" data-du-now>109,49&nbsp;€</span>
-      <span class="du-gain" data-du-gain>+9,49&nbsp;€ · +9,49&nbsp;%</span>
-      <span class="du-put" data-du-put>Puso los 100&nbsp;€ enteros en la surebet del día 1.</span>
+      <span class="du-now-lbl">Saldo tras 2 cerradas</span>
+      <span class="du-now" data-du-now>110,36&nbsp;€</span>
+      <span class="du-gain" data-du-gain>+10,36&nbsp;€ · +10,36&nbsp;%</span>
+      <span class="du-put" data-du-put>Puso los 109,49&nbsp;€ enteros en la última tanda registrada.</span>
      </li>
      <li class="day1-user" data-day1-user="300">
       <span class="du-who">Usuario simulado</span>
       <span class="du-start">empezó con 300&nbsp;€</span>
-      <span class="du-now-lbl">Saldo tras el día 1</span>
-      <span class="du-now" data-du-now>328,47&nbsp;€</span>
-      <span class="du-gain" data-du-gain>+28,47&nbsp;€ · +9,49&nbsp;%</span>
-      <span class="du-put" data-du-put>Puso los 300&nbsp;€ enteros en la surebet del día 1.</span>
+      <span class="du-now-lbl">Saldo tras 2 cerradas</span>
+      <span class="du-now" data-du-now>331,09&nbsp;€</span>
+      <span class="du-gain" data-du-gain>+31,09&nbsp;€ · +10,36&nbsp;%</span>
+      <span class="du-put" data-du-put>Puso los 328,47&nbsp;€ enteros en la última tanda registrada.</span>
      </li>
      <li class="day1-user" data-day1-user="600">
       <span class="du-who">Usuario simulado</span>
       <span class="du-start">empezó con 600&nbsp;€</span>
-      <span class="du-now-lbl">Saldo tras el día 1</span>
-      <span class="du-now" data-du-now>656,93&nbsp;€</span>
-      <span class="du-gain" data-du-gain>+56,93&nbsp;€ · +9,49&nbsp;%</span>
-      <span class="du-put" data-du-put>Puso los 600&nbsp;€ enteros en la surebet del día 1.</span>
+      <span class="du-now-lbl">Saldo tras 2 cerradas</span>
+      <span class="du-now" data-du-now>662,19&nbsp;€</span>
+      <span class="du-gain" data-du-gain>+62,19&nbsp;€ · +10,36&nbsp;%</span>
+      <span class="du-put" data-du-put>Puso los 656,93&nbsp;€ enteros en la última tanda registrada.</span>
      </li>
      <li class="day1-user" data-day1-user="1000">
       <span class="du-who">Usuario simulado</span>
       <span class="du-start">empezó con 1.000&nbsp;€</span>
-      <span class="du-now-lbl">Saldo tras el día 1</span>
-      <span class="du-now" data-du-now>1.094,89&nbsp;€</span>
-      <span class="du-gain" data-du-gain>+94,89&nbsp;€ · +9,49&nbsp;%</span>
-      <span class="du-put" data-du-put>Puso los 1.000&nbsp;€ enteros en la surebet del día 1.</span>
+      <span class="du-now-lbl">Saldo tras 2 cerradas</span>
+      <span class="du-now" data-du-now>1.103,65&nbsp;€</span>
+      <span class="du-gain" data-du-gain>+103,65&nbsp;€ · +10,36&nbsp;%</span>
+      <span class="du-put" data-du-put>Puso los 1.094,89&nbsp;€ enteros en la última tanda registrada.</span>
      </li>
      <li class="day1-user" data-day1-user="5500">
       <span class="du-who">Usuario simulado</span>
       <span class="du-start">empezó con 5.500&nbsp;€</span>
-      <span class="du-now-lbl">Saldo tras el día 1</span>
-      <span class="du-now" data-du-now>6.021,87&nbsp;€</span>
-      <span class="du-gain" data-du-gain>+521,87&nbsp;€ · +9,49&nbsp;%</span>
-      <span class="du-put" data-du-put>Puso los 5.500&nbsp;€ enteros en la surebet del día 1.</span>
+      <span class="du-now-lbl">Saldo tras 2 cerradas</span>
+      <span class="du-now" data-du-now>6.070,05&nbsp;€</span>
+      <span class="du-gain" data-du-gain>+570,05&nbsp;€ · +10,36&nbsp;%</span>
+      <span class="du-put" data-du-put>Puso los 6.021,87&nbsp;€ enteros en la última tanda registrada.</span>
      </li>
     </ul>
 
     <div class="day1-grid">
      <div class="day1-panel">
       <h3>Evolución del saldo</h3>
-      <p class="dp-sub">Índice base 100: los cinco capitales crecen al mismo ritmo en porcentaje, así que una sola línea vale para todos. <span id="day1-chart-note">Reinvirtiendo todo: 100 → 109,49 tras el día 1.</span></p>
-      <svg class="day1-chart" id="day1-chart" viewBox="0 0 640 270" role="img" aria-label="Gráfico de evolución: el saldo simulado pasa de índice 100 el día 0 a 109,49 tras el día 1, reinvirtiendo todo">
+      <p class="dp-sub">Índice base 100: los cinco capitales crecen al mismo ritmo en porcentaje, así que una sola línea vale para todos. <span id="day1-chart-note">Reinvertir todo: 100 → 110,36 hasta hoy.</span></p>
+      <svg class="day1-chart" id="day1-chart" viewBox="0 0 640 270" role="img" aria-label="Gráfico de evolución: el saldo simulado pasa de índice 100 el día 0 a 110,36 tras 2 tandas registradas, en modo Reinvertir todo">
        <line class="grid" x1="56" y1="42" x2="612" y2="42"></line>
        <line class="grid" x1="56" y1="130" x2="612" y2="130"></line>
        <line class="axis" x1="56" y1="218" x2="612" y2="218"></line>
@@ -1266,9 +1267,9 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
        <polyline class="line" data-chart-line points="86,218 582,52"></polyline>
        <circle class="pt" cx="86" cy="218" r="6" data-chart-pt-start></circle>
        <circle class="pt" cx="582" cy="52" r="6" data-chart-pt-end></circle>
-       <text class="end-lbl" x="582" y="34" text-anchor="middle" data-chart-end>109,49</text>
+       <text class="end-lbl" x="582" y="34" text-anchor="middle" data-chart-end>110,36</text>
        <text x="86" y="244" text-anchor="middle">Día 0 · 17 dic</text>
-       <text x="582" y="244" text-anchor="middle" data-chart-x-end>Día 1 cerrado</text>
+       <text x="582" y="244" text-anchor="middle" data-chart-x-end>Día 2 cerrado</text>
       </svg>
      </div>
      <div class="day1-panel">
@@ -1276,13 +1277,13 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <p class="dp-sub">Todas las surebets detectadas desde la fundación, en orden. Este registro es el que alimenta los saldos de arriba.</p>
       <ol class="day1-ledger">
        <li><b>Día 1 · 17 dic 2026 — Granada 0–6 Athletic Club.</b> Hándicap asiático 1.0 (Codere.es 2,35 · bet365.es 2,05). Ganó la pata <b>Athletic −1</b>. <span class="dl-roi">ROI +9,49&nbsp;%</span> · cerrada.</li>
-       <li><b>Día 2 · 18 dic 2026 — US Oberlauterbach – Strasbourg Alsace.</b> Ambos equipos marcan (Betway.es 3,60 · bet365.es 1,40). <span class="dl-roi">ROI +0,80&nbsp;%</span> · en juego hoy 20:45, sin cerrar a las 20:55; al acabar sumaría +2,40&nbsp;€ teóricos sobre 300&nbsp;€ salga el escenario que salga.</li>
-       <li><b>Día 2 · 18 dic 2026 — FC Chambly Oise – Epinal.</b> Más/Menos de 2,5 goles (bet365.es 2,05 · 888sport.es 2,00). <span class="dl-roi">ROI +1,23&nbsp;%</span> · pendiente, mañana 19 dic 15:30.</li>
+       <li><b>Día 2 · 18 dic 2026 — US Oberlauterbach 0–8 Strasbourg Alsace.</b> Ambos equipos marcan (Betway.es 3,60 · bet365.es 1,40). Ganó la pata del <b>«no marcan los dos»</b>. <span class="dl-roi">ROI +0,80&nbsp;%</span> · cerrada: +2,40&nbsp;€ teóricos sobre 300&nbsp;€ en modo papel.</li>
+       <li><b>Día 2 · 18 dic 2026 — FC Chambly Oise – Epinal.</b> Más/Menos de 2,5 goles (bet365.es 2,05 · 888sport.es 2,00). <span class="dl-roi">ROI +1,23&nbsp;%</span> · pendiente, hoy 19 dic 15:30.</li>
        <li><b>Día 2 · 18 dic 2026 — CD Teruel – FC Cartagena.</b> Más/Menos de 2,5 goles (LeoVegas.es 2,14 · 888sport.es 1,909). <span class="dl-roi">ROI +0,90&nbsp;%</span> · pendiente, 20 dic 12:00.</li>
        <li><b>Día 2 · 18 dic 2026 — CD Tenerife B – CA Antoniano.</b> Empate no válido (bet365.es 1,44 · LeoVegas.es 3,35). <span class="dl-roi">ROI +0,71&nbsp;%</span> · pendiente, 20 dic 12:00.</li>
        <li><b>Día 2 · 18 dic 2026 — Rayo Cantabria – Bergantinos FC.</b> Ambos equipos marcan (LeoVegas.es 1,62 · 888sport.es 2,625). <span class="dl-roi">ROI +0,18&nbsp;%</span> · pendiente, 20 dic 12:00.</li>
       </ol>
-      <p class="dp-sub" style="margin:14px 0 0">Las cinco pendientes salieron del escaneo de hoy, 18 dic a las 09:24 (195 partidos, 5 detectadas, cobertura parcial). <strong>Sin operaciones cerradas nuevas hoy</strong>: los saldos de arriba siguen siendo los de tras el día&nbsp;1. Cuando se jueguen y cierren, los cinco saldos se recalcularán con ellas; hasta entonces no suman. Si un día no hay ninguna, no se inventa ninguna.</p>
+      <p class="dp-sub" style="margin:14px 0 0">Las cuatro pendientes salieron del escaneo de ayer, 18 dic a las 09:24 (195 partidos, 5 detectadas, cobertura parcial). <strong>Hoy sábado no entró ninguna nueva</strong>: el escaneo grande de las 12:00 paró por límite 429 del proveedor gratuito y no se repitió. Los saldos de arriba ya incluyen las 2 cerradas (Granada–Athletic y Oberlauterbach–Strasbourg); las pendientes no suman hasta que se jueguen y cierren. Si un día no hay ninguna, no se inventa ninguna.</p>
      </div>
     </div>
 
@@ -1295,6 +1296,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       <tbody data-day1-tbody>
        <tr><th scope="row">Día 0 · 17 dic 2026, al fundar</th><td data-label="100 €">100,00&nbsp;€</td><td data-label="300 €">300,00&nbsp;€</td><td data-label="600 €">600,00&nbsp;€</td><td data-label="1.000 €">1.000,00&nbsp;€</td><td data-label="5.500 €">5.500,00&nbsp;€</td></tr>
        <tr><th scope="row">Día 1 cerrado · Granada 0–6 Athletic (+9,49&nbsp;%)</th><td data-label="100 €">109,49&nbsp;€</td><td data-label="300 €">328,47&nbsp;€</td><td data-label="600 €">656,93&nbsp;€</td><td data-label="1.000 €">1.094,89&nbsp;€</td><td data-label="5.500 €">6.021,87&nbsp;€</td></tr>
+       <tr><th scope="row">Día 2 cerrado · Oberlauterbach 0–8 Strasbourg (+0,80&nbsp;%)</th><td data-label="100 €">110,36&nbsp;€</td><td data-label="300 €">331,09&nbsp;€</td><td data-label="600 €">662,19&nbsp;€</td><td data-label="1.000 €">1.103,65&nbsp;€</td><td data-label="5.500 €">6.070,05&nbsp;€</td></tr>
       </tbody>
      </table>
     </div>
@@ -1421,11 +1423,11 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      <span class="si-pill">En 30 segundos, sin humo</span>
      <h2 class="si-title" id="si-title">Dos casas no se ponen de acuerdo. Tú cubres todo y <span class="hl">cobras salga lo que salga</span>.</h2>
      <p class="si-lede">Eso es una <strong>surebet</strong>. Cuando dos casas .es ponen cuotas que no encajan entre sí, apuestas a <strong>todos los resultados</strong> repartiendo tu dinero entre ellas. A cada una de esas apuestas la llamamos <strong>una pata</strong>: gane quien gane, la pata que acierta paga más de lo que pusiste en total. No adivinas el partido: <strong>haces cuentas contra el descuadre</strong>.</p>
-     <p class="si-pitch">Hoy ya pasó: con 300&nbsp;€ salían <strong>+28,47&nbsp;€ teóricos</strong>. Imagina aprovecharlas todas, a tiempo, semana tras semana. Por eso enseñamos el <strong>modo papel público</strong>: para que compruebes los resultados con tus propios ojos antes de usar Descuadre gratis.</p>
+     <p class="si-pitch">El día 1 ya pasó: con 300&nbsp;€ salieron <strong>+28,47&nbsp;€ teóricos</strong> en papel, y el total cerrado va en <strong>+30,87&nbsp;€ teóricos</strong>. Imagina aprovecharlas todas, a tiempo, semana tras semana. Por eso enseñamos el <strong>modo papel público</strong>: para que compruebes los resultados con tus propios ojos antes de usar Descuadre gratis.</p>
     </div>
-    <div class="si-example" aria-label="Ejemplo real de hoy: Granada contra Athletic Club">
+    <div class="si-example" aria-label="Ejemplo real del día 1: Granada contra Athletic Club">
      <div class="si-ex-head">
-      <p class="si-ex-title">Ejemplo real de hoy<small>Granada – Athletic Club · hándicap asiático 1.0 · 17 dic 2026, 20:28</small></p>
+      <p class="si-ex-title">Ejemplo real del día 1<small>Granada – Athletic Club · hándicap asiático 1.0 · 17 dic 2026, 20:28</small></p>
       <span class="si-ex-tag">Caducó a las 21:00</span>
      </div>
      <ul class="si-legs">
@@ -2269,12 +2271,12 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    <summary>
     <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
     <span class="cat-txt"><strong>Surebets</strong><small>Activas, caducadas y cómo colocarlas paso a paso</small></span>
-    <span class="cat-meta live" data-scan-catmeta>5 detectadas a las 09:24 · sin confirmar</span>
+    <span class="cat-meta live" data-scan-catmeta>5 detectadas ayer a las 09:24 · sin confirmar</span>
     <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
    </summary>
    <div class="cat-body">
     <div class="surebets-extra">
-    <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de hoy, 18 dic a las 09:24 (<span data-scan-age>hace más de 5 horas</span>; 195 partidos, cobertura parcial por el límite 429 en varias casas; foto de cuotas, no en directo y sin confirmar ahora), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
+    <p class="rs-warn"><strong>6 eventos distintos por ahora:</strong> las 5 surebets del escaneo de ayer, 18 dic a las 09:24 (<span data-scan-age>hace más de 5 horas</span>; 195 partidos, cobertura parcial; foto de cuotas, no en directo y sin confirmar hoy, porque el escaneo grande de hoy a las 12:00 paró por límite 429 del proveedor gratuito), más la del día&nbsp;1 ya cerrada, Granada 0–6 Athletic. Están arriba, en «Últimas surebets detectadas», una tarjeta por evento. Beneficio teórico, nunca garantizado: verifica cuota y reglas en cada casa. +18</p>
     <div class="rs-free">
      <p><strong>Todo gratis. Todo abierto sin pagar.</strong> Sin cuenta también ves las patas, la calculadora, las combinadas y el modo papel público. Tienes gratis partidos, información completa, calculadora, saldos, operaciones, historial y todas las activas con patas y aviso inmediato.</p>
      <a href="#hacerla-realidad">Compartir Descuadre</a>
@@ -2747,7 +2749,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    <summary>
     <span class="cat-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
     <span class="cat-txt"><strong>La Pizarra</strong><small>Todos los deportes, apuestas probables y pelotazos, con el porqué</small></span>
-    <span class="cat-meta">Foto del 18 dic · 17:30</span>
+    <span class="cat-meta">Viernes 18 cerrado · 19 dic</span>
     <span class="cat-chev" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
    </summary>
    <div class="cat-body">
@@ -2755,17 +2757,20 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
   <div class="wrap">
    <h2>La Pizarra</h2>
    <p class="sec-lede">Todos los deportes en lista: tocas uno y dentro va lo que vemos. Cada deporte lleva su apuesta analizada de hoy o mañana y, dentro del mismo deporte, su pelotazo: la cuota alta que casi nunca sale. Donde no hay apuesta seria ni pelotazo que defender, te decimos por qué en vez de rellenar. No son surebets: aquí se puede perder, y a veces se pierde. Ponemos nuestro porcentaje, la cuota que vimos y el porqué, sin vender humo. +18</p>
-   <p>Foto del viernes 18 de diciembre, actualizada sobre las 18:55 con comparadores .es y páginas de las casas. En el selector solo salen las casas donde hemos comprobado la cuota de esa apuesta, cada una con su precio: no son iguales y no arrastramos el de otra. Donde no hemos podido comprobar ninguna gratis, no hay selector ni precio inventado. Si al entrar la cuota ha cambiado, manda la de tu casa, no la de esta página.</p>
+   <p>Foto del viernes 18 de diciembre, actualizada sobre las 18:55 con comparadores .es y páginas de las casas; los resultados del viernes quedaron cerrados el sábado 19 por la mañana y el resto sigue pendiente de su fecha (sábado y domingo). En el selector solo salen las casas donde hemos comprobado la cuota de esa apuesta, cada una con su precio: no son iguales y no arrastramos el de otra. Donde no hemos podido comprobar ninguna gratis, no hay selector ni precio inventado. Si al entrar la cuota ha cambiado, manda la de tu casa, no la de esta página.</p>
    <p>Esto no evita que una casa te limite la cuenta. Sirve para no vivir solo de surebets, nada más.</p>
-   <div class="pizarra-resultados" role="note" aria-label="Resultados de La Pizarra revisados el 18 de diciembre a las 20:55">
-    <h3>Cómo va lo de hoy · revisado 18 dic, 20:55</h3>
+   <div class="pizarra-resultados" role="note" aria-label="Resultados de La Pizarra del viernes 18 de diciembre, cerrados el sábado 19">
+    <h3>Cómo fue el viernes 18 · cerrado el sábado 19</h3>
     <ul>
-     <li><strong>Balonmano, cerrado:</strong> Granollers 31–40 Torrelavega. La apuesta principal, Granollers gana, <strong>fallada</strong>. El pelotazo, Torrelavega por 4 o más, <strong>acertado</strong> (ganó por 9).</li>
-     <li><strong>En juego, sin cerrar:</strong> Inter en Lecce (0-0 al revisar), Barça–Virtus, Ottawa–Chicago (0-1 en el segundo periodo al revisar) y Wu Yize–Lyu Haotian en snooker. No contamos acierto ni fallo hasta que acaben.</li>
-     <li><strong>Por jugar hoy:</strong> Keane Barry–Fallon Sherrock, sobre las 21:15.</li>
-     <li><strong>El resto de apartados</strong> (fútbol salvo el Inter, tenis, boxeo, MMA, voleibol, dardos, esports, béisbol, rugby, fútbol americano, fútbol sala, squash, críquet, golf, Fórmula 1, ciclismo y atletismo) sigue pendiente de su fecha: ni acertado ni fallado todavía.</li>
+     <li><strong>Fútbol:</strong> Lecce 1–5 Inter. Principal (Inter gana), <strong>acertada</strong>.</li>
+     <li><strong>Baloncesto:</strong> Barça 97–106 Virtus. Principal (menos de 180,5 puntos; salieron 203), <strong>fallada</strong>. Pelotazo (Virtus por 10 o más; ganó por 9), <strong>fallado por un punto</strong>.</li>
+     <li><strong>Balonmano:</strong> Granollers 31–40 Torrelavega. Principal, <strong>fallada</strong>. Pelotazo (Torrelavega por 4 o más), <strong>acertado</strong>.</li>
+     <li><strong>Hockey hielo:</strong> Ottawa 1–5 Chicago. Principal (Ottawa gana), <strong>fallada</strong>. Pelotazo (Chicago en tiempo reglamentario), <strong>acertado</strong>.</li>
+     <li><strong>Dardos:</strong> Keane Barry 3–1 Fallon Sherrock. Principal (Barry gana), <strong>acertada</strong>. Pelotazo (Sherrock 3–0), <strong>fallado</strong>.</li>
+     <li><strong>Snooker:</strong> Wu Yize–Lyu Haotian, <strong>sin cerrar</strong>: no encontramos un resultado fiable, así que no cuenta ni como acierto ni como fallo.</li>
+     <li><strong>El resto de apartados</strong> sigue pendiente de su fecha (partidos del sábado y el domingo): ni acertado ni fallado todavía.</li>
     </ul>
-    <p>Resumen honesto a esta hora: 1 apuesta principal fallada y 1 pelotazo acertado, los dos en balonmano. Lo demás, a esperar al final de cada evento.</p>
+    <p>Resumen honesto del viernes, de lo cerrado: <strong>principales 2 de 5, pelotazos 2 de 4</strong> (sin contar el snooker). La Pizarra no vende humo: así fue.</p>
    </div>
 
    <article class="gelman-card" aria-labelledby="gelman-titulo">
@@ -4867,10 +4872,11 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
   if (banner) {
    banner.classList.toggle("is-fresh", !info.stale);
    banner.innerHTML = info.stale
-    ? "<strong>Registro de ayer, caducado.</strong> Todo lo de este apartado es la foto del escaneo de ayer viernes a las <strong>" +
+    ? "<strong>Registro de ayer, sin confirmar hoy.</strong> Todo lo de este apartado es la foto del escaneo de ayer viernes a las <strong>" +
      info.timeLabel + "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), no cuotas en directo " +
-     "ni oportunidades de hoy. En la revisión pública de hoy, 10:55–11:01, no salió ninguna surebet " +
-     "confirmada: solo Winamax dejó ver cuotas y la pasada se paró tras bloquear bet365 y Betfair."
+     "ni oportunidades confirmadas de hoy. Hoy el escaneo grande de las 12:00 paró por límite 429 " +
+     "del proveedor gratuito y en la revisión pública de 10:55–11:01 no salió ninguna surebet " +
+     "confirmada: solo Winamax dejó ver cuotas y bet365 y Betfair bloquearon."
     : "<strong>Escaneo reciente.</strong> Cuotas de hoy a las <strong>" + info.timeLabel +
      "</strong> (<span data-scan-age>" + info.ageLabel + "</span>), foto de ese momento y no en directo: " +
      "verifica cuota y reglas en cada casa antes de confirmar nada.";
@@ -4905,55 +4911,58 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
   var panelTitle = document.querySelector("[data-actives-title-text]");
   if (panelTitle && !expired) {
    setText(panelTitle, info.stale
-    ? "Surebets de ayer · registro caducado"
+    ? "Últimas detectadas · sin confirmar hoy"
     : "Surebets activas de hoy");
   }
   var activeTitle = document.querySelector("[data-active-title]");
   if (activeTitle && !expired) {
    setText(activeTitle, info.stale
-    ? "La de ayer · detectada a las " + info.timeLabel + " · modo papel"
+    ? "La de ayer · cerrada 0–8 · modo papel"
     : "La activa de hoy · modo papel");
   }
-  if (status && !expired) {
-   /* Revisión pública de hoy sábado 19 dic, 10:55-11:01: solo
-     Winamax accesible; bet365 y Betfair bloquearon y la pasada
-     se paró por la regla de dos bloqueos. Ámbar honesto. */
-   status.classList.add("today-status--amber");
+  if (status) {
+   /* Sábado 19 dic 12:00: el escaneo grande paró por límite 429
+     del proveedor gratuito en la primera petición y no se
+     repitió. Rojo honesto: 0 activas confirmadas hoy. */
+   status.classList.add("today-status--red");
    status.classList.remove("today-status--green");
+   status.classList.remove("today-status--amber");
    var title = status.querySelector("[data-ts-title]");
    var detail = status.querySelector("[data-ts-detail]");
    var updated = status.querySelector("[data-ts-updated]");
    var cta = status.querySelector("[data-ts-cta]");
    var note = status.querySelector("[data-ts-note]");
-   if (title) setText(title, "Hoy en ámbar");
+   if (title) setText(title, "Hoy en rojo");
    if (detail) {
-    detail.innerHTML = "<strong>Revisión de hoy, 10:55–11:01:</strong> solo <strong>Winamax</strong> " +
-     "dejó ver cuotas de los 4 partidos mirados (Sevilla–Racing 14:00, Osasuna–Villarreal 18:30, " +
-     "Barça–Real Sociedad 21:00 y Celta–Atlético mañana 16:15; 1X2, ambos marcan y más/menos de 2,5). " +
-     "<strong>bet365 y Betfair bloquearon</strong>, así que paramos la pasada entera por nuestra regla; " +
-     "Codere no estaba disponible por región y Bwin, 888sport, Betway, LeoVegas, PokerStars y PAF no se " +
-     "miraron hoy. Con una sola casa no se puede cruzar nada: <strong>ninguna surebet confirmada</strong>. " +
-     "Próximo escaneo grande hoy a las 12:00.";
+    detail.innerHTML = "<strong>0 surebets activas confirmadas hoy.</strong> El escaneo grande de las " +
+     "<strong>12:00 no se pudo hacer</strong>: el proveedor gratuito de cuotas devolvió " +
+     "<strong>límite 429 en la primera petición</strong> (cuota gratuita agotada o limitada) y, por " +
+     "nuestra regla, <strong>no lo repetimos</strong> ni inventamos resultados. En la revisión pública " +
+     "de hoy, <strong>10:55–11:01</strong>, tampoco salió ninguna confirmada: solo Winamax dejó ver " +
+     "cuotas y bet365 y Betfair bloquearon. Las 5 de ayer quedan abajo como registro sin confirmar; " +
+     "la de Chambly–Epinal de hoy 15:30 sigue pendiente en modo papel con la foto de ayer, " +
+     "<strong>no como activa confirmada</strong>.";
    }
    if (updated) {
-    updated.innerHTML = "Última revisión: hoy, sábado 19 dic 2026 · 10:55–11:01 Europe/Madrid · " +
-     "foto de cuotas públicas de esa hora, no en directo · bet365 y Betfair quedan saltadas hoy por " +
-     "bloqueo · las 5 de ayer a las " + info.timeLabel + " (<span class=\"ts-age\" data-scan-age>" +
-     info.ageLabel + "</span>) quedan como registro caducado";
+    updated.innerHTML = "Actualizado: hoy, sábado 19 dic 2026 · 12:00 Europe/Madrid · escaneo grande " +
+     "parado por límite 429 del proveedor gratuito · último escaneo completo: ayer viernes 18 dic, " +
+     info.timeLabel + " (<span class=\"ts-age\" data-scan-age>" + info.ageLabel + "</span>; 195 partidos, " +
+     "5 detectadas, foto de esa hora, no en directo)";
    }
    if (cta) {
-    cta.innerHTML = "Ver las 5 de ayer, caducadas <span aria-hidden=\"true\">↓</span>";
+    cta.innerHTML = "Ver las últimas detectadas y el modo papel <span aria-hidden=\"true\">↓</span>";
    }
    if (note) {
-    note.innerHTML = "<strong>Modo papel, sin dinero real.</strong> Ahora no hay ninguna surebet " +
-     "confirmada en lo mirado; las 5 detectadas ayer a las " + info.timeLabel + " quedan abajo como " +
-     "registro caducado, con sus patas y escenarios. Verifica cuota y reglas en cada casa antes de " +
-     "confirmar nada. Beneficio teórico, no garantizado. +18";
+    note.innerHTML = "<strong>Modo papel, sin dinero real:</strong> Oberlauterbach 0–8 Strasbourg cerró " +
+     "ayer en <strong>+2,40&nbsp;€ teóricos</strong> sobre 300&nbsp;€; el total cerrado va en " +
+     "<strong>+30,87&nbsp;€ teóricos</strong>. Verifica cuota y reglas en cada casa. Beneficio " +
+     "teórico, no garantizado. +18";
    }
    status.setAttribute("aria-label",
-    "Estado de hoy: hoy en ámbar. Revisión de cuotas públicas de hoy sábado 19 dic, 10:55 a 11:01. " +
-    "Solo Winamax dejó ver cuotas; bet365 y Betfair bloquearon y la pasada se paró por nuestra regla. " +
-    "Ninguna surebet confirmada. Las 5 de ayer quedan como registro caducado");
+    "Estado de hoy: hoy en rojo, cero surebets activas confirmadas. El escaneo grande de hoy " +
+    "sábado 19 dic a las 12:00 no se pudo hacer: el proveedor gratuito de cuotas devolvió " +
+    "límite 429 en la primera petición y no se repitió. Las 5 de ayer quedan como registro " +
+    "sin confirmar");
   }
   if (notifyBanner && typeof updateFirstFreeBanner === "function") {
    updateFirstFreeBanner();
@@ -7320,7 +7329,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
 
  var CAPITALS = [100, 300, 600, 1000, 5500];
  var DAY1_BATCHES = [
-  { label: "Día 1 cerrado · Granada 0–6 Athletic (+9,49 %)", factors: [1.0948863636363635] }
+  { label: "Día 1 cerrado · Granada 0–6 Athletic (+9,49 %)", factors: [1.0948863636363635] },
+  { label: "Día 2 cerrado · Oberlauterbach 0–8 Strasbourg (+0,80 %)", factors: [1.008] }
  ];
  var MODES = {
   todo: "Reinvertir todo",
@@ -7367,9 +7377,9 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
  var note = document.getElementById("day1-mode-note");
  var chartNote = document.getElementById("day1-chart-note");
  var NOTES = {
-  todo: "<strong>Reinvertir todo:</strong> el día 1 solo hubo 1 surebet registrada, así que «todo» y «en paralelo» coinciden hoy. La diferencia aparecerá cuando coincidan varias a la vez.",
-  proporcional: "<strong>Proporcional · 50 %:</strong> cada usuario puso solo la mitad de su saldo en la surebet del día 1 y guardó la otra mitad en reserva. Crece más despacio, pero nunca lo tiene todo en juego.",
-  paralelo: "<strong>En paralelo:</strong> el día 1 solo hubo 1 surebet registrada, así que hoy coincide con «reinvertir todo». Cuando coincidan varias, el saldo se repartirá entre todas sin usar el mismo euro dos veces."
+  todo: "<strong>Reinvertir todo:</strong> van 2 surebets cerradas, una tras otra, así que «todo» y «en paralelo» coinciden por ahora. La diferencia aparecerá cuando coincidan varias a la vez. Hoy no entró ninguna nueva: el escaneo de las 12:00 paró por límite 429.",
+  proporcional: "<strong>Proporcional · 50 %:</strong> cada usuario puso solo la mitad de su saldo en cada surebet cerrada y guardó la otra mitad en reserva. Crece más despacio, pero nunca lo tiene todo en juego.",
+  paralelo: "<strong>En paralelo:</strong> las 2 cerradas fueron una tras otra, así que por ahora coincide con «reinvertir todo». Cuando coincidan varias, el saldo se repartirá entre todas sin usar el mismo euro dos veces."
  };
 
  function render() {

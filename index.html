@@ -484,7 +484,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       las 20:45, al empezar el Oberlauterbach–Strasbourg; el JS
       pone el semáforo en rojo a esa hora. Al publicar un
       escaneo nuevo, actualizar data-scan-at y los textos. -->
-   <div class="today-status today-status--red" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T23:59:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas confirmadas. El escaneo grande de hoy sábado 19 dic a las 12:00 no se pudo hacer: el proveedor gratuito de cuotas devolvió límite 429 en la primera petición y no se repitió. En la revisión pública de 10:55 a 11:01 tampoco salió ninguna surebet confirmada. Las 5 de ayer quedan como registro sin confirmar">
+   <div class="today-status today-status--red" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T23:59:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas confirmadas. Pasada pública de hoy sábado 19 dic de 14:57 a 15:02 entre Winamax, 888sport y Betway sin ninguna surebet; Bwin y LeoVegas bloquearon y la pasada se paró. Las 5 de ayer quedan como registro sin confirmar">
     <div class="traffic" aria-hidden="true">
      <span class="lamp red"></span>
      <span class="lamp amber"></span>
@@ -493,8 +493,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <div class="ts-body">
      <p class="ts-label">Semáforo de hoy</p>
      <p class="ts-title" data-ts-title>Hoy en rojo</p>
-     <p class="ts-detail" data-ts-detail><strong>0 surebets activas confirmadas hoy.</strong> El escaneo grande de las <strong>12:00 no se pudo hacer</strong>: el proveedor gratuito de cuotas devolvió <strong>límite 429 en la primera petición</strong> (cuota gratuita agotada o limitada) y, por nuestra regla, <strong>no lo repetimos</strong> ni inventamos resultados. En la revisión pública de hoy, <strong>10:55–11:01</strong>, tampoco salió ninguna confirmada: solo Winamax dejó ver cuotas y bet365 y Betfair bloquearon. Las 5 de ayer quedan abajo como registro sin confirmar; la de Chambly–Epinal de hoy 15:30 sigue pendiente en modo papel con la foto de ayer, <strong>no como activa confirmada</strong>.</p>
-     <p class="ts-updated" data-ts-updated>Actualizado: hoy, sábado 19 dic 2026 · 12:00 Europe/Madrid · escaneo grande parado por límite 429 del proveedor gratuito · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas, foto de esa hora, no en directo)</p>
+     <p class="ts-detail" data-ts-detail><strong>0 surebets activas confirmadas hoy.</strong> En la pasada pública de esta tarde, <strong>14:57–15:02</strong>, cruzamos el 1X2 de Osasuna–Villarreal (hoy 17:30), Barça–Real Sociedad (hoy 20:00) y Celta–Atlético (mañana 15:15) entre <strong>Winamax, 888sport y Betway</strong>: ninguna suma bajó del 100&nbsp;% (106,86&nbsp;%, 104,65&nbsp;% y 106,76&nbsp;%), así que <strong>no hay surebet confirmada</strong> y no inventamos ninguna. Bwin y LeoVegas bloquearon por país y la pasada se paró ahí, sin reintentos; bet365, Betfair y Codere quedaron saltadas todo el día. El escaneo grande de las 12:00 tampoco se pudo hacer (límite 429 del proveedor gratuito, sin repetir). Las 5 de ayer quedan abajo como registro sin confirmar; la de Chambly–Epinal de hoy 15:30 sigue pendiente en modo papel con la foto de ayer, <strong>no como activa confirmada</strong>.</p>
+     <p class="ts-updated" data-ts-updated>Actualizado: hoy, sábado 19 dic 2026 · foto de cuotas 14:57–15:02 Europe/Madrid (pasada pública parcial, no en directo) · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas)</p>
      <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las últimas detectadas y el modo papel</a>
      <p class="ts-note" data-ts-note><strong>Modo papel, sin dinero real:</strong> Oberlauterbach 0–8 Strasbourg cerró ayer en <strong>+2,40&nbsp;€ teóricos</strong> sobre 300&nbsp;€; el total cerrado va en <strong>+30,87&nbsp;€ teóricos</strong>. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18</p>
     </div>
@@ -4921,9 +4921,9 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     : "La activa de hoy · modo papel");
   }
   if (status) {
-   /* Sábado 19 dic 12:00: el escaneo grande paró por límite 429
-     del proveedor gratuito en la primera petición y no se
-     repitió. Rojo honesto: 0 activas confirmadas hoy. */
+   /* Sábado 19 dic 14:57–15:02: pasada pública parcial entre
+     Winamax, 888sport y Betway, sin surebet; Bwin y LeoVegas
+     bloquearon y la pasada se paró. Rojo honesto: 0 activas. */
    status.classList.add("today-status--red");
    status.classList.remove("today-status--green");
    status.classList.remove("today-status--amber");
@@ -4934,20 +4934,10 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    var note = status.querySelector("[data-ts-note]");
    if (title) setText(title, "Hoy en rojo");
    if (detail) {
-    detail.innerHTML = "<strong>0 surebets activas confirmadas hoy.</strong> El escaneo grande de las " +
-     "<strong>12:00 no se pudo hacer</strong>: el proveedor gratuito de cuotas devolvió " +
-     "<strong>límite 429 en la primera petición</strong> (cuota gratuita agotada o limitada) y, por " +
-     "nuestra regla, <strong>no lo repetimos</strong> ni inventamos resultados. En la revisión pública " +
-     "de hoy, <strong>10:55–11:01</strong>, tampoco salió ninguna confirmada: solo Winamax dejó ver " +
-     "cuotas y bet365 y Betfair bloquearon. Las 5 de ayer quedan abajo como registro sin confirmar; " +
-     "la de Chambly–Epinal de hoy 15:30 sigue pendiente en modo papel con la foto de ayer, " +
-     "<strong>no como activa confirmada</strong>.";
+    detail.innerHTML = "<strong>0 surebets activas confirmadas hoy.</strong> En la pasada pública de esta tarde, <strong>14:57–15:02</strong>, cruzamos el 1X2 de Osasuna–Villarreal (hoy 17:30), Barça–Real Sociedad (hoy 20:00) y Celta–Atlético (mañana 15:15) entre <strong>Winamax, 888sport y Betway</strong>: ninguna suma bajó del 100&nbsp;% (106,86&nbsp;%, 104,65&nbsp;% y 106,76&nbsp;%), así que <strong>no hay surebet confirmada</strong> y no inventamos ninguna. Bwin y LeoVegas bloquearon por país y la pasada se paró ahí, sin reintentos; bet365, Betfair y Codere quedaron saltadas todo el día. El escaneo grande de las 12:00 tampoco se pudo hacer (límite 429 del proveedor gratuito, sin repetir). Las 5 de ayer quedan abajo como registro sin confirmar; la de Chambly–Epinal de hoy 15:30 sigue pendiente en modo papel con la foto de ayer, <strong>no como activa confirmada</strong>.";
    }
    if (updated) {
-    updated.innerHTML = "Actualizado: hoy, sábado 19 dic 2026 · 12:00 Europe/Madrid · escaneo grande " +
-     "parado por límite 429 del proveedor gratuito · último escaneo completo: ayer viernes 18 dic, " +
-     info.timeLabel + " (<span class=\"ts-age\" data-scan-age>" + info.ageLabel + "</span>; 195 partidos, " +
-     "5 detectadas, foto de esa hora, no en directo)";
+    updated.innerHTML = "Actualizado: hoy, sábado 19 dic 2026 · foto de cuotas 14:57–15:02 Europe/Madrid (pasada pública parcial, no en directo) · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas)";
    }
    if (cta) {
     cta.innerHTML = "Ver las últimas detectadas y el modo papel <span aria-hidden=\"true\">↓</span>";
@@ -4958,11 +4948,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
      "<strong>+30,87&nbsp;€ teóricos</strong>. Verifica cuota y reglas en cada casa. Beneficio " +
      "teórico, no garantizado. +18";
    }
-   status.setAttribute("aria-label",
-    "Estado de hoy: hoy en rojo, cero surebets activas confirmadas. El escaneo grande de hoy " +
-    "sábado 19 dic a las 12:00 no se pudo hacer: el proveedor gratuito de cuotas devolvió " +
-    "límite 429 en la primera petición y no se repitió. Las 5 de ayer quedan como registro " +
-    "sin confirmar");
+   status.setAttribute("aria-label", "Estado de hoy: hoy en rojo, cero surebets activas confirmadas. Pasada pública de hoy sábado 19 dic de 14:57 a 15:02 entre Winamax, 888sport y Betway sin ninguna surebet; Bwin y LeoVegas bloquearon y la pasada se paró. Las 5 de ayer quedan como registro sin confirmar");
   }
   if (notifyBanner && typeof updateFirstFreeBanner === "function") {
    updateFirstFreeBanner();

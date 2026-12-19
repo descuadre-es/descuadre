@@ -484,7 +484,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
       las 20:45, al empezar el Oberlauterbach–Strasbourg; el JS
       pone el semáforo en rojo a esa hora. Al publicar un
       escaneo nuevo, actualizar data-scan-at y los textos. -->
-   <div class="today-status today-status--red" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T23:59:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas confirmadas. Pasada pública de hoy sábado 19 dic de 18:56 a 18:58 entre Winamax, 888sport, Betway, PokerStars y PAF sin ninguna surebet. Las de ayer quedan como registro sin confirmar">
+   <div class="today-status today-status--red" id="today-status" data-scan-at="2026-12-18T09:24:00+01:00" data-active-until="2026-12-19T23:59:00+01:00" role="status" aria-label="Estado de hoy: hoy en rojo, cero surebets activas confirmadas. Pasada pública de hoy sábado 19 dic de 22:55 a 22:59 entre Winamax, 888sport, Betway, PokerStars y PAF sin ninguna surebet. Las de ayer quedan como registro sin confirmar">
     <div class="traffic" aria-hidden="true">
      <span class="lamp red"></span>
      <span class="lamp amber"></span>
@@ -493,8 +493,8 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     <div class="ts-body">
      <p class="ts-label">Semáforo de hoy</p>
      <p class="ts-title" data-ts-title>Hoy en rojo</p>
-     <p class="ts-detail" data-ts-detail><strong>0 surebets activas confirmadas hoy.</strong> En la pasada pública de esta tarde, <strong>18:56–18:58</strong>, cruzamos el 1X2 de 6 partidos de hoy y mañana (Barça–Real Sociedad hoy 21:00; Rayo–Málaga, Celta–Atlético, Alavés–Elche, Getafe–Levante y Deportivo–Real Madrid mañana) entre <strong>Winamax, 888sport, Betway, PokerStars y PAF</strong>, las cinco accesibles: ninguna suma bajó del 100&nbsp;% (la mejor, Barça–Real Sociedad, 103,21&nbsp;%), así que <strong>no hay surebet confirmada</strong> y no inventamos ninguna. bet365, Betfair, Codere, Bwin y LeoVegas quedaron saltadas todo el día por bloqueos anteriores, sin reintentos. El escaneo grande de las 12:00 tampoco se pudo hacer (límite 429 del proveedor gratuito, sin repetir). Las de ayer quedan abajo como registro sin confirmar; Chambly–Épinal acabó hoy 4–0 y se cerró en modo papel.</p>
-     <p class="ts-updated" data-ts-updated>Actualizado: hoy, sábado 19 dic 2026 · foto de cuotas 18:56–18:58 Europe/Madrid (pasada pública parcial, no en directo) · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas)</p>
+     <p class="ts-detail" data-ts-detail><strong>0 surebets activas confirmadas hoy.</strong> En la pasada pública de esta noche, <strong>22:55–22:59</strong>, cruzamos el 1X2 de 5 partidos de mañana domingo (Rayo–Málaga 14:00, Celta–Atlético 16:15, Alavés–Elche y Getafe–Levante 18:30 y Deportivo–Real Madrid 21:00), más «ambos marcan» y más/menos 2,5 goles donde se veían, entre <strong>Winamax, 888sport, Betway, PokerStars y PAF</strong>, las cinco accesibles y sin bloqueos: ninguna suma bajó del 100&nbsp;% (la mejor, Celta–Atlético, 103,27&nbsp;%), así que <strong>no hay surebet confirmada</strong> y no inventamos ninguna. bet365, Betfair, Codere, Bwin y LeoVegas quedaron saltadas todo el día por bloqueos anteriores, sin reintentos. El escaneo grande de las 12:00 tampoco se pudo hacer (límite 429 del proveedor gratuito, sin repetir). Las de ayer quedan abajo como registro sin confirmar; Chambly–Épinal acabó hoy 4–0 y se cerró en modo papel.</p>
+     <p class="ts-updated" data-ts-updated>Actualizado: hoy, sábado 19 dic 2026 · foto de cuotas 22:55–22:59 Europe/Madrid (pasada pública parcial, no en directo) · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas)</p>
      <a class="ts-cta" href="#activa-hoy" data-ts-cta>Ver las últimas detectadas y el modo papel</a>
      <p class="ts-note" data-ts-note><strong>Modo papel, sin dinero real:</strong> Chambly 4–0 Épinal cerró hoy en <strong>+3,71&nbsp;€ teóricos</strong> sobre 300&nbsp;€; el total cerrado va en <strong>+34,58&nbsp;€ teóricos</strong>. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18</p>
     </div>
@@ -4922,7 +4922,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
     : "La activa de hoy · modo papel");
   }
   if (status) {
-   /* Sábado 19 dic 18:56–18:58: pasada pública parcial entre
+   /* Sábado 19 dic 22:55–22:59: pasada pública parcial entre
      Winamax, 888sport, Betway, PokerStars y PAF, sin surebet.
      Rojo honesto: 0 activas. */
    status.classList.add("today-status--red");
@@ -4935,10 +4935,10 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    var note = status.querySelector("[data-ts-note]");
    if (title) setText(title, "Hoy en rojo");
    if (detail) {
-    detail.innerHTML = "<strong>0 surebets activas confirmadas hoy.</strong> En la pasada pública de esta tarde, <strong>18:56–18:58</strong>, cruzamos el 1X2 de 6 partidos de hoy y mañana (Barça–Real Sociedad hoy 21:00; Rayo–Málaga, Celta–Atlético, Alavés–Elche, Getafe–Levante y Deportivo–Real Madrid mañana) entre <strong>Winamax, 888sport, Betway, PokerStars y PAF</strong>, las cinco accesibles: ninguna suma bajó del 100&nbsp;% (la mejor, Barça–Real Sociedad, 103,21&nbsp;%), así que <strong>no hay surebet confirmada</strong> y no inventamos ninguna. bet365, Betfair, Codere, Bwin y LeoVegas quedaron saltadas todo el día por bloqueos anteriores, sin reintentos. El escaneo grande de las 12:00 tampoco se pudo hacer (límite 429 del proveedor gratuito, sin repetir). Las de ayer quedan abajo como registro sin confirmar; Chambly–Épinal acabó hoy 4–0 y se cerró en modo papel.";
+    detail.innerHTML = "<strong>0 surebets activas confirmadas hoy.</strong> En la pasada pública de esta noche, <strong>22:55–22:59</strong>, cruzamos el 1X2 de 5 partidos de mañana domingo (Rayo–Málaga 14:00, Celta–Atlético 16:15, Alavés–Elche y Getafe–Levante 18:30 y Deportivo–Real Madrid 21:00), más «ambos marcan» y más/menos 2,5 goles donde se veían, entre <strong>Winamax, 888sport, Betway, PokerStars y PAF</strong>, las cinco accesibles y sin bloqueos: ninguna suma bajó del 100&nbsp;% (la mejor, Celta–Atlético, 103,27&nbsp;%), así que <strong>no hay surebet confirmada</strong> y no inventamos ninguna. bet365, Betfair, Codere, Bwin y LeoVegas quedaron saltadas todo el día por bloqueos anteriores, sin reintentos. El escaneo grande de las 12:00 tampoco se pudo hacer (límite 429 del proveedor gratuito, sin repetir). Las de ayer quedan abajo como registro sin confirmar; Chambly–Épinal acabó hoy 4–0 y se cerró en modo papel.";
    }
    if (updated) {
-    updated.innerHTML = "Actualizado: hoy, sábado 19 dic 2026 · foto de cuotas 18:56–18:58 Europe/Madrid (pasada pública parcial, no en directo) · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas)";
+    updated.innerHTML = "Actualizado: hoy, sábado 19 dic 2026 · foto de cuotas 22:55–22:59 Europe/Madrid (pasada pública parcial, no en directo) · último escaneo completo: ayer viernes 18 dic, 09:24 (195 partidos, 5 detectadas)";
    }
    if (cta) {
     cta.innerHTML = "Ver las últimas detectadas y el modo papel <span aria-hidden=\"true\">↓</span>";
@@ -4946,7 +4946,7 @@ tbody tr:hover{background:rgba(255,255,255,.025)}
    if (note) {
     note.innerHTML = "<strong>Modo papel, sin dinero real:</strong> Chambly 4–0 Épinal cerró hoy en <strong>+3,71&nbsp;€ teóricos</strong> sobre 300&nbsp;€; el total cerrado va en <strong>+34,58&nbsp;€ teóricos</strong>. Verifica cuota y reglas en cada casa. Beneficio teórico, no garantizado. +18";
    }
-   status.setAttribute("aria-label", "Estado de hoy: hoy en rojo, cero surebets activas confirmadas. Pasada pública de hoy sábado 19 dic de 18:56 a 18:58 entre Winamax, 888sport, Betway, PokerStars y PAF sin ninguna surebet. Las de ayer quedan como registro sin confirmar");
+   status.setAttribute("aria-label", "Estado de hoy: hoy en rojo, cero surebets activas confirmadas. Pasada pública de hoy sábado 19 dic de 22:55 a 22:59 entre Winamax, 888sport, Betway, PokerStars y PAF sin ninguna surebet. Las de ayer quedan como registro sin confirmar");
   }
   if (notifyBanner && typeof updateFirstFreeBanner === "function") {
    updateFirstFreeBanner();
